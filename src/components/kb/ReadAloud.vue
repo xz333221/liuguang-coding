@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { codeLabel, codeToSpeech } from '../../lib/code-speech'
+import { openMermaidOverlay, type MermaidOverlayHandle } from '../../lib/mermaid'
 import { speechTextOf } from '../../lib/speech-text'
 
 // 文章朗读条。音频优先走服务端 /api/tts(Edge 音色 + 缓存),
@@ -30,6 +31,15 @@ const RATES = [0.9, 1, 1.25, 1.5]
 const MAX_CHARS = 220
 const VOICE_KEY = 'flowlight-kb-voice'
 const RATE_KEY = 'flowlight-kb-rate'
+// 普通段落的定位:元素中心落在视口高度的 42% 处(比正中高一点),要调就改这里
+const CENTER_RATIO = 0.42
+// 超过视口这个比例的块(长代码)不做居中,改为顶部对齐
+const TALL_RATIO = 0.62
+// 可见判断的安全边距:顶部避页头、底部避底部控制条;元素完整落在这个区间就不滚动
+const TOP_SAFE = 96
+const BOTTOM_SAFE = 140
+// 朗读自动打开的流程图放大层,至少停留这么久,免得短句一闪而过
+const OVERLAY_MIN_MS = 1200
 // 默认同源;部署在子路径或指向独立 TTS 服务时,构建时用 PUBLIC_TTS_API 覆盖
 const TTS_API = (import.meta.env.PUBLIC_TTS_API as string | undefined) || '/api/tts'
 
@@ -139,12 +149,45 @@ function tableToSpeech(table: HTMLTableElement): string {
   return parts.join('')
 }
 
+/** 把 mermaid 源码浓缩成一句话:按出现顺序取节点和连线上的文字串起来 */
+function mermaidSpeech(src: string): string {
+  const found: { at: number; text: string }[] = []
+  const patterns = [
+    // 节点标签:A[文字] A(文字) A((文字)) A{文字} 等
+    /(?:^|[\s;])[A-Za-z0-9_一-鿿-]+\s*[([{]{1,2}([^\])}]+)[\])}]{1,2}/g,
+    // 连线标签:A -->|文字| B
+    /\|([^|\n]+)\|/g,
+    // 连线标签:A -- 文字 --> B
+    /--\s+([^\n>-]+?)\s+-->/g,
+  ]
+  for (const re of patterns) {
+    for (const match of src.matchAll(re)) {
+      const text = match[1].trim()
+      if (text) found.push({ at: match.index ?? 0, text })
+    }
+  }
+  found.sort((a, b) => a.at - b.at)
+  const labels: string[] = []
+  const seen = new Set<string>()
+  for (const { text } of found) {
+    const clean = text.replace(/["'`]/g, '').replace(/\s+/g, ' ').trim()
+    // 太长的大多是没提取干净的语法片段,宁可少读不要读错
+    if (!clean || clean.length > 24 || seen.has(clean)) continue
+    seen.add(clean)
+    labels.push(clean)
+  }
+  if (!labels.length) return '这里有一张流程图。'
+  const shown = labels.slice(0, 8).join(' → ')
+  return `流程图，依次是：${shown}${labels.length > 8 ? ' 等' : ''}。`
+}
+
 /** 抓正文里的段落、标题、列表项;代码块与表格转成口语后一起读,导图跳过 */
 function collect() {
   if (chunks.length) return
   const root = document.querySelector('#read .lg-prose')
   if (!root) return
-  const skip = 'script, style, .mermaid-block, .mindmap-block, [data-no-speech]'
+  // .lg-mermaid 是 mermaid 渲染出来的容器,它跟着源码 pre 走,不能重复收
+  const skip = 'script, style, .lg-mermaid, .mindmap-block, [data-no-speech]'
   const walk = (el: Element) => {
     if (el.matches(skip)) return
     if (el.matches('table')) {
@@ -157,6 +200,11 @@ function collect() {
       const classes = `${el.getAttribute('class') ?? ''} ${codeEl.getAttribute('class') ?? ''}`
       const lang = (el.getAttribute('data-language') ?? classes.match(/language-([\w-]+)/)?.[1] ?? '').toLowerCase()
       const code = (codeEl.textContent ?? '').trim()
+      if (lang === 'mermaid') {
+        // 流程图不读源码:读一句节点串联,放大层的自动开合在 follow() 里做
+        pushChunk(mermaidSpeech(code), el)
+        return
+      }
       if (code) {
         pushText(codeLabel(lang), el)
         pushText(codeToSpeech(code, lang), el)
@@ -189,10 +237,34 @@ function resetAudio() {
   audio.load()
 }
 
-/** 朗读到第 index 段时,把对应正文块滚进视野,并做轻量标记 */
+// ---------- 朗读跟随滚动 ----------
+// 之前用 scrollIntoView({ block:'center' }):动画进行中下一段又调一次,
+// getBoundingClientRect 量到中间值,相邻段目标一变动画被打断,页面「移一下又移回去」。
+// 现在自己算目标 scrollTop(从当前位置的差值算,量到中间值也收敛),同一段滚动
+// 没落定(scrollend / 兜底超时)前不重复下发,换段才重新定向。
+let scrollTargetEl: Element | null = null
+
+function markScrollDone() {
+  scrollTargetEl = null
+  removeEventListener('scrollend', markScrollDone)
+}
+
+/** 朗读到第 index 段时,把对应正文块滚进视野(中间偏上),并做轻量标记 */
 function follow(index: number) {
-  const el = chunkEls[index]
-  if (!el) return
+  const raw = chunkEls[index]
+  if (!raw) return
+  // 流程图段:定位到渲染出来的容器,而不是已经隐藏的源码 pre
+  let el: Element = raw
+  if (raw.matches('pre[data-language="mermaid"]')) {
+    const host = raw.nextElementSibling
+    if (raw.hidden && host instanceof HTMLElement && host.classList.contains('lg-mermaid')) {
+      el = host
+    }
+    syncMermaidOverlay(index, raw)
+  } else {
+    // 读到别的段:自动放大的层收起;手动点开的层没有句柄,不受影响
+    closeMermaidOverlay()
+  }
   if (readingEl !== el) {
     readingEl?.classList.remove('is-reading')
     el.classList.add('is-reading')
@@ -200,16 +272,63 @@ function follow(index: number) {
   }
   const rect = el.getBoundingClientRect()
   const vh = window.innerHeight
-  // 比视口还高的块(长代码)只能让顶部对齐,普通段落居中;两者都避开页头和底部控制条
-  const tall = rect.height > vh * 0.62
-  const topSafe = 96
-  const bottomSafe = 140
+  // 比视口还高的块(长代码)只能让顶部对齐,普通段落中心落在视口 42% 高度处;
+  // 元素完整落在安全区间内就不动,避免每段都硬滚
+  const tall = rect.height > vh * TALL_RATIO
   const visible = tall
-    ? rect.top >= topSafe - 8 && rect.top <= vh - bottomSafe
-    : rect.top >= topSafe && rect.bottom <= vh - bottomSafe
+    ? rect.top >= TOP_SAFE - 8 && rect.top <= vh - BOTTOM_SAFE
+    : rect.top >= TOP_SAFE && rect.bottom <= vh - BOTTOM_SAFE
   if (visible) return
+  // 同一段的滚动还没落定就不重复下发,平滑动画不再被打断回弹
+  if (el === scrollTargetEl) return
+  scrollTargetEl = el
+  removeEventListener('scrollend', markScrollDone)
+  addEventListener('scrollend', markScrollDone)
+  // scrollend 没有就按平滑滚动的最长时长兜底放行
+  setTimeout(() => {
+    if (scrollTargetEl === el) markScrollDone()
+  }, 1400)
+  const delta = tall ? rect.top - TOP_SAFE : rect.top + rect.height / 2 - vh * CENTER_RATIO
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: tall ? 'start' : 'center' })
+  window.scrollTo({ top: window.scrollY + delta, behavior: still ? 'auto' : 'smooth' })
+}
+
+// ---------- 朗读跟随时的流程图自动放大 ----------
+// 只跟踪朗读自己打开的层:用户手动点「放大」的层 ReadAloud 不持有句柄,不会被误关
+let mermaidOverlay: MermaidOverlayHandle | null = null
+let mermaidOverlayChunk = -1
+let mermaidOverlayShownAt = 0
+let mermaidOverlayToken = 0
+
+async function syncMermaidOverlay(index: number, pre: Element) {
+  if (mermaidOverlayChunk === index && mermaidOverlay) return
+  closeMermaidOverlay()
+  const token = mermaidOverlayToken
+  const host = pre.nextElementSibling
+  if (!(host instanceof HTMLElement) || !host.classList.contains('lg-mermaid')) return
+  const handle = await openMermaidOverlay(host)
+  if (!handle) return
+  // 等 SVG 渲染的空档已经读到别的段或停止了:立刻关掉,别留着
+  if (token !== mermaidOverlayToken) {
+    handle.close()
+    return
+  }
+  mermaidOverlay = handle
+  mermaidOverlayChunk = index
+  mermaidOverlayShownAt = Date.now()
+}
+
+function closeMermaidOverlay() {
+  mermaidOverlayToken += 1
+  const handle = mermaidOverlay
+  const shownAt = mermaidOverlayShownAt
+  mermaidOverlay = null
+  mermaidOverlayChunk = -1
+  if (!handle) return
+  // 至少展示 1.2 秒再收,短句不至于一闪而过;暂停时不会走到这里
+  const wait = Math.max(0, OVERLAY_MIN_MS - (Date.now() - shownAt))
+  if (wait <= 0) handle.close()
+  else setTimeout(() => handle.close(), wait)
 }
 
 function clearReading() {
@@ -219,6 +338,7 @@ function clearReading() {
 
 function finish(completed = false) {
   clearReading()
+  closeMermaidOverlay()
   state.value = 'idle'
   current.value = 0
   if (completed && autonext.value && props.nextHref) {
@@ -361,6 +481,7 @@ function resetPlayback() {
   fallback.value = false
   resetAudio()
   releaseUrls()
+  closeMermaidOverlay()
 }
 
 function start() {

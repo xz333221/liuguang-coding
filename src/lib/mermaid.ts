@@ -36,10 +36,11 @@ function palette() {
       }
 }
 
-function openOverlay(host: HTMLElement) {
-  const svg = host.querySelector('svg')
-  if (!svg) return
+export interface MermaidOverlayHandle {
+  close: () => void
+}
 
+function buildOverlay(svg: SVGSVGElement): MermaidOverlayHandle {
   const overlay = document.createElement('div')
   overlay.className = 'lg-mermaid-overlay'
   overlay.setAttribute('role', 'dialog')
@@ -95,6 +96,37 @@ function openOverlay(host: HTMLElement) {
 
   document.body.append(overlay)
   fit()
+  return {
+    close: () => {
+      overlay.remove()
+      document.removeEventListener('keydown', onKey)
+      window.removeEventListener('resize', fit)
+    },
+  }
+}
+
+/**
+ * 打开某张流程图的全屏放大层,返回句柄供调用方主动关闭(朗读跟随用)。
+ * 手动点「放大」和朗读自动放大走同一个入口,视觉与关闭方式完全一致;
+ * mermaid 还是异步渲染中时短暂等待 SVG,最多 2 秒,渲染失败返回 null。
+ */
+export function openMermaidOverlay(host: HTMLElement): Promise<MermaidOverlayHandle | null> {
+  const tryOpen = (): MermaidOverlayHandle | null => {
+    const svg = host.querySelector('svg')
+    return svg ? buildOverlay(svg) : null
+  }
+  const first = tryOpen()
+  if (first) return Promise.resolve(first)
+  return new Promise((resolve) => {
+    const started = Date.now()
+    const timer = window.setInterval(() => {
+      const handle = tryOpen()
+      if (handle || Date.now() - started > 2000) {
+        window.clearInterval(timer)
+        resolve(handle)
+      }
+    }, 150)
+  })
 }
 
 export function setupMermaidBlocks() {
@@ -126,7 +158,7 @@ export function setupMermaidBlocks() {
           expand.textContent = '放大'
           expand.setAttribute('aria-label', '全屏查看流程图')
           created.append(canvas, expand)
-          created.addEventListener('click', () => openOverlay(created))
+          created.addEventListener('click', () => void openMermaidOverlay(created))
           pre.after(created)
           host = created
         }
