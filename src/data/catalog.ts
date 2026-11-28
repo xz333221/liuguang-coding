@@ -118,14 +118,25 @@ export const catalog: Category[] = [
 ]
 
 /** 扁平化后的分类(不含 hidden),父在前、子紧跟其后 */
+// catalog 是常量,而构建期它会被调用上万次(每篇文章排序的比较里都要查分类)。
+// 扁平结果与 id 索引都只算一次;传了子树(如 subtreeIds)才现算。
+let flatCatalog: Category[] | null = null
 export function visibleCategories(list: Category[] = catalog): Category[] {
-  return list
-    .filter((item) => item.status !== 'hidden')
-    .flatMap((item) => [item, ...visibleCategories(item.children ?? [])])
+  if (list === catalog) return (flatCatalog ??= flattenVisible(list))
+  return flattenVisible(list)
 }
 
+function flattenVisible(list: Category[]): Category[] {
+  return list
+    .filter((item) => item.status !== 'hidden')
+    .flatMap((item) => [item, ...flattenVisible(item.children ?? [])])
+}
+
+let catalogIndex: Map<string, Category> | null = null
 export function findCategory(id: string, list: Category[] = catalog): Category | undefined {
-  return visibleCategories(list).find((item) => item.id === id)
+  if (list !== catalog) return visibleCategories(list).find((item) => item.id === id)
+  catalogIndex ??= new Map(visibleCategories().map((item) => [item.id, item]))
+  return catalogIndex.get(id)
 }
 
 /** 只有叶子分类能挂知识点 */

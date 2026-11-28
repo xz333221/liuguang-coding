@@ -13,6 +13,9 @@ export function topicPath(topic: Topic): string {
   return withBase(`${topic.data.category}/${topic.id}/`)
 }
 
+// Intl.Collator 实例化一次:localeCompare 每次调用都会建一个比较器,排序一遍就要几千次
+const collator = new Intl.Collator('zh-Hans-CN')
+
 export function formatDate(date: Date): string {
   return new Intl.DateTimeFormat('zh-CN', {
     year: 'numeric',
@@ -26,27 +29,20 @@ export function topicNode(topic: Topic): string {
   return topic.data.node ?? topic.data.category
 }
 
-/** 同一分类内的先后:有章节树的按大纲位置(章 → 节 → 小节),没有的按 order */
-function compareTopics(a: Topic, b: Topic): number {
-  const orderA = findCategory(a.data.category)?.id ?? a.data.category
-  const orderB = findCategory(b.data.category)?.id ?? b.data.category
-  if (orderA !== orderB) return orderA.localeCompare(orderB)
+/**
+ * 构建期只算一次的全量知识点(已按分类顺序 + 章节大纲 / order 排好)。
+ *
+ * 以前这里每调用一次就重新收集、校验、排序一遍,而每页要调三次(文章页 + 两份侧栏);
+ * 排序的比较函数里还会反复 findCategory / outlineRank(每次都要遍历整棵目录树),
+ * 一页就是几万次树遍历 —— 892 页的构建光耗在这上面。现在结果缓存、排序键预先算好。
+ */
+let topicsCache: Promise<Topic[]> | null = null
 
-  const rankA = a.data.node ? outlineRank(a.data.node) : undefined
-  const rankB = b.data.node ? outlineRank(b.data.node) : undefined
-  if (rankA && rankB) {
-    for (let i = 0; i < Math.max(rankA.length, rankB.length); i++) {
-      // 缺的那一位补 0:父章节([3,2])排在它的小节([3,2,1])前面
-      const diff = (rankA[i] ?? 0) - (rankB[i] ?? 0)
-      if (diff !== 0) return diff
-    }
-  }
-  if (a.data.order !== b.data.order) return a.data.order - b.data.order
-  return a.data.title.localeCompare(b.data.title, 'zh-Hans-CN')
+export function getTopics(): Promise<Topic[]> {
+  return (topicsCache ??= loadTopics())
 }
 
-/** 全部已发布的知识点,按分类顺序 + 章节大纲(或 order)排好 */
-export async function getTopics(): Promise<Topic[]> {
+async function loadTopics(): Promise<Topic[]> {
   const entries = await getCollection('knowledge', ({ data }) => !data.draft)
   for (const topic of entries) {
     // 写错的 node 会让这篇文章从目录里静默消失,所以在构建期就炸掉
@@ -54,7 +50,33 @@ export async function getTopics(): Promise<Topic[]> {
       throw new Error(`「${topic.id}」的 node 指向了不存在的章节:${topic.data.node}(见 src/data/*Outline.ts)`)
     }
   }
-  return entries.sort(compareTopics)
+
+  // 排序键一次算好:比较函数里只做查表和数值比较
+  const keys = new Map<string, { group: string; rank?: number[] }>()
+  for (const topic of entries) {
+    keys.set(topic.id, {
+      group: findCategory(topic.data.category)?.id ?? topic.data.category,
+      rank: topic.data.node ? outlineRank(topic.data.node) : undefined,
+    })
+  }
+
+  return entries.sort((a, b) => {
+    const ka = keys.get(a.id)
+    const kb = keys.get(b.id)
+    if (ka && kb) {
+      // 分类 id 是 ASCII,直接比较即可
+      if (ka.group !== kb.group) return ka.group < kb.group ? -1 : 1
+      if (ka.rank && kb.rank) {
+        for (let i = 0; i < Math.max(ka.rank.length, kb.rank.length); i++) {
+          // 缺的那一位补 0:父章节([3,2])排在它的小节([3,2,1])前面
+          const diff = (ka.rank[i] ?? 0) - (kb.rank[i] ?? 0)
+          if (diff !== 0) return diff
+        }
+      }
+    }
+    if (a.data.order !== b.data.order) return a.data.order - b.data.order
+    return collator.compare(a.data.title, b.data.title)
+  })
 }
 
 /** 挂在某个目录节点下的文章,含它子孙章节里的 */
