@@ -8,6 +8,8 @@
 //   GET  /api/game/progress           闯关进度(需登录)
 //   PUT  /api/game/progress           保存闯关进度(需登录)
 //   POST /api/chat                    问答(SSE 透传,密钥不出服务端)
+//   POST /api/tts                     文章朗读(Edge 在线语音,按内容哈希缓存)
+//   POST /api/suggestion              提建议(校验限流后转发给中枢 flowdash-admin)
 //   GET  /api/ai-model/providers      供应商预设          ← ai-model-form 中间件
 //   GET  /api/ai-model/models         ?endpoint= 拉模型列表 ← ai-model-form 中间件
 //   POST /api/ai-model/test           测连接              ← ai-model-form 中间件
@@ -291,6 +293,57 @@ app.post('/api/chat', createChatHandler())
 
 // 文章朗读:音色走 Edge 在线语音,结果按内容哈希缓存;失败时前端会自动回退浏览器朗读
 app.post('/api/tts', createTtsHandler())
+
+// ---------------- 提建议(转发到中枢 flowdash-admin) ----------------
+// 公开入口,不要求登录:右下角「提建议」浮窗提交,这里做校验和限流后转发给
+// 同机的中枢采集接口。中枢地址与密钥都留在服务端环境变量里,不出现在前端。
+const FEEDBACK_BASE = (process.env.FEEDBACK_API_BASE ?? 'http://127.0.0.1:23720').replace(/\/+$/, '')
+const FEEDBACK_API_KEY = process.env.FEEDBACK_API_KEY ?? ''
+// 前端类型 → 中枢 kind 的白名单映射,没传或传了别的按「建议」算
+const FEEDBACK_KIND_MAP = { 'content-fix': 'bug', suggest: 'feedback', other: 'other' }
+const SUGGEST_PER_IP = 3 // 同一 IP 5 分钟内允许提交的条数
+const SUGGEST_WINDOW_MS = 5 * 60 * 1000
+
+app.post('/api/suggestion', async (req, res, next) => {
+  const title = String(req.body?.title ?? '').trim()
+  const content = String(req.body?.content ?? '').trim()
+  const contact = String(req.body?.contact ?? '').trim()
+  const kind = FEEDBACK_KIND_MAP[String(req.body?.kind ?? '')] ?? 'feedback'
+  if (!title) return res.status(400).json({ message: '标题要填一下' })
+  if (title.length > 160) return res.status(400).json({ message: '标题最多 160 字' })
+  if (!content) return res.status(400).json({ message: '内容要填一下' })
+  if (content.length > 3000) return res.status(400).json({ message: '内容最多 3000 字' })
+  if (contact.length > 160) return res.status(400).json({ message: '联系方式最多 160 字' })
+
+  const limitKey = `suggestion:ip:${clientKeyOf(req)}`
+  if (!allowed(limitKey, SUGGEST_PER_IP, SUGGEST_WINDOW_MS)) {
+    return res.status(429).json({ message: '提交太频繁了，请过几分钟再试' })
+  }
+
+  try {
+    const headers = { 'content-type': 'application/json' }
+    if (FEEDBACK_API_KEY) headers['x-feedback-key'] = FEEDBACK_API_KEY
+    const response = await fetch(`${FEEDBACK_BASE}/api/public/feedback`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ source: 'coding', kind, title, content, contact }),
+      signal: AbortSignal.timeout(8000),
+    })
+    const payload = await response.json().catch(() => null)
+    if (!response.ok) {
+      // 上游拒绝:把它的中文原因透出来给前台直接展示
+      const message =
+        (payload && typeof payload.message === 'string' && payload.message) || '建议接收服务暂时不可用，请稍后再试'
+      return res.status(502).json({ message })
+    }
+    // 成功才记账:上游故障时不吃掉用户额度,可以原地重试
+    note(limitKey)
+    res.status(201).json({ ok: true, id: payload?.id ?? null })
+  } catch {
+    // 连不通中枢 / 超时(本机没起中枢时属预期)
+    return res.status(502).json({ message: '暂时连不上建议接收服务，请稍后再试' })
+  }
+})
 
 // 保存/列出/删除走自己的仓库(要拿明文 Key 才能替浏览器调模型)。
 // 登录用户存自己名下(MySQL),匿名用户存全局文件,行为与从前一致。

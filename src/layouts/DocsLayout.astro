@@ -5,6 +5,7 @@ import ModelConfigDialog from '../components/chat/ModelConfigDialog.vue'
 import { Mark } from '../components/ui/Mark'
 import Sidebar from '../components/kb/Sidebar.astro'
 import SearchPalette from '../components/kb/SearchPalette.astro'
+import SuggestionFab from '../components/kb/SuggestionFab.vue'
 import ThemeToggle from '../components/kb/ThemeToggle.astro'
 import Base from './Base.astro'
 import type { ArticleContext } from '../lib/chat'
@@ -125,6 +126,7 @@ const year = new Date().getFullYear()
   </button>
 
   <ChatPanel client:only="react" article={article} />
+  <SuggestionFab client:only="vue" article-title={article?.title ?? ''} />
   <ModelConfigDialog client:only="vue" />
 
   <script>
