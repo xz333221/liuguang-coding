@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { codeLabel, codeToSpeech } from '../../lib/code-speech'
 import { openMermaidOverlay, type MermaidOverlayHandle } from '../../lib/mermaid'
 import { speechTextOf } from '../../lib/speech-text'
@@ -79,9 +79,6 @@ let dockPointer: {
 const supported = typeof window !== 'undefined' && typeof fetch === 'function'
 const label = computed(() =>
   state.value === 'loading' ? '加载中…' : state.value === 'playing' ? '暂停' : state.value === 'paused' ? '继续' : '朗读',
-)
-const progress = computed(() =>
-  state.value === 'idle' || !total.value ? '' : `${current.value}/${total.value}`,
 )
 const voiceLabel = computed(() => VOICES.find((item) => item.id === voice.value)?.label ?? '')
 
@@ -238,15 +235,80 @@ function resetAudio() {
 }
 
 // ---------- 朗读跟随滚动 ----------
-// 之前用 scrollIntoView({ block:'center' }):动画进行中下一段又调一次,
-// getBoundingClientRect 量到中间值,相邻段目标一变动画被打断,页面「移一下又移回去」。
-// 现在自己算目标 scrollTop(从当前位置的差值算,量到中间值也收敛),同一段滚动
-// 没落定(scrollend / 兜底超时)前不重复下发,换段才重新定向。
+// 早先 scrollIntoView({ block:'center' }) 在动画进行中被下一段又调一次,
+// 量到中间值、动画被打断,页面「移一下又移回去」。
+// 现在自己算目标 scrollTop,同一段滚动没落定前不重复下发;
+// 关键是落定后还要复核一次:滚动途中正文高度会变(图渲染、代码块展开),
+// 一次性算好的绝对位置就偏了,复核时按当前布局补齐,才不会再「闪一下还停在原地」。
 let scrollTargetEl: Element | null = null
+let followTimer = 0
+let followTries = 0
+
+/** 这段文字现在完整落在安全区内了吗(顶部避页头、底部避朗读条) */
+function inSafeViewport(el: Element): boolean {
+  const rect = el.getBoundingClientRect()
+  const vh = window.innerHeight
+  const tall = rect.height > vh * TALL_RATIO
+  return tall
+    ? rect.top >= TOP_SAFE - 8 && rect.top <= vh - BOTTOM_SAFE
+    : rect.top >= TOP_SAFE && rect.bottom <= vh - BOTTOM_SAFE
+}
+
+/** 按当前布局算这段该滚到哪个 scrollTop:比视口高的块顶部对齐,普通段落中心落在视口 42% */
+function wantTopOf(el: Element): number {
+  const rect = el.getBoundingClientRect()
+  const vh = window.innerHeight
+  const delta =
+    rect.height > vh * TALL_RATIO
+      ? rect.top - TOP_SAFE
+      : rect.top + rect.height / 2 - vh * CENTER_RATIO
+  return window.scrollY + delta
+}
+
+function cancelFollowOnInput() {
+  markScrollDone()
+}
+
+const INPUT_EVENTS = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const
+
+function armInputCancel() {
+  for (const name of INPUT_EVENTS) addEventListener(name, cancelFollowOnInput, { passive: true })
+}
+
+function disarmInputCancel() {
+  for (const name of INPUT_EVENTS) removeEventListener(name, cancelFollowOnInput)
+}
 
 function markScrollDone() {
   scrollTargetEl = null
-  removeEventListener('scrollend', markScrollDone)
+  window.clearTimeout(followTimer)
+  removeEventListener('scrollend', onScrollSettled)
+  disarmInputCancel()
+}
+
+/** 滚动落定:位置还不对就按当前布局补一次(用户自己动手滚了就放手) */
+function onScrollSettled() {
+  removeEventListener('scrollend', onScrollSettled)
+  window.clearTimeout(followTimer)
+  const el = scrollTargetEl
+  if (!el) return
+  if (inSafeViewport(el) || followTries >= 2) {
+    markScrollDone()
+    return
+  }
+  followTries += 1
+  scrollToEl(el)
+}
+
+function scrollToEl(el: Element) {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  removeEventListener('scrollend', onScrollSettled)
+  addEventListener('scrollend', onScrollSettled)
+  armInputCancel()
+  window.clearTimeout(followTimer)
+  window.scrollTo({ top: wantTopOf(el), behavior: still ? 'auto' : 'smooth' })
+  // scrollend 有的浏览器不给(或目标没动),按平滑滚动最长时长兜底放行
+  followTimer = window.setTimeout(onScrollSettled, 1200)
 }
 
 /** 朗读到第 index 段时,把对应正文块滚进视野(中间偏上),并做轻量标记 */
@@ -270,27 +332,13 @@ function follow(index: number) {
     el.classList.add('is-reading')
     readingEl = el
   }
-  const rect = el.getBoundingClientRect()
-  const vh = window.innerHeight
-  // 比视口还高的块(长代码)只能让顶部对齐,普通段落中心落在视口 42% 高度处;
   // 元素完整落在安全区间内就不动,避免每段都硬滚
-  const tall = rect.height > vh * TALL_RATIO
-  const visible = tall
-    ? rect.top >= TOP_SAFE - 8 && rect.top <= vh - BOTTOM_SAFE
-    : rect.top >= TOP_SAFE && rect.bottom <= vh - BOTTOM_SAFE
-  if (visible) return
+  if (inSafeViewport(el)) return
   // 同一段的滚动还没落定就不重复下发,平滑动画不再被打断回弹
   if (el === scrollTargetEl) return
   scrollTargetEl = el
-  removeEventListener('scrollend', markScrollDone)
-  addEventListener('scrollend', markScrollDone)
-  // scrollend 没有就按平滑滚动的最长时长兜底放行
-  setTimeout(() => {
-    if (scrollTargetEl === el) markScrollDone()
-  }, 1400)
-  const delta = tall ? rect.top - TOP_SAFE : rect.top + rect.height / 2 - vh * CENTER_RATIO
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  window.scrollTo({ top: window.scrollY + delta, behavior: still ? 'auto' : 'smooth' })
+  followTries = 0
+  scrollToEl(el)
 }
 
 // ---------- 朗读跟随时的流程图自动放大 ----------
@@ -426,8 +474,11 @@ async function playAt(index: number, id: number) {
     return
   }
   current.value = index + 1
-  follow(index)
   state.value = 'loading'
+  // 等状态带来的布局变化落定再量位置,否则量到的是中途高度
+  await nextTick()
+  if (id !== runId) return
+  follow(index)
   try {
     const url = await fetchUrl(index, id)
     if (id !== runId) return
@@ -723,10 +774,13 @@ defineExpose({ start, stop, toggle, startFromElement })
 </script>
 
 <template>
-  <div class="flex flex-wrap items-center gap-2">
+  <!-- 这一行必须始终只有一行:朗读 / 加载中 / 暂停 的文案一变宽就折行,
+       正文整体被推下 47px,跟随滚动于是「闪一下又落回原处」。
+       所以主按钮按最长的「加载中…」给定宽,进度只留在右下角朗读条上。 -->
+  <div class="read-bar flex flex-wrap items-center gap-2">
     <button
       type="button"
-      class="lg-chip"
+      class="lg-chip read-bar__toggle"
       :disabled="!supported"
       :aria-label="label + '本文'"
       @click="toggle"
@@ -846,13 +900,11 @@ defineExpose({ start, stop, toggle, startFromElement })
         </li>
       </ul>
     </div>
-    <button v-if="state !== 'idle'" type="button" class="lg-chip" @click="stop">停止</button>
     <label v-if="nextHref" class="read-auto" title="读完这一篇后自动跳到下一篇并接着朗读">
       <input v-model="autonext" type="checkbox" />
       <span>自动下一篇</span>
     </label>
     <span v-if="jumping" class="text-[0.78rem] text-muted">读完，即将朗读下一篇：{{ nextTitle }}</span>
-    <span v-if="progress" class="text-[0.78rem] text-muted">{{ progress }}</span>
     <span v-if="error" class="text-[0.78rem] text-[#b3261e]">{{ error }}</span>
   </div>
 
@@ -916,6 +968,12 @@ defineExpose({ start, stop, toggle, startFromElement })
 </template>
 
 <style scoped>
+.read-bar__toggle {
+  /* 「朗读 / 加载中… / 暂停 / 继续」宽度不同,定宽才不会把这一行挤成两行 */
+  min-width: 6.4em;
+  text-align: center;
+}
+
 .read-auto {
   display: inline-flex;
   align-items: center;
