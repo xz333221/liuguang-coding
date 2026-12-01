@@ -51,7 +51,7 @@ console.log('try 块结束');
 | 宏任务（task） | script 整体、`setTimeout`、`setInterval`、I/O 完成、UI 事件、`MessageChannel`、导航 | 浏览器与宿主环境 |
 | 微任务（microtask） | `Promise.then/catch/finally`、`queueMicrotask`、`MutationObserver`、`await` 之后的代码 | 语言与 DOM 观察器 |
 
-一个容易记错的点：微任务不是每次「插队」到宏任务前面，而是每个宏任务跑完后，整条微任务队列被清空一次，期间新产生的微任务也一起跑掉。
+一个容易记错的点：微任务是每个宏任务跑完后，整条微任务队列被清空一次，期间新产生的微任务也一起跑掉。
 
 ```js
 console.log('1');

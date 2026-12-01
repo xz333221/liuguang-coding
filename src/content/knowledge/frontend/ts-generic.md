@@ -63,7 +63,7 @@ const user = { id: 1, name: 'ada', active: true }
 const id = getField(user, 'id')     // number
 ```
 
-`extends` 在泛型里不是继承，是「必须满足这个形状」，和值的可赋值性用同一套规则。约束放宽一点，调用方就能传更多东西；约束是 `{ name: string }` 时，任何带 `name: string` 的对象都能进，多余的字段不影响。
+`extends` 在泛型里是「必须满足这个形状」，和值的可赋值性用同一套规则。约束放宽一点，调用方就能传更多东西；约束是 `{ name: string }` 时，任何带 `name: string` 的对象都能进，多余的字段不影响。
 
 ## keyof 与索引访问
 

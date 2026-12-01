@@ -1,6 +1,6 @@
 ---
 title: 高可用方案与 InnoDB Cluster
-summary: '高可用不是“多一台从库”，而是故障时能自动切走且数据不丢。本文对比外部编排、Group Replication 与 InnoDB Cluster，说明多数派、单主模式与部署前提。'
+summary: '高可用是故障时能自动切走且数据不丢。本文对比外部编排、Group Replication 与 InnoDB Cluster，说明多数派、单主模式与部署前提。'
 category: ops
 node: ops-mysql-ha-basic
 order: 1

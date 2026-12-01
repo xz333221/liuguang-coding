@@ -18,7 +18,7 @@ sources:
     note: parametrize 的参数组合与 id。
 ---
 
-pytest 的核心优势不是"找到测试文件",而是三点:普通 `assert` 就能给出详细失败信息、fixture 用依赖注入替代初始化代码、参数化让同一逻辑覆盖多组输入。掌握这三件,测试代码会明显短于 unittest。
+pytest 的核心优势是三点:普通 `assert` 就能给出详细失败信息、fixture 用依赖注入替代初始化代码、参数化让同一逻辑覆盖多组输入。掌握这三件,测试代码会明显短于 unittest。
 
 ## 发现规则与 assert
 

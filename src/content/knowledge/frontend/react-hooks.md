@@ -1,6 +1,6 @@
 ---
 title: Hooks 原理：dispatcher、链表与闭包
-summary: 'Hooks 不是魔法，而是挂在 Fiber 上的链表。本文对照 ReactFiberHooks.js，讲清 dispatcher 的切换、mount/update 两种实现、useState 的更新队列与 useEffect 的执行时机。'
+summary: 'Hooks 是挂在 Fiber 上的链表。本文对照 ReactFiberHooks.js，讲清 dispatcher 的切换、mount/update 两种实现、useState 的更新队列与 useEffect 的执行时机。'
 category: frontend
 node: frontend-react-hooks
 order: 126

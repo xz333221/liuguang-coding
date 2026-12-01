@@ -63,7 +63,7 @@ public class ReportServiceProxy implements ReportService {
 
 ## 装饰器：叠加职责
 
-装饰器同样实现目标接口，但它不是「控制能不能访问」，而是「在访问前后加点东西」，并且可以一层层套：
+装饰器同样实现目标接口，但它是「在访问前后加点东西」，并且可以一层层套：
 
 ```java
 public interface Notifier {

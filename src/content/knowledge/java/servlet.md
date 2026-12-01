@@ -137,7 +137,7 @@ FilterRegistrationBean<TraceFilter> traceFilter() {
 }
 ```
 
-用 `OncePerRequestFilter` 而不是直接实现 `Filter`，是因为请求可能被 forward 或 include 再次经过同一条链，前者保证一次请求只执行一遍。
+用 `OncePerRequestFilter` 而是因为请求可能被 forward 或 include 再次经过同一条链，前者保证一次请求只执行一遍。
 
 ## Filter 与 Interceptor 的分工
 

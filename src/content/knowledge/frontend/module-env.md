@@ -63,7 +63,7 @@ DB_PASSWORD=change-me
 
 前一行在代码里读到的是 `"https://api.example.com"`，后一行读到 undefined:没有前缀的变量不会出现在客户端的 import.meta.env 上。
 
-前缀不是命名习惯，是安全边界。带前缀的值会被写进 JS，任何人打开 DevTools 都能看到；DB_PASSWORD 这类变量留在 Node 侧，前端拿不到，也不该拿到。
+前缀是安全边界。带前缀的值会被写进 JS，任何人打开 DevTools 都能看到；DB_PASSWORD 这类变量留在 Node 侧，前端拿不到，也不该拿到。
 
 envPrefix 配置可以改前缀，但改了之后插件、文档与团队约定都要跟着改，收益很小。保持 VITE_ 默认值。
 

@@ -33,7 +33,7 @@ flowchart LR
   C -->|定期释放 / IO 阻塞释放| G
 ```
 
-它不是 Python 语言规范的一部分,而是 CPython 实现的产物。Jython、IronPython 没有 GIL;PyPy 有,但它的 JIT 让单线程更快。
+它是 CPython 实现的产物。Jython、IronPython 没有 GIL;PyPy 有,但它的 JIT 让单线程更快。
 
 ## 为什么需要 GIL
 

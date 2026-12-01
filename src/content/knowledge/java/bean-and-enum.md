@@ -34,7 +34,7 @@ flowchart TD
   D --> F["编译期查错,比较用 =="]
 ```
 
-JavaBean 不是某个类或接口，是一套命名约定：
+JavaBean 是一套命名约定：
 
 - 字段 private;
 - 每个字段配 public 的 getter/setter:`getXxx()` / `setXxx(...)`,boolean 字段可以用 `isXxx()`;

@@ -21,7 +21,7 @@ sources:
     note: 响应式原理与源码导读。
 ---
 
-`reactive(obj)` 返回的是 Proxy，不是深拷贝。真正让视图更新的不是 Proxy 本身，而是“读的时候把当前 effect 记下来，写的时候把记下的 effect 重新跑一遍”。这两步分别叫 track 与 trigger。
+`reactive(obj)` 返回的是 Proxy，不是深拷贝。真正让视图更新的是“读的时候把当前 effect 记下来，写的时候把记下的 effect 重新跑一遍”。这两步分别叫 track 与 trigger。
 
 ```mermaid
 flowchart LR

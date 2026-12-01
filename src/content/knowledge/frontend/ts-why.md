@@ -76,7 +76,7 @@ function total(price, count) {
 
 ## strict 是一组开关
 
-`tsc --init` 生成的配置里默认有 `"strict": true`。它不是一项检查，是一组开关的集合：
+`tsc --init` 生成的配置里默认有 `"strict": true`。它是一组开关的集合：
 
 | 选项 | 作用 | 关掉之后的后果 |
 | --- | --- | --- |

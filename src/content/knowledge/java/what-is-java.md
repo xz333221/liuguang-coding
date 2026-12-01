@@ -55,7 +55,7 @@ Hello.java  ──javac 编译──▶  Hello.class  ──java 执行──▶
 
 ## JDK、JRE、JVM 是什么关系
 
-这三个名字经常一起出现，它们不是三个并列的东西，而是一层包一层：
+这三个名字经常一起出现，它们是一层包一层：
 
 <figure class="lg-figure">
   <svg class="lg-diagram" viewBox="0 0 760 430" role="img" aria-label="JDK 包含 JRE,JRE 包含 JVM 的三层包含关系图">

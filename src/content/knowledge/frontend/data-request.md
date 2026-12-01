@@ -97,7 +97,7 @@ async function request<T>(url: string, init: RequestInit & { timeout?: number } 
 }
 ```
 
-`res.json()` 在正文为空时抛 `SyntaxError: Unexpected end of JSON input`, 204 和 205 必须提前返回。同理， 接口返回 `text/plain` 或 HTML 错误页时也会在这里炸， 所以 `catch(() => null)` 不是可选的美化， 而是必要的兜底。
+`res.json()` 在正文为空时抛 `SyntaxError: Unexpected end of JSON input`, 204 和 205 必须提前返回。同理， 接口返回 `text/plain` 或 HTML 错误页时也会在这里炸， 所以 `catch(() => null)` 是必要的兜底。
 
 `AbortSignal.timeout` 触发的拒绝 `name` 是 `TimeoutError`, 和用户主动取消的 `AbortError` 分开， 埋点时能看出是超时多还是用户跑得快。
 

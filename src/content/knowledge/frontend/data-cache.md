@@ -89,7 +89,7 @@ v5 里两个配置最容易混： `staleTime` 和 `gcTime`。
 
 v5 之前 `gcTime` 叫 `cacheTime`, 名字改了语义没变。看到老文章里的 `cacheTime` 要自己换算。
 
-默认 `staleTime: 0` 意味着数据一拿到就过期， 任何一次重新挂载都会触发后台重取。这不是 bug, 是「默认最正确」的取舍， 但对首页这类一天不变几次的数据就是浪费。
+默认 `staleTime: 0` 意味着数据一拿到就过期， 任何一次重新挂载都会触发后台重取。这是「默认最正确」的取舍， 但对首页这类一天不变几次的数据就是浪费。
 
 ```tsx
 const { data, isPending, isFetching } = useQuery({

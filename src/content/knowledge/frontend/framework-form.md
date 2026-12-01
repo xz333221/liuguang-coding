@@ -36,7 +36,7 @@ sources:
 
 Vue 的修饰符就是 `preventDefault` / `stopPropagation` 的语法糖。`.prevent` `.stop` `.once` `.self` `.capture` 这几个覆盖了九成场景。
 
-React 的 `onClick` 拿到的不是原生事件，是合成事件(SyntheticEvent):它把各浏览器的差异抹平，接口按 W3C 标准实现。想拿原生对象用 `e.nativeEvent`。React 17 起事件不再池化，在回调之外异步读取 `e.target` 不会拿到 `null`，但值仍然要在回调当下取走，别把 `e` 存起来再说。
+React 的 `onClick` 拿到的是合成事件(SyntheticEvent):它把各浏览器的差异抹平，接口按 W3C 标准实现。想拿原生对象用 `e.nativeEvent`。React 17 起事件不再池化，在回调之外异步读取 `e.target` 不会拿到 `null`，但值仍然要在回调当下取走，别把 `e` 存起来再说。
 
 `return false` 在 React 里不能阻止默认行为，这一点和 jQuery 时代不同，必须显式调用。
 
@@ -131,7 +131,7 @@ async function onSubmit(e) {
 
 **输入法组词**。中文输入时，拼音阶段也会触发 `input` 事件，受控输入会把拼音字母写进状态，出现「输入框里先是 pinyin 再变成汉字」的抖动。拦法是监听 `compositionstart` 与 `compositionend`，组词期间不往状态里写，组词结束再同步一次。`v-model` 内部已经处理了这条；自己手写受控输入、或在 React 里用 `onChange` 做实时搜索时才需要。
 
-**数字输入**。`type="number"` 的 `value` 仍是字符串，而且 `Number('')` 是 `0`，不是 `NaN`，所以空输入框会被当成 0 提交，是接口层最常见的脏数据来源。转换前先判断：`value === '' ? null : Number(value)`。
+**数字输入**。`type="number"` 的 `value` 仍是字符串，而且 `Number('')` 是 `0`，是接口层最常见的脏数据来源。转换前先判断：`value === '' ? null : Number(value)`。
 
 **整表单全受控**。一个 40 个字段的表单，每敲一个字符触发 40 个字段的重渲染和校验。可行的做法是把字段拆成各自的子组件，或改成非受控、提交时统一读。
 

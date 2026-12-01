@@ -51,7 +51,7 @@ const html = await renderToString(app)
 
 ## hydration
 
-客户端不是重新渲染，而是“接管”服务端 HTML：
+客户端负责“接管”服务端 HTML：
 
 ```ts
 const app = createSSRApp(App)

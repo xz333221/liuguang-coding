@@ -17,7 +17,7 @@ sources:
     note: location 匹配规则与 root/alias。
 ---
 
-Nginx 的配置问题多数不是语法错误，而是请求落到了错误的 location：静态文件被代理走、SPA 路由 404、`alias` 与 `root` 混用。先把匹配顺序弄清楚。
+Nginx 的配置问题多数是请求落到了错误的 location：静态文件被代理走、SPA 路由 404、`alias` 与 `root` 混用。先把匹配顺序弄清楚。
 
 ```mermaid
 flowchart TD

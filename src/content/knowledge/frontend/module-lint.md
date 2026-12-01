@@ -86,7 +86,7 @@ Prettier 读源码、丢掉原有排版、按固定规则重新打印。它不�
 
 配置越少越好。团队争论 80 还是 100 列没有意义，定下来就不再改。
 
-两套工具会在同一行上给出相反要求，例如 ESLint 要求双引号、Prettier 改成单引号。正确做法不是逐条对齐规则，而是用 eslint-config-prettier 关掉 ESLint 中所有与格式冲突的规则：
+两套工具会在同一行上给出相反要求，例如 ESLint 要求双引号、Prettier 改成单引号。正确做法是用 eslint-config-prettier 关掉 ESLint 中所有与格式冲突的规则：
 
 ```js
 // eslint.config.js

@@ -1,6 +1,6 @@
 ---
 title: HTTPS、证书与跳转
-summary: 'HTTPS 配置的关键不是打开 ssl，而是证书链完整、域名匹配、协议与跳转正确。本文给出 443 配置、80 跳转、HSTS、证书续期与常见握手失败原因。'
+summary: 'HTTPS 配置的关键是证书链完整、域名匹配、协议与跳转正确。本文给出 443 配置、80 跳转、HSTS、证书续期与常见握手失败原因。'
 category: ops
 node: ops-nginx-tls
 order: 2

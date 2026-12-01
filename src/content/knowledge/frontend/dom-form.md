@@ -45,7 +45,7 @@ console.log(form.elements[0].name);           // email
 console.log(form.email === form.elements.email); // true,捷径写法
 ```
 
-同名控件返回的不是单个元素，而是 `RadioNodeList`。一组同名 radio 用 `form.elements.size.value` 就能拿到选中项的值，没选中时是空字符串。
+同名控件返回的是 `RadioNodeList`。一组同名 radio 用 `form.elements.size.value` 就能拿到选中项的值，没选中时是空字符串。
 
 `form.email` 这种捷径和 `form.elements.email` 等价，但当 `name` 撞上表单自身的属性名就失效了。控件叫 `action`、`method`、`submit`、`reset` 时，`form.action` 拿到的是表单的动作 URL，不是那个控件。这类字段名一律走 `form.elements.action`。
 

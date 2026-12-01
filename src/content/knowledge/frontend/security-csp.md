@@ -156,7 +156,7 @@ el.innerHTML = policy.createHTML(userHtml);  // 合法
 el.innerHTML = userHtml;                     // TypeError
 ```
 
-配合 `require-trusted-types-for 'script'; trusted-types app-policy`，直接赋字符串会抛 `TypeError: Failed to set the 'innerHTML' property`，不是被清洗，是被类型系统拒绝。任何绕过都必须显式调用策略，而策略名受 `trusted-types` 指令限制，写 `'none'` 表示一个都不许建。
+配合 `require-trusted-types-for 'script'; trusted-types app-policy`，直接赋字符串会抛 `TypeError: Failed to set the 'innerHTML' property`，是被类型系统拒绝。任何绕过都必须显式调用策略，而策略名受 `trusted-types` 指令限制，写 `'none'` 表示一个都不许建。
 
 注意 `trusted-types default` 会允许创建名为 `default` 的策略，而 `default` 会被所有 sink 隐式调用，等于把口子开回去了。只给具体名字。
 

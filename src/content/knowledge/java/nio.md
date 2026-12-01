@@ -127,7 +127,7 @@ while (true) {
     </g>
     <text x="32" y="262" font-size="12" fill="var(--muted)">数据只能通过 Buffer 进出 Channel;Channel 双向，Buffer 靠 flip() 在写模式和读模式之间切换。</text>
   </svg>
-  <figcaption>NIO 的重点不是「不阻塞」，而是「一个线程能等很多个连接」。</figcaption>
+  <figcaption>NIO 的重点是「一个线程能等很多个连接」。</figcaption>
 </figure>
 
 ## BIO vs NIO

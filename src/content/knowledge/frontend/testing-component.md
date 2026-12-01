@@ -61,7 +61,7 @@ it('输入关键词后展示匹配结果', async () => {
 | `getByTitle` | `title` 属性 | 很少用，可访问性差 |
 | `getByTestId` | `data-testid` | 以上都不行时的兜底 |
 
-`getByRole` 排第一不是因为好看，是因为它顺带验证了一件事： 这个元素在无障碍树里有正确的角色。写 `<div onClick>` 当按钮用的代码，在 `getByRole('button')` 这里就查不到，问题在测试阶段就暴露了。
+`getByRole` 排第一是因为它顺带验证了一件事： 这个元素在无障碍树里有正确的角色。写 `<div onClick>` 当按钮用的代码，在 `getByRole('button')` 这里就查不到，问题在测试阶段就暴露了。
 
 前缀决定找不到时的行为，三个都要会用：
 

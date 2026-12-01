@@ -18,7 +18,7 @@ sources:
     note: 基于 IANA 时区数据库的时区实现。
 ---
 
-时间问题大多不是"怎么格式化",而是"这个时间属于哪个时区"。Python 把 datetime 分成两类:不带时区的 naive 和带时区的 aware。混用这两类,是跨时区系统里最常见的 bug 来源。
+时间问题大多是"这个时间属于哪个时区"。Python 把 datetime 分成两类:不带时区的 naive 和带时区的 aware。混用这两类,是跨时区系统里最常见的 bug 来源。
 
 ## naive 与 aware
 

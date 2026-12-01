@@ -56,7 +56,7 @@ const router = createBrowserRouter([
 
 ## 服务端状态
 
-接口数据不是“全局状态”，而是带缓存与失效的服务端状态：
+接口数据是带缓存与失效的服务端状态：
 
 - TanStack Query/SWR 管理请求、缓存、重试、失效；
 - 组件通过 key 订阅，避免手写 loading/error；

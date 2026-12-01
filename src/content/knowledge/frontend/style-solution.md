@@ -74,7 +74,7 @@ export function Tabs({ items }) {
 
 ## Tailwind 的原子类与 JIT
 
-JIT(just-in-time)的意思不是「运行时生成」，而是构建时扫描源码里的候选类名，只生成用到的那部分。扫描对象是纯文本，所以类名必须完整地出现在源码里。
+JIT(just-in-time)的意思是构建时扫描源码里的候选类名，只生成用到的那部分。扫描对象是纯文本，所以类名必须完整地出现在源码里。
 
 ```html
 <div class="grid gap-2 rounded-lg border border-gray-200 bg-[var(--color-surface)] p-4">

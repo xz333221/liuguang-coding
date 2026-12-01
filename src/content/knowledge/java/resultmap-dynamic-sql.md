@@ -123,7 +123,7 @@ sources:
     <text x="408" y="220" font-size="12" fill="var(--ink)">结果一样，数据库被打 N+1 次</text>
     <text x="32" y="272" font-size="12" fill="var(--muted)">列表接口用左边；详情页数据量小，右边配懒加载也能接受。</text>
   </svg>
-  <figcaption>N+1 不是「写法错」，而是「每条订单都多一次往返」——数据量一大就现原形。</figcaption>
+  <figcaption>N+1 是「每条订单都多一次往返」——数据量一大就现原形。</figcaption>
 </figure>
 
 ## typeAlias

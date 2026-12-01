@@ -96,7 +96,7 @@ OpenJDK 64-Bit Server VM Temurin-25+36 (build 25+36-LTS, mixed mode, sharing)
 
 **报错「'java' 不是内部或外部命令，也不是可运行的程序」**:系统找不到 `java.exe`，说明 PATH 没配对。检查 `JAVA_HOME` 是否指向 JDK 根目录、Path 里是否加了 `%JAVA_HOME%\bin`、终端是否重开过。
 
-**版本号不是 25，而是 1.8、17 之类**:机器上装了多个 JDK，排在 PATH 前面的不是你刚装的。用 `where java` 列出所有命中的 `java.exe`:
+**版本号是 1.8、17 之类**:机器上装了多个 JDK，排在 PATH 前面的不是你刚装的。用 `where java` 列出所有命中的 `java.exe`:
 
 ```text
 C:\> where java

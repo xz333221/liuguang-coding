@@ -38,7 +38,7 @@ __name__ = greet
 - 直接运行:`__name__` 是 `"__main__"`;
 - 被导入:`__name__` 是模块名(包内是完整点号名,如 `shop.orders.service`)。
 
-`__main__` 不是文件名,而是"当前主程序"这个特殊命名空间的名字。Python 把入口模块以这个名字注册进 `sys.modules`,所以 `__main__` 也可能被其他模块 import,得到同一份模块对象。
+`__main__` 是"当前主程序"这个特殊命名空间的名字。Python 把入口模块以这个名字注册进 `sys.modules`,所以 `__main__` 也可能被其他模块 import,得到同一份模块对象。
 
 ## if __name__ == "__main__" 防住了什么
 

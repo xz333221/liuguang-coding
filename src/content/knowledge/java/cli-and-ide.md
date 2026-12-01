@@ -134,7 +134,7 @@ java -jar app.jar
 
 `--main-class` 把入口类写进 jar 的清单文件(manifest),`java -jar` 时 JVM 读它决定从哪个类开始执行。
 
-这里有个真正的陷阱：用了 `-jar`，命令行上的 `-cp` 就会被忽略，classpath 改由 manifest 里的 `Class-Path` 决定。所以 `java -cp lib/* -jar app.jar` 找不到依赖不是 bug，是规则如此。两个解决办法：把依赖写进 manifest，或者不用 `-jar`，改回普通方式：
+这里有个真正的陷阱：用了 `-jar`，命令行上的 `-cp` 就会被忽略，classpath 改由 manifest 里的 `Class-Path` 决定。所以 `java -cp lib/* -jar app.jar` 找不到依赖是规则使然。两个解决办法：把依赖写进 manifest，或者不用 `-jar`，改回普通方式：
 
 ```bash
 java -cp "app.jar;lib/*" demo.Hello   # Windows 用 ; 分隔,Linux/macOS 用 :
