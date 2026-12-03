@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro'
 import { pathOf } from '../data/catalog'
-import { getTopics, topicNode, topicPath } from '../lib/content'
+import { allInterviewQuestions } from '../data/interview'
+import { getTopics, interviewCategoryPath, topicNode, topicPath } from '../lib/content'
 
 // 站内搜索的索引:构建期生成一份静态 JSON,浏览器打开搜索面板时才拉。
 //
@@ -84,7 +85,20 @@ export const GET: APIRoute = async () => {
     }
   })
 
-  return new Response(JSON.stringify(docs), {
+  // 面试题与知识点共用一份索引:u 直接带锚点,搜索面板点进去就是展开的那一道题
+  const interviews = allInterviewQuestions().map(({ question, group, category }) => ({
+    u: `${interviewCategoryPath(category.id)}#${question.id}`,
+    t: question.question,
+    c: '面试题',
+    p: `${category.name} · ${group.name}`,
+    s: question.brief,
+    k: [question.level, group.name],
+    h: headings(question.answer),
+    b: plainText(question.answer),
+    x: codeIdentifiers(question.answer),
+  }))
+
+  return new Response(JSON.stringify([...docs, ...interviews]), {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       // 内容跟着构建走,同一份产物不会有第二种索引。

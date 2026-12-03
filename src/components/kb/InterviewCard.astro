@@ -1,0 +1,84 @@
+---
+// 面试题卡:题目常显,答案折起来 —— 默认状态就是一份自测卷。
+// 展开后先给一句话答案(背诵用),再给展开讲解(理解用),最后是追问与站内深入链接。
+import type { InterviewQuestion } from '../../data/interview'
+import { getTopics, topicHref } from '../../lib/content'
+import { renderMarkdown } from '../../lib/markdown'
+
+interface Props {
+  question: InterviewQuestion
+  /** 组内序号,从 1 起 */
+  index: number
+  groupId: string
+}
+
+const { question, index, groupId } = Astro.props
+const html = await renderMarkdown(question.answer)
+const topics = await getTopics()
+const see = (question.see ?? [])
+  .map((path) => {
+    const topic = topics.find((item) => `${item.data.category}/${item.id}` === path)
+    return topic ? { href: topicHref(path), title: topic.data.title } : null
+  })
+  .filter((item): item is { href: string; title: string } => Boolean(item))
+
+// 检索串:题干、一句话答案、展开讲解都算上
+const haystack = [question.question, question.brief, question.answer, question.level]
+  .join(' ')
+  .replace(/[`*#>|[\]]/g, ' ')
+  .toLowerCase()
+---
+
+<details
+  class="lg-qa"
+  id={question.id}
+  data-qa
+  data-group={groupId}
+  data-level={question.level}
+  data-search={haystack}
+>
+  <summary class="lg-qa-head">
+    <span class="lg-qa-num">{index}</span>
+    <h3 class="lg-qa-title">{question.question}</h3>
+    <span class="lg-badge">{question.level}</span>
+  </summary>
+
+  <div class="lg-qa-body">
+    <p class="lg-qa-brief">
+      <span class="lg-qa-label">一句话</span>
+      {question.brief}
+    </p>
+
+    <div class="lg-prose lg-qa-answer" set:html={html} />
+
+    {
+      question.followups?.length ? (
+        <div class="lg-qa-follow">
+          <p class="lg-qa-label">可能的追问</p>
+          <ul>
+            {question.followups.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null
+    }
+
+    <div class="lg-qa-foot">
+      {
+        see.length > 0 ? (
+          <p class="lg-qa-see">
+            <span class="lg-qa-label">想深入看</span>
+            {see.map((item, i) => (
+              <>
+                {i > 0 ? <span aria-hidden="true"> · </span> : null}
+                <a href={item.href}>{item.title}</a>
+              </>
+            ))}
+          </p>
+        ) : null
+      }
+      <a href={`#${question.id}`} class="lg-qa-anchor" aria-label="这道题的锚点">复制链接</a>
+    </div>
+  </div>
+</details>

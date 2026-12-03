@@ -7,7 +7,15 @@ export type Topic = CollectionEntry<'knowledge'>
 
 // 地址拼接抽到 lib/paths.ts 了(那边不碰 astro:content,浏览器组件也能用),这里转出去,
 // 老调用方不用改。
-export { categoryPath, glossaryPath, termHref, topicHref, withBase } from './paths'
+export {
+  categoryPath,
+  glossaryPath,
+  interviewCategoryPath,
+  interviewPath,
+  termHref,
+  topicHref,
+  withBase,
+} from './paths'
 
 export function topicPath(topic: Topic): string {
   return withBase(`${topic.data.category}/${topic.id}/`)

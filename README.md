@@ -215,6 +215,15 @@ MySQL 里四张表(`server/db.mjs` 启动时 `CREATE TABLE IF NOT EXISTS`,连不
 
 改 `src/data/catalog.ts`：加一条记录，父分类用 `children` 带子分类。叶子分类会自动出现在导航、首页与路由里；`status: 'soon'` 的会置灰，`'hidden'` 的完全不出现。
 
+## 加一个面试题方向
+
+面试题不进分类树，单独挂在侧栏末尾(术语表、闯关游戏之后)，按方向分组。
+
+1. **拆 JD**：在 `src/data/interview/<方向>/` 下建文件，把 JD 原文逐条抄进 `jd` 数组，再按主题拆成若干 `InterviewGroup`，每组的 `jd` 填它覆盖到第几条(从 1 起)。页顶的对照表就靠这个生成，漏了哪条一眼能看出来。
+2. **写题**：每题三段都要写 —— `brief` 一句话答案(背诵用)、`answer` 展开讲解(markdown，理解用)、`followups` 可能的追问(抗压用)。`see` 填 `<分类>/<文件名>`，指向站内最能讲透这题的知识点。
+3. **注册**：在 `src/data/interview/index.ts` 的 `interviewCategories` 里加一条，侧栏、首页卡片、路由与搜索索引会自动跟上。
+   - `answer` 里的代码块走 `src/lib/markdown.ts`。marked 18 的 Parser 是同步的，异步高亮只能放在 `walkTokens` 里预算好，别在 renderer 里返回 Promise。
+
 ## 技术栈
 
 | 项 | 选择 | 为什么 |
@@ -238,6 +247,7 @@ src/
   data/catalog.ts           分类树(顺序 / 状态 / 说明)
   data/resources.ts         各分类的站外权威资料索引
   data/game/                闯关题库(types / index / ai)
+  data/interview/           面试题(types / index / frontend),按方向分目录
   lib/content.ts            取数据与拼地址的公共函数(含 withBase)
   lib/chat.ts               问答面板的配置、提示词与 SSE 流式读取
   lib/chat-models.ts        模型配置的存取 + 没部署中间件时的本地兜底后端
@@ -253,7 +263,7 @@ src/
   components/ui/, data/, lib/motion.ts, App.tsx   落地页那套(只在 /about 用)
   layouts/Base.astro        页面外壳(主题预置、颗粒层、跳转链接、登录弹窗)
   layouts/DocsLayout.astro  知识库外壳(头部、侧栏、页脚、问答面板)
-  pages/                    路由:/、/[category]/、/[category]/[slug]/、/game、/glossary、/about、/404
+  pages/                    路由:/、/[category]/、/[category]/[slug]/、/game、/glossary、/interview、/about、/404
   styles/global.css         设计令牌 + 全局基础样式
   styles/kb.css             知识库界面、正文排版与问答面板样式
   styles/game.css           闯关游戏界面

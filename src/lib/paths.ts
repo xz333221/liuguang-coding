@@ -28,3 +28,13 @@ export function topicHref(path: string): string {
 export function categoryPath(id: string): string {
   return withBase(`${id}/`)
 }
+
+/** 面试题总览页地址 */
+export function interviewPath(): string {
+  return withBase('interview/')
+}
+
+/** 某个方向的面试题页地址 */
+export function interviewCategoryPath(id: string): string {
+  return withBase(`interview/${id}/`)
+}

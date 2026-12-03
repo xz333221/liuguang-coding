@@ -1777,6 +1777,245 @@
       opacity: 0.6;
     }
   }
+
+  /* ---------- 面试题 ---------- */
+  /* 一道题 = 一个 details:题目常显,答案折起,默认状态就是一份自测卷 */
+  .lg-qa {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+    scroll-margin-top: 6rem;
+  }
+
+  .lg-qa[hidden],
+  [data-qa-section][hidden] {
+    display: none;
+  }
+
+  .lg-qa[open],
+  .lg-qa:target {
+    border-color: var(--line-strong);
+  }
+
+  .lg-qa-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.85rem 1.1rem;
+    color: var(--muted);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .lg-qa-head::-webkit-details-marker {
+    display: none;
+  }
+
+  /* 自己画折叠指示,默认三角在深浅两套主题下都不好控 */
+  .lg-qa-head::after {
+    content: '';
+    align-self: center;
+    flex-shrink: 0;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 1.6px solid currentColor;
+    border-bottom: 1.6px solid currentColor;
+    opacity: 0.6;
+    transform: rotate(45deg);
+    transition: transform 0.18s ease;
+  }
+
+  .lg-qa[open] > .lg-qa-head::after {
+    transform: rotate(225deg);
+  }
+
+  .lg-qa-num {
+    flex-shrink: 0;
+    min-width: 1.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+  }
+
+  .lg-qa-title {
+    flex: 1;
+    min-width: 0;
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+  }
+
+  .lg-qa-body {
+    display: grid;
+    gap: 0.9rem;
+    padding: 0.95rem 1.1rem 1.15rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .lg-qa-label {
+    margin-right: 0.45rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* 一句话答案:背诵时只看这一段,所以给它强调底色 */
+  .lg-qa-brief {
+    padding: 0.7rem 0.85rem;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--highlight);
+    font-size: 0.9rem;
+    line-height: 1.75;
+  }
+
+  .lg-qa-brief .lg-qa-label {
+    color: inherit;
+    opacity: 0.8;
+  }
+
+  /* 讲解比文章正文小一号:这里是对照着背,一屏能看更多 */
+  .lg-qa-answer {
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  .lg-qa-answer > * + * {
+    margin-top: 0.85rem;
+  }
+
+  .lg-qa-answer h2,
+  .lg-qa-answer h3 {
+    margin-top: 1.4rem;
+    font-size: 0.95rem;
+  }
+
+  .lg-qa-answer pre {
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    font-size: 0.8rem;
+  }
+
+  .lg-qa-answer table {
+    font-size: 0.82rem;
+  }
+
+  .lg-qa-follow {
+    padding: 0.75rem 0.9rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: 14px;
+  }
+
+  .lg-qa-follow ul {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 0.4rem;
+    padding-left: 1.1rem;
+    list-style: disc;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.7;
+  }
+
+  .lg-qa-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.8rem;
+  }
+
+  .lg-qa-see {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    color: var(--muted);
+  }
+
+  .lg-qa-see a {
+    color: var(--highlight);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .lg-qa-anchor {
+    margin-left: auto;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+
+  .lg-qa-anchor:hover {
+    color: var(--highlight);
+  }
+
+  .lg-qa-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .lg-qa-shown {
+    margin-left: auto;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  /* JD 原文对照 */
+  .lg-qa-jd {
+    padding: 0.85rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+  }
+
+  .lg-qa-jd > summary {
+    color: var(--muted);
+    font-size: 0.85rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .lg-qa-jd > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .lg-qa-jd > summary::before {
+    content: '▸ ';
+  }
+
+  .lg-qa-jd[open] > summary::before {
+    content: '▾ ';
+  }
+
+  .lg-qa-jd-list {
+    display: grid;
+    gap: 0.7rem;
+    margin-top: 0.85rem;
+    padding-left: 1.3rem;
+    list-style: decimal;
+    color: color-mix(in srgb, var(--ink) 88%, transparent);
+    font-size: 0.85rem;
+    line-height: 1.75;
+  }
+
+  .lg-qa-jd-cover {
+    margin-top: 0.15rem;
+    color: var(--muted);
+    font-size: 0.76rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lg-qa-head::after {
+      transition: none;
+    }
+  }
 }
 /* ---------- 朗读跟随:当前朗读到的正文块 ---------- */
 #read .lg-prose .is-reading {

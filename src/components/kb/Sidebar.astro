@@ -2,7 +2,15 @@
 import { catalog, pathOf } from '../../data/catalog'
 import { totalLevels } from '../../data/game'
 import { terms } from '../../data/glossary'
-import { countByCategory, getTopics, glossaryPath, withBase } from '../../lib/content'
+import { countQuestions, interviewCategories, totalInterviewQuestions } from '../../data/interview'
+import {
+  countByCategory,
+  getTopics,
+  glossaryPath,
+  interviewCategoryPath,
+  interviewPath,
+  withBase,
+} from '../../lib/content'
 import SidebarNode from './SidebarNode.astro'
 
 interface Props {
@@ -10,7 +18,7 @@ interface Props {
   current?: string
   /** 当前知识点 id,列在所属章节下面 */
   currentTopic?: string
-  /** 不在分类树里的独立页面(目前只有 glossary 与 game) */
+  /** 不在分类树里的独立页面(glossary / game / interview 及其分类页) */
   page?: string
   /** 桌面 aside 与移动 details 各渲染一份,DOM id 用它区分 */
   scope: string
@@ -22,6 +30,9 @@ const counts = countByCategory(topics)
 const roots = catalog.filter((item) => item.status !== 'hidden')
 // 正在读的那条链(方向 → 章 → 节)始终展开,折叠记忆只作用于其它章节
 const openPath = new Set(current ? [...pathOf(current).map((item) => item.id), current] : [])
+// 面试题不在 catalog 里,自己算开合:正在看面试题时展开
+const interviewOpen = page?.startsWith('interview') ?? false
+const interviewPanelId = `lg-nav-${scope}-interview`
 ---
 
 <nav aria-label="分类导航" class="flex flex-col gap-0.5">
@@ -58,6 +69,68 @@ const openPath = new Set(current ? [...pathOf(current).map((item) => item.id), c
     <span class="min-w-0 flex-1 truncate">闯关游戏</span>
     <span class="lg-nav-count">{totalLevels()}</span>
   </a>
+
+  <!-- 面试题按方向分组,复用章节树那套折叠结构与记忆 -->
+  <div
+    class="lg-nav-branch mt-1"
+    data-nav-node="interview"
+    data-nav-path={interviewOpen}
+    data-open={interviewOpen}
+  >
+    <div class="lg-nav-row" style="--nav-depth:0">
+      <button
+        type="button"
+        class="lg-nav-toggle"
+        aria-expanded={interviewOpen}
+        aria-controls={interviewPanelId}
+        aria-label={`${interviewOpen ? '收起' : '展开'} 面试题`}
+        title={interviewOpen ? '收起' : '展开'}
+      >
+        <svg
+          viewBox="0 0 16 16"
+          width="10"
+          height="10"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M6 4l4 4-4 4" />
+        </svg>
+      </button>
+      <a
+        href={interviewPath()}
+        class="lg-nav-item lg-nav-item--node"
+        data-active={page === 'interview'}
+        title="面试题"
+      >
+        <span class="min-w-0 flex-1 truncate">面试题</span>
+        <span class="lg-nav-count">{totalInterviewQuestions()}</span>
+      </a>
+    </div>
+    <div class="lg-nav-panel" id={interviewPanelId} hidden={!interviewOpen}>
+      <ul class="flex flex-col gap-0.5">
+        {
+          interviewCategories.map((category) => (
+            <li>
+              <a
+                href={interviewCategoryPath(category.id)}
+                class="lg-nav-item lg-nav-item--topic"
+                style="--nav-depth:1"
+                data-active={page === `interview-${category.id}`}
+                title={category.name}
+              >
+                <span class="min-w-0 flex-1 truncate">{category.name}</span>
+                <span class="lg-nav-count">{countQuestions(category)}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
 </nav>
 
 <script>
