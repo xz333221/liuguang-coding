@@ -4,17 +4,19 @@
   "children": [
     {
       "id": "axis",
-      "text": "两条轴",
+      "text": "两条轴与方向",
       "children": [
         {
           "id": "axis-main",
-          "text": "主轴由 flex-direction 决定",
-          "children": []
+          "text": "主轴由 flex-direction 决定"
         },
         {
           "id": "axis-cross",
-          "text": "交叉轴与主轴垂直",
-          "children": []
+          "text": "交叉轴与主轴垂直"
+        },
+        {
+          "id": "axis-start",
+          "text": "main-start / cross-start 起点终点"
         }
       ]
     },
@@ -23,50 +25,80 @@
       "text": "容器属性",
       "children": [
         {
-          "id": "container-justify",
-          "text": "justify-content 分配主轴空间",
-          "children": []
-        },
-        {
-          "id": "container-align",
-          "text": "align-items 对齐交叉轴",
-          "children": []
+          "id": "container-direction",
+          "text": "flex-direction 定主轴方向"
         },
         {
           "id": "container-wrap",
-          "text": "flex-wrap 与 align-content",
-          "children": []
+          "text": "flex-wrap 控制换行"
         },
         {
-          "id": "container-gap",
-          "text": "gap 控制项目间距",
-          "children": []
+          "id": "container-flow",
+          "text": "flex-flow 是 direction 与 wrap 简写"
+        },
+        {
+          "id": "container-justify",
+          "text": "justify-content 分配主轴空间"
+        },
+        {
+          "id": "container-align",
+          "text": "align-items 对齐单行交叉轴"
+        },
+        {
+          "id": "container-content",
+          "text": "align-content 处理多行分布"
         }
       ]
     },
     {
       "id": "item",
-      "text": "项目伸缩",
+      "text": "项目属性",
       "children": [
         {
+          "id": "item-order",
+          "text": "order 调整视觉顺序"
+        },
+        {
           "id": "item-grow",
-          "text": "flex-grow 分配剩余空间",
-          "children": []
+          "text": "flex-grow 分配剩余空间"
         },
         {
           "id": "item-shrink",
-          "text": "flex-shrink 控制收缩比例",
-          "children": []
+          "text": "flex-shrink 控制收缩比例"
         },
         {
           "id": "item-basis",
-          "text": "flex-basis 优先于 width",
-          "children": []
+          "text": "flex-basis 优先于 width"
         },
         {
           "id": "item-shorthand",
-          "text": "flex: 1 等于 1 1 0%",
-          "children": []
+          "text": "flex: 1 等于 1 1 0%"
+        },
+        {
+          "id": "item-self",
+          "text": "align-self 单独覆盖对齐"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "text": "骰子练习",
+      "children": [
+        {
+          "id": "practice-one",
+          "text": "一点居中"
+        },
+        {
+          "id": "practice-two",
+          "text": "两点对角"
+        },
+        {
+          "id": "practice-three",
+          "text": "三点对角线用 align-self"
+        },
+        {
+          "id": "practice-many",
+          "text": "四点九点靠 wrap 与 align-content"
         }
       ]
     },
@@ -76,23 +108,31 @@
       "children": [
         {
           "id": "layouts-center",
-          "text": "居中",
-          "children": []
+          "text": "居中"
         },
         {
           "id": "layouts-nav",
-          "text": "导航栏与自动推右",
-          "children": []
+          "text": "导航栏与自动推右"
         },
         {
           "id": "layouts-equal",
-          "text": "等高分栏",
-          "children": []
+          "text": "等高分栏"
+        },
+        {
+          "id": "layouts-input",
+          "text": "输入框行"
+        },
+        {
+          "id": "layouts-footer",
+          "text": "固定底栏"
+        },
+        {
+          "id": "layouts-card",
+          "text": "卡片流式布局"
         },
         {
           "id": "layouts-holy",
-          "text": "圣杯三栏",
-          "children": []
+          "text": "圣杯三栏"
         }
       ]
     },
@@ -102,13 +142,15 @@
       "children": [
         {
           "id": "pitfall-min",
-          "text": "min-width: auto 阻止收缩",
-          "children": []
+          "text": "min-width: auto 阻止收缩"
         },
         {
           "id": "pitfall-fix",
-          "text": "min-width: 0 配合省略号",
-          "children": []
+          "text": "min-width: 0 配合省略号"
+        },
+        {
+          "id": "pitfall-height",
+          "text": "竖直方向用 min-height: 0"
         }
       ]
     }
