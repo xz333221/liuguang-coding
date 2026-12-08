@@ -27,6 +27,33 @@ sources:
 
 Promise 内部只有一个状态字段：`pending`（等待）、`fulfilled`（成功）、`rejected`（失败）。状态只能从 `pending` 转向另外两个之一，转过去就不再变。
 
+<figure class="lg-figure">
+  <svg class="lg-diagram" viewBox="0 0 760 300" role="img" aria-label="Promise 的三种状态：pending 只能转向 fulfilled 或 rejected，落定后不再改变">
+    <defs>
+      <marker id="promiseArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)" />
+      </marker>
+    </defs>
+    <rect x="6" y="6" width="748" height="288" rx="20" fill="var(--panel)" stroke="var(--line-strong)" />
+    <text x="32" y="38" font-size="12.5" fill="var(--muted)">Promise 内部只有一个状态字段，只能单向转换一次</text>
+    <rect x="60" y="110" width="180" height="80" rx="10" fill="var(--canvas)" stroke="var(--line-strong)" />
+    <text x="150" y="144" font-size="13" fill="var(--ink)" text-anchor="middle">pending</text>
+    <text x="150" y="168" font-size="11.5" fill="var(--muted)" text-anchor="middle">等待中</text>
+    <rect x="470" y="52" width="210" height="76" rx="10" fill="var(--accent)" fill-opacity="0.26" stroke="var(--accent)" />
+    <text x="575" y="82" font-size="13" fill="var(--ink)" text-anchor="middle">fulfilled</text>
+    <text x="575" y="104" font-size="11.5" fill="var(--muted)" text-anchor="middle">成功，值固定</text>
+    <rect x="470" y="176" width="210" height="76" rx="10" fill="var(--wrong)" fill-opacity="0.16" stroke="var(--wrong)" />
+    <text x="575" y="206" font-size="13" fill="var(--ink)" text-anchor="middle">rejected</text>
+    <text x="575" y="228" font-size="11.5" fill="var(--muted)" text-anchor="middle">失败，原因固定</text>
+    <line x1="240" y1="136" x2="462" y2="96" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#promiseArrow)" />
+    <line x1="240" y1="164" x2="462" y2="208" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#promiseArrow)" />
+    <text x="330" y="104" font-size="11.5" fill="var(--muted)">resolve(value)</text>
+    <text x="330" y="212" font-size="11.5" fill="var(--muted)">reject(reason)</text>
+    <text x="60" y="244" font-size="12" fill="var(--muted)">状态落定后再调用 resolve 或 reject 都会被忽略，后面的 throw 也改不了结果。</text>
+    <text x="60" y="270" font-size="12" fill="var(--muted)">then / catch 的回调不立即执行，而是在状态落定后排进微任务队列。</text>
+  </svg>
+  <figcaption>Promise 是单向状态机：pending 只能落定一次；落定后的回调统一走微任务，所以顺序可预测。</figcaption>
+</figure>
 ```js
 const p = new Promise((resolve) => {
   resolve(1);

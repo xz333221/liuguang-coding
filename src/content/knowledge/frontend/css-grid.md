@@ -27,6 +27,50 @@ sources:
 
 给元素设置 display: grid 后，它是一个 Grid 容器。grid-template-columns 与 grid-template-rows 定义显式网格的列轨道与行轨道，轨道(track)就是行或列占据的那一条空间，直接子元素默认按顺序填进格子，从左到右、从上到下。
 
+<figure class="lg-figure">
+  <svg class="lg-diagram" viewBox="0 0 760 330" role="img" aria-label="三列两行的网格，四条列线与三条行线，六个项目依次填入轨道">
+    <rect x="6" y="6" width="748" height="318" rx="20" fill="var(--panel)" stroke="var(--line-strong)" />
+    <text x="32" y="36" font-size="12.5" fill="var(--muted)">3 列 × 2 行：有 4 条列线、3 条行线，轨道是相邻线之间的空间</text>
+    <g stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4">
+      <line x1="100" y1="72" x2="100" y2="278" />
+      <line x1="280" y1="72" x2="280" y2="278" />
+      <line x1="460" y1="72" x2="460" y2="278" />
+      <line x1="640" y1="72" x2="640" y2="278" />
+      <line x1="88" y1="92" x2="652" y2="92" />
+      <line x1="88" y1="182" x2="652" y2="182" />
+      <line x1="88" y1="272" x2="652" y2="272" />
+    </g>
+    <g font-size="11" fill="var(--accent)" text-anchor="middle">
+      <text x="100" y="64">列线 1</text>
+      <text x="280" y="64">列线 2</text>
+      <text x="460" y="64">列线 3</text>
+      <text x="640" y="64">列线 4</text>
+    </g>
+    <g font-size="11" fill="var(--accent)" text-anchor="end">
+      <text x="82" y="96">行线 1</text>
+      <text x="82" y="186">行线 2</text>
+      <text x="82" y="276">行线 3</text>
+    </g>
+    <g fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55">
+      <rect x="106" y="98" width="168" height="78" rx="6" />
+      <rect x="286" y="98" width="168" height="78" rx="6" />
+      <rect x="466" y="98" width="168" height="78" rx="6" />
+      <rect x="106" y="188" width="168" height="78" rx="6" />
+      <rect x="286" y="188" width="168" height="78" rx="6" />
+      <rect x="466" y="188" width="168" height="78" rx="6" />
+    </g>
+    <g font-size="12" fill="var(--ink)" text-anchor="middle">
+      <text x="190" y="143">1</text>
+      <text x="370" y="143">2</text>
+      <text x="550" y="143">3</text>
+      <text x="190" y="233">4</text>
+      <text x="370" y="233">5</text>
+      <text x="550" y="233">6</text>
+    </g>
+    <text x="32" y="306" font-size="12" fill="var(--muted)">grid-column: 1 / 3 表示从第 1 条列线跨到第 3 条列线，占前两列。</text>
+  </svg>
+  <figcaption>网格由线定义，轨道夹在相邻两条线之间；项目按行优先顺序自动填入格子。</figcaption>
+</figure>
 ## fr 单位
 
 fr 表示剩余空间的一份。分配时先扣除固定轨道与 gap，剩下的空间再按 fr 的比例分给弹性轨道。

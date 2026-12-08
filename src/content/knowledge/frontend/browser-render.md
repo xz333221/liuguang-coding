@@ -34,24 +34,54 @@ DOM 提供结构，CSSOM 提供规则。渲染的第一步是把两者对上：�
 - `::before`、`::after` 会作为独立盒子进入；
 - 纯文本节点被包成匿名行内盒。
 
-```text
-DOM + CSSOM
-    │  style:匹配规则、层叠、继承
-    ▼
-布局树(可见元素与盒子)
-    │  layout:计算位置与尺寸
-    ▼
-盒子几何(x / y / width / height)
-    │  paint:生成绘制指令
-    ▼
-绘制记录(按顺序的填充、描边、文字、图片)
-    │  raster:光栅化
-    ▼
-瓦片位图
-    │  composite:按层拼合
-    ▼
-屏幕上的一帧
-```
+<figure class="lg-figure">
+  <svg class="lg-diagram" viewBox="0 0 760 250" role="img" aria-label="浏览器渲染流水线：DOM 与 CSSOM 合并后依次经过样式计算、布局、绘制、光栅化与合成，最终上屏">
+    <defs>
+      <marker id="pipeArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)" />
+      </marker>
+    </defs>
+    <rect x="6" y="6" width="748" height="238" rx="20" fill="var(--panel)" stroke="var(--line-strong)" />
+    <text x="32" y="36" font-size="12.5" fill="var(--muted)">一帧的渲染流水线：前三个在主线程，后两个在别的线程</text>
+    <g font-size="11.5" fill="var(--ink)" text-anchor="middle">
+      <rect x="37" y="64" width="96" height="64" rx="8" fill="var(--canvas)" stroke="var(--line)" />
+      <text x="85" y="90">DOM</text>
+      <text x="85" y="110">+ CSSOM</text>
+      <rect x="155" y="64" width="96" height="64" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55" />
+      <text x="203" y="90">Style</text>
+      <text x="203" y="110">计算样式</text>
+      <rect x="273" y="64" width="96" height="64" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55" />
+      <text x="321" y="90">Layout</text>
+      <text x="321" y="110">布局</text>
+      <rect x="391" y="64" width="96" height="64" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55" />
+      <text x="439" y="90">Paint</text>
+      <text x="439" y="110">绘制指令</text>
+      <rect x="509" y="64" width="96" height="64" rx="8" fill="var(--canvas)" stroke="var(--line)" />
+      <text x="557" y="90">Raster</text>
+      <text x="557" y="110">光栅化</text>
+      <rect x="627" y="64" width="96" height="64" rx="8" fill="var(--canvas)" stroke="var(--line)" />
+      <text x="675" y="90">Composite</text>
+      <text x="675" y="110">合成上屏</text>
+    </g>
+    <g stroke="var(--accent)" stroke-width="1.6">
+      <line x1="137" y1="96" x2="149" y2="96" marker-end="url(#pipeArrow)" />
+      <line x1="255" y1="96" x2="267" y2="96" marker-end="url(#pipeArrow)" />
+      <line x1="373" y1="96" x2="385" y2="96" marker-end="url(#pipeArrow)" />
+      <line x1="491" y1="96" x2="503" y2="96" marker-end="url(#pipeArrow)" />
+      <line x1="609" y1="96" x2="621" y2="96" marker-end="url(#pipeArrow)" />
+    </g>
+    <g font-size="10.5" fill="var(--muted)" text-anchor="middle">
+      <text x="203" y="150">主线程</text>
+      <text x="321" y="150">主线程</text>
+      <text x="439" y="150">主线程</text>
+      <text x="557" y="150">光栅线程 + GPU</text>
+      <text x="675" y="150">合成线程</text>
+    </g>
+    <text x="32" y="188" font-size="12" fill="var(--muted)">主线程被长任务占住时，Style、Layout、Paint 都排不上，页面就不更新；光栅与合成可以在别的线程继续。</text>
+    <text x="32" y="214" font-size="12" fill="var(--muted)">改 transform 与 opacity 通常只触发合成，所以动画更轻；改 width、top 会重排再重绘。</text>
+  </svg>
+  <figcaption>渲染不是一步完成的：样式、布局、绘制在主线程，光栅与合成在别的线程；优化就是尽量让改动落在流水线后半段。</figcaption>
+</figure>
 
 五个阶段里，前三个在主线程，光栅化在光栅线程与 GPU 上，合成在合成线程。分工是后面所有性能讨论的基础。
 

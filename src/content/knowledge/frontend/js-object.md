@@ -72,6 +72,39 @@ Object.keys(obj)                 // ['own'],只列出自身可枚举属性
 
 每个对象有一个内部槽 `[[Prototype]]`，指向另一个对象或 `null`。访问 `obj.x` 时：自己有就返回，没有就沿 `[[Prototype]]` 往上找，直到 `null` 为止。
 
+<figure class="lg-figure">
+  <svg class="lg-diagram" viewBox="0 0 760 300" role="img" aria-label="原型链 dog 指向 animal，再指向 Object.prototype，最后到 null；访问 speak 沿链向上查找">
+    <defs>
+      <marker id="protoArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)" />
+      </marker>
+    </defs>
+    <rect x="6" y="6" width="748" height="288" rx="20" fill="var(--panel)" stroke="var(--line-strong)" />
+    <text x="32" y="38" font-size="12.5" fill="var(--muted)">属性查找沿 [[Prototype]] 一路向上，直到 null</text>
+    <rect x="32" y="96" width="160" height="104" rx="10" fill="var(--accent)" fill-opacity="0.24" stroke="var(--accent)" />
+    <text x="112" y="124" font-size="12.5" fill="var(--ink)" text-anchor="middle">dog</text>
+    <text x="112" y="150" font-size="11.5" fill="var(--muted)" text-anchor="middle">name: 'wang'</text>
+    <text x="112" y="172" font-size="11" fill="var(--muted)" text-anchor="middle">自己没有 speak</text>
+    <rect x="244" y="96" width="170" height="104" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55" />
+    <text x="329" y="124" font-size="12.5" fill="var(--ink)" text-anchor="middle">animal</text>
+    <text x="329" y="152" font-size="11.5" fill="var(--muted)" text-anchor="middle">speak()</text>
+    <text x="329" y="174" font-size="11" fill="var(--accent)" text-anchor="middle">第 1 跳找到</text>
+    <rect x="466" y="96" width="190" height="104" rx="10" fill="var(--canvas)" stroke="var(--line)" />
+    <text x="561" y="124" font-size="12.5" fill="var(--ink)" text-anchor="middle">Object.prototype</text>
+    <text x="561" y="152" font-size="11.5" fill="var(--muted)" text-anchor="middle">toString / hasOwnProperty</text>
+    <rect x="700" y="118" width="42" height="60" rx="8" fill="var(--canvas)" stroke="var(--line)" stroke-dasharray="4 3" />
+    <text x="721" y="153" font-size="12" fill="var(--muted)" text-anchor="middle">null</text>
+    <line x1="192" y1="148" x2="238" y2="148" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#protoArrow)" />
+    <line x1="414" y1="148" x2="460" y2="148" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#protoArrow)" />
+    <line x1="656" y1="148" x2="694" y2="148" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#protoArrow)" />
+    <text x="215" y="140" font-size="10.5" fill="var(--muted)" text-anchor="middle">Prototype</text>
+    <text x="437" y="140" font-size="10.5" fill="var(--muted)" text-anchor="middle">Prototype</text>
+    <text x="675" y="140" font-size="10.5" fill="var(--muted)" text-anchor="middle">Prototype</text>
+    <text x="32" y="244" font-size="12" fill="var(--muted)">数组多一层：[] → Array.prototype → Object.prototype → null，所以既能调 map，也能调 toString。</text>
+    <text x="32" y="270" font-size="12" fill="var(--muted)">用 Object.getPrototypeOf / setPrototypeOf 读写原型；__proto__ 只是遗留访问器。</text>
+  </svg>
+  <figcaption>原型链是一条单向查找链：自己的属性优先，找不到就交给原型，直到 null 才返回 undefined。</figcaption>
+</figure>
 ```js
 const animal = { speak() { return 'sound' } }
 const dog = Object.create(animal)

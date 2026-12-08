@@ -34,6 +34,34 @@ margin → border → padding → content  (由外到内)
 - border:边框，围绕内边距；
 - margin:外边距，盒子与其他盒子之间的空白，始终透明。
 
+<figure class="lg-figure">
+  <svg class="lg-diagram" viewBox="0 0 760 330" role="img" aria-label="盒模型的四层结构：margin、border、padding、content，右侧对比 content-box 与 border-box 的宽度计算">
+    <rect x="6" y="6" width="748" height="318" rx="20" fill="var(--panel)" stroke="var(--line-strong)" />
+    <text x="28" y="36" font-size="12.5" fill="var(--muted)">一个盒子从外到内：margin → border → padding → content</text>
+    <rect x="28" y="50" width="496" height="232" rx="12" fill="none" stroke="var(--muted)" stroke-dasharray="6 5" />
+    <text x="42" y="72" font-size="11.5" fill="var(--muted)">margin（透明，不画背景）</text>
+    <rect x="56" y="84" width="440" height="166" rx="8" fill="var(--canvas)" stroke="var(--line-strong)" stroke-width="8" />
+    <text x="72" y="106" font-size="11.5" fill="var(--muted)">border 1px</text>
+    <rect x="78" y="106" width="396" height="122" rx="4" fill="var(--accent-soft)" />
+    <text x="88" y="126" font-size="11.5" fill="var(--muted)">padding 16px</text>
+    <rect x="108" y="130" width="336" height="74" rx="4" fill="var(--accent)" fill-opacity="0.22" stroke="var(--accent)" />
+    <text x="276" y="160" font-size="13" fill="var(--ink)" text-anchor="middle">content</text>
+    <text x="276" y="182" font-size="11.5" fill="var(--muted)" text-anchor="middle">200 × 74</text>
+    <text x="42" y="270" font-size="11" fill="var(--muted)">margin 不参与宽度计算，只影响盒子之间的距离</text>
+    <rect x="544" y="50" width="186" height="104" rx="10" fill="var(--canvas)" stroke="var(--line-strong)" />
+    <text x="560" y="78" font-size="12.5" fill="var(--ink)">content-box</text>
+    <text x="560" y="102" font-size="11" fill="var(--muted)">width 200</text>
+    <text x="560" y="122" font-size="11" fill="var(--muted)">+ padding 32 + border 2</text>
+    <text x="560" y="144" font-size="12" fill="var(--accent)">= 234px 实际宽度</text>
+    <rect x="544" y="166" width="186" height="104" rx="10" fill="var(--canvas)" stroke="var(--line-strong)" />
+    <text x="560" y="194" font-size="12.5" fill="var(--ink)">border-box</text>
+    <text x="560" y="218" font-size="11" fill="var(--muted)">width 300</text>
+    <text x="560" y="238" font-size="11" fill="var(--muted)">已含 padding 与 border</text>
+    <text x="560" y="260" font-size="12" fill="var(--accent)">内容区 266px</text>
+    <text x="28" y="306" font-size="12" fill="var(--muted)">背景色延伸到 padding；margin 永远透明。width 指哪一层，由 box-sizing 决定。</text>
+  </svg>
+  <figcaption>盒模型四层从外到内；border-box 让 width 包含 padding 与 border，写布局时更好算。</figcaption>
+</figure>
 ## box-sizing:content-box 与 border-box
 
 `width` 和 `height` 到底指哪一层，由 `box-sizing` 决定。

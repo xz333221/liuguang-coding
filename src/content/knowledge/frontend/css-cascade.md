@@ -29,6 +29,33 @@ sources:
 
 不冲突的属性不会互相覆盖。`color` 来自一条规则，`padding` 来自另一条规则，两者同时生效，层叠只在同一个属性出现多个值时起作用。
 
+<figure class="lg-figure">
+  <svg class="lg-diagram" viewBox="0 0 760 400" role="img" aria-label="层叠排序依次比较来源与重要性、优先级、源码顺序，前一步分出胜负就不再往下比较">
+    <defs>
+      <marker id="cascadeArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)" />
+      </marker>
+    </defs>
+    <rect x="6" y="6" width="748" height="388" rx="20" fill="var(--panel)" stroke="var(--line-strong)" />
+    <text x="32" y="38" font-size="12.5" fill="var(--muted)">同一个元素、同一个属性的多条声明，按下面的顺序逐级比较</text>
+    <rect x="120" y="58" width="520" height="68" rx="10" fill="var(--canvas)" stroke="var(--line-strong)" />
+    <text x="140" y="84" font-size="13" fill="var(--ink)">① 来源与重要性</text>
+    <text x="140" y="108" font-size="11.5" fill="var(--muted)">用户代理 &lt; 用户 &lt; 作者 &lt; 动画；!important 序列反向</text>
+    <rect x="120" y="154" width="520" height="68" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55" />
+    <text x="140" y="180" font-size="13" fill="var(--ink)">② 优先级 specificity</text>
+    <text x="140" y="204" font-size="11.5" fill="var(--muted)">行内 &gt; ID &gt; 类 / 属性 / 伪类 &gt; 类型 / 伪元素</text>
+    <rect x="120" y="250" width="520" height="60" rx="10" fill="var(--canvas)" stroke="var(--line)" />
+    <text x="140" y="274" font-size="13" fill="var(--ink)">③ 源码顺序</text>
+    <text x="140" y="296" font-size="11.5" fill="var(--muted)">权重相同时，后写的覆盖先写的</text>
+    <rect x="280" y="326" width="200" height="40" rx="10" fill="var(--accent)" fill-opacity="0.34" stroke="var(--accent)" />
+    <text x="380" y="352" font-size="12.5" fill="var(--ink)" text-anchor="middle">胜出的声明生效</text>
+    <line x1="380" y1="126" x2="380" y2="148" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#cascadeArrow)" />
+    <line x1="380" y1="222" x2="380" y2="244" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#cascadeArrow)" />
+    <line x1="380" y1="310" x2="380" y2="320" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#cascadeArrow)" />
+    <text x="32" y="384" font-size="11.5" fill="var(--muted)">前一级分出胜负就停止；不冲突的属性各自生效，层叠只在同一属性有多个值时起作用。</text>
+  </svg>
+  <figcaption>层叠是三级淘汰赛：先比来源与重要性，再比优先级，最后比源码顺序；所以提高优先级通常只需动第一级或第二级。</figcaption>
+</figure>
 ## 来源与 !important
 
 声明的来源有四类：

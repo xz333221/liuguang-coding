@@ -78,6 +78,41 @@ console.log('5');
 └─ 回到开头，取下一个宏任务
 ```
 
+<figure class="lg-figure">
+  <svg class="lg-diagram" viewBox="0 0 760 350" role="img" aria-label="事件循环的结构：调用栈执行一个宏任务，清空微任务队列，需要时进入渲染管线，再取下一个宏任务">
+    <defs>
+      <marker id="loopArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)" />
+      </marker>
+    </defs>
+    <rect x="6" y="6" width="748" height="338" rx="20" fill="var(--panel)" stroke="var(--line-strong)" />
+    <text x="36" y="40" font-size="12.5" fill="var(--muted)">一次事件循环：宏任务 → 清微任务 → 渲染 → 下一个宏任务</text>
+    <text x="36" y="72" font-size="12" fill="var(--ink)">调用栈（一次只跑一个）</text>
+    <rect x="36" y="82" width="176" height="158" rx="10" fill="var(--canvas)" stroke="var(--line)" />
+    <rect x="50" y="96" width="148" height="34" rx="5" fill="var(--accent)" fill-opacity="0.28" stroke="var(--accent)" />
+    <text x="124" y="118" font-size="11.5" fill="var(--ink)" text-anchor="middle">当前函数</text>
+    <rect x="50" y="138" width="148" height="34" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.5" />
+    <text x="124" y="160" font-size="11.5" fill="var(--muted)" text-anchor="middle">上层调用</text>
+    <rect x="50" y="180" width="148" height="34" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.5" />
+    <text x="124" y="202" font-size="11.5" fill="var(--muted)" text-anchor="middle">更早的调用</text>
+    <text x="248" y="72" font-size="12" fill="var(--ink)">微任务队列</text>
+    <rect x="248" y="82" width="212" height="72" rx="10" fill="var(--canvas)" stroke="var(--line)" />
+    <rect x="260" y="100" width="58" height="36" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55" />
+    <rect x="326" y="100" width="58" height="36" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55" />
+    <rect x="392" y="100" width="58" height="36" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55" />
+    <text x="354" y="142" font-size="11" fill="var(--muted)" text-anchor="middle">每轮必须清空（含新排入的）</text>
+    <text x="500" y="72" font-size="12" fill="var(--ink)">宏任务队列</text>
+    <rect x="500" y="82" width="224" height="72" rx="10" fill="var(--canvas)" stroke="var(--line)" />
+    <rect x="512" y="100" width="62" height="36" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55" />
+    <rect x="582" y="100" width="62" height="36" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55" />
+    <rect x="652" y="100" width="62" height="36" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55" />
+    <text x="612" y="142" font-size="11" fill="var(--muted)" text-anchor="middle">timer / click / message</text>
+    <path d="M124 240 L124 270 L612 270 L612 176" stroke="var(--accent)" stroke-width="1.6" fill="none" marker-end="url(#loopArrow)" />
+    <text x="368" y="288" font-size="11.5" fill="var(--muted)" text-anchor="middle">栈空后取下一个宏任务，循环往复</text>
+    <text x="248" y="322" font-size="11.5" fill="var(--muted)">需要渲染时，浏览器在这一轮插入样式计算、布局、绘制与合成（60Hz 约 16.7ms 一帧）。</text>
+  </svg>
+  <figcaption>事件循环的单位是宏任务：每个宏任务跑完先清空微任务，再决定要不要渲染；微任务无限排入会把渲染饿死。</figcaption>
+</figure>
 宏任务遵循「运行至完成」（run-to-completion）:一旦开始就不会被别的任务打断，只能被自己内部的同步代码拖住。
 
 微任务里再排微任务，仍在同一轮清空：

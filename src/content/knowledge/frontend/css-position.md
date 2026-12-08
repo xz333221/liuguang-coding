@@ -115,6 +115,30 @@ modal-wrap 的 z-index 是 1,toast 是 10，两者在根上下文里比较，toa
 
 修复方式有三种：提高 modal-wrap 的层级，让它高于 toast；把弹层挂到 body 下，脱离原来的上下文；或者使用 dialog 元素的 showModal() 与 popover 属性，它们渲染在顶层(top layer)，不受 z-index 影响。
 
+<figure class="lg-figure">
+  <svg class="lg-diagram" viewBox="0 0 760 330" role="img" aria-label="modal-wrap 创建层叠上下文后，内部的 z-index 9999 只在内部有效，整体仍被根上下文的 toast 压住">
+    <defs>
+      <marker id="posArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="var(--wrong)" />
+      </marker>
+    </defs>
+    <rect x="6" y="6" width="748" height="318" rx="20" fill="var(--panel)" stroke="var(--line-strong)" />
+    <text x="32" y="36" font-size="12.5" fill="var(--muted)">根层叠上下文：先比每个上下文整体的 z-index</text>
+    <rect x="52" y="96" width="330" height="160" rx="12" fill="var(--canvas)" stroke="var(--line-strong)" stroke-width="1.5" />
+    <text x="66" y="120" font-size="12" fill="var(--ink)">modal-wrap  z-index: 1</text>
+    <text x="66" y="140" font-size="11" fill="var(--muted)">transform 触发独立层叠上下文</text>
+    <rect x="84" y="158" width="266" height="76" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55" />
+    <text x="217" y="190" font-size="13" fill="var(--ink)" text-anchor="middle">modal</text>
+    <text x="217" y="212" font-size="11.5" fill="var(--muted)" text-anchor="middle">z-index: 9999（只在 wrap 内比较）</text>
+    <rect x="360" y="72" width="330" height="76" rx="10" fill="var(--accent)" fill-opacity="0.35" stroke="var(--accent)" />
+    <text x="525" y="102" font-size="13" fill="var(--ink)" text-anchor="middle">toast</text>
+    <text x="525" y="124" font-size="11.5" fill="var(--muted)" text-anchor="middle">z-index: 10（根上下文）</text>
+    <path d="M525 152 L525 190" stroke="var(--wrong)" stroke-width="1.8" marker-end="url(#posArrow)" />
+    <text x="538" y="176" font-size="11.5" fill="var(--wrong)">10 &gt; 1，整体压在 wrap 之上</text>
+    <text x="52" y="288" font-size="12" fill="var(--muted)">子元素的 9999 越不过父级上下文；要盖住 toast，得抬高 wrap 本身，或把弹层挂到 body。</text>
+  </svg>
+  <figcaption>z-index 的比较范围是所在的层叠上下文：内部再大的数值，也只能在父级整体排序之后生效。</figcaption>
+</figure>
 ## sticky 的生效条件
 
 sticky 容易写了却不生效，检查以下几点：

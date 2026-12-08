@@ -54,6 +54,48 @@ del a, b
 
 这时需要循环垃圾回收器:它定期扫描容器对象,找出"只被循环引用的不可达对象"并回收。gc 按代管理,新对象在第 0 代,存活越久代越高,扫描频率越低。
 
+<figure class="lg-figure">
+  <svg class="lg-diagram" viewBox="0 0 760 340" role="img" aria-label="引用计数归零立即释放；对象互相引用时计数都不为零，需要循环垃圾回收器处理">
+    <defs>
+      <marker id="refArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)" />
+      </marker>
+    </defs>
+    <rect x="6" y="6" width="748" height="328" rx="20" fill="var(--panel)" stroke="var(--line-strong)" />
+    <text x="32" y="38" font-size="12.5" fill="var(--muted)">引用计数负责即时回收，循环垃圾回收器负责兜底</text>
+    <rect x="24" y="56" width="344" height="248" rx="12" fill="var(--canvas)" stroke="var(--line)" />
+    <text x="42" y="82" font-size="12.5" fill="var(--ink)">引用计数：归零立即释放</text>
+    <rect x="56" y="104" width="120" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55" />
+    <text x="116" y="136" font-size="12" fill="var(--ink)" text-anchor="middle">对象 A</text>
+    <rect x="216" y="104" width="120" height="52" rx="8" fill="var(--accent)" fill-opacity="0.22" stroke="var(--accent)" />
+    <text x="276" y="128" font-size="12" fill="var(--ink)" text-anchor="middle">refcount = 2</text>
+    <text x="276" y="146" font-size="10.5" fill="var(--muted)" text-anchor="middle">a 与 b 两个名字</text>
+    <line x1="178" y1="130" x2="210" y2="130" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#refArrow)" />
+    <text x="42" y="192" font-size="11.5" fill="var(--muted)">del b → refcount = 1</text>
+    <text x="42" y="216" font-size="11.5" fill="var(--muted)">del a → refcount = 0</text>
+    <text x="42" y="240" font-size="11.5" fill="var(--accent)">对象立刻释放，不用等 GC</text>
+    <text x="42" y="276" font-size="11" fill="var(--muted)">赋值、入容器、传参、闭包捕获都会加计数；</text>
+    <text x="42" y="294" font-size="11" fill="var(--muted)">离开作用域、del、重新绑定会减计数。</text>
+    <rect x="392" y="56" width="344" height="248" rx="12" fill="var(--canvas)" stroke="var(--line)" />
+    <text x="410" y="82" font-size="12.5" fill="var(--ink)">循环引用：计数都不为零</text>
+    <rect x="426" y="104" width="110" height="58" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55" />
+    <text x="481" y="128" font-size="12" fill="var(--ink)" text-anchor="middle">对象 A</text>
+    <text x="481" y="148" font-size="10.5" fill="var(--muted)" text-anchor="middle">refcount = 1</text>
+    <rect x="606" y="104" width="110" height="58" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55" />
+    <text x="661" y="128" font-size="12" fill="var(--ink)" text-anchor="middle">对象 B</text>
+    <text x="661" y="148" font-size="10.5" fill="var(--muted)" text-anchor="middle">refcount = 1</text>
+    <line x1="540" y1="120" x2="600" y2="120" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#refArrow)" />
+    <line x1="600" y1="146" x2="540" y2="146" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#refArrow)" />
+    <text x="570" y="112" font-size="10.5" fill="var(--muted)" text-anchor="middle">peer</text>
+    <text x="570" y="162" font-size="10.5" fill="var(--muted)" text-anchor="middle">peer</text>
+    <text x="410" y="192" font-size="11.5" fill="var(--muted)">del a, b 后两个对象仍互相引用</text>
+    <text x="410" y="216" font-size="11.5" fill="var(--wrong)">计数都不为 0，引用计数无法回收</text>
+    <text x="410" y="240" font-size="11.5" fill="var(--accent)">交给循环 GC：按代扫描容器对象</text>
+    <text x="410" y="276" font-size="11" fill="var(--muted)">新对象在第 0 代，存活越久代越高，</text>
+    <text x="410" y="294" font-size="11" fill="var(--muted)">扫描频率越低；整数、字符串不参与。</text>
+  </svg>
+  <figcaption>引用计数即时但怕循环引用；循环 GC 定期扫描容器对象，把「只被循环引用」的不可达对象回收掉。</figcaption>
+</figure>
 ```python
 import gc
 

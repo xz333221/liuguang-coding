@@ -73,6 +73,41 @@ COMMIT;
 
 这解释了一个常见现象：同一事务里两次普通查询结果一致，但 `FOR UPDATE` 能看到其他事务刚提交的值。
 
+<figure class="lg-figure">
+  <svg class="lg-diagram" viewBox="0 0 760 380" role="img" aria-label="MVCC 的版本链与 ReadView：每行记录通过 roll_ptr 串起旧版本，快照读沿版本链找第一个可见版本">
+    <defs>
+      <marker id="mvccArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)" />
+      </marker>
+    </defs>
+    <rect x="6" y="6" width="748" height="368" rx="20" fill="var(--panel)" stroke="var(--line-strong)" />
+    <text x="32" y="38" font-size="12.5" fill="var(--muted)">MVCC：每行有版本链，快照读按 ReadView 挑可见版本</text>
+    <rect x="32" y="56" width="330" height="92" rx="10" fill="var(--canvas)" stroke="var(--line-strong)" />
+    <text x="48" y="82" font-size="12.5" fill="var(--ink)">ReadView（事务第一次快照读时生成）</text>
+    <text x="48" y="106" font-size="11.5" fill="var(--muted)">m_ids：当时活跃的事务 id 列表</text>
+    <text x="48" y="128" font-size="11.5" fill="var(--muted)">min_trx_id / max_trx_id / creator_trx_id</text>
+    <text x="32" y="188" font-size="12" fill="var(--muted)">沿版本链从新到旧，找到第一个可见版本</text>
+    <rect x="32" y="206" width="210" height="92" rx="10" fill="var(--accent)" fill-opacity="0.26" stroke="var(--accent)" />
+    <text x="137" y="232" font-size="12.5" fill="var(--ink)" text-anchor="middle">当前行</text>
+    <text x="137" y="254" font-size="11.5" fill="var(--muted)" text-anchor="middle">trx_id = 90</text>
+    <text x="137" y="276" font-size="11.5" fill="var(--muted)" text-anchor="middle">amount = 300</text>
+    <rect x="284" y="206" width="210" height="92" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55" />
+    <text x="389" y="232" font-size="12.5" fill="var(--ink)" text-anchor="middle">undo 版本 v2</text>
+    <text x="389" y="254" font-size="11.5" fill="var(--muted)" text-anchor="middle">trx_id = 80</text>
+    <text x="389" y="276" font-size="11.5" fill="var(--muted)" text-anchor="middle">amount = 200</text>
+    <rect x="536" y="206" width="184" height="92" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55" />
+    <text x="628" y="232" font-size="12.5" fill="var(--ink)" text-anchor="middle">undo 版本 v1</text>
+    <text x="628" y="254" font-size="11.5" fill="var(--muted)" text-anchor="middle">trx_id = 70</text>
+    <text x="628" y="276" font-size="11.5" fill="var(--muted)" text-anchor="middle">amount = 100</text>
+    <line x1="246" y1="252" x2="278" y2="252" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#mvccArrow)" />
+    <line x1="498" y1="252" x2="530" y2="252" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#mvccArrow)" />
+    <text x="262" y="244" font-size="10.5" fill="var(--muted)" text-anchor="middle">roll_ptr</text>
+    <text x="514" y="244" font-size="10.5" fill="var(--muted)" text-anchor="middle">roll_ptr</text>
+    <text x="32" y="330" font-size="12" fill="var(--muted)">trx_id 小于 min_trx_id 且已提交的版本可见；落在 m_ids 里的版本要跳过。旧版本都在 undo log 里。</text>
+    <text x="32" y="356" font-size="12" fill="var(--muted)">长事务会让旧 ReadView 与 undo 版本长期保留，是 undo 膨胀、purge 变慢与复制延迟的常见原因。</text>
+  </svg>
+  <figcaption>快照读并不加锁：它拿事务开始时的 ReadView，沿 undo 版本链找到对自己可见的那一版。</figcaption>
+</figure>
 ## MVCC 的代价
 
 - undo log 需要保留旧版本，长事务会让 undo 空间持续增长；
