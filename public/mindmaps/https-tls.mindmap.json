@@ -1,0 +1,53 @@
+{
+  "id": "root",
+  "text": "HTTPS 与 TLS：握手、证书与加密",
+  "children": [
+    {
+      "id": "goals",
+      "text": "三件事",
+      "children": [
+        { "id": "goals-confidential", "text": "机密性", "children": [] },
+        { "id": "goals-integrity", "text": "完整性", "children": [] },
+        { "id": "goals-identity", "text": "身份认证", "children": [] }
+      ]
+    },
+    {
+      "id": "crypto",
+      "text": "加密体系",
+      "children": [
+        { "id": "crypto-asymmetric", "text": "非对称协商密钥", "children": [] },
+        { "id": "crypto-symmetric", "text": "对称加密传输数据", "children": [] },
+        { "id": "crypto-cert", "text": "证书绑定域名与公钥", "children": [] }
+      ]
+    },
+    {
+      "id": "handshake",
+      "text": "TLS 1.3 握手",
+      "children": [
+        { "id": "handshake-hello", "text": "ClientHello 与套件", "children": [] },
+        { "id": "handshake-server", "text": "ServerHello + 证书 + 签名", "children": [] },
+        { "id": "handshake-rtt", "text": "1-RTT 完成，0-RTT 有重放风险", "children": [] }
+      ]
+    },
+    {
+      "id": "verify",
+      "text": "证书校验",
+      "children": [
+        { "id": "verify-domain", "text": "域名匹配", "children": [] },
+        { "id": "verify-expiry", "text": "有效期", "children": [] },
+        { "id": "verify-chain", "text": "证书链完整", "children": [] },
+        { "id": "verify-revoke", "text": "OCSP / CRL 吊销检查", "children": [] }
+      ]
+    },
+    {
+      "id": "deploy",
+      "text": "部署配置",
+      "children": [
+        { "id": "deploy-sni", "text": "SNI 多域名", "children": [] },
+        { "id": "deploy-version", "text": "禁用 TLS 1.0/1.1", "children": [] },
+        { "id": "deploy-hsts", "text": "HSTS 强制 HTTPS", "children": [] },
+        { "id": "deploy-stapling", "text": "OCSP Stapling", "children": [] }
+      ]
+    }
+  ]
+}

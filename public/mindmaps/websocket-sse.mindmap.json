@@ -1,0 +1,43 @@
+{
+  "id": "root",
+  "text": "WebSocket 与 SSE：双向与单向推送",
+  "children": [
+    {
+      "id": "websocket",
+      "text": "WebSocket",
+      "children": [
+        { "id": "websocket-upgrade", "text": "HTTP Upgrade 建立长连接", "children": [] },
+        { "id": "websocket-duplex", "text": "全双工、低开销", "children": [] },
+        { "id": "websocket-heartbeat", "text": "心跳、重连与鉴权", "children": [] }
+      ]
+    },
+    {
+      "id": "sse",
+      "text": "SSE",
+      "children": [
+        { "id": "sse-stream", "text": "text/event-stream 单向推送", "children": [] },
+        { "id": "sse-reconnect", "text": "EventSource 自动重连", "children": [] },
+        { "id": "sse-text", "text": "只支持 UTF-8 文本", "children": [] }
+      ]
+    },
+    {
+      "id": "compare",
+      "text": "选型对比",
+      "children": [
+        { "id": "compare-direction", "text": "双向选 WebSocket，单向选 SSE", "children": [] },
+        { "id": "compare-proxy", "text": "SSE 更易穿透代理", "children": [] },
+        { "id": "compare-binary", "text": "二进制选 WebSocket", "children": [] }
+      ]
+    },
+    {
+      "id": "engineering",
+      "text": "工程要点",
+      "children": [
+        { "id": "engineering-auth", "text": "握手校验 Origin 与 token", "children": [] },
+        { "id": "engineering-backoff", "text": "重连指数退避", "children": [] },
+        { "id": "engineering-scale", "text": "连接数管理与消息总线", "children": [] },
+        { "id": "engineering-dedup", "text": "重连后按业务 id 去重", "children": [] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "root",
+  "text": "RESTful API 设计：资源、方法与错误",
+  "children": [
+    {
+      "id": "resources",
+      "text": "资源命名",
+      "children": [
+        { "id": "resources-plural", "text": "名词复数集合", "children": [] },
+        { "id": "resources-id", "text": "单个资源用 id", "children": [] },
+        { "id": "resources-nested", "text": "子资源用层级", "children": [] },
+        { "id": "resources-style", "text": "小写与连字符", "children": [] }
+      ]
+    },
+    {
+      "id": "methods",
+      "text": "方法与状态码",
+      "children": [
+        { "id": "methods-crud", "text": "GET/POST/PUT/PATCH/DELETE", "children": [] },
+        { "id": "methods-status", "text": "201/204/400/401/403/404/409/422", "children": [] },
+        { "id": "methods-async", "text": "异步操作返回 202", "children": [] }
+      ]
+    },
+    {
+      "id": "errors",
+      "text": "统一错误结构",
+      "children": [
+        { "id": "errors-code", "text": "code 供程序判断", "children": [] },
+        { "id": "errors-message", "text": "message 给用户看", "children": [] },
+        { "id": "errors-request", "text": "request_id 便于排查", "children": [] },
+        { "id": "errors-details", "text": "details 标出字段", "children": [] }
+      ]
+    },
+    {
+      "id": "query",
+      "text": "分页与版本",
+      "children": [
+        { "id": "query-page", "text": "limit/offset 或 cursor", "children": [] },
+        { "id": "query-sort", "text": "sort 与过滤参数", "children": [] },
+        { "id": "query-version", "text": "URL 前缀或请求头版本", "children": [] }
+      ]
+    },
+    {
+      "id": "idempotent",
+      "text": "幂等与重试",
+      "children": [
+        { "id": "idempotent-safe", "text": "GET/PUT/DELETE 可重试", "children": [] },
+        { "id": "idempotent-key", "text": "POST 用 Idempotency-Key", "children": [] },
+        { "id": "idempotent-backoff", "text": "指数退避与超时", "children": [] }
+      ]
+    }
+  ]
+}

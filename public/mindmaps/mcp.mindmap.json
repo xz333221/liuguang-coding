@@ -1,0 +1,60 @@
+{
+  "id": "root",
+  "text": "MCP 与外部能力接入",
+  "children": [
+    {
+      "id": "roles",
+      "text": "三个角色",
+      "children": [
+        { "id": "roles-host", "text": "Host 负责交互与授权", "children": [] },
+        { "id": "roles-client", "text": "Client 与 Server 一对一", "children": [] },
+        { "id": "roles-server", "text": "Server 暴露外部能力", "children": [] }
+      ]
+    },
+    {
+      "id": "capabilities",
+      "text": "Server 能力",
+      "children": [
+        { "id": "capabilities-tools", "text": "tools 可调用的动作", "children": [] },
+        { "id": "capabilities-resources", "text": "resources 可读取的数据", "children": [] },
+        { "id": "capabilities-prompts", "text": "prompts 提示模板", "children": [] }
+      ]
+    },
+    {
+      "id": "transport",
+      "text": "传输方式",
+      "children": [
+        { "id": "transport-stdio", "text": "stdio 本地子进程", "children": [] },
+        { "id": "transport-http", "text": "Streamable HTTP 远程服务", "children": [] }
+      ]
+    },
+    {
+      "id": "lifecycle",
+      "text": "生命周期",
+      "children": [
+        { "id": "lifecycle-init", "text": "初始化与能力协商", "children": [] },
+        { "id": "lifecycle-call", "text": "JSON-RPC 调用与结果", "children": [] },
+        { "id": "lifecycle-reconnect", "text": "超时重连与工具刷新", "children": [] }
+      ]
+    },
+    {
+      "id": "security",
+      "text": "安全要点",
+      "children": [
+        { "id": "security-whitelist", "text": "Server 与工具白名单", "children": [] },
+        { "id": "security-least", "text": "最小权限账号", "children": [] },
+        { "id": "security-confirm", "text": "写操作用户确认", "children": [] },
+        { "id": "security-injection", "text": "外部内容防提示注入", "children": [] }
+      ]
+    },
+    {
+      "id": "practice",
+      "text": "接入实践",
+      "children": [
+        { "id": "practice-config", "text": "命令、参数与环境变量配置", "children": [] },
+        { "id": "practice-test", "text": "先测工具列表与读写边界", "children": [] },
+        { "id": "practice-self", "text": "生产自建 Server 封装业务接口", "children": [] }
+      ]
+    }
+  ]
+}

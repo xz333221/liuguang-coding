@@ -1,0 +1,63 @@
+{
+  "id": "root",
+  "text": "工具调用与参数约束",
+  "children": [
+    {
+      "id": "loop",
+      "text": "调用循环",
+      "children": [
+        { "id": "loop-define", "text": "应用下发工具清单", "children": [] },
+        { "id": "loop-model", "text": "模型返回 name 与 arguments", "children": [] },
+        { "id": "loop-execute", "text": "应用校验并执行", "children": [] },
+        { "id": "loop-fill", "text": "结果作为 tool 消息回填", "children": [] }
+      ]
+    },
+    {
+      "id": "describe",
+      "text": "工具描述",
+      "children": [
+        { "id": "describe-name", "text": "名称用动词加名词", "children": [] },
+        { "id": "describe-desc", "text": "说明用途与不适用场景", "children": [] },
+        { "id": "describe-schema", "text": "参数写类型、枚举与必填", "children": [] }
+      ]
+    },
+    {
+      "id": "validate",
+      "text": "参数约束",
+      "children": [
+        { "id": "validate-schema", "text": "Schema 校验格式", "children": [] },
+        { "id": "validate-business", "text": "业务规则校验", "children": [] },
+        { "id": "validate-security", "text": "转义与注入防护", "children": [] },
+        { "id": "validate-resource", "text": "超时、条数与频率限制", "children": [] }
+      ]
+    },
+    {
+      "id": "protect",
+      "text": "执行保护",
+      "children": [
+        { "id": "protect-whitelist", "text": "工具白名单", "children": [] },
+        { "id": "protect-permission", "text": "按用户身份最小权限", "children": [] },
+        { "id": "protect-idempotent", "text": "重试保证幂等", "children": [] },
+        { "id": "protect-audit", "text": "记录调用日志", "children": [] }
+      ]
+    },
+    {
+      "id": "errors",
+      "text": "错误处理",
+      "children": [
+        { "id": "errors-param", "text": "参数错误回填让模型修正", "children": [] },
+        { "id": "errors-business", "text": "业务错误给错误码", "children": [] },
+        { "id": "errors-system", "text": "系统错误重试或降级", "children": [] }
+      ]
+    },
+    {
+      "id": "security",
+      "text": "安全边界",
+      "children": [
+        { "id": "security-confirm", "text": "高危操作人工确认", "children": [] },
+        { "id": "security-untrusted", "text": "工具返回按不可信输入处理", "children": [] },
+        { "id": "security-secret", "text": "密钥不进描述与日志", "children": [] }
+      ]
+    }
+  ]
+}

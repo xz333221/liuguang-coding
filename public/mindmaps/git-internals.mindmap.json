@@ -1,0 +1,61 @@
+{
+  "id": "root",
+  "text": "Git 原理：快照、对象与分支指针",
+  "children": [
+    {
+      "id": "snapshot",
+      "text": "快照而非差异",
+      "children": [
+        { "id": "snapshot-full", "text": "每次提交保存完整快照", "children": [] },
+        { "id": "snapshot-reuse", "text": "未变化文件复用旧对象", "children": [] }
+      ]
+    },
+    {
+      "id": "objects",
+      "text": "四类对象",
+      "children": [
+        { "id": "objects-blob", "text": "blob 保存文件内容", "children": [] },
+        { "id": "objects-tree", "text": "tree 保存目录结构", "children": [] },
+        { "id": "objects-commit", "text": "commit 指向 tree 与父提交", "children": [] },
+        { "id": "objects-tag", "text": "tag 指向某个对象", "children": [] }
+      ]
+    },
+    {
+      "id": "refs",
+      "text": "引用",
+      "children": [
+        { "id": "refs-branch", "text": "分支是指向提交的指针", "children": [] },
+        { "id": "refs-head", "text": "HEAD 指向当前分支", "children": [] },
+        { "id": "refs-delete", "text": "删除分支不删提交", "children": [] }
+      ]
+    },
+    {
+      "id": "areas",
+      "text": "三棵树",
+      "children": [
+        { "id": "areas-worktree", "text": "工作区", "children": [] },
+        { "id": "areas-index", "text": "暂存区 index", "children": [] },
+        { "id": "areas-head", "text": "仓库 HEAD", "children": [] }
+      ]
+    },
+    {
+      "id": "storage",
+      "text": "对象存储",
+      "children": [
+        { "id": "storage-hash", "text": "内容哈希作为 id", "children": [] },
+        { "id": "storage-packfile", "text": "packfile 压缩", "children": [] },
+        { "id": "storage-gc", "text": "git gc 清理", "children": [] }
+      ]
+    },
+    {
+      "id": "commands",
+      "text": "命令行为",
+      "children": [
+        { "id": "commands-merge", "text": "merge 三方合并", "children": [] },
+        { "id": "commands-rebase", "text": "rebase 复制提交", "children": [] },
+        { "id": "commands-reset", "text": "reset 移动指针", "children": [] },
+        { "id": "commands-revert", "text": "revert 生成反向提交", "children": [] }
+      ]
+    }
+  ]
+}

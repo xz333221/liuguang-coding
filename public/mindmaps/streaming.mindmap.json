@@ -1,0 +1,59 @@
+{
+  "id": "root",
+  "text": "流式输出与中断",
+  "children": [
+    {
+      "id": "why",
+      "text": "为什么流式",
+      "children": [
+        { "id": "why-ttft", "text": "首 token 更早出现", "children": [] },
+        { "id": "why-long", "text": "长回答边生成边读", "children": [] },
+        { "id": "why-stop", "text": "可中断节省 token", "children": [] }
+      ]
+    },
+    {
+      "id": "sse",
+      "text": "SSE 格式",
+      "children": [
+        { "id": "sse-header", "text": "text/event-stream", "children": [] },
+        { "id": "sse-data", "text": "data 字段与空行分隔", "children": [] },
+        { "id": "sse-done", "text": "结束标记 [DONE]", "children": [] }
+      ]
+    },
+    {
+      "id": "server",
+      "text": "服务端",
+      "children": [
+        { "id": "server-flush", "text": "及时 flush 关闭缓冲", "children": [] },
+        { "id": "server-heartbeat", "text": "心跳保活", "children": [] },
+        { "id": "server-timeout", "text": "超时与结束事件", "children": [] }
+      ]
+    },
+    {
+      "id": "client",
+      "text": "前端",
+      "children": [
+        { "id": "client-parse", "text": "按事件切分并处理半条消息", "children": [] },
+        { "id": "client-render", "text": "节流增量渲染 Markdown", "children": [] },
+        { "id": "client-scroll", "text": "用户滚动时暂停跟随", "children": [] }
+      ]
+    },
+    {
+      "id": "abort",
+      "text": "中断",
+      "children": [
+        { "id": "abort-controller", "text": "AbortController 取消请求", "children": [] },
+        { "id": "abort-upstream", "text": "服务端取消上游模型", "children": [] },
+        { "id": "abort-keep", "text": "保留已生成内容并标注", "children": [] }
+      ]
+    },
+    {
+      "id": "reconnect",
+      "text": "重连",
+      "children": [
+        { "id": "reconnect-id", "text": "消息 id 续传", "children": [] },
+        { "id": "reconnect-idempotent", "text": "服务端幂等去重", "children": [] }
+      ]
+    }
+  ]
+}

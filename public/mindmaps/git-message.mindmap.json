@@ -1,0 +1,52 @@
+{
+  "id": "root",
+  "text": "提交信息与 Change log 规范",
+  "children": [
+    {
+      "id": "format",
+      "text": "提交格式",
+      "children": [
+        { "id": "format-type", "text": "type(scope): subject", "children": [] },
+        { "id": "format-body", "text": "正文解释动机与影响", "children": [] },
+        { "id": "format-footer", "text": "footer 关联 issue 与破坏性变更", "children": [] }
+      ]
+    },
+    {
+      "id": "types",
+      "text": "常用 type",
+      "children": [
+        { "id": "types-feat", "text": "feat 新功能", "children": [] },
+        { "id": "types-fix", "text": "fix 修复缺陷", "children": [] },
+        { "id": "types-refactor", "text": "refactor 重构", "children": [] },
+        { "id": "types-chore", "text": "docs / test / chore 维护", "children": [] }
+      ]
+    },
+    {
+      "id": "atomic",
+      "text": "原子提交",
+      "children": [
+        { "id": "atomic-one", "text": "一个提交只做一件事", "children": [] },
+        { "id": "atomic-patch", "text": "git add -p 拆分改动", "children": [] },
+        { "id": "atomic-revert", "text": "便于回滚与 bisect", "children": [] }
+      ]
+    },
+    {
+      "id": "changelog",
+      "text": "Change log",
+      "children": [
+        { "id": "changelog-auto", "text": "standard-version / changesets 生成", "children": [] },
+        { "id": "changelog-user", "text": "面向用户按版本分组", "children": [] },
+        { "id": "changelog-breaking", "text": "破坏性变更单独标注", "children": [] }
+      ]
+    },
+    {
+      "id": "mistakes",
+      "text": "常见错误",
+      "children": [
+        { "id": "mistakes-vague", "text": "摘要只写 update", "children": [] },
+        { "id": "mistakes-multi", "text": "一个提交多个主题", "children": [] },
+        { "id": "mistakes-why", "text": "只写改了什么不写为什么", "children": [] }
+      ]
+    }
+  ]
+}

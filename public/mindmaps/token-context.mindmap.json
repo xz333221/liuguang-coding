@@ -1,0 +1,51 @@
+{
+  "id": "root",
+  "text": "Token、上下文与成本",
+  "children": [
+    {
+      "id": "token",
+      "text": "token 定义",
+      "children": [
+        { "id": "token-unit", "text": "分词器切出的基本单位", "children": [] },
+        { "id": "token-estimate", "text": "中文约 1.8 字符一个 token", "children": [] }
+      ]
+    },
+    {
+      "id": "window",
+      "text": "上下文窗口",
+      "children": [
+        { "id": "window-budget", "text": "输入与输出共用总预算", "children": [] },
+        { "id": "window-parts", "text": "system、示例、历史、当前问题、输出预留", "children": [] }
+      ]
+    },
+    {
+      "id": "overflow",
+      "text": "超出窗口的处理",
+      "children": [
+        { "id": "overflow-truncate", "text": "截断保留最近轮次", "children": [] },
+        { "id": "overflow-summary", "text": "旧历史压缩成摘要", "children": [] },
+        { "id": "overflow-rag", "text": "检索相关片段", "children": [] },
+        { "id": "overflow-chunk", "text": "长文分段处理再汇总", "children": [] }
+      ]
+    },
+    {
+      "id": "cost",
+      "text": "成本构成",
+      "children": [
+        { "id": "cost-input", "text": "输入 token 单价较低但量大", "children": [] },
+        { "id": "cost-output", "text": "输出 token 单价更高", "children": [] },
+        { "id": "cost-cache", "text": "缓存与批处理折扣", "children": [] }
+      ]
+    },
+    {
+      "id": "optimize",
+      "text": "优化清单",
+      "children": [
+        { "id": "optimize-prompt", "text": "精简 system 与示例", "children": [] },
+        { "id": "optimize-output", "text": "限制输出长度", "children": [] },
+        { "id": "optimize-model", "text": "按任务分级选模型", "children": [] },
+        { "id": "optimize-history", "text": "压缩历史与记录用量", "children": [] }
+      ]
+    }
+  ]
+}

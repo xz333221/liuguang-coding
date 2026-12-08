@@ -1,0 +1,59 @@
+{
+  "id": "root",
+  "text": "RAG 链路与切分策略",
+  "children": [
+    {
+      "id": "pipeline",
+      "text": "两条链路",
+      "children": [
+        { "id": "pipeline-index", "text": "离线索引：解析、切分、向量化、入库", "children": [] },
+        { "id": "pipeline-query", "text": "在线查询：检索、重排、拼上下文、生成", "children": [] }
+      ]
+    },
+    {
+      "id": "split",
+      "text": "切分策略",
+      "children": [
+        { "id": "split-fixed", "text": "固定长度加重叠", "children": [] },
+        { "id": "split-heading", "text": "按 Markdown / HTML 标题切", "children": [] },
+        { "id": "split-semantic", "text": "按句子与语义断点切", "children": [] },
+        { "id": "split-parent", "text": "父子块兼顾检索与上下文", "children": [] }
+      ]
+    },
+    {
+      "id": "contextual",
+      "text": "上下文增强切分",
+      "children": [
+        { "id": "contextual-prefix", "text": "块前拼标题路径与文档摘要", "children": [] },
+        { "id": "contextual-tradeoff", "text": "提升召回但增加 token", "children": [] }
+      ]
+    },
+    {
+      "id": "retrieve",
+      "text": "检索与重排",
+      "children": [
+        { "id": "retrieve-multi", "text": "向量加 BM25 多路召回", "children": [] },
+        { "id": "retrieve-filter", "text": "按租户、权限、时间过滤", "children": [] },
+        { "id": "retrieve-rerank", "text": "cross-encoder 重排取 Top N", "children": [] }
+      ]
+    },
+    {
+      "id": "assemble",
+      "text": "拼装上下文",
+      "children": [
+        { "id": "assemble-cite", "text": "片段带引用编号与来源", "children": [] },
+        { "id": "assemble-order", "text": "最相关放开头与结尾", "children": [] },
+        { "id": "assemble-limit", "text": "控制长度留足输出预算", "children": [] }
+      ]
+    },
+    {
+      "id": "failure",
+      "text": "失败模式",
+      "children": [
+        { "id": "failure-miss", "text": "检索不到：切分或模型问题", "children": [] },
+        { "id": "failure-noise", "text": "答非所问：块太大噪声多", "children": [] },
+        { "id": "failure-cite", "text": "引用错位：来源映射丢失", "children": [] }
+      ]
+    }
+  ]
+}

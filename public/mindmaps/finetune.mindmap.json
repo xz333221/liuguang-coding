@@ -1,0 +1,60 @@
+{
+  "id": "root",
+  "text": "微调与 LoRA",
+  "children": [
+    {
+      "id": "choose",
+      "text": "先判断缺什么",
+      "children": [
+        { "id": "choose-knowledge", "text": "缺知识用 RAG", "children": [] },
+        { "id": "choose-behavior", "text": "缺行为与风格才微调", "children": [] }
+      ]
+    },
+    {
+      "id": "methods",
+      "text": "微调方式",
+      "children": [
+        { "id": "methods-full", "text": "全量微调成本高", "children": [] },
+        { "id": "methods-lora", "text": "LoRA 只训练低秩增量", "children": [] },
+        { "id": "methods-qlora", "text": "QLoRA 量化基座省显存", "children": [] }
+      ]
+    },
+    {
+      "id": "data",
+      "text": "数据准备",
+      "children": [
+        { "id": "data-quality", "text": "质量优先于数量", "children": [] },
+        { "id": "data-format", "text": "messages 格式统一", "children": [] },
+        { "id": "data-split", "text": "训练、验证、测试划分", "children": [] },
+        { "id": "data-clean", "text": "去重、脱敏、去矛盾", "children": [] }
+      ]
+    },
+    {
+      "id": "params",
+      "text": "训练参数",
+      "children": [
+        { "id": "params-lr", "text": "学习率 1e-5 到 1e-4", "children": [] },
+        { "id": "params-epoch", "text": "小数据 1 到 3 轮", "children": [] },
+        { "id": "params-rank", "text": "LoRA r 取 8 到 64", "children": [] }
+      ]
+    },
+    {
+      "id": "eval",
+      "text": "评估与上线",
+      "children": [
+        { "id": "eval-offline", "text": "离线对比基座模型", "children": [] },
+        { "id": "eval-regression", "text": "回归检查灾难性遗忘", "children": [] },
+        { "id": "eval-gray", "text": "线上灰度并保留回退", "children": [] }
+      ]
+    },
+    {
+      "id": "mistakes",
+      "text": "常见误区",
+      "children": [
+        { "id": "mistakes-knowledge", "text": "用微调灌知识", "children": [] },
+        { "id": "mistakes-noisy", "text": "低质量数据教坏模型", "children": [] },
+        { "id": "mistakes-train", "text": "只测训练集", "children": [] }
+      ]
+    }
+  ]
+}

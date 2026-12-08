@@ -1,0 +1,57 @@
+{
+  "id": "root",
+  "text": "Agent 循环与停止条件",
+  "children": [
+    {
+      "id": "loop",
+      "text": "Agent 循环",
+      "children": [
+        { "id": "loop-observe", "text": "观察对话、结果与状态", "children": [] },
+        { "id": "loop-plan", "text": "计划下一步与工具", "children": [] },
+        { "id": "loop-act", "text": "行动调用工具", "children": [] },
+        { "id": "loop-evaluate", "text": "评估是否推进目标", "children": [] }
+      ]
+    },
+    {
+      "id": "patterns",
+      "text": "运行模式",
+      "children": [
+        { "id": "patterns-react", "text": "ReAct 边想边做", "children": [] },
+        { "id": "patterns-plan", "text": "Plan-and-Execute 先计划再执行", "children": [] },
+        { "id": "patterns-workflow", "text": "工作流加局部 Agent", "children": [] },
+        { "id": "patterns-multi", "text": "多 Agent 分工", "children": [] }
+      ]
+    },
+    {
+      "id": "stop",
+      "text": "停止条件",
+      "children": [
+        { "id": "stop-done", "text": "任务完成且可验收", "children": [] },
+        { "id": "stop-steps", "text": "步数上限 10 到 20", "children": [] },
+        { "id": "stop-time", "text": "整轮时间上限", "children": [] },
+        { "id": "stop-budget", "text": "token 与工具调用预算", "children": [] },
+        { "id": "stop-confirm", "text": "高危操作人工确认", "children": [] },
+        { "id": "stop-error", "text": "连续失败退出", "children": [] }
+      ]
+    },
+    {
+      "id": "state",
+      "text": "状态与可观测",
+      "children": [
+        { "id": "state-steps", "text": "记录每步工具与参数", "children": [] },
+        { "id": "state-cost", "text": "累计 token 与费用", "children": [] },
+        { "id": "state-resume", "text": "断点续跑与回放", "children": [] }
+      ]
+    },
+    {
+      "id": "failure",
+      "text": "失败模式",
+      "children": [
+        { "id": "failure-loop", "text": "原地打转", "children": [] },
+        { "id": "failure-drift", "text": "目标漂移", "children": [] },
+        { "id": "failure-cost", "text": "成本失控", "children": [] },
+        { "id": "failure-fake", "text": "假完成：程序校验结果", "children": [] }
+      ]
+    }
+  ]
+}

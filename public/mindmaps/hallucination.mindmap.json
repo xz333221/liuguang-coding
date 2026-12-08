@@ -1,0 +1,56 @@
+{
+  "id": "root",
+  "text": "幻觉与事实性",
+  "children": [
+    {
+      "id": "types",
+      "text": "四类幻觉",
+      "children": [
+        { "id": "types-fact", "text": "事实错误", "children": [] },
+        { "id": "types-cite", "text": "编造引用", "children": [] },
+        { "id": "types-logic", "text": "逻辑不一致", "children": [] },
+        { "id": "types-outdated", "text": "过时信息", "children": [] }
+      ]
+    },
+    {
+      "id": "causes",
+      "text": "成因",
+      "children": [
+        { "id": "causes-generate", "text": "生成目标是流畅的下一个 token", "children": [] },
+        { "id": "causes-cutoff", "text": "知识截止", "children": [] },
+        { "id": "causes-context", "text": "上下文缺失时用参数补全", "children": [] },
+        { "id": "causes-prompt", "text": "提示暗示一定有答案", "children": [] }
+      ]
+    },
+    {
+      "id": "defense",
+      "text": "四道防线",
+      "children": [
+        { "id": "defense-retrieve", "text": "检索提供原文依据", "children": [] },
+        { "id": "defense-constrain", "text": "生成只依据片段并标引用", "children": [] },
+        { "id": "defense-verify", "text": "输出引用与数字校验", "children": [] },
+        { "id": "defense-product", "text": "展示来源与人工兜底", "children": [] }
+      ]
+    },
+    {
+      "id": "detect",
+      "text": "检测",
+      "children": [
+        { "id": "detect-cite", "text": "引用核对原文", "children": [] },
+        { "id": "detect-cross", "text": "多模型交叉验证", "children": [] },
+        { "id": "detect-rule", "text": "数字、日期、链接规则校验", "children": [] },
+        { "id": "detect-human", "text": "高风险场景人工抽检", "children": [] }
+      ]
+    },
+    {
+      "id": "product",
+      "text": "产品设计",
+      "children": [
+        { "id": "product-source", "text": "展示来源链接与片段", "children": [] },
+        { "id": "product-uncertain", "text": "标注不确定性", "children": [] },
+        { "id": "product-confirm", "text": "关键操作人工确认", "children": [] },
+        { "id": "product-feedback", "text": "用户纠错回流评测", "children": [] }
+      ]
+    }
+  ]
+}

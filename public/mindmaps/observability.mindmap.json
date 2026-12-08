@@ -1,0 +1,54 @@
+{
+  "id": "root",
+  "text": "日志、追踪与灰度",
+  "children": [
+    {
+      "id": "pillars",
+      "text": "三根支柱",
+      "children": [
+        { "id": "pillars-log", "text": "日志记录发生了什么", "children": [] },
+        { "id": "pillars-metric", "text": "指标看整体趋势", "children": [] },
+        { "id": "pillars-trace", "text": "追踪看单次链路", "children": [] }
+      ]
+    },
+    {
+      "id": "record",
+      "text": "调用记录",
+      "children": [
+        { "id": "record-model", "text": "模型版本与参数", "children": [] },
+        { "id": "record-token", "text": "输入输出与缓存 token", "children": [] },
+        { "id": "record-latency", "text": "TTFT 与总耗时", "children": [] },
+        { "id": "record-tool", "text": "工具调用与检索结果", "children": [] },
+        { "id": "record-cost", "text": "估算费用", "children": [] }
+      ]
+    },
+    {
+      "id": "metrics",
+      "text": "指标与告警",
+      "children": [
+        { "id": "metrics-flow", "text": "流量：QPS、并发、队列", "children": [] },
+        { "id": "metrics-latency", "text": "延迟：TTFT、P95/P99", "children": [] },
+        { "id": "metrics-quality", "text": "质量：合规率、拒答、负反馈", "children": [] },
+        { "id": "metrics-cost", "text": "成本：每千次 token 与费用", "children": [] }
+      ]
+    },
+    {
+      "id": "gray",
+      "text": "灰度发布",
+      "children": [
+        { "id": "gray-bucket", "text": "按用户哈希分桶放量", "children": [] },
+        { "id": "gray-compare", "text": "新旧版本同指标对比", "children": [] },
+        { "id": "gray-rollback", "text": "止损线与一键回滚", "children": [] }
+      ]
+    },
+    {
+      "id": "privacy",
+      "text": "隐私与合规",
+      "children": [
+        { "id": "privacy-mask", "text": "敏感信息脱敏", "children": [] },
+        { "id": "privacy-sample", "text": "按需采样保存", "children": [] },
+        { "id": "privacy-retention", "text": "保留期与访问权限", "children": [] }
+      ]
+    }
+  ]
+}

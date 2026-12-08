@@ -1,0 +1,61 @@
+{
+  "id": "root",
+  "text": "推理服务与吞吐",
+  "children": [
+    {
+      "id": "metrics",
+      "text": "四个核心指标",
+      "children": [
+        { "id": "metrics-ttft", "text": "TTFT 首 token 延迟", "children": [] },
+        { "id": "metrics-tps", "text": "TPS 每秒输出 token", "children": [] },
+        { "id": "metrics-throughput", "text": "吞吐决定单位成本", "children": [] },
+        { "id": "metrics-concurrency", "text": "并发决定容量", "children": [] }
+      ]
+    },
+    {
+      "id": "memory",
+      "text": "显存构成",
+      "children": [
+        { "id": "memory-weights", "text": "模型权重是固定成本", "children": [] },
+        { "id": "memory-kv", "text": "KV Cache 随上下文与并发增长", "children": [] },
+        { "id": "memory-activation", "text": "激活与临时缓冲", "children": [] }
+      ]
+    },
+    {
+      "id": "batching",
+      "text": "批处理与调度",
+      "children": [
+        { "id": "batching-static", "text": "静态批处理槽位空转", "children": [] },
+        { "id": "batching-continuous", "text": "连续批处理逐 token 调度", "children": [] },
+        { "id": "batching-paged", "text": "PagedAttention 管理 KV Cache", "children": [] }
+      ]
+    },
+    {
+      "id": "quant",
+      "text": "量化",
+      "children": [
+        { "id": "quant-fp16", "text": "FP16 质量优先", "children": [] },
+        { "id": "quant-int8", "text": "INT8 通用折中", "children": [] },
+        { "id": "quant-int4", "text": "INT4 成本敏感", "children": [] }
+      ]
+    },
+    {
+      "id": "framework",
+      "text": "推理框架",
+      "children": [
+        { "id": "framework-vllm", "text": "vLLM 在线服务", "children": [] },
+        { "id": "framework-trt", "text": "TensorRT-LLM 深度优化", "children": [] },
+        { "id": "framework-llamacpp", "text": "llama.cpp 本地部署", "children": [] }
+      ]
+    },
+    {
+      "id": "capacity",
+      "text": "容量规划",
+      "children": [
+        { "id": "capacity-token", "text": "按输入输出 token 估算", "children": [] },
+        { "id": "capacity-peak", "text": "预留 30% 峰值余量", "children": [] },
+        { "id": "capacity-monitor", "text": "监控 TTFT、队列与显存", "children": [] }
+      ]
+    }
+  ]
+}

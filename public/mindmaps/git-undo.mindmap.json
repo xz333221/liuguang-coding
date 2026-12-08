@@ -1,0 +1,51 @@
+{
+  "id": "root",
+  "text": "撤销操作：reset、revert、restore 与 checkout",
+  "children": [
+    {
+      "id": "layers",
+      "text": "先分清查改在哪层",
+      "children": [
+        { "id": "layers-worktree", "text": "工作区用 restore", "children": [] },
+        { "id": "layers-staged", "text": "暂存区用 restore --staged", "children": [] },
+        { "id": "layers-commit", "text": "本地提交用 reset", "children": [] },
+        { "id": "layers-pushed", "text": "已推送用 revert", "children": [] }
+      ]
+    },
+    {
+      "id": "restore",
+      "text": "restore",
+      "children": [
+        { "id": "restore-worktree", "text": "丢弃工作区修改", "children": [] },
+        { "id": "restore-staged", "text": "取消暂存保留改动", "children": [] },
+        { "id": "restore-source", "text": "恢复到指定提交版本", "children": [] }
+      ]
+    },
+    {
+      "id": "reset",
+      "text": "reset 三种模式",
+      "children": [
+        { "id": "reset-soft", "text": "soft 只移动指针", "children": [] },
+        { "id": "reset-mixed", "text": "mixed 重置暂存区", "children": [] },
+        { "id": "reset-hard", "text": "hard 连工作区一起清空", "children": [] }
+      ]
+    },
+    {
+      "id": "revert",
+      "text": "revert",
+      "children": [
+        { "id": "revert-reverse", "text": "生成反向提交", "children": [] },
+        { "id": "revert-merge", "text": "撤销合并用 -m 1", "children": [] },
+        { "id": "revert-shared", "text": "适合已推送历史", "children": [] }
+      ]
+    },
+    {
+      "id": "reflog",
+      "text": "reflog",
+      "children": [
+        { "id": "reflog-history", "text": "记录 HEAD 移动", "children": [] },
+        { "id": "reflog-restore", "text": "误操作后找回提交或分支", "children": [] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "root",
+  "text": "Git 钩子与 GitHub Actions 持续集成",
+  "children": [
+    {
+      "id": "hooks",
+      "text": "常用钩子",
+      "children": [
+        { "id": "hooks-precommit", "text": "pre-commit 格式化与 lint", "children": [] },
+        { "id": "hooks-commitmsg", "text": "commit-msg 校验提交信息", "children": [] },
+        { "id": "hooks-prepush", "text": "pre-push 跑测试", "children": [] },
+        { "id": "hooks-post", "text": "post-merge / post-checkout", "children": [] }
+      ]
+    },
+    {
+      "id": "husky",
+      "text": "Husky 管理",
+      "children": [
+        { "id": "husky-init", "text": "初始化与目录纳入版本管理", "children": [] },
+        { "id": "husky-lintstaged", "text": "lint-staged 只处理暂存文件", "children": [] },
+        { "id": "husky-commitlint", "text": "commitlint 校验格式", "children": [] }
+      ]
+    },
+    {
+      "id": "actions",
+      "text": "GitHub Actions",
+      "children": [
+        { "id": "actions-trigger", "text": "PR 与主干推送触发", "children": [] },
+        { "id": "actions-cache", "text": "缓存依赖加速", "children": [] },
+        { "id": "actions-steps", "text": "lint、test、build 依次执行", "children": [] },
+        { "id": "actions-deploy", "text": "部署单独 workflow 与环境审批", "children": [] }
+      ]
+    },
+    {
+      "id": "problems",
+      "text": "常见问题",
+      "children": [
+        { "id": "problems-skip", "text": "钩子可被 --no-verify 跳过", "children": [] },
+        { "id": "problems-slow", "text": "重型测试放 CI", "children": [] },
+        { "id": "problems-version", "text": "统一 Node 版本与锁文件", "children": [] }
+      ]
+    }
+  ]
+}

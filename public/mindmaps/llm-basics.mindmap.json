@@ -1,0 +1,56 @@
+{
+  "id": "root",
+  "text": "大模型如何生成文字",
+  "children": [
+    {
+      "id": "tokenize",
+      "text": "切 token",
+      "children": [
+        { "id": "tokenize-unit", "text": "token 是分词器切出的最小单位", "children": [] },
+        { "id": "tokenize-diff", "text": "不同模型词表不同，token 数有差异", "children": [] }
+      ]
+    },
+    {
+      "id": "embedding",
+      "text": "向量与位置",
+      "children": [
+        { "id": "embedding-vector", "text": "token 映射为高维向量", "children": [] },
+        { "id": "embedding-position", "text": "位置编码区分语序", "children": [] }
+      ]
+    },
+    {
+      "id": "transformer",
+      "text": "Transformer",
+      "children": [
+        { "id": "transformer-attention", "text": "自注意力融合上下文", "children": [] },
+        { "id": "transformer-ffn", "text": "前馈网络增强表示", "children": [] },
+        { "id": "transformer-layer", "text": "多层堆叠形成语义", "children": [] }
+      ]
+    },
+    {
+      "id": "probability",
+      "text": "概率与采样",
+      "children": [
+        { "id": "probability-logits", "text": "词表上输出 logits 与概率", "children": [] },
+        { "id": "probability-sampling", "text": "温度、top-k、top-p 控制随机性", "children": [] }
+      ]
+    },
+    {
+      "id": "autoregressive",
+      "text": "自回归生成",
+      "children": [
+        { "id": "autoregressive-one", "text": "一次只生成一个 token", "children": [] },
+        { "id": "autoregressive-loop", "text": "拼接后循环，直到结束符", "children": [] }
+      ]
+    },
+    {
+      "id": "reality",
+      "text": "现实含义",
+      "children": [
+        { "id": "reality-context", "text": "上下文窗口是硬边界", "children": [] },
+        { "id": "reality-hallucination", "text": "幻觉源于生成机制", "children": [] },
+        { "id": "reality-cost", "text": "输出越长越慢越贵", "children": [] }
+      ]
+    }
+  ]
+}

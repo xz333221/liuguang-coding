@@ -1,0 +1,53 @@
+{
+  "id": "root",
+  "text": "HTTP/2 与 HTTP/3：多路复用与 QUIC",
+  "children": [
+    {
+      "id": "http11",
+      "text": "HTTP/1.1 限制",
+      "children": [
+        { "id": "http11-hol", "text": "应用层队头阻塞", "children": [] },
+        { "id": "http11-header", "text": "头部冗余", "children": [] },
+        { "id": "http11-conn", "text": "并发连接有限", "children": [] }
+      ]
+    },
+    {
+      "id": "http2",
+      "text": "HTTP/2",
+      "children": [
+        { "id": "http2-binary", "text": "二进制分帧", "children": [] },
+        { "id": "http2-multiplex", "text": "单连接多路复用", "children": [] },
+        { "id": "http2-hpack", "text": "HPACK 头部压缩", "children": [] },
+        { "id": "http2-push", "text": "服务器推送已弃用", "children": [] }
+      ]
+    },
+    {
+      "id": "http3",
+      "text": "HTTP/3",
+      "children": [
+        { "id": "http3-quic", "text": "QUIC over UDP", "children": [] },
+        { "id": "http3-stream", "text": "流级独立重传", "children": [] },
+        { "id": "http3-0rtt", "text": "0-RTT 与连接迁移", "children": [] },
+        { "id": "http3-qpack", "text": "QPACK 头部压缩", "children": [] }
+      ]
+    },
+    {
+      "id": "deploy",
+      "text": "部署验证",
+      "children": [
+        { "id": "deploy-alpn", "text": "TLS ALPN 协商 h2", "children": [] },
+        { "id": "deploy-alt-svc", "text": "Alt-Svc 通告 h3", "children": [] },
+        { "id": "deploy-curl", "text": "curl 与 DevTools 验证", "children": [] }
+      ]
+    },
+    {
+      "id": "optimize",
+      "text": "优化",
+      "children": [
+        { "id": "optimize-split", "text": "按缓存策略拆分资源", "children": [] },
+        { "id": "optimize-preload", "text": "preload 与 early hints", "children": [] },
+        { "id": "optimize-monitor", "text": "监控协议分布与 TTFB", "children": [] }
+      ]
+    }
+  ]
+}

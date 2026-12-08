@@ -1,0 +1,61 @@
+{
+  "id": "root",
+  "text": "常用命令：add、commit、status、log 与 diff",
+  "children": [
+    {
+      "id": "flow",
+      "text": "提交流程",
+      "children": [
+        { "id": "flow-status", "text": "status 看状态", "children": [] },
+        { "id": "flow-add", "text": "add 暂存", "children": [] },
+        { "id": "flow-commit", "text": "commit 提交", "children": [] },
+        { "id": "flow-log", "text": "log 看历史", "children": [] }
+      ]
+    },
+    {
+      "id": "add",
+      "text": "add",
+      "children": [
+        { "id": "add-file", "text": "按文件或目录暂存", "children": [] },
+        { "id": "add-patch", "text": "add -p 逐块选择", "children": [] },
+        { "id": "add-tracked", "text": "add -u 只暂存已跟踪文件", "children": [] }
+      ]
+    },
+    {
+      "id": "commit",
+      "text": "commit",
+      "children": [
+        { "id": "commit-message", "text": "写清单次变更", "children": [] },
+        { "id": "commit-amend", "text": "amend 修改未推送提交", "children": [] },
+        { "id": "commit-all", "text": "commit -a 跳过 add", "children": [] }
+      ]
+    },
+    {
+      "id": "diff",
+      "text": "diff",
+      "children": [
+        { "id": "diff-worktree", "text": "默认工作区 vs 暂存区", "children": [] },
+        { "id": "diff-cached", "text": "--cached 暂存区 vs HEAD", "children": [] },
+        { "id": "diff-head", "text": "HEAD 看全部未提交", "children": [] }
+      ]
+    },
+    {
+      "id": "log",
+      "text": "log",
+      "children": [
+        { "id": "log-graph", "text": "--graph 看分支结构", "children": [] },
+        { "id": "log-file", "text": "按文件过滤", "children": [] },
+        { "id": "log-pickaxe", "text": "-S 搜索改动内容", "children": [] }
+      ]
+    },
+    {
+      "id": "config",
+      "text": "配置与别名",
+      "children": [
+        { "id": "config-user", "text": "用户名与邮箱", "children": [] },
+        { "id": "config-alias", "text": "别名简化高频命令", "children": [] },
+        { "id": "config-crlf", "text": "统一换行符", "children": [] }
+      ]
+    }
+  ]
+}

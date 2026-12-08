@@ -1,0 +1,55 @@
+{
+  "id": "root",
+  "text": "OAuth 2.0 与 JWT：授权与令牌",
+  "children": [
+    {
+      "id": "roles",
+      "text": "四个角色",
+      "children": [
+        { "id": "roles-owner", "text": "资源所有者（用户）", "children": [] },
+        { "id": "roles-client", "text": "第三方客户端", "children": [] },
+        { "id": "roles-auth", "text": "授权服务器", "children": [] },
+        { "id": "roles-resource", "text": "资源服务器", "children": [] }
+      ]
+    },
+    {
+      "id": "code-flow",
+      "text": "授权码流程",
+      "children": [
+        { "id": "code-flow-redirect", "text": "重定向带 state 与 PKCE", "children": [] },
+        { "id": "code-flow-consent", "text": "用户登录并同意", "children": [] },
+        { "id": "code-flow-callback", "text": "回调拿一次性 code", "children": [] },
+        { "id": "code-flow-token", "text": "code + verifier 换 token", "children": [] }
+      ]
+    },
+    {
+      "id": "grants",
+      "text": "其他方式",
+      "children": [
+        { "id": "grants-client", "text": "客户端凭证用于服务间", "children": [] },
+        { "id": "grants-device", "text": "设备码用于电视与 CLI", "children": [] },
+        { "id": "grants-legacy", "text": "隐式与密码模式已淘汰", "children": [] }
+      ]
+    },
+    {
+      "id": "jwt",
+      "text": "JWT",
+      "children": [
+        { "id": "jwt-structure", "text": "header.payload.signature", "children": [] },
+        { "id": "jwt-verify", "text": "校验签名、iss、aud、exp", "children": [] },
+        { "id": "jwt-no-secret", "text": "payload 不是加密，不能存敏感信息", "children": [] },
+        { "id": "jwt-revoke", "text": "撤销靠短有效期与黑名单", "children": [] }
+      ]
+    },
+    {
+      "id": "security",
+      "text": "安全清单",
+      "children": [
+        { "id": "security-pkce", "text": "授权码 + PKCE", "children": [] },
+        { "id": "security-redirect", "text": "redirect_uri 白名单", "children": [] },
+        { "id": "security-token", "text": "令牌放 Authorization 头", "children": [] },
+        { "id": "security-scope", "text": "最小权限 scope", "children": [] }
+      ]
+    }
+  ]
+}

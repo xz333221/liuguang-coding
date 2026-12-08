@@ -148,6 +148,22 @@ const outline: OutlineNode[] = [
     ],
   },
   {
+    id: 'frontend-git',
+    name: 'Git 与协作',
+    intro: '版本控制是协作的地基:先理解快照与分支,再把提交、撤销、远程协作和评审流程用顺。',
+    children: [
+      { id: 'frontend-git-internals', name: 'Git 原理：快照、对象与分支指针' },
+      { id: 'frontend-git-commands', name: '常用命令：add、commit、status、log 与 diff' },
+      { id: 'frontend-git-branch', name: '分支策略：主干开发与特性分支' },
+      { id: 'frontend-git-undo', name: '撤销操作：reset、revert、restore 与 checkout' },
+      { id: 'frontend-git-remote', name: '远程协作：fetch、pull、push 与变基' },
+      { id: 'frontend-git-advanced', name: '进阶操作：cherry-pick、rebase 与 bisect' },
+      { id: 'frontend-git-message', name: '提交信息与 Change log 规范' },
+      { id: 'frontend-git-hooks', name: 'Git 钩子与 GitHub Actions 持续集成' },
+      { id: 'frontend-git-pr', name: 'PR、Issue 与代码评审流程' },
+    ],
+  },
+  {
     id: 'frontend-typescript',
     name: 'TypeScript',
     intro: '类型不是写给别人看的注释:它把「这个值可能没有」从运行时提前到编辑器里。',

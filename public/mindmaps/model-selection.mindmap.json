@@ -1,0 +1,63 @@
+{
+  "id": "root",
+  "text": "模型选型与能力边界",
+  "children": [
+    {
+      "id": "task",
+      "text": "先看任务",
+      "children": [
+        { "id": "task-type", "text": "按输入、输出与错误代价分类", "children": [] },
+        { "id": "task-tier", "text": "先定档位再选型号", "children": [] }
+      ]
+    },
+    {
+      "id": "dimensions",
+      "text": "六个维度",
+      "children": [
+        { "id": "dim-capability", "text": "能力用自建评测集验证", "children": [] },
+        { "id": "dim-context", "text": "上下文窗口与有效利用率", "children": [] },
+        { "id": "dim-latency", "text": "首 token 延迟与输出速度", "children": [] },
+        { "id": "dim-cost", "text": "折算每千次请求成本", "children": [] },
+        { "id": "dim-api", "text": "工具调用与结构化输出", "children": [] },
+        { "id": "dim-compliance", "text": "合规与私有化部署", "children": [] }
+      ]
+    },
+    {
+      "id": "tiers",
+      "text": "模型分层",
+      "children": [
+        { "id": "tier-flagship", "text": "旗舰负责复杂推理与代码", "children": [] },
+        { "id": "tier-balanced", "text": "均衡作为业务主力", "children": [] },
+        { "id": "tier-light", "text": "轻量负责分类与抽取", "children": [] },
+        { "id": "tier-open", "text": "开源模型私有化部署", "children": [] }
+      ]
+    },
+    {
+      "id": "eval",
+      "text": "用评测集选型",
+      "children": [
+        { "id": "eval-set", "text": "从真实业务抽 50 到 200 条样本", "children": [] },
+        { "id": "eval-metric", "text": "准确率、格式合规、延迟与成本", "children": [] },
+        { "id": "eval-ab", "text": "小流量上线做 A/B", "children": [] }
+      ]
+    },
+    {
+      "id": "limits",
+      "text": "能力边界",
+      "children": [
+        { "id": "limit-cutoff", "text": "知识截止与实时数据", "children": [] },
+        { "id": "limit-calc", "text": "精确计算交给工具", "children": [] },
+        { "id": "limit-privacy", "text": "隐私与数据脱敏", "children": [] }
+      ]
+    },
+    {
+      "id": "compose",
+      "text": "组合策略",
+      "children": [
+        { "id": "compose-route", "text": "路由分流", "children": [] },
+        { "id": "compose-cascade", "text": "级联升级", "children": [] },
+        { "id": "compose-fallback", "text": "兜底切换", "children": [] }
+      ]
+    }
+  ]
+}

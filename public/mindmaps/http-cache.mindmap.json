@@ -1,0 +1,51 @@
+{
+  "id": "root",
+  "text": "HTTP 缓存与代理：强缓存与协商缓存",
+  "children": [
+    {
+      "id": "types",
+      "text": "两类缓存",
+      "children": [
+        { "id": "types-strong", "text": "强缓存不发请求", "children": [] },
+        { "id": "types-negotiate", "text": "协商缓存发条件请求", "children": [] }
+      ]
+    },
+    {
+      "id": "strong",
+      "text": "强缓存头部",
+      "children": [
+        { "id": "strong-maxage", "text": "max-age 新鲜期", "children": [] },
+        { "id": "strong-public", "text": "public / private 共享缓存", "children": [] },
+        { "id": "strong-nocache", "text": "no-cache 使用前验证", "children": [] },
+        { "id": "strong-nostore", "text": "no-store 完全不缓存", "children": [] }
+      ]
+    },
+    {
+      "id": "negotiate",
+      "text": "协商缓存",
+      "children": [
+        { "id": "negotiate-etag", "text": "ETag 与 If-None-Match", "children": [] },
+        { "id": "negotiate-modified", "text": "Last-Modified 与 If-Modified-Since", "children": [] },
+        { "id": "negotiate-304", "text": "304 继续用本地副本", "children": [] }
+      ]
+    },
+    {
+      "id": "cdn",
+      "text": "代理与 CDN",
+      "children": [
+        { "id": "cdn-smaxage", "text": "s-maxage 控制共享缓存", "children": [] },
+        { "id": "cdn-private", "text": "private 禁止 CDN 缓存", "children": [] },
+        { "id": "cdn-refresh", "text": "哈希文件名或刷新缓存", "children": [] }
+      ]
+    },
+    {
+      "id": "strategy",
+      "text": "缓存策略",
+      "children": [
+        { "id": "strategy-html", "text": "HTML 短缓存或 no-cache", "children": [] },
+        { "id": "strategy-static", "text": "带哈希静态资源长缓存", "children": [] },
+        { "id": "strategy-api", "text": "API 按业务定，用户数据 private", "children": [] }
+      ]
+    }
+  ]
+}

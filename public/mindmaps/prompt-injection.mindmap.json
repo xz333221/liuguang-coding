@@ -1,0 +1,55 @@
+{
+  "id": "root",
+  "text": "提示注入与安全",
+  "children": [
+    {
+      "id": "types",
+      "text": "两类注入",
+      "children": [
+        { "id": "types-direct", "text": "直接注入：用户输入夹带指令", "children": [] },
+        { "id": "types-indirect", "text": "间接注入：网页、文档、工具返回", "children": [] }
+      ]
+    },
+    {
+      "id": "targets",
+      "text": "攻击目标",
+      "children": [
+        { "id": "targets-prompt", "text": "泄露系统提示与密钥", "children": [] },
+        { "id": "targets-tool", "text": "诱导越权工具操作", "children": [] },
+        { "id": "targets-data", "text": "数据外泄", "children": [] },
+        { "id": "targets-bypass", "text": "绕过内容审核", "children": [] }
+      ]
+    },
+    {
+      "id": "defense",
+      "text": "防御原则",
+      "children": [
+        { "id": "defense-layer", "text": "指令分层，system 规则优先", "children": [] },
+        { "id": "defense-isolate", "text": "外部内容标注为数据并隔离", "children": [] },
+        { "id": "defense-least", "text": "工具最小权限与白名单", "children": [] },
+        { "id": "defense-confirm", "text": "高危操作人工确认", "children": [] },
+        { "id": "defense-output", "text": "输出审核与敏感信息过滤", "children": [] }
+      ]
+    },
+    {
+      "id": "redteam",
+      "text": "红队与检测",
+      "children": [
+        { "id": "redteam-cases", "text": "维护注入用例库", "children": [] },
+        { "id": "redteam-regression", "text": "每次变更后回归", "children": [] },
+        { "id": "redteam-anomaly", "text": "工具调用异常检测", "children": [] },
+        { "id": "redteam-trace", "text": "完整 trace 可还原", "children": [] }
+      ]
+    },
+    {
+      "id": "engineering",
+      "text": "工程手段",
+      "children": [
+        { "id": "engineering-secret", "text": "密钥不进上下文", "children": [] },
+        { "id": "engineering-url", "text": "外部 URL 白名单代理", "children": [] },
+        { "id": "engineering-param", "text": "SQL 参数化与目录限制", "children": [] },
+        { "id": "engineering-escape", "text": "输出转义与安全渲染", "children": [] }
+      ]
+    }
+  ]
+}

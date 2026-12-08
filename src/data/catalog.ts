@@ -53,7 +53,7 @@ export const catalog: Category[] = [
     id: 'frontend',
     name: '前端',
     intro:
-      '按 20 章走完:HTML 与 CSS → JavaScript 语言与异步 → DOM 与浏览器 → 工程化与 TypeScript → 框架与数据 → 性能、测试、安全、可访问性 → 跨端与实战。',
+      '按 23 章走完:HTML 与 CSS → JavaScript 语言与异步 → DOM 与浏览器 → 工程化 → Git 与协作 → TypeScript → 框架与数据 → 性能、测试、安全、可访问性 → 跨端与实战。',
     status: 'active',
     numbered: true,
     children: frontendChapters,

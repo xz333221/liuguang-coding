@@ -1,0 +1,51 @@
+{
+  "id": "root",
+  "text": "进阶操作：cherry-pick、rebase 与 bisect",
+  "children": [
+    {
+      "id": "cherry",
+      "text": "cherry-pick",
+      "children": [
+        { "id": "cherry-single", "text": "复制单个或一段提交", "children": [] },
+        { "id": "cherry-record", "text": "-x 记录来源", "children": [] },
+        { "id": "cherry-duplicate", "text": "同一改动出现多个哈希", "children": [] }
+      ]
+    },
+    {
+      "id": "interactive",
+      "text": "交互式 rebase",
+      "children": [
+        { "id": "interactive-pick", "text": "pick 保留、reword 改信息", "children": [] },
+        { "id": "interactive-squash", "text": "squash / fixup 合并提交", "children": [] },
+        { "id": "interactive-order", "text": "调整顺序、drop 删除", "children": [] }
+      ]
+    },
+    {
+      "id": "rebase",
+      "text": "rebase 原理",
+      "children": [
+        { "id": "rebase-copy", "text": "把提交复制到目标分支末尾", "children": [] },
+        { "id": "rebase-hash", "text": "提交哈希会变化", "children": [] },
+        { "id": "rebase-shared", "text": "已共享分支不要改写", "children": [] }
+      ]
+    },
+    {
+      "id": "bisect",
+      "text": "bisect",
+      "children": [
+        { "id": "bisect-binary", "text": "二分定位问题提交", "children": [] },
+        { "id": "bisect-run", "text": "bisect run 自动执行测试", "children": [] },
+        { "id": "bisect-reset", "text": "结束后 reset 回原分支", "children": [] }
+      ]
+    },
+    {
+      "id": "boundary",
+      "text": "使用边界",
+      "children": [
+        { "id": "boundary-backup", "text": "改写前建备份分支", "children": [] },
+        { "id": "boundary-shared", "text": "确认是否已推送共享", "children": [] },
+        { "id": "boundary-test", "text": "bisect 需要可重复测试", "children": [] }
+      ]
+    }
+  ]
+}

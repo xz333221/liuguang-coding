@@ -1,0 +1,58 @@
+{
+  "id": "root",
+  "text": "召回评估与失败排查",
+  "children": [
+    {
+      "id": "dataset",
+      "text": "评估集",
+      "children": [
+        { "id": "dataset-size", "text": "50 到 200 条真实问题", "children": [] },
+        { "id": "dataset-label", "text": "标注标准答案与应命中片段", "children": [] },
+        { "id": "dataset-difficulty", "text": "覆盖单跳、多跳、否定、时间敏感", "children": [] }
+      ]
+    },
+    {
+      "id": "retrieval",
+      "text": "检索指标",
+      "children": [
+        { "id": "retrieval-recall", "text": "Recall@k 看找没找到", "children": [] },
+        { "id": "retrieval-precision", "text": "Precision@k 看噪声", "children": [] },
+        { "id": "retrieval-mrr", "text": "MRR 看第一个正确结果排名", "children": [] },
+        { "id": "retrieval-ndcg", "text": "NDCG 看排序质量", "children": [] }
+      ]
+    },
+    {
+      "id": "generation",
+      "text": "生成指标",
+      "children": [
+        { "id": "generation-correct", "text": "答案正确性", "children": [] },
+        { "id": "generation-faithful", "text": "忠实度：只依据片段", "children": [] },
+        { "id": "generation-cite", "text": "引用一致性", "children": [] },
+        { "id": "generation-refuse", "text": "无答案时是否拒答", "children": [] }
+      ]
+    },
+    {
+      "id": "debug",
+      "text": "分层排查",
+      "children": [
+        { "id": "debug-parse", "text": "解析：乱码、表格丢失", "children": [] },
+        { "id": "debug-split", "text": "切分：答案跨块被切掉", "children": [] },
+        { "id": "debug-index", "text": "索引：模型版本与维度", "children": [] },
+        { "id": "debug-retrieve", "text": "检索：top-k、阈值、过滤", "children": [] },
+        { "id": "debug-rerank", "text": "重排：正确片段被挤出", "children": [] },
+        { "id": "debug-prompt", "text": "拼装与生成：顺序、引用、提示", "children": [] }
+      ]
+    },
+    {
+      "id": "tune",
+      "text": "调优顺序",
+      "children": [
+        { "id": "tune-upstream", "text": "先修解析与切分", "children": [] },
+        { "id": "tune-recall", "text": "再调召回", "children": [] },
+        { "id": "tune-rerank", "text": "然后加重排", "children": [] },
+        { "id": "tune-generation", "text": "最后调生成", "children": [] },
+        { "id": "tune-regression", "text": "同一评估集回归", "children": [] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "root",
+  "text": "PR、Issue 与代码评审流程",
+  "children": [
+    {
+      "id": "flow",
+      "text": "PR 流程",
+      "children": [
+        { "id": "flow-branch", "text": "特性分支小步提交", "children": [] },
+        { "id": "flow-pr", "text": "创建 PR 并关联 issue", "children": [] },
+        { "id": "flow-ci", "text": "CI 检查 lint、test、build", "children": [] },
+        { "id": "flow-merge", "text": "评审通过后合并并删分支", "children": [] }
+      ]
+    },
+    {
+      "id": "description",
+      "text": "PR 描述",
+      "children": [
+        { "id": "description-background", "text": "背景与关联 issue", "children": [] },
+        { "id": "description-change", "text": "改动与影响范围", "children": [] },
+        { "id": "description-verify", "text": "验证方式与截图", "children": [] },
+        { "id": "description-risk", "text": "风险与回滚", "children": [] }
+      ]
+    },
+    {
+      "id": "review",
+      "text": "评审关注点",
+      "children": [
+        { "id": "review-correct", "text": "正确性与边界", "children": [] },
+        { "id": "review-maintain", "text": "可读性与拆分", "children": [] },
+        { "id": "review-test", "text": "测试覆盖", "children": [] },
+        { "id": "review-security", "text": "安全与性能", "children": [] }
+      ]
+    },
+    {
+      "id": "merge",
+      "text": "合并方式",
+      "children": [
+        { "id": "merge-commit", "text": "Merge commit 保留历史", "children": [] },
+        { "id": "merge-squash", "text": "Squash 压成一个提交", "children": [] },
+        { "id": "merge-rebase", "text": "Rebase 保持线性历史", "children": [] }
+      ]
+    },
+    {
+      "id": "issue",
+      "text": "Issue 管理",
+      "children": [
+        { "id": "issue-label", "text": "标签区分类型", "children": [] },
+        { "id": "issue-milestone", "text": "里程碑归入版本", "children": [] },
+        { "id": "issue-close", "text": "Closes #123 自动关闭", "children": [] }
+      ]
+    }
+  ]
+}

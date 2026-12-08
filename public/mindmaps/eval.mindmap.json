@@ -1,0 +1,54 @@
+{
+  "id": "root",
+  "text": "评测集与指标",
+  "children": [
+    {
+      "id": "define",
+      "text": "定义任务",
+      "children": [
+        { "id": "define-input", "text": "输入来源与长度范围", "children": [] },
+        { "id": "define-accept", "text": "正确、完整、格式、引用可验收", "children": [] },
+        { "id": "define-failure", "text": "明确什么算失败", "children": [] }
+      ]
+    },
+    {
+      "id": "dataset",
+      "text": "评测集",
+      "children": [
+        { "id": "dataset-sample", "text": "真实数据抽样 50 到 200 条", "children": [] },
+        { "id": "dataset-strata", "text": "按任务、难度、语言分层", "children": [] },
+        { "id": "dataset-label", "text": "标注规范与一致性检查", "children": [] },
+        { "id": "dataset-version", "text": "版本管理并防止污染", "children": [] }
+      ]
+    },
+    {
+      "id": "metrics",
+      "text": "指标",
+      "children": [
+        { "id": "metrics-class", "text": "分类看精确率、召回率、F1", "children": [] },
+        { "id": "metrics-extract", "text": "抽取看字段完整率与 JSON 合法率", "children": [] },
+        { "id": "metrics-gen", "text": "生成看正确性、忠实度与引用", "children": [] },
+        { "id": "metrics-judge", "text": "LLM-as-judge 只做辅助", "children": [] }
+      ]
+    },
+    {
+      "id": "loop",
+      "text": "评测闭环",
+      "children": [
+        { "id": "loop-offline", "text": "离线多模型同条件对比", "children": [] },
+        { "id": "loop-gray", "text": "小流量灰度", "children": [] },
+        { "id": "loop-online", "text": "线上任务完成率与满意度", "children": [] },
+        { "id": "loop-badcase", "text": "bad case 回流评测集", "children": [] }
+      ]
+    },
+    {
+      "id": "stats",
+      "text": "统计与样本",
+      "children": [
+        { "id": "stats-ci", "text": "报告置信区间", "children": [] },
+        { "id": "stats-diff", "text": "差异小先扩样本", "children": [] },
+        { "id": "stats-scene", "text": "分场景看退化", "children": [] }
+      ]
+    }
+  ]
+}

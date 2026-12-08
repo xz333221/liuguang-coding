@@ -1,0 +1,51 @@
+{
+  "id": "root",
+  "text": "示例、格式与结构化输出",
+  "children": [
+    {
+      "id": "fewshot",
+      "text": "少样本示例",
+      "children": [
+        { "id": "fewshot-format", "text": "演示字段与格式", "children": [] },
+        { "id": "fewshot-caliber", "text": "演示口径与分类标准", "children": [] },
+        { "id": "fewshot-edge", "text": "覆盖空输入与边界情况", "children": [] }
+      ]
+    },
+    {
+      "id": "choose",
+      "text": "示例选择",
+      "children": [
+        { "id": "choose-similar", "text": "与当前输入相似", "children": [] },
+        { "id": "choose-cover", "text": "覆盖典型与边界", "children": [] },
+        { "id": "choose-count", "text": "3 到 8 组为宜", "children": [] }
+      ]
+    },
+    {
+      "id": "schema",
+      "text": "结构化输出",
+      "children": [
+        { "id": "schema-json", "text": "JSON 模式", "children": [] },
+        { "id": "schema-jsonschema", "text": "JSON Schema 约束字段与类型", "children": [] },
+        { "id": "schema-tool", "text": "函数调用填参数", "children": [] }
+      ]
+    },
+    {
+      "id": "validate",
+      "text": "校验与重试",
+      "children": [
+        { "id": "validate-parse", "text": "解析失败记录原始输出", "children": [] },
+        { "id": "validate-schema", "text": "Schema 校验字段与枚举", "children": [] },
+        { "id": "validate-retry", "text": "带错误信息重试两三次", "children": [] }
+      ]
+    },
+    {
+      "id": "limits",
+      "text": "边界与安全",
+      "children": [
+        { "id": "limits-long", "text": "长文档分段抽取再合并", "children": [] },
+        { "id": "limits-money", "text": "金额用字符串避免浮点误差", "children": [] },
+        { "id": "limits-escape", "text": "进入 SQL 与 HTML 前必须转义", "children": [] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "root",
+  "text": "提示结构与约束",
+  "children": [
+    {
+      "id": "parts",
+      "text": "六个组成部分",
+      "children": [
+        { "id": "parts-role", "text": "角色限定视角与语气", "children": [] },
+        { "id": "parts-task", "text": "任务动词明确", "children": [] },
+        { "id": "parts-context", "text": "背景与输入材料", "children": [] },
+        { "id": "parts-constraint", "text": "必须项与禁止项", "children": [] },
+        { "id": "parts-format", "text": "输出格式可验收", "children": [] },
+        { "id": "parts-example", "text": "示例演示期望结果", "children": [] }
+      ]
+    },
+    {
+      "id": "verbs",
+      "text": "动词写具体",
+      "children": [
+        { "id": "verbs-bad", "text": "避免优化一下、处理一下", "children": [] },
+        { "id": "verbs-good", "text": "换成可观察的动作与指标", "children": [] }
+      ]
+    },
+    {
+      "id": "delimit",
+      "text": "用分隔符组织上下文",
+      "children": [
+        { "id": "delimit-tag", "text": "XML 标签区分指令与资料", "children": [] },
+        { "id": "delimit-position", "text": "关键内容放开头和结尾", "children": [] }
+      ]
+    },
+    {
+      "id": "output",
+      "text": "输出格式",
+      "children": [
+        { "id": "output-json", "text": "JSON 字段、类型与枚举", "children": [] },
+        { "id": "output-table", "text": "Markdown 表格列名固定", "children": [] },
+        { "id": "output-template", "text": "固定模板标注可替换部分", "children": [] }
+      ]
+    },
+    {
+      "id": "iterate",
+      "text": "迭代提示",
+      "children": [
+        { "id": "iterate-samples", "text": "收集真实失败样本", "children": [] },
+        { "id": "iterate-regression", "text": "同一批样本回归验证", "children": [] },
+        { "id": "iterate-version", "text": "模板纳入版本管理", "children": [] }
+      ]
+    }
+  ]
+}

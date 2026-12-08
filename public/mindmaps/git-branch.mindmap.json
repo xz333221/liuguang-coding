@@ -1,0 +1,52 @@
+{
+  "id": "root",
+  "text": "分支策略：主干开发与特性分支",
+  "children": [
+    {
+      "id": "mechanism",
+      "text": "分支与合并",
+      "children": [
+        { "id": "mechanism-pointer", "text": "分支是指向提交的指针", "children": [] },
+        { "id": "mechanism-ff", "text": "快进合并移动指针", "children": [] },
+        { "id": "mechanism-threeway", "text": "三方合并生成合并提交", "children": [] },
+        { "id": "mechanism-conflict", "text": "冲突解决后标记再提交", "children": [] }
+      ]
+    },
+    {
+      "id": "models",
+      "text": "三种模型",
+      "children": [
+        { "id": "models-gitflow", "text": "Git Flow 多分支版本化发布", "children": [] },
+        { "id": "models-githubflow", "text": "GitHub Flow 短分支持续部署", "children": [] },
+        { "id": "models-trunk", "text": "trunk-based 高频集成", "children": [] }
+      ]
+    },
+    {
+      "id": "naming",
+      "text": "分支管理",
+      "children": [
+        { "id": "naming-prefix", "text": "feature / fix / chore 前缀", "children": [] },
+        { "id": "naming-short", "text": "短生命周期、单一主题", "children": [] },
+        { "id": "naming-delete", "text": "合并后删除远程分支", "children": [] }
+      ]
+    },
+    {
+      "id": "protect",
+      "text": "保护主干",
+      "children": [
+        { "id": "protect-pr", "text": "禁止直接 push 走 PR", "children": [] },
+        { "id": "protect-ci", "text": "必须通过 CI", "children": [] },
+        { "id": "protect-review", "text": "至少一人评审", "children": [] }
+      ]
+    },
+    {
+      "id": "conflict",
+      "text": "减少冲突",
+      "children": [
+        { "id": "conflict-small", "text": "小步提交", "children": [] },
+        { "id": "conflict-sync", "text": "频繁同步主干", "children": [] },
+        { "id": "conflict-one", "text": "一个分支只做一件事", "children": [] }
+      ]
+    }
+  ]
+}

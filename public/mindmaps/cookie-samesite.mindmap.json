@@ -1,0 +1,52 @@
+{
+  "id": "root",
+  "text": "Cookie、SameSite 与跨域",
+  "children": [
+    {
+      "id": "attrs",
+      "text": "Cookie 属性",
+      "children": [
+        { "id": "attrs-domain", "text": "Domain 与 Path 控制作用域", "children": [] },
+        { "id": "attrs-expire", "text": "Expires 与 Max-Age", "children": [] },
+        { "id": "attrs-httponly", "text": "HttpOnly 禁止 JS 读取", "children": [] },
+        { "id": "attrs-secure", "text": "Secure 只走 HTTPS", "children": [] }
+      ]
+    },
+    {
+      "id": "samesite",
+      "text": "SameSite",
+      "children": [
+        { "id": "samesite-strict", "text": "Strict 跨站一律不带", "children": [] },
+        { "id": "samesite-lax", "text": "Lax 顶级导航 GET 带", "children": [] },
+        { "id": "samesite-none", "text": "None 必须配 Secure", "children": [] }
+      ]
+    },
+    {
+      "id": "csrf",
+      "text": "CSRF 防护",
+      "children": [
+        { "id": "csrf-samesite", "text": "SameSite 浏览器层防线", "children": [] },
+        { "id": "csrf-token", "text": "CSRF token 应用层防线", "children": [] },
+        { "id": "csrf-origin", "text": "校验 Origin / Referer", "children": [] }
+      ]
+    },
+    {
+      "id": "cors",
+      "text": "CORS",
+      "children": [
+        { "id": "cors-credentials", "text": "credentials: include", "children": [] },
+        { "id": "cors-origin", "text": "Allow-Origin 必须具体源", "children": [] },
+        { "id": "cors-preflight", "text": "OPTIONS 预检", "children": [] }
+      ]
+    },
+    {
+      "id": "problems",
+      "text": "常见问题",
+      "children": [
+        { "id": "problems-domain", "text": "Domain 与 Path 不匹配", "children": [] },
+        { "id": "problems-cross", "text": "跨域登录失效", "children": [] },
+        { "id": "problems-size", "text": "Cookie 过大影响请求", "children": [] }
+      ]
+    }
+  ]
+}

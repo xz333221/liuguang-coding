@@ -1,0 +1,51 @@
+{
+  "id": "root",
+  "text": "HTTP 协议：请求、响应与状态码",
+  "children": [
+    {
+      "id": "message",
+      "text": "报文结构",
+      "children": [
+        { "id": "message-request", "text": "请求行、头部、空行、body", "children": [] },
+        { "id": "message-response", "text": "状态行、头部、空行、body", "children": [] },
+        { "id": "message-headers", "text": "Host、Content-Type、Authorization", "children": [] }
+      ]
+    },
+    {
+      "id": "methods",
+      "text": "方法语义",
+      "children": [
+        { "id": "methods-get", "text": "GET 读取且幂等", "children": [] },
+        { "id": "methods-post", "text": "POST 创建通常不幂等", "children": [] },
+        { "id": "methods-put", "text": "PUT 整体替换幂等", "children": [] },
+        { "id": "methods-delete", "text": "DELETE 删除幂等", "children": [] }
+      ]
+    },
+    {
+      "id": "status",
+      "text": "状态码",
+      "children": [
+        { "id": "status-2xx", "text": "2xx 成功", "children": [] },
+        { "id": "status-3xx", "text": "3xx 重定向与 304", "children": [] },
+        { "id": "status-4xx", "text": "4xx 客户端错误 400/401/403/404/429", "children": [] },
+        { "id": "status-5xx", "text": "5xx 服务端错误 500/502/503/504", "children": [] }
+      ]
+    },
+    {
+      "id": "connection",
+      "text": "连接",
+      "children": [
+        { "id": "connection-keepalive", "text": "HTTP/1.1 默认复用连接", "children": [] },
+        { "id": "connection-limit", "text": "同域并发约 6 个", "children": [] }
+      ]
+    },
+    {
+      "id": "idempotent",
+      "text": "幂等与重试",
+      "children": [
+        { "id": "idempotent-safe", "text": "幂等接口可安全重试", "children": [] },
+        { "id": "idempotent-key", "text": "POST 用幂等键防重复", "children": [] }
+      ]
+    }
+  ]
+}

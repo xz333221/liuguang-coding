@@ -1,0 +1,62 @@
+{
+  "id": "root",
+  "text": "缓存、限流与成本",
+  "children": [
+    {
+      "id": "sources",
+      "text": "成本来源",
+      "children": [
+        { "id": "sources-input", "text": "输入 token", "children": [] },
+        { "id": "sources-output", "text": "输出 token 更贵", "children": [] },
+        { "id": "sources-requests", "text": "请求次数", "children": [] },
+        { "id": "sources-gpu", "text": "自建 GPU 折旧与电费", "children": [] }
+      ]
+    },
+    {
+      "id": "cache",
+      "text": "三层缓存",
+      "children": [
+        { "id": "cache-exact", "text": "精确缓存按哈希命中", "children": [] },
+        { "id": "cache-semantic", "text": "语义缓存复用语义相近问法", "children": [] },
+        { "id": "cache-prefix", "text": "前缀缓存复用固定 system", "children": [] }
+      ]
+    },
+    {
+      "id": "limit",
+      "text": "限流",
+      "children": [
+        { "id": "limit-qps", "text": "QPS 控制请求速率", "children": [] },
+        { "id": "limit-tpm", "text": "TPM 按 token 限流", "children": [] },
+        { "id": "limit-concurrency", "text": "并发信号量保护推理服务", "children": [] }
+      ]
+    },
+    {
+      "id": "route",
+      "text": "路由与降级",
+      "children": [
+        { "id": "route-light", "text": "简单任务走轻量模型", "children": [] },
+        { "id": "route-flagship", "text": "复杂任务走旗舰模型", "children": [] },
+        { "id": "route-fallback", "text": "缓存、轻量、缩短上下文依次降级", "children": [] }
+      ]
+    },
+    {
+      "id": "budget",
+      "text": "预算与告警",
+      "children": [
+        { "id": "budget-report", "text": "按功能、模型、租户分账", "children": [] },
+        { "id": "budget-alert", "text": "80% 告警、100% 降级", "children": [] },
+        { "id": "budget-record", "text": "记录每次 token 与费用", "children": [] }
+      ]
+    },
+    {
+      "id": "waste",
+      "text": "常见浪费",
+      "children": [
+        { "id": "waste-prompt", "text": "超长 system 与示例", "children": [] },
+        { "id": "waste-history", "text": "历史无限增长", "children": [] },
+        { "id": "waste-output", "text": "输出不设上限", "children": [] },
+        { "id": "waste-retry", "text": "失败无限重试", "children": [] }
+      ]
+    }
+  ]
+}

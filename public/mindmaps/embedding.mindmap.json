@@ -1,0 +1,58 @@
+{
+  "id": "root",
+  "text": "Embedding 与向量检索",
+  "children": [
+    {
+      "id": "what",
+      "text": "Embedding 是什么",
+      "children": [
+        { "id": "what-map", "text": "文本映射为固定长度向量", "children": [] },
+        { "id": "what-semantic", "text": "语义相近距离更近", "children": [] }
+      ]
+    },
+    {
+      "id": "metric",
+      "text": "相似度",
+      "children": [
+        { "id": "metric-cosine", "text": "余弦相似度忽略长度", "children": [] },
+        { "id": "metric-dot", "text": "归一化后点积等价余弦", "children": [] },
+        { "id": "metric-consistency", "text": "度量方式要与索引一致", "children": [] }
+      ]
+    },
+    {
+      "id": "index",
+      "text": "向量索引",
+      "children": [
+        { "id": "index-hnsw", "text": "HNSW 召回高但占内存", "children": [] },
+        { "id": "index-ivf", "text": "IVF 聚类分桶省内存", "children": [] },
+        { "id": "index-pq", "text": "PQ 量化压缩有精度损失", "children": [] },
+        { "id": "index-flat", "text": "Flat 精确但规模受限", "children": [] }
+      ]
+    },
+    {
+      "id": "store",
+      "text": "向量库选型",
+      "children": [
+        { "id": "store-pgvector", "text": "pgvector 复用 PostgreSQL", "children": [] },
+        { "id": "store-milvus", "text": "Milvus / Qdrant 专用向量库", "children": [] },
+        { "id": "store-es", "text": "Elasticsearch 便于混合检索", "children": [] }
+      ]
+    },
+    {
+      "id": "chunk",
+      "text": "分块与模型",
+      "children": [
+        { "id": "chunk-size", "text": "块大小 300 到 800 字", "children": [] },
+        { "id": "chunk-rebuild", "text": "换 embedding 模型必须重建", "children": [] }
+      ]
+    },
+    {
+      "id": "hybrid",
+      "text": "混合检索",
+      "children": [
+        { "id": "hybrid-bm25", "text": "BM25 擅长精确词与编号", "children": [] },
+        { "id": "hybrid-rrf", "text": "RRF 融合两路排名", "children": [] }
+      ]
+    }
+  ]
+}

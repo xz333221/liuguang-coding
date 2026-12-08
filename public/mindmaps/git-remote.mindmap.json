@@ -1,0 +1,51 @@
+{
+  "id": "root",
+  "text": "远程协作：fetch、pull、push 与变基",
+  "children": [
+    {
+      "id": "actions",
+      "text": "三个动作",
+      "children": [
+        { "id": "actions-fetch", "text": "fetch 更新远程跟踪分支", "children": [] },
+        { "id": "actions-pull", "text": "pull 等于 fetch 加合并", "children": [] },
+        { "id": "actions-push", "text": "push 上传本地提交", "children": [] }
+      ]
+    },
+    {
+      "id": "tracking",
+      "text": "远程跟踪分支",
+      "children": [
+        { "id": "tracking-snapshot", "text": "origin/main 是本地快照", "children": [] },
+        { "id": "tracking-upstream", "text": "设置 upstream 后省略参数", "children": [] },
+        { "id": "tracking-ahead", "text": "status 显示领先与落后", "children": [] }
+      ]
+    },
+    {
+      "id": "merge-rebase",
+      "text": "合并与变基",
+      "children": [
+        { "id": "merge-rebase-merge", "text": "merge 保留分叉与合并提交", "children": [] },
+        { "id": "merge-rebase-rebase", "text": "rebase 拉直历史改写哈希", "children": [] },
+        { "id": "merge-rebase-rule", "text": "已共享历史不要 rebase", "children": [] }
+      ]
+    },
+    {
+      "id": "push",
+      "text": "推送与强推",
+      "children": [
+        { "id": "push-upstream", "text": "首次推送设置上游", "children": [] },
+        { "id": "push-lease", "text": "强推用 --force-with-lease", "children": [] },
+        { "id": "push-protect", "text": "保护分支禁止直接推送", "children": [] }
+      ]
+    },
+    {
+      "id": "conflict",
+      "text": "冲突处理",
+      "children": [
+        { "id": "conflict-status", "text": "status 查看冲突文件", "children": [] },
+        { "id": "conflict-add", "text": "解决后 add 标记", "children": [] },
+        { "id": "conflict-abort", "text": "放弃用 abort", "children": [] }
+      ]
+    }
+  ]
+}

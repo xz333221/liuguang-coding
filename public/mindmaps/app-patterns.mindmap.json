@@ -1,0 +1,55 @@
+{
+  "id": "root",
+  "text": "客服、知识库问答与代码助手",
+  "children": [
+    {
+      "id": "compare",
+      "text": "三种形态",
+      "children": [
+        { "id": "compare-support", "text": "客服重解决率与转人工", "children": [] },
+        { "id": "compare-kb", "text": "知识库问答重引用与权限", "children": [] },
+        { "id": "compare-code", "text": "代码助手重通过率与采纳率", "children": [] }
+      ]
+    },
+    {
+      "id": "support",
+      "text": "客服",
+      "children": [
+        { "id": "support-intent", "text": "意图识别与检索", "children": [] },
+        { "id": "support-tool", "text": "订单物流实时查询", "children": [] },
+        { "id": "support-human", "text": "高风险与低置信转人工", "children": [] },
+        { "id": "support-guard", "text": "话术约束与满意度闭环", "children": [] }
+      ]
+    },
+    {
+      "id": "kb",
+      "text": "知识库问答",
+      "children": [
+        { "id": "kb-govern", "text": "文档治理与版本下线", "children": [] },
+        { "id": "kb-permission", "text": "检索前按角色过滤", "children": [] },
+        { "id": "kb-cite", "text": "答案附原文引用", "children": [] },
+        { "id": "kb-refuse", "text": "无答案明确拒答", "children": [] }
+      ]
+    },
+    {
+      "id": "code",
+      "text": "代码助手",
+      "children": [
+        { "id": "code-context", "text": "选择文件与类型上下文", "children": [] },
+        { "id": "code-review", "text": "diff 审查与漏洞检查", "children": [] },
+        { "id": "code-test", "text": "生成测试并运行验证", "children": [] },
+        { "id": "code-safety", "text": "不执行未审核代码", "children": [] }
+      ]
+    },
+    {
+      "id": "base",
+      "text": "共用底座",
+      "children": [
+        { "id": "base-data", "text": "数据接入与权限同步", "children": [] },
+        { "id": "base-retrieval", "text": "检索与工具调用", "children": [] },
+        { "id": "base-eval", "text": "评测与 bad case 回流", "children": [] },
+        { "id": "base-guard", "text": "护栏、脱敏与可观测", "children": [] }
+      ]
+    }
+  ]
+}
