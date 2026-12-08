@@ -1,0 +1,120 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro'
+
+const updated = '2026 年 12 月 8 日'
+const email = '569552263@qq.com'
+---
+
+<DocsLayout
+  title="隐私政策 · 流光 coding 知识库"
+  description="流光 coding 如何处理访问日志、Cookie 与本地存储，以及 Google AdSense 等第三方服务如何使用 Cookie；如何关闭个性化广告。"
+  page="privacy"
+>
+  <article class="lg-prose max-w-[46rem]">
+    <h1 class="text-[1.9rem] leading-[1.25] font-medium tracking-tight md:text-[2.15rem]">隐私政策</h1>
+    <p class="mt-4 text-[0.9rem] text-muted">最后更新：{updated}</p>
+
+    <p>
+      本站（coding.flowdash.cn，下称「本站」）是一个公开的编程知识库。这一页说明本站会处理哪些数据、
+      为什么处理、以及你可以怎样控制它。如果你不同意本政策，请停止使用本站。
+    </p>
+
+    <h2>一、我们不收集什么</h2>
+    <p>
+      浏览知识库的全部正文不需要注册、不需要登录，也不需要提供任何个人信息。本站不会要求访客填写姓名、
+      手机号、身份证件或银行卡信息。
+    </p>
+
+    <h2>二、访问日志</h2>
+    <p>
+      与绝大多数网站一样，服务器会记录每一次请求的基本信息：访问时间、请求的页面地址、HTTP 状态码、
+      来源页（Referer）、浏览器标识（User-Agent）与 IP 地址。这些日志用于排查故障、防止滥用（例如
+      拦截恶意爬虫与攻击）、以及统计哪些页面被访问得最多。日志按容量轮转保存，保留时间有限，不用于
+      识别个人身份，也不会与其它数据拼成用户画像出售给第三方。
+    </p>
+
+    <h2>三、Cookie 与本地存储</h2>
+    <p>本站自身只使用少量「让页面正常工作」的存储，不用于跟踪你在其它网站的行为：</p>
+    <ul>
+      <li>
+        <strong>本地存储（localStorage）</strong>：记你选择的深浅主题、左右两栏的展开/收起状态，
+        以及答题闯关的本地进度。这些数据只存在你的浏览器里，本站服务器读不到。
+      </li>
+      <li>
+        <strong>登录 Cookie</strong>：只有在你主动注册并登录后才会下发，用于保持登录状态、把闯关进度
+        同步到云端。退出登录即失效。
+      </li>
+    </ul>
+    <p>你可以随时在浏览器设置里清除本站的 Cookie 与本地存储；清除后主题等偏好会回到默认值。</p>
+
+    <h2>四、第三方广告（Google AdSense）</h2>
+    <p>
+      本站的内容页可能展示由第三方供应商（Google）提供的广告，用以覆盖服务器与内容维护的成本。
+      为此，Google 及其合作伙伴会使用 Cookie，根据你访问本站和其它网站的情况展示广告。
+    </p>
+    <ul>
+      <li>
+        Google 作为第三方供应商，使用 Cookie（包括 Google 自身的广告 Cookie）在本站投放广告；
+        这使 Google 能够根据你访问本站及互联网上其它网站的情况向你展示广告。
+      </li>
+      <li>
+        广告位的选择完全由 Google 的广告系统决定，本站不掌握、也不向广告商提供你的个人信息。
+      </li>
+      <li>
+        你可以访问
+        <a href="https://www.google.com/settings/ads" target="_blank" rel="noreferrer noopener"
+          >广告设置</a
+        >
+        关闭 Google 的个性化广告，或访问
+        <a href="https://www.aboutads.info/choices/" target="_blank" rel="noreferrer noopener"
+          >aboutads.info</a
+        >
+        了解并退出参与该行业自律计划的其它供应商的个性化广告。
+      </li>
+      <li>
+        关于 Google 如何处理广告相关数据，见
+        <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noreferrer noopener"
+          >Google 的广告技术说明</a
+        >
+        与
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer noopener"
+          >Google 隐私权政策</a
+        >
+        。使用本站即表示你理解并接受 Google 上述 Cookie 的使用方式。
+      </li>
+    </ul>
+    <p>
+      如果你在浏览器里安装了广告拦截插件，或者拒绝了第三方 Cookie，页面仍可正常阅读，只是不会显示广告。
+    </p>
+
+    <h2>五、可选的账号功能</h2>
+    <p>
+      闯关游戏的进度同步、AI 问答等属于可选功能，只有在你主动登录后才会使用。注册时我们只要求一个
+      邮箱地址和一个显示名，用于登录与找回密码；除此之外不收集其它信息。你可以随时联系我们删除账号
+      及其数据。
+    </p>
+
+    <h2>六、第三方链接</h2>
+    <p>
+      正文与参考资料里会链接到外部网站（例如官方文档、GitHub 仓库）。这些站点有自己的隐私政策，
+      它们如何处理你的数据不由本站控制。
+    </p>
+
+    <h2>七、儿童</h2>
+    <p>
+      本站面向具备独立阅读能力的编程学习者，不面向 13 岁以下的儿童，也不会有意收集儿童的个人信息。
+    </p>
+
+    <h2>八、政策更新</h2>
+    <p>
+      当本站新增会处理个人数据的功能（例如新的统计工具或广告供应商）时，会同步更新这一页并修改页首的
+      「最后更新」日期。继续使用本站即表示接受更新后的政策。
+    </p>
+
+    <h2>九、联系我们</h2>
+    <p>
+      对本政策有疑问，或希望查询、更正、删除与你有关的数据，请发邮件到
+      <a href={`mailto:${email}`}>{email}</a>，我们会在合理的时间内回复。
+    </p>
+  </article>
+</DocsLayout>

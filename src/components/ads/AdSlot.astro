@@ -1,0 +1,55 @@
+---
+// AdSense 广告位(骨架)。
+//
+// 现在不发广告:仓库根 .env 里没有 PUBLIC_ADSENSE_CLIENT / PUBLIC_ADSENSE_SLOT 时,
+// 这个组件整块不渲染,线上页面和加之前一模一样。
+//
+// 审核通过后的接法:
+//   1. .env 里加两行
+//        PUBLIC_ADSENSE_CLIENT=ca-pub-xxxxxxxxxxxxxxxx
+//        PUBLIC_ADSENSE_SLOT=xxxxxxxxxx        (AdSense 后台给「自适应」单元分配的 id)
+//   2. 重新构建发布(astro build,见 scripts/deploy-on-windows.ps1)
+//   3. AdSense 后台把 coding.flowdash.cn 加进「网站」列表并等它抓取验证
+//
+// 想放多个广告位时,给每个位置传不同的 slot;没传就用 PUBLIC_ADSENSE_SLOT 这一个。
+interface Props {
+  /** 广告单元 id(data-ad-slot);不传则读 PUBLIC_ADSENSE_SLOT */
+  slot?: string
+  /** 版式:auto(自适应) / fluid / rectangle / vertical */
+  format?: string
+  /** 额外外边距:文章底部用 'bottom',侧栏用 'side' */
+  placement?: 'bottom' | 'side'
+}
+
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT
+const slot = Astro.props.slot ?? import.meta.env.PUBLIC_ADSENSE_SLOT
+const format = Astro.props.format ?? 'auto'
+const placement = Astro.props.placement ?? 'bottom'
+
+// 客户端 id 与单元 id 都有才渲染 —— 缺一个就当没启用
+const enabled = Boolean(client && slot)
+const wrapClass =
+  placement === 'side'
+    ? 'border border-line rounded-lg p-4'
+    : 'mt-14 border-t border-line pt-6'
+---
+
+{
+  enabled ? (
+    <div class={wrapClass}>
+      <p class="text-[0.72rem] tracking-[0.08em] text-muted">广告</p>
+      <ins
+        class="adsbygoogle mt-3 block"
+        data-ad-client={client}
+        data-ad-slot={slot}
+        data-ad-format={format}
+        data-full-width-responsive="true"
+      />
+      <script is:inline>
+        try {
+          ;(window.adsbygoogle = window.adsbygoogle || []).push({})
+        } catch (e) {}
+      </script>
+    </div>
+  ) : null
+}

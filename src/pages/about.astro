@@ -1,11 +1,61 @@
 ---
-import App from '../App.tsx'
-import Base from '../layouts/Base.astro'
+import DocsLayout from '../layouts/DocsLayout.astro'
+import { withBase } from '../lib/content'
+
+const email = '569552263@qq.com'
+const updated = '2026 年 12 月 8 日'
 ---
 
-<Base
-  title="关于流光 coding · 项目驱动的编程学习"
-  description="流光 coding 早先做的一版课程落地页。现在这里已经改成编程知识库,这页留作存档。"
+<DocsLayout
+  title="关于流光 coding · 编程知识库"
+  description="流光 coding 是一个按主题整理的编程知识库：内容怎么写出来的、参考资料来自哪里、怎么联系我。"
+  page="about"
 >
-  <App client:load />
-</Base>
+  <article class="lg-prose max-w-[46rem]">
+    <h1 class="text-[1.9rem] leading-[1.25] font-medium tracking-tight md:text-[2.15rem]">关于流光 coding</h1>
+    <p class="mt-4 text-[0.9rem] text-muted">最后更新：{updated}</p>
+
+    <p>
+      流光 coding 是一个按主题整理的编程知识库：前端、后端、运维、大数据，以及术语表、面试题和闯关练习。
+      每个知识点都由三部分组成——一张知识地图、一段可以动手的讲解、以及完整正文。目前有 500 多个页面，
+      陆续重写与补充。
+    </p>
+
+    <h2>内容是怎么来的</h2>
+    <p>
+      写每篇正文时先读一手材料：官方文档、语言规范、框架源码与 issue，再自己跑一遍、把结果写进
+      「动手看一遍」的示例里。正文末尾的「参考资料」列了该篇主要依据的文档和链接，方便你回去核对原文。
+    </p>
+    <p>
+      站内不转载他人文章，也不做内容采集或伪原创。写错的地方会直接改掉，不靠删评论掩盖。
+    </p>
+
+    <h2>更新与勘误</h2>
+    <p>
+      编程知识会过期。遇到版本升级导致的过时内容（例如某个 API 被废弃、某个命令改名），会优先更新对应章节，
+      并在页面顶部标注更新时间。发现错误或表述不清，欢迎来信指出，核实后会改。
+    </p>
+
+    <h2>关于广告</h2>
+    <p>
+      本站的部分内容页展示由 Google AdSense 提供的广告，用来覆盖服务器、域名与内容维护的成本。
+      广告的投放与选择由 Google 的广告系统决定，本站不参与、也不向任何人提供访客的个人信息。
+      广告位与正文之间有明确分隔并标注「广告」。
+    </p>
+    <p>
+      数据与 Cookie 的详细说明见<a href={withBase('privacy/')}>隐私政策</a>；如果广告影响了阅读体验，
+      用广告拦截插件屏蔽即可，页面功能不受影响。
+    </p>
+
+    <h2>联系我</h2>
+    <p>
+      内容纠错、合作、数据删除请求，或者只是想聊聊某一篇的写法，都可以发邮件到
+      <a href={`mailto:${email}`}>{email}</a>。通常几天内回复。
+    </p>
+
+    <h2>版权</h2>
+    <p>
+      站内正文欢迎引用与链接，注明来源即可；整篇转载、批量搬运或用于训练商业模型前请先来信说明。
+    </p>
+  </article>
+</DocsLayout>
