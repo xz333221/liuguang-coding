@@ -61,17 +61,17 @@ class StringNode extends Node<String> {
 }
 ```
 
-擦除后父类 get 返回 Object，子类 get 返回 String，签名不同，不构成覆写。编译器为此在子类生成一个**桥方法**(bridge method):`Object get()` 内部调用 `String get()`，从而在字节码层面维持多态。桥方法是合成方法，反射可见但源码不可见。
+擦除后父类 get 返回 Object，子类 get 返回 String，签名不同，不构成覆写。编译器为此在子类生成一个**桥方法**(bridge method)：`Object get()` 内部调用 `String get()`，从而在字节码层面维持多态。桥方法是合成方法，反射可见但源码不可见。
 
 ## 擦除带来的限制
 
 因为运行时没有类型参数信息，以下写法被禁止：
 
-- **不能实例化类型参数**:`new T()`、`new T[10]` 编译错误——运行时不知道 T 是什么，无法确定构造器与数组组件类型；
-- **instanceof 不能带类型参数**:`o instanceof List<String>` 编译错误，只能 `o instanceof List<?>`;
-- **不能 catch 泛型异常**:`class MyException<T> extends Exception` 不允许，catch 参数也不能是类型参数；
-- **不能创建泛型数组**:`new List<String>[10]` 编译错误(可用 `List<?>[]` 或 ArrayList 替代);
-- **静态成员不能用类的类型参数**:static 字段/方法属于类而非某次实例化，T 在静态上下文无意义。
+- **不能实例化类型参数**：`new T()`、`new T[10]` 编译错误——运行时不知道 T 是什么，无法确定构造器与数组组件类型；
+- **instanceof 不能带类型参数**：`o instanceof List<String>` 编译错误，只能 `o instanceof List<?>`；
+- **不能 catch 泛型异常**：`class MyException<T> extends Exception` 不允许，catch 参数也不能是类型参数；
+- **不能创建泛型数组**：`new List<String>[10]` 编译错误(可用 `List<?>[]` 或 ArrayList 替代)；
+- **静态成员不能用类的类型参数**：static 字段/方法属于类而非某次实例化，T 在静态上下文无意义。
 
 需要"按 T 创建对象"时，传入 `Class<T>` 或 `Supplier<T>` 由调用方提供构造能力，而不是 new T()。
 

@@ -49,8 +49,8 @@ java -cp out Hello        # 第二步:运行,告诉 JVM 去 out 目录找类
 
 两个参数各管一件事：
 
-- `-d out`:指定编译产物放哪。不加的话 `.class` 会生成在源码旁边，和 `.java` 混在一起，加 `-d` 让产物单独放一个目录；
-- `-cp out`:告诉 JVM 去 `out` 目录找 `.class` 文件。`-cp` 是 `-classpath` 的缩写，下面细说。
+- `-d out`：指定编译产物放哪。不加的话 `.class` 会生成在源码旁边，和 `.java` 混在一起，加 `-d` 让产物单独放一个目录；
+- `-cp out`：告诉 JVM 去 `out` 目录找 `.class` 文件。`-cp` 是 `-classpath` 的缩写，下面细说。
 
 编译成功时 `javac` 没有任何输出，这是 Unix 工具的习惯：没消息就是好消息。
 
@@ -132,7 +132,7 @@ jar --create --file app.jar --main-class demo.Hello -C out .
 java -jar app.jar
 ```
 
-`--main-class` 把入口类写进 jar 的清单文件(manifest),`java -jar` 时 JVM 读它决定从哪个类开始执行。
+`--main-class` 把入口类写进 jar 的清单文件(manifest)，`java -jar` 时 JVM 读它决定从哪个类开始执行。
 
 这里有个真正的陷阱：用了 `-jar`，命令行上的 `-cp` 就会被忽略，classpath 改由 manifest 里的 `Class-Path` 决定。所以 `java -cp lib/* -jar app.jar` 找不到依赖是规则使然。两个解决办法：把依赖写进 manifest，或者不用 `-jar`，改回普通方式：
 
@@ -140,7 +140,7 @@ java -jar app.jar
 java -cp "app.jar;lib/*" demo.Hello   # Windows 用 ; 分隔,Linux/macOS 用 :
 ```
 
-## jshell:试 API 不用建文件
+## jshell：试 API 不用建文件
 
 JDK 自带一个交互式工具 jshell，敲一行执行一行，学新类的时候很方便：
 
@@ -173,8 +173,8 @@ IDE 是集成开发环境(Integrated Development Environment)，把写代码、�
 Java 的 IDE 现在主要三个选择：
 
 - IntelliJ IDEA:2025.3 起社区版和旗舰版合并成一个发行版，Java / Kotlin 核心开发功能免费(含商用),Spring 深度支持、数据库工具等高级功能走 Ultimate 订阅。学 Java 装它就够；
-- VS Code + Extension Pack for Java:轻量，适合本来就用 VS Code 的人；
-- Eclipse:老牌免费，公司里存量不少。
+- VS Code + Extension Pack for Java：轻量，适合本来就用 VS Code 的人；
+- Eclipse：老牌免费，公司里存量不少。
 
 IDE 没有发明新步骤，它做的还是 `javac` 和 `java` 那两件事，只是自动化了。对照一下：
 
@@ -198,7 +198,7 @@ IDE 没有发明新步骤，它做的还是 `javac` 和 `java` 那两件事，�
 
 - `javac` 编译，`java` 运行，`java` 的参数是类名不是文件名；
 - classpath 是 JVM 找类的目录清单，默认当前目录，用 `-cp` 指定，不要设全局 CLASSPATH;
-- 包名对应目录层级，`demo.Hello` 必须在 classpath 下的 `demo/Hello.class`;
+- 包名对应目录层级，`demo.Hello` 必须在 classpath 下的 `demo/Hello.class`；
 - jar 就是 zip,`java -jar` 会忽略 `-cp`，依赖要么进 manifest 要么改用 `-cp` 启动；
 - IDE 只是把编译运行自动化了，项目 SDK 和语言级别要与命令行对齐。
 

@@ -73,7 +73,7 @@ function makeCounter() {
 
 V8 把堆分为新生代与老生代，依据是「大多数对象很快死亡」。
 
-- 新生代：容量小，分成两个半区(from 与 to)。回收用 Scavenge:把 from 区里存活的对象复制到 to 区，再整体清空 from 区。复制算法没有碎片，耗时与存活对象数量成正比，而不是与总容量成正比；
+- 新生代：容量小，分成两个半区(from 与 to)。回收用 Scavenge：把 from 区里存活的对象复制到 to 区，再整体清空 from 区。复制算法没有碎片，耗时与存活对象数量成正比，而不是与总容量成正比；
 - 晋升：经历一次 Scavenge 仍存活的对象，通常被移到老生代；新生代空间不足时也会提前晋升；
 - 老生代：容量大，存活率高。用标记-清除(Mark-Sweep)找出不可达对象并回收，再用标记-整理(Mark-Compact)把存活对象挪到一起，消除碎片。
 
@@ -133,15 +133,15 @@ function bind(el) {
 
 元素被移除后，`WeakMap` 里的条目不会让它继续存活。`WeakSet` 同理，适合标记「处理过的节点」。`WeakMap` 的键必须是对象，不可枚举，也没有 `size`，不能当普通缓存用。
 
-`WeakRef` 提供更直接的能力：`new WeakRef(obj)` 之后，`deref()` 返回对象或 `undefined`;`FinalizationRegistry` 可以在对象被回收后执行回调。两者都不保证时机，回调可能永远不执行，只适合「没了也无所谓」的缓存，不能用来释放必须释放的资源。
+`WeakRef` 提供更直接的能力：`new WeakRef(obj)` 之后，`deref()` 返回对象或 `undefined`；`FinalizationRegistry` 可以在对象被回收后执行回调。两者都不保证时机，回调可能永远不执行，只适合「没了也无所谓」的缓存，不能用来释放必须释放的资源。
 
 ## 工具：三快照法
 
 DevTools 的 Memory 面板有三种手段：
 
-- Heap snapshot:记录当前堆里所有对象与引用关系；
-- Allocation instrumentation on timeline:按时间记录分配，定位持续增长的对象；
-- Allocation sampling:低开销采样，适合长时间录制。
+- Heap snapshot：记录当前堆里所有对象与引用关系；
+- Allocation instrumentation on timeline：按时间记录分配，定位持续增长的对象；
+- Allocation sampling：低开销采样，适合长时间录制。
 
 定位泄漏用三快照法：
 
@@ -156,10 +156,10 @@ DevTools 的 Memory 面板有三种手段：
 
 ## 写代码时的几条规则
 
-- 全局缓存要有上限，用 `Map` 加 LRU 或定时清理，不要无限 `set`;
+- 全局缓存要有上限，用 `Map` 加 LRU 或定时清理，不要无限 `set`；
 - 定时器与 rAF 在销毁时清掉，`clearInterval` 和 `cancelAnimationFrame` 都要写；
 - 事件监听用 `AbortController` 统一移除，比记住每个函数引用可靠；
-- 观察者用完 `disconnect()`，包括 `IntersectionObserver`、`ResizeObserver`、`MutationObserver`;
+- 观察者用完 `disconnect()`，包括 `IntersectionObserver`、`ResizeObserver`、`MutationObserver`；
 - DOM 关联数据放 `WeakMap`，不要把大对象挂在元素的自定义属性上；
 - 大计算放进 Worker，算完终止 worker，不要在模块级变量里留中间结果。
 

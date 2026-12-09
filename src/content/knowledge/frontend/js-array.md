@@ -98,7 +98,7 @@ const sorted = list.toSorted((a, b) => a - b)
 const replaced = list.with(0, 99)     // 等价于复制后改第 0 项
 ```
 
-`map`、`filter`、`slice`、`concat`、`flat` 返回新数组，原数组不动。在 React 里直接 `list.sort()` 是常见 bug:它改的是 state 里的同一个数组，引用没变，组件判定为没更新。
+`map`、`filter`、`slice`、`concat`、`flat` 返回新数组，原数组不动。在 React 里直接 `list.sort()` 是常见 bug：它改的是 state 里的同一个数组，引用没变，组件判定为没更新。
 
 `splice` 和 `slice` 只差一个字母，行为相反：`splice(1, 2)` 从下标 1 开始删 2 个并改原数组，`slice(1, 3)` 取 `[1, 3)` 的片段、不改原数组。
 
@@ -142,13 +142,13 @@ for (const name of ['a', 'b', 'c']) {
 
 遍历对象时 `for...in` 会连原型上可枚举的属性一起遍历；数组遍历用上面那段 `for...of`，它读迭代器，拿到的是值不是键。
 
-`for...of` 里可以用 `break`、`continue`、`await`,`forEach` 都不行——`forEach` 的回调里 `return` 只是跳过这一项，不是中断循环。需要提前退出就用 `for...of` 或 `some`。
+`for...of` 里可以用 `break`、`continue`、`await`，`forEach` 都不行——`forEach` 的回调里 `return` 只是跳过这一项，不是中断循环。需要提前退出就用 `for...of` 或 `some`。
 
 ## 小结
 
-- `map`、`filter`、`reduce` 不改原数组，`reduce` 空数组不传初始值会抛 `TypeError`;
-- `find` 找不到返回 `undefined`,`findIndex` 返回 `-1`, `every` 对空数组返回 `true`;
-- `includes` 能判断 `NaN`,`indexOf` 不能；
+- `map`、`filter`、`reduce` 不改原数组，`reduce` 空数组不传初始值会抛 `TypeError`；
+- `find` 找不到返回 `undefined`，`findIndex` 返回 `-1`， `every` 对空数组返回 `true`；
+- `includes` 能判断 `NaN`，`indexOf` 不能；
 - `push`、`splice`、`sort`、`reverse` 改原数组，`slice`、`concat`、`toSorted` 不改；
 - `sort` 默认按字符串比较，数字排序必须传比较函数；
 - `entries` 配 `map` 和 `fromEntries` 是批量改对象属性的标准写法，遍历数组用 `for...of`。

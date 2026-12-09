@@ -94,7 +94,7 @@ vite build
 
 数字是示意，结构是真实的：HTML 引用带哈希的 JS 与 CSS，文件内容一变文件名就变，浏览器缓存的旧文件自然失效。
 
-Rollup 的强项是依赖图与 tree-shaking:从入口出发，只保留真正被用到的导出，把公共依赖拆成可复用的 chunk。动态 import 的模块会被单独切出来，在需要时才下载：
+Rollup 的强项是依赖图与 tree-shaking：从入口出发，只保留真正被用到的导出，把公共依赖拆成可复用的 chunk。动态 import 的模块会被单独切出来，在需要时才下载：
 
 ```js
 button.addEventListener('click', async () => {

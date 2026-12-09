@@ -52,7 +52,7 @@ try {
 - 从上到下匹配第一个类型兼容的 catch，进入后其余 catch 跳过；
 - 无论是否抛出异常、是否被捕获，finally 都执行(除非 JVM 退出，如 `System.exit`)。
 
-## 多 catch:子类必须在前
+## 多 catch：子类必须在前
 
 catch 按声明顺序匹配，父类写在前面会把子类全部拦截，导致子类 catch 永远进不去，编译器直接报错：
 
@@ -88,7 +88,7 @@ static int bad() {
 
 finally 的正确用途是释放资源、复位状态，而不是改变返回值或吞异常。
 
-## try-with-resources:自动关闭资源
+## try-with-resources：自动关闭资源
 
 手动在 finally 里 close 资源繁琐且易错(close 本身也可能抛异常)。try-with-resources 把资源声明在 try 的括号里，退出 try 块时自动调用 close:
 
@@ -103,7 +103,7 @@ try (BufferedReader r = new BufferedReader(new FileReader("a.txt"))) {
 
 前提：资源类实现 `AutoCloseable` 接口(只有一个 close 方法)。InputStream、Reader、Connection、PreparedStatement 等都实现了它。
 
-可以声明多个资源，用分号隔开；**关闭顺序与声明顺序相反**:
+可以声明多个资源，用分号隔开；**关闭顺序与声明顺序相反**：
 
 ```java
 try (FileReader fr = new FileReader("a.txt");
@@ -114,7 +114,7 @@ try (FileReader fr = new FileReader("a.txt");
 
 ### suppressed 异常
 
-如果 try 块抛了异常 A,close 时又抛了异常 B,Java 不会让 B 覆盖 A:主异常仍是 A,B 被记为 A 的**抑制异常**(suppressed exception)，可用 `A.getSuppressed()` 取回。这保证了真正的业务异常不被资源关闭异常掩盖。
+如果 try 块抛了异常 A,close 时又抛了异常 B,Java 不会让 B 覆盖 A：主异常仍是 A,B 被记为 A 的**抑制异常**(suppressed exception)，可用 `A.getSuppressed()` 取回。这保证了真正的业务异常不被资源关闭异常掩盖。
 
 ## 不要吞异常
 

@@ -1,6 +1,6 @@
 ---
 title: 通配符与上下界(PECS)
-summary: '? extends T 是上界，只读不写(producer);? super T 是下界，只写不读具体类型(consumer);PECS 即 Producer Extends、Consumer Super，用于设计接受泛型容器的 API。'
+summary: '？ extends T 是上界，只读不写(producer);？ super T 是下界，只写不读具体类型(consumer);PECS 即 Producer Extends、Consumer Super，用于设计接受泛型容器的 API。'
 category: java
 node: java-generics-wildcard
 order: 38
@@ -20,7 +20,7 @@ sources:
 
 上一篇留下一个问题：方法想接受"元素是 Number 或其子类的列表"，写 `List<Number>` 会拒绝 `List<Integer>`。通配符 `?` 就是为这种"类型不确定但有范围"的场景准备的。
 
-## 无界通配符 ?
+## 无界通配符 ？
 
 ```mermaid
 flowchart LR
@@ -43,9 +43,9 @@ static void print(List<?> list) {
 
 `List<?>` 与 `List<Object>` 不同：后者是"确定装 Object 的列表"，可以 add 任何对象；前者是"类型未知的列表"，只读。
 
-## 上界 ? extends T:只读(producer)
+## 上界 ? extends T：只读(producer)
 
-`List<? extends Number>` 表示"元素是 Number 或 Number 的某个子类"。可以接受 List<Integer>、List<Double>:
+`List<? extends Number>` 表示"元素是 Number 或 Number 的某个子类"。可以接受 List<Integer>、List<Double>：
 
 ```java
 static double sum(List<? extends Number> list) {
@@ -58,11 +58,11 @@ static double sum(List<? extends Number> list) {
 }
 ```
 
-读安全(元素必是 Number 的子类)，写不安全(不知道具体子类，无法保证 add 的类型匹配)。因此上界通配符适合作**数据提供方**(producer):你从它里面读。
+读安全(元素必是 Number 的子类)，写不安全(不知道具体子类，无法保证 add 的类型匹配)。因此上界通配符适合作**数据提供方**(producer)：你从它里面读。
 
-## 下界 ? super T:只写(consumer)
+## 下界 ? super T：只写(consumer)
 
-`List<? super Integer>` 表示"元素是 Integer 或 Integer 的某个父类"。可以接受 List<Integer>、List<Number>、List<Object>:
+`List<? super Integer>` 表示"元素是 Integer 或 Integer 的某个父类"。可以接受 List<Integer>、List<Number>、List<Object>：
 
 ```java
 static void fill(List<? super Integer> list) {
@@ -72,14 +72,14 @@ static void fill(List<? super Integer> list) {
 }
 ```
 
-写安全(add Integer 必兼容)，读不安全(读出来只能当 Object)。因此下界通配符适合作**数据消费方**(consumer):你往它里面写。
+写安全(add Integer 必兼容)，读不安全(读出来只能当 Object)。因此下界通配符适合作**数据消费方**(consumer)：你往它里面写。
 
 ## PECS:Producer Extends, Consumer Super
 
 把两条规则合成一句口诀：**PECS**(Producer Extends, Consumer Super)。
 
-- 参数是给你**读**数据的容器 → `? extends T`;
-- 参数是让你**写**数据的容器 → `? super T`;
+- 参数是给你**读**数据的容器 → `? extends T`；
+- 参数是让你**写**数据的容器 → `? super T`；
 - 既读又写 → 不用通配符，用精确类型 `List<T>`。
 
 JDK 的 `Collections.copy` 是标准示例：
@@ -102,7 +102,7 @@ src 是提供方用 extends,dest 是消费方用 super。照这个模式设计�
 - `List<?>` 未知类型，只读；
 - `? extends T` 上界：读安全写不安全，作 producer;
 - `? super T` 下界：写安全读不安全，作 consumer;
-- PECS:读用 extends、写用 super、既读又写用精确 T;
-- T 用于声明处，? 用于使用处。
+- PECS：读用 extends、写用 super、既读又写用精确 T;
+- T 用于声明处，？ 用于使用处。
 
 下一篇讲类型擦除：泛型信息在编译后去了哪里，以及由此带来的限制。

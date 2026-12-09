@@ -20,7 +20,7 @@ sources:
 
 标准库有一批「全是静态方法、不用 new」的工具类，日常代码的边角活它们全包了。这一篇过五个最常用的：Math、Random、HexFormat、Objects、Arrays。
 
-## Math:数学运算
+## Math：数学运算
 
 ```mermaid
 flowchart TD
@@ -43,7 +43,7 @@ Math.E;                // 2.71828...
 
 三角函数 sin/cos/tan 接收弧度，不是角度，角度先 Math.toRadians 转一下。
 
-随机数 Math.random() 返回 [0, 1) 的 double。要 [min, max) 区间：
+随机数 Math.random() 返回 [0， 1) 的 double。要 [min, max) 区间：
 
 ```java
 double x = Math.random() * (max - min) + min;
@@ -53,7 +53,7 @@ double x = Math.random() * (max - min) + min;
 
 还有个 StrictMath，方法签名和 Math 一样，区别是它保证所有平台结果逐位一致，Math 允许平台相关的微小误差换速度。除非做跨平台数值一致性验证，用 Math 就够。
 
-## Random:伪随机数
+## Random：伪随机数
 
 「伪随机」指：给定同一个种子，产生的序列完全一样。不指定种子时用时间戳，所以每次运行不同：
 
@@ -74,7 +74,7 @@ Random r = new Random(12345);
 
 多线程共享一个 Random 会有竞争，JDK 7 起用 ThreadLocalRandom.current().nextInt(10)，每线程一份，无竞争。需要密码学安全的随机数(令牌、密钥)用 SecureRandom，别用 Random——它的序列可预测。
 
-## HexFormat:字节与十六进制互转(JDK 17)
+## HexFormat：字节与十六进制互转(JDK 17)
 
 处理字节数组时，经常要转成十六进制字符串看：
 
@@ -115,7 +115,7 @@ public Student(String name) {
 
 参数非法在入口就炸，好过带着 null 跑到深处才炸。equals 和 hash 在 3.2 节已经用过，这里归个队。
 
-## Arrays:数组的杂活
+## Arrays：数组的杂活
 
 第 2 章数组篇用过几个，这里汇总：
 

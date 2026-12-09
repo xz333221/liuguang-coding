@@ -152,7 +152,7 @@ public class Order {                                  // 聚合根
 - 两个人同时改订单和用户，锁冲突；
 - 事务边界变大，一个失败全部回滚。
 
-聚合的边界应该等于**事务边界**:一个事务只改一个聚合。跨聚合的一致性靠领域事件达成最终一致：
+聚合的边界应该等于**事务边界**：一个事务只改一个聚合。跨聚合的一致性靠领域事件达成最终一致：
 
 ```java
 // 订单支付成功后,库存要扣减、积分要增加
@@ -166,9 +166,9 @@ publisher.publishEvent(new OrderPaid(order.id(), order.total()));
 
 ## 访问与存储
 
-- **内部对象不对外暴露**:`items()` 返回不可变视图，否则外部拿到 `List` 直接 `add`，不变式就废了；
-- **仓储只针对聚合根**:有 `OrderRepository`，不该有 `OrderItemRepository`。要改明细，先 `find` 订单再调它的方法；
-- **ID 用值对象**:`OrderId` 比 `long` 更难传错，`new OrderId("...")` 编译期就挡住了把用户 ID 传进来的错误。
+- **内部对象不对外暴露**：`items()` 返回不可变视图，否则外部拿到 `List` 直接 `add`，不变式就废了；
+- **仓储只针对聚合根**：有 `OrderRepository`，不该有 `OrderItemRepository`。要改明细，先 `find` 订单再调它的方法；
+- **ID 用值对象**：`OrderId` 比 `long` 更难传错，`new OrderId("...")` 编译期就挡住了把用户 ID 传进来的错误。
 
 ## 小结
 

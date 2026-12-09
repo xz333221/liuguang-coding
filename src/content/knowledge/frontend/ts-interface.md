@@ -174,5 +174,5 @@ interface Window {
 - `interface` 与 `type` 都能描述对象，差别在声明合并、联合与映射类型的表达能力；
 - TypeScript 按形状判断兼容，类不写 `implements` 也能赋给接口；
 - 对象字面量直接赋值触发多余属性检查，中转变量可以绕过，但它挡住的正是拼写错误；
-- 索引签名约束所有键的值类型，访问不存在的键不返回 `undefined`，除非开 `noUncheckedIndexedAccess`;
+- 索引签名约束所有键的值类型，访问不存在的键不返回 `undefined`，除非开 `noUncheckedIndexedAccess`；
 - 全局扩展与第三方类型增强只能靠接口的声明合并，类型别名重复声明直接报错。

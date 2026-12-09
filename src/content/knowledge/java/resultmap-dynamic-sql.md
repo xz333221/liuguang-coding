@@ -81,9 +81,9 @@ sources:
 </select>
 ```
 
-一个订单三件商品，join 会返回三行。MyBatis 按 `orderMap` 的 `<id>` 把三行合并成一个 `Order`,`items` 里装三条明细。这叫**嵌套结果**，一条 SQL 搞定。
+一个订单三件商品，join 会返回三行。MyBatis 按 `orderMap` 的 `<id>` 把三行合并成一个 `Order`，`items` 里装三条明细。这叫**嵌套结果**，一条 SQL 搞定。
 
-另一种写法是**嵌套查询**:主查询查出订单，`<association select="...">` 再按 id 查一次用户。
+另一种写法是**嵌套查询**：主查询查出订单，`<association select="...">` 再按 id 查一次用户。
 
 ```xml
 <association property="buyer" column="user_id"
@@ -203,7 +203,7 @@ mybatis:
 
 注意：`<foreach>` 拼出来的 in 列表太长(几千个 id)会触发 SQL 长度限制和解析开销，大量 id 应该分批或改成 join 临时表。
 
-## #{} 与 ${}:一个防注入，一个不防
+## #{} 与 ${}：一个防注入，一个不防
 
 - `#{}` 生成 `?` 占位符，值走 `PreparedStatement` 绑定，永远不参与 SQL 解析；
 - `${}` 直接把字符串拼进 SQL 文本。

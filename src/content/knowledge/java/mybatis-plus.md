@@ -75,7 +75,7 @@ public interface UserMapper {
 
 XML 放在 `src/main/resources/mapper/` 下，Boot 默认就扫这个位置。放在 Java 包下时要配 `mybatis.mapper-locations`，并且让 Maven 把 `**/*.xml` 一起打进 jar，否则本地能跑、打包后报找不到。
 
-## BaseMapper:继承就有的单表 CRUD
+## BaseMapper：继承就有的单表 CRUD
 
 ```java
 public interface UserMapper extends BaseMapper<User> {
@@ -136,11 +136,11 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 | 批量插入几万条 | XML + `foreach`，配 `rewriteBatchedStatements` |
 | 报表类复杂查询 | XML，必要时直接 `@Select` 写整段 SQL |
 
-最常见的性能坑是「用 CRUD 逐表查，再在内存里拼关联」:查 100 个订单，循环里查 100 次用户，数据库被打 101 次。这种查询应该是一条 join，或者两条 in 查询在内存里按 id 分组——判断依据是「能不能用一次 SQL 表达」，而不是「Plus 能不能少写代码」。
+最常见的性能坑是「用 CRUD 逐表查，再在内存里拼关联」：查 100 个订单，循环里查 100 次用户，数据库被打 101 次。这种查询应该是一条 join，或者两条 in 查询在内存里按 id 分组——判断依据是「能不能用一次 SQL 表达」，而不是「Plus 能不能少写代码」。
 
 ## 小结
 
-- MyBatis 是 SQL 映射框架，MyBatis-Plus 是它的增强包，复用同一个 `SqlSessionFactory`;
+- MyBatis 是 SQL 映射框架，MyBatis-Plus 是它的增强包，复用同一个 `SqlSessionFactory`；
 - Mapper 接口 + XML/注解，`namespace` 与 `id` 必须和方法一一对应；
 - `BaseMapper<T>` 继承即得单表 CRUD，靠 `@TableName` / `@TableId` / `@TableField` 推断表结构；
 - 主键策略 `AUTO` 与 `ASSIGN_ID` 各有适用场景，要和数据库列类型匹配；

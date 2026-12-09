@@ -1,6 +1,6 @@
 ---
 title: 实时数据：WebSocket 与 SSE
-summary: '要「别人改了我也能看到」, 三条路： 轮询、SSE、WebSocket。SSE 是服务端单向推送， 走普通 HTTP, EventSource 只支持 GET 且会自动重连， 靠 Last-Event-ID 续传。WebSocket 是全双工， 握手一次 101 之后走帧协议。两者都要自己补心跳和退避重连， 否则中间设备一断， 页面就一直静默。'
+summary: '要「别人改了我也能看到」， 三条路： 轮询、SSE、WebSocket。SSE 是服务端单向推送， 走普通 HTTP, EventSource 只支持 GET 且会自动重连， 靠 Last-Event-ID 续传。WebSocket 是全双工， 握手一次 101 之后走帧协议。两者都要自己补心跳和退避重连， 否则中间设备一断， 页面就一直静默。'
 category: frontend
 node: frontend-data-realtime
 order: 78
@@ -50,7 +50,7 @@ Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==
 Sec-WebSocket-Version: 13
 ```
 
-服务端同意就返回 `101 Switching Protocols`, 并带上用 key 算出来的 `Sec-WebSocket-Accept`。之后这条 TCP 连接不再走 HTTP, 改成帧 (frame) 格式， 双向都能主动发。
+服务端同意就返回 `101 Switching Protocols`， 并带上用 key 算出来的 `Sec-WebSocket-Accept`。之后这条 TCP 连接不再走 HTTP, 改成帧 (frame) 格式， 双向都能主动发。
 
 `ws://` 与 `wss://` 的关系和 `http://` 与 `https://` 一样。https 页面里连 `ws://` 会被当成混合内容拦掉， 所以线上只能用 `wss://`。
 
@@ -95,7 +95,7 @@ function stopHeartbeat() {
 
 间隔要比中间设备的空闲超时短。Nginx 的 `proxy_read_timeout` 默认 60 秒， 云负载均衡常见 60 到 300 秒， 所以 25 到 30 秒发一次是安全的。
 
-只发 ping 不检查 pong 的心跳是假心跳： 连接已经断了， `readyState` 还是 `OPEN`, 定时器照样在往一条死连接里写。真正可靠的信号只有一个， 就是「最近有没有收到数据」。
+只发 ping 不检查 pong 的心跳是假心跳： 连接已经断了， `readyState` 还是 `OPEN`， 定时器照样在往一条死连接里写。真正可靠的信号只有一个， 就是「最近有没有收到数据」。
 
 ## 断线重连
 
@@ -126,11 +126,11 @@ function connect({ attempt = 0 } = {}) {
 
 退避公式和第 13 章第一篇重试那套是同一个： 指数增长、上限 30 秒、加随机抖动。
 
-还有两件事要补： 页面切到后台时暂停重连 (`document.visibilityState`), 避免十几个后台标签页持续打服务端； 重新连上后要补拉一次全量数据， 因为断线期间的消息收不到。
+还有两件事要补： 页面切到后台时暂停重连 (`document.visibilityState`)， 避免十几个后台标签页持续打服务端； 重新连上后要补拉一次全量数据， 因为断线期间的消息收不到。
 
 ## SSE
 
-SSE 的服务端响应是一个不结束的 HTTP 报文， `Content-Type` 必须是 `text/event-stream`:
+SSE 的服务端响应是一个不结束的 HTTP 报文， `Content-Type` 必须是 `text/event-stream`：
 
 ```text
 HTTP/1.1 200 OK
@@ -164,7 +164,7 @@ es.onerror = () => console.log('断开, 浏览器会自动重连', es.readyState
 
 自动重连是内置的， 默认约 3 秒一次， 没有退避。服务端长时间不可用时， 它会一直按固定间隔敲门。要控节奏， 就在服务端下发 `retry:`。
 
-`Last-Event-ID` 是断线续传的关键。浏览器重连时自动带上最后一次收到的 `id`, 服务端读这个请求头， 从它之后的事件开始补发， 中间的消息就不会丢。服务端只要在每次 `res.write` 时带上递增的 `id:`, 续传的逻辑就有了依据。
+`Last-Event-ID` 是断线续传的关键。浏览器重连时自动带上最后一次收到的 `id`， 服务端读这个请求头， 从它之后的事件开始补发， 中间的消息就不会丢。服务端只要在每次 `res.write` 时带上递增的 `id:`， 续传的逻辑就有了依据。
 
 ## 坑
 
@@ -172,7 +172,7 @@ es.onerror = () => console.log('断开, 浏览器会自动重连', es.readyState
 | --- | --- | --- |
 | 连接看着正常， 但收不到消息 | 只有发送端心跳， 没检测回应 | 记录最后收消息时间， 超时主动 close |
 | 服务端重启后瞬间被打满 | 所有客户端同时重连 | 指数退避加随机抖动 |
-| SSE 消息一阵一阵地到 | 代理开了缓冲 | 响应头加 `X-Accel-Buffering: no`, 或定期发注释保活 |
+| SSE 消息一阵一阵地到 | 代理开了缓冲 | 响应头加 `X-Accel-Buffering: no`， 或定期发注释保活 |
 | 同一域名第 7 个 SSE 连不上 | HTTP/1.1 同域 6 连接上限 | 走 HTTP/2 或减少长连接 |
 | 页面关掉后还在重连 | 定时器没清 | 卸载时 `close()` 并清定时器 |
 | https 页面里 WebSocket 连不上 | 用了 `ws://` | 换 `wss://` |
@@ -182,7 +182,7 @@ es.onerror = () => console.log('断开, 浏览器会自动重连', es.readyState
 ## 小结
 
 - 只往下推用 SSE, 要双向用 WebSocket, 低频状态用短轮询反而最省事；
-- WebSocket 靠一次 HTTP Upgrade 握手换成帧协议， 线上必须用 `wss://`;
+- WebSocket 靠一次 HTTP Upgrade 握手换成帧协议， 线上必须用 `wss://`；
 - 浏览器的 WebSocket 没有 ping 方法， 心跳要在应用层做， 并且必须检查回应；
 - 重连用指数退避加抖动， `1000` 正常关闭不要重连， 重连后补拉全量数据；
 - `EventSource` 只支持 GET、不能自定义头， 自动重连但无退避， 靠 `retry:` 控制；

@@ -20,7 +20,7 @@ sources:
 
 抽象类能定契约，但它毕竟是个类，带着字段和实现，一个类只能继承一个。如果只想规定「能做什么」，完全不关心状态和实现，用接口更干净。
 
-## interface:纯契约
+## interface：纯契约
 
 ```mermaid
 flowchart LR

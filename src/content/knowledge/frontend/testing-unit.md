@@ -64,7 +64,7 @@ export default defineConfig({
 })
 ```
 
-`clearMocks` 让每个用例开始前清空 `mock.calls`,`mockReturnValue` 之类的实现保留。需要连实现一起重置时用 `mockReset`。这两个开关不打开，上一个用例设的返回值会漏到下一个用例，红的地方看着莫名其妙。
+`clearMocks` 让每个用例开始前清空 `mock.calls`，`mockReturnValue` 之类的实现保留。需要连实现一起重置时用 `mockReset`。这两个开关不打开，上一个用例设的返回值会漏到下一个用例，红的地方看着莫名其妙。
 
 ## 运行环境
 
@@ -170,6 +170,6 @@ vi.mock('./mailer', () => ({ send }))
 - Vitest 复用 Vite 的转换，TS、ESM、别名不用额外配置，API 与 Jest 基本兼容；
 - `vitest run` 跑一次就退出，监听模式只留给本地；
 - 纯逻辑用 `node`，碰 DOM 才换 `jsdom` 或 `happy-dom`，别全局开；
-- `vi.mock` 提升到 `import` 之前，引用外部变量要包 `vi.hoisted`;
+- `vi.mock` 提升到 `import` 之前，引用外部变量要包 `vi.hoisted`；
 - 异步断言务必 `await`，漏掉不会报错，只会永远绿；
 - 快照只留给小而稳定的结构，整页 HTML 的快照没人真的 review。

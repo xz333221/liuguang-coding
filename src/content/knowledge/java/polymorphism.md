@@ -22,7 +22,7 @@ sources:
 
 ## 覆写：签名相同，实现换掉
 
-子类定义一个与父类**方法签名完全相同**的方法，叫覆写(Override):
+子类定义一个与父类**方法签名完全相同**的方法，叫覆写(Override)：
 
 ```java
 class Person {
@@ -75,7 +75,7 @@ static void runTwice(Person p) {
 
 ## 一个完整的例子：算税
 
-定义收入类 Income，税率 10%:
+定义收入类 Income，税率 10%：
 
 ```java
 class Income {
@@ -147,7 +147,7 @@ Income[] incomes = {
 System.out.println(totalTax(incomes));   // 300 + 500 + 0 = 800.0
 ```
 
-仔细看 totalTax:它只认识 Income，完全不知道 Salary 和 Allowance 的存在，却把三种税都算对了。每种收入自己负责自己的算法，totalTax 只管调 getTax。
+仔细看 totalTax：它只认识 Income，完全不知道 Salary 和 Allowance 的存在，却把三种税都算对了。每种收入自己负责自己的算法，totalTax 只管调 getTax。
 
 关键在于：**以后新增一种稿费收入，只要从 Income 派生、覆写 getTax,totalTax 一行都不用改。** 基于父类写的代码，对扩展开放，对修改关闭——这是面向对象最值钱的一条性质，后面讲接口、讲设计模式，翻来覆去用的都是它。
 
@@ -155,9 +155,9 @@ System.out.println(totalTax(incomes));   // 300 + 500 + 0 = 800.0
 
 所有类都继承 Object,Object 定义了三个常用方法：
 
-- `toString()`:把对象输出成字符串，默认是「类名@哈希值」，可读性差；
-- `equals()`:判断逻辑相等，默认就是 ==;
-- `hashCode()`:算哈希值，配合 equals 给 HashMap 用。
+- `toString()`：把对象输出成字符串，默认是「类名@哈希值」，可读性差；
+- `equals()`：判断逻辑相等，默认就是 ==；
+- `hashCode()`：算哈希值，配合 equals 给 HashMap 用。
 
 实际写类，经常要覆写它们：
 

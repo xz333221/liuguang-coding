@@ -184,8 +184,8 @@ loadUser()
 ## 小结
 
 - 状态只有三种，落定后不可逆，`resolve` 之后的 `throw` 与 `reject` 都无效；
-- 每次 `then` 返回新 Promise，回调的返回值或异常决定它的状态，不返回就是 `undefined`;
-- 拒绝会跳过后续成功回调直到遇到 `catch`,`catch` 返回普通值即可恢复链；
+- 每次 `then` 返回新 Promise，回调的返回值或异常决定它的状态，不返回就是 `undefined`；
+- 拒绝会跳过后续成功回调直到遇到 `catch`，`catch` 返回普通值即可恢复链；
 - 未被处理的拒绝由 `unhandledrejection` 兜底，补 `catch` 必须在同一个微任务检查点之前；
 - `all` 快速失败但不取消、`allSettled` 等全部落定、`race` 取首个落定、`any` 取首个成功；
 - 链式调用里避免嵌套 `then`，用 `return` 把内层接进同一条链。

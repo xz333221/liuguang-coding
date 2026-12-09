@@ -71,7 +71,7 @@ sources:
 
 `get` 把数据编码进 URL 的查询串，适合搜索、筛选这类无副作用操作；`post` 把数据放在请求体，适合创建、修改或包含敏感信息的提交。
 
-每个需要提交的控件必须有 `name`,`name` 是提交时的键；没有 `name` 的控件不会出现在提交数据中。
+每个需要提交的控件必须有 `name`，`name` 是提交时的键；没有 `name` 的控件不会出现在提交数据中。
 
 ```html
 <form action="/subscribe" method="post">
@@ -130,10 +130,10 @@ sources:
 
 HTML 提供一组声明式校验属性，浏览器在提交前检查，不通过就阻止提交并显示提示：
 
-- `required`:值不能为空；
-- `pattern`:用正则约束文本格式，整个值必须匹配；
-- `min` 与 `max`、`step`:约束数字与日期的范围与步长；
-- `minlength` 与 `maxlength`:约束文本长度；
+- `required`：值不能为空；
+- `pattern`：用正则约束文本格式，整个值必须匹配；
+- `min` 与 `max`、`step`：约束数字与日期的范围与步长；
+- `minlength` 与 `maxlength`：约束文本长度；
 - `type="email"`、`type="url"` 等类型自带格式检查。
 
 ```html
@@ -159,8 +159,8 @@ HTML 提供一组声明式校验属性，浏览器在提交前检查，不通过
 ## 小结
 
 - 表格用 `caption` 命名，`thead`、`tbody`、`tfoot` 分组，`th` 的 `scope` 标明表头关联的行或列；
-- `form` 的 `action` 决定提交地址，`method` 决定 `get` 或 `post`;
-- 控件要有 `name` 才会提交；`label` 的 `for` 关联 `input` 的 `id`;
+- `form` 的 `action` 决定提交地址，`method` 决定 `get` 或 `post`；
+- 控件要有 `name` 才会提交；`label` 的 `for` 关联 `input` 的 `id`；
 - `input` 的 `type` 决定形态与校验，`checkbox` 与 `radio` 用 `value` 提交选中值；
-- `button` 在表单内默认提交，纯脚本按钮写 `type="button"`;
+- `button` 在表单内默认提交，纯脚本按钮写 `type="button"`；
 - `required`、`pattern`、`min` 与 `max` 提供提交前校验，服务端仍须复核。

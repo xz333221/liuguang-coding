@@ -24,9 +24,9 @@ sources:
 
 自动配置是一批带 @Configuration 的类(如 DispatcherServletAutoConfiguration、JacksonAutoConfiguration)，每个用 **@Conditional 派生注解**声明生效条件：
 
-- @ConditionalOnClass:classpath 有某类才生效(有 DispatcherServlet 才配 MVC);
-- @ConditionalOnMissingBean:容器没有用户自定义的同类型 Bean 才注册默认(用户优先);
-- @ConditionalOnProperty:配置项满足才生效；
+- @ConditionalOnClass:classpath 有某类才生效(有 DispatcherServlet 才配 MVC)；
+- @ConditionalOnMissingBean：容器没有用户自定义的同类型 Bean 才注册默认(用户优先)；
+- @ConditionalOnProperty：配置项满足才生效；
 - @ConditionalOnWebApplication:Web 环境才生效。
 
 故"引入依赖→classpath 有类→条件满足→注册默认 Bean"；用户自己定义了同类型 Bean,@ConditionalOnMissingBean 让自动配置退让。**约定默认，自定义覆盖**。
@@ -56,7 +56,7 @@ flowchart TD
 
 ## 观察自动配置
 
-启动加 --debug 或 logging.level.org.springframework.boot.autoconfigure=DEBUG，打印 **CONDITIONS EVALUATION REPORT**:Positive matches(生效及原因)、Negative matches(未生效及缺什么条件)、Exclusions。排查"为什么某 Bean 没注册/注册了意外默认"首选此报告。
+启动加 --debug 或 logging.level.org.springframework.boot.autoconfigure=DEBUG，打印 **CONDITIONS EVALUATION REPORT**：Positive matches(生效及原因)、Negative matches(未生效及缺什么条件)、Exclusions。排查"为什么某 Bean 没注册/注册了意外默认"首选此报告。
 
 ## 配置属性绑定
 
@@ -64,7 +64,7 @@ flowchart TD
 
 ## 小结
 
-- 自动配置 = @Configuration + @Conditional(OnClass/OnMissingBean/OnProperty);
+- 自动配置 = @Configuration + @Conditional(OnClass/OnMissingBean/OnProperty)；
 - 用户 Bean 优先，自动配置退让；约定默认可覆盖；
 - @EnableAutoConfiguration 读 AutoConfiguration.imports 加载；
 - starter = 依赖聚合 + 自动配置，BOM 锁版本；

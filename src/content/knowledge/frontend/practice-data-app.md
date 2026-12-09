@@ -74,7 +74,7 @@ addEventListener('popstate', () => resolve(location.pathname))
 resolve(location.pathname)
 ```
 
-三件事必须做对，否则用户会觉得「这网站坏了」:
+三件事必须做对，否则用户会觉得「这网站坏了」：
 
 - 带修饰键的点击要放行，让 Ctrl 点开新标签页正常工作；
 - `popstate` 要监听，浏览器的后退按钮改的是地址栏，不会触发点击；
@@ -187,7 +187,7 @@ export function invalidate(prefix = '') {
 ## 坑
 
 - 拼 HTML 时把接口返回的字段直接塞进 `innerHTML`，用户昵称里写一段 `<img onerror>` 就能执行脚本，第 17 章讲 XSS 时给过同样的例子。渲染文本用 `textContent`，非拼不可时先转义；
-- 请求没有 `signal`，切走页面后回调还在跑，对着已卸载的节点赋值，控制台一片 `Cannot set properties of null`;
+- 请求没有 `signal`，切走页面后回调还在跑，对着已卸载的节点赋值，控制台一片 `Cannot set properties of null`；
 - 把 `page` 存在局部变量里却不放进 URL，刷新后回到第一页，用户分享的链接也不是他看到的那页；
 - 表单提交没禁按钮，双击发出两个 POST，服务端多一条订单。提交期间 `button.disabled = true`。
 
@@ -195,6 +195,6 @@ export function invalidate(prefix = '') {
 
 - 服务端状态与界面状态分开管，前者需要过期与失效，后者不需要；
 - 路由要接管点击、监听 `popstate`，并放行带修饰键的点击；
-- `fetch` 只有网络层失败才 reject,`res.ok` 必须自己判，超时与取消都用 `AbortController`;
+- `fetch` 只有网络层失败才 reject,`res.ok` 必须自己判，超时与取消都用 `AbortController`；
 - loading、empty、error、success 四种界面一个都不能少，竞态用序号或取消挡住；
 - 缓存键带全参数，提交后用前缀失效；需求一多就换成查询库，别把库重写一遍。

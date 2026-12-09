@@ -1,5 +1,5 @@
 ---
-title: 行为型:策略 / 观察者 / 模板方法
+title: 行为型：策略 / 观察者 / 模板方法
 summary: '策略把可替换的算法抽成接口，用 Map 注册、按 code 查表，替掉一大片 if-else；观察者维护一对多通知，Spring 的 ApplicationEvent + @EventListener 是现成实现，默认同步、异常会影响发布方；模板方法用 final 方法固定流程骨架，把变化步骤留给子类，JdbcTemplate 就是这么做的。分支少而稳定时，直接写 if-else 更好。'
 category: java
 node: java-patterns-behavioral
@@ -51,7 +51,7 @@ public BigDecimal discount(Order order) {
 }
 ```
 
-每加一种券，这个方法长一截，还要改测试。策略把它拆成「接口 + 多个实现 + 一个查表」:
+每加一种券，这个方法长一截，还要改测试。策略把它拆成「接口 + 多个实现 + 一个查表」：
 
 ```java
 public interface DiscountStrategy {
@@ -140,7 +140,7 @@ public class PointListener {
 
 三个必须知道的细节：
 
-1. **默认是同步的**。`publishEvent` 会依次调用所有监听器，监听器抛异常会传回发布方，把事务一起回滚。想异步要 `@Async`(需要 `@EnableAsync`)或 `@TransactionalEventListener(phase = AFTER_COMMIT)`;
+1. **默认是同步的**。`publishEvent` 会依次调用所有监听器，监听器抛异常会传回发布方，把事务一起回滚。想异步要 `@Async`(需要 `@EnableAsync`)或 `@TransactionalEventListener(phase = AFTER_COMMIT)`；
 2. **`@TransactionalEventListener` 默认在提交后才执行**。写在事务里的事件如果回滚了，监听器不会触发——这正是「订单没落库却发了短信」的解法；
 3. **监听器里再发事件要小心循环**。A 监听 B 的事件、B 又发 A 的事件，会无限递归。
 
@@ -201,14 +201,14 @@ JDK 与 Spring 里到处是这个结构：`AbstractList`、`JdbcTemplate.execute
 ## 适用边界
 
 - 分支只有两三个、且长期不变 → 直接写 if-else，策略类只会让人多跳几个文件；
-- 通知方只有一两个、且必须强一致 → 直接调用方法，事件机制的价值在「一对多 + 解耦」;
+- 通知方只有一两个、且必须强一致 → 直接调用方法，事件机制的价值在「一对多 + 解耦」；
 - 骨架还在频繁调整 → 用组合而非模板方法；
 - 需要「多个策略依次尝试，任一成功即止」→ 那是责任链，不是策略。
 
 ## 小结
 
 - 策略：接口 + 多实现 + Map 查表，替掉长 if-else，新增一种只加一个类；
-- 观察者：发布方只发事件，Spring 用 `ApplicationEventPublisher` + `@EventListener`，默认同步、异常影响发布方，提交后执行用 `@TransactionalEventListener`;
+- 观察者：发布方只发事件，Spring 用 `ApplicationEventPublisher` + `@EventListener`，默认同步、异常影响发布方，提交后执行用 `@TransactionalEventListener`；
 - 模板方法：`final` 骨架 + 抽象步骤 + 可选钩子，`JdbcTemplate` / `HttpServlet` 都是这个结构；
 - 三者都在处理「变化」，变化点在哪就用哪个；没有变化点时，简单写法更值得维护。
 

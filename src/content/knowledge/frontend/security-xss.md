@@ -127,7 +127,7 @@ function safeHref(input) {
 
 黑名单(`on\w+` 属性一律删、`<script>` 一律删)注定失败：
 
-- 事件属性不止 `onerror`、`onclick`，新标签会带来新事件，比如 `<svg><animate onbegin=...>`;
+- 事件属性不止 `onerror`、`onclick`，新标签会带来新事件，比如 `<svg><animate onbegin=...>`；
 - 标签可以用属性变形绕过，`<img/src=x/onerror=alert(1)>` 不带空格也合法；
 - mXSS(mutation XSS)利用浏览器解析与序列化不一致，清洗一遍看起来干净，插进 DOM 后重新解析又变成可执行。
 
@@ -146,7 +146,7 @@ article.innerHTML = clean;
 
 `ALLOWED_TAGS` 之外的一律丢弃，`on*` 事件属性和 `javascript:` 链接默认就在黑名单里。需要放图片时也不要直接放行 `src`，先用 `ADD_DATA_URI_TAGS` 或自定义 hook 校验域名，否则 `img` 的 `onerror` 又回来了。
 
-还要给外链补 `rel`:
+还要给外链补 `rel`：
 
 ```js
 DOMPurify.addHook('afterSanitizeAttributes', (node) => {
@@ -157,7 +157,7 @@ DOMPurify.addHook('afterSanitizeAttributes', (node) => {
 });
 ```
 
-清理后仍要防「二次插入」:把 `clean` 存回后端再取出来渲染，等于信了上次的结果。只要进 DOM，就当作不可信。
+清理后仍要防「二次插入」：把 `clean` 存回后端再取出来渲染，等于信了上次的结果。只要进 DOM，就当作不可信。
 
 ## 框架里的口子
 

@@ -25,7 +25,7 @@ sources:
 
 ## 两级缓存
 
-浏览器缓存分两级，先看有没有「没过期且能用」的副本，没有再问服务器「我这份还能用吗」:
+浏览器缓存分两级，先看有没有「没过期且能用」的副本，没有再问服务器「我这份还能用吗」：
 
 | 类型 | 依据 | 结果 | 典型响应头 |
 | --- | --- | --- | --- |
@@ -98,7 +98,7 @@ Cache-Control: public, max-age=60, stale-while-revalidate=600
 
 ## CDN 的共享缓存
 
-CDN 位于用户与源站之间，它缓存的是共享副本，所以要区分「浏览器能存多久」与「CDN 能存多久」:
+CDN 位于用户与源站之间，它缓存的是共享副本，所以要区分「浏览器能存多久」与「CDN 能存多久」：
 
 ```text
 Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=60
@@ -112,7 +112,7 @@ Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=60
 
 ## Vary 与缓存键
 
-`Vary` 声明「这个响应随哪些请求头变化」:
+`Vary` 声明「这个响应随哪些请求头变化」：
 
 ```text
 Vary: Accept-Encoding

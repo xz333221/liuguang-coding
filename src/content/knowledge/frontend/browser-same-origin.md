@@ -41,17 +41,17 @@ sources:
 
 它约束的是读取，不是发送：
 
-- `fetch` 与 XHR:跨源请求可以发出，响应默认不能被脚本读取；
-- iframe:跨源的 `window` 不能读 `contentDocument`，也读不到 DOM;
-- canvas:跨源图片画进画布后画布被污染，`toDataURL`、`getImageData` 抛 `SecurityError`;
+- `fetch` 与 XHR：跨源请求可以发出，响应默认不能被脚本读取；
+- iframe：跨源的 `window` 不能读 `contentDocument`，也读不到 DOM;
+- canvas：跨源图片画进画布后画布被污染，`toDataURL`、`getImageData` 抛 `SecurityError`；
 - 存储：`localStorage`、`IndexedDB`、`Cache Storage` 按源隔离；
-- `script`、`img`、`link`、`video`:可以跨源加载并执行或显示，但脚本读不到它们的内容。
+- `script`、`img`、`link`、`video`：可以跨源加载并执行或显示，但脚本读不到它们的内容。
 
 表单提交、`<a>` 跳转、`<img>` 请求都能跨源发出，因为它们是导航或加载，不是读取。CSRF 利用的正是「能发不能读」这一点，所以防 CSRF 要靠 CSRF token 与 `SameSite`，不能指望同源策略。
 
-## CORS:授权与预检
+## CORS：授权与预检
 
-跨源读取的标准方案是 CORS(Cross-Origin Resource Sharing，跨源资源共享)。浏览器自动带上 `Origin`:
+跨源读取的标准方案是 CORS(Cross-Origin Resource Sharing，跨源资源共享)。浏览器自动带上 `Origin`：
 
 ```http
 GET /api/items HTTP/1.1
@@ -75,7 +75,7 @@ Vary: Origin
 - 只带 `Accept`、`Accept-Language`、`Content-Language`、`Content-Type` 等少数安全头；
 - `Content-Type` 限于 `text/plain`、`multipart/form-data`、`application/x-www-form-urlencoded`。
 
-其余情况先发一个 `OPTIONS` 预检(preflight):
+其余情况先发一个 `OPTIONS` 预检(preflight)：
 
 ```http
 OPTIONS /api/items HTTP/1.1
@@ -108,7 +108,7 @@ const res = await fetch('https://api.example.com/me', {
 
 XHR 对应 `xhr.withCredentials = true`。服务端必须同时满足两条：
 
-- `Access-Control-Allow-Origin` 是具体源，不能是 `*`;
+- `Access-Control-Allow-Origin` 是具体源，不能是 `*`；
 - `Access-Control-Allow-Credentials: true`。
 
 缺一条浏览器都会丢弃响应。这条限制的道理很直接：通配符加凭证等于允许任何站点带着用户身份读数据。
@@ -146,7 +146,7 @@ Cookie 本身还要过 `SameSite` 这一关。跨站请求默认只带 `SameSite
 
 ## postMessage 与来源校验
 
-跨源通信只能走 `postMessage`:
+跨源通信只能走 `postMessage`：
 
 ```js
 // 父页面:第二个参数限定接收方,不要写 '*'
@@ -180,14 +180,14 @@ Cross-Origin-Opener-Policy: same-origin
 Cross-Origin-Embedder-Policy: require-corp
 ```
 
-满足后 `window.crossOriginIsolated` 为 `true`,`SharedArrayBuffer` 与 `performance.measureUserAgentSpecificMemory` 才可用。代价是 COEP 下的所有跨源资源都要显式授权，图片、脚本、iframe 缺 `CORP` 头或 CORS 就会被拦掉，接入前要先把资源清单过一遍。
+满足后 `window.crossOriginIsolated` 为 `true`，`SharedArrayBuffer` 与 `performance.measureUserAgentSpecificMemory` 才可用。代价是 COEP 下的所有跨源资源都要显式授权，图片、脚本、iframe 缺 `CORP` 头或 CORS 就会被拦掉，接入前要先把资源清单过一遍。
 
 ## 小结
 
 - 源由协议、主机、端口决定，路径不参与，默认端口算同源；
 - 同源策略限制读取而不阻止发送，CSRF 与 CORS 是两件不同的事；
 - 简单请求直接发，其余先 `OPTIONS` 预检，结果由 `Access-Control-Max-Age` 缓存；
-- 带凭证时 `Allow-Origin` 必须是具体源，且 `Allow-Credentials` 为 `true`;
+- 带凭证时 `Allow-Origin` 必须是具体源，且 `Allow-Credentials` 为 `true`；
 - `sandbox` 里 `allow-scripts` 与 `allow-same-origin` 同时出现，等于没开沙箱；
-- `postMessage` 要校验 `origin` 与 `source`,`targetOrigin` 不要写 `*`;
+- `postMessage` 要校验 `origin` 与 `source`，`targetOrigin` 不要写 `*`；
 - `SharedArrayBuffer` 需要 COOP 与 COEP 开启跨源隔离。

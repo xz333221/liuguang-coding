@@ -85,7 +85,7 @@ synchronized (lock) {   // 显式指定锁对象
 
 ## 可重入
 
-synchronized 是**可重入锁**:同一线程已持有锁时，再次进入该锁的同步块不会死锁，内部计数加一，退出减一，归零释放。这允许同步方法调用本类其它同步方法：
+synchronized 是**可重入锁**：同一线程已持有锁时，再次进入该锁的同步块不会死锁，内部计数加一，退出减一，归零释放。这允许同步方法调用本类其它同步方法：
 
 ```java
 public synchronized void a() { b(); }   // 同线程重入,不死锁
@@ -117,10 +117,10 @@ ReentrantLock 提供可中断、可超时、公平锁、多 Condition 等灵活�
 
 ## 小结
 
-- synchronized 保证互斥 + 可见性；锁对象决定互斥范围(this / Class / 指定 obj);
+- synchronized 保证互斥 + 可见性；锁对象决定互斥范围(this / Class / 指定 obj)；
 - 可重入：同线程重复进入计数增减；
 - 锁升级：偏向→轻量→重量，无竞争低成本；
 - 死锁四条件，固定加锁顺序或 tryLock 预防；
 - 默认 synchronized，需可中断/超时/公平才用 ReentrantLock。
 
-下一篇讲 volatile 与 JMM:可见性与有序性的底层规则。
+下一篇讲 volatile 与 JMM：可见性与有序性的底层规则。

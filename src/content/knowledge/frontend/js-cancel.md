@@ -27,8 +27,8 @@ sources:
 
 三个场景几乎每个项目都会遇到：
 
-- 搜索联想：输入 `js` 后立刻删成 `j`,`js` 的响应后到，把列表覆盖成过期结果；
-- 路由切换：页面已经离开，请求还在跑，回来时 `setState` 报「组件已卸载」;
+- 搜索联想：输入 `js` 后立刻删成 `j`，`js` 的响应后到，把列表覆盖成过期结果；
+- 路由切换：页面已经离开，请求还在跑，回来时 `setState` 报「组件已卸载」；
 - 超时：接口 30 秒不返回，用户只看到转圈，需要主动放弃。
 
 第一种叫竞态（race condition），光靠「只渲染最后一次请求」的判断能绕过显示问题，请求本身还在占带宽。真正停下来，得靠取消信号。
@@ -52,8 +52,8 @@ console.log(signal.reason.message); // 用户离开页面
 
 三个属性值得记住：
 
-- `signal.aborted` 是布尔值，`abort` 之后永远为 `true`;
-- `signal.reason` 是取消原因，不传参数时是 `name` 为 `AbortError` 的 `DOMException`;
+- `signal.aborted` 是布尔值，`abort` 之后永远为 `true`；
+- `signal.reason` 是取消原因，不传参数时是 `name` 为 `AbortError` 的 `DOMException`；
 - 信号是一次性的，取消过的 controller 不能复用，下一轮请求要新建一个。
 
 `signal.onabort = fn` 与 `addEventListener('abort', fn)` 等价，后者能注册多个监听，也能配 `{ once: true }`。
@@ -80,7 +80,7 @@ async function search(keyword, { timeout = 3000 } = {}) {
 }
 ```
 
-`fetch` 接受 `signal`，取消时 Promise 以 `signal.reason` 拒绝。默认的 reason 是 `DOMException`,`name` 为 `AbortError`；像上面这样传了自定义 Error,`catch` 里拿到的就是这个 Error,`err.name` 判不出来，得改成判断 `signal.aborted` 或自定义字段。两种写法不要混。
+`fetch` 接受 `signal`，取消时 Promise 以 `signal.reason` 拒绝。默认的 reason 是 `DOMException`，`name` 为 `AbortError`；像上面这样传了自定义 Error,`catch` 里拿到的就是这个 Error,`err.name` 判不出来，得改成判断 `signal.aborted` 或自定义字段。两种写法不要混。
 
 `res.json()`、`res.text()` 读响应体的阶段同样受 signal 控制，取消会让读取过程抛错。所以「请求已返回、数据还没读完」也是可以中断的。
 

@@ -101,7 +101,7 @@ String s = new String(bytes, StandardCharsets.UTF_8);
 
 UTF-8 里一个常用汉字占 3 字节，英文占 1 字节。`"流光".getBytes(UTF_8)` 长度是 6，不是 2。涉及字节长度的逻辑(协议、截断)都要按字节算，别按 char 数算。
 
-## StringBuilder:循环拼接的正确工具
+## StringBuilder：循环拼接的正确工具
 
 `+` 拼接单条表达式没问题，编译器会优化。但循环里用 + 就糟了：
 
@@ -126,7 +126,7 @@ append 返回自身，所以能链式写。预估长度时 `new StringBuilder(10
 
 StringBuffer 是 StringBuilder 的线程安全版，方法带 synchronized。单线程场景(绝大多数)用 StringBuilder，不必为用不到的同步付出开销。
 
-## StringJoiner:带分隔符的拼接
+## StringJoiner：带分隔符的拼接
 
 拼「A, B, C」这种列表，手动 append 要处理最后一个分隔符，啰嗦。StringJoiner 专管这个：
 

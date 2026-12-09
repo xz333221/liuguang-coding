@@ -1,5 +1,5 @@
 ---
-title: JPA / Hibernate 一览:与 MyBatis 的分工
+title: JPA / Hibernate 一览：与 MyBatis 的分工
 summary: 'JPA 是 Jakarta EE 的对象关系映射规范，Hibernate 是它最常用的实现，Spring Data JPA 再省掉一层样板；@Entity 描述表结构，EntityManager 的 persist / find / merge / remove 操作持久化上下文，脏检查让改动自动产生 UPDATE;JPQL 面向实体查询，派生方法名生成查询，懒加载处理不当会变成 N+1。JPA 以对象为中心，MyBatis 以 SQL 为中心。'
 category: java
 node: java-persistence-jpa
@@ -154,10 +154,10 @@ for (Order o : orders) {
 ## 小结
 
 - JPA 是规范，Hibernate 是实现，Spring Data JPA 是再一层的封装；
-- 实体要无参构造、不能 final;`@Enumerated` 必须写 `STRING`;
+- 实体要无参构造、不能 final;`@Enumerated` 必须写 `STRING`；
 - `EntityManager` 维护持久化上下文，脏检查让改动自动变 UPDATE;
 - `merge` 返回受管对象，改入参无效；事务结束后对象变游离态；
-- JPQL 面向实体，派生查询按方法名生成，复杂条件写 `@Query`;
+- JPQL 面向实体，派生查询按方法名生成，复杂条件写 `@Query`；
 - N+1 用 `join fetch`、`@EntityGraph` 或 `batch_fetch_size` 解决，一对多 + 分页要小心内存分页；
 - JPA 以对象为中心，MyBatis 以 SQL 为中心，同一项目里可以按场景并存。
 

@@ -1,5 +1,5 @@
 ---
-title: 网络编程:Socket 与 HTTP 客户端
+title: 网络编程：Socket 与 HTTP 客户端
 summary: 'TCP 用 Socket/ServerSocket 面向连接可靠传输，UDP 用 DatagramSocket 无连接；JDK11 的 java.net.http.HttpClient 支持同步/异步与 HTTP/2，取代 HttpURLConnection。'
 category: java
 node: java-io-socket

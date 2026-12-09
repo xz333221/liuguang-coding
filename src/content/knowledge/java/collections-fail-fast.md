@@ -44,7 +44,7 @@ for-each 底层是 Iterator。异常不是"并发"才有的——单线程这样
 
 ## 机制：modCount 与 expectedModCount
 
-集合内部维护一个计数器 **modCount**，记录**结构修改**(structural modification:增删元素、改变容量等；仅 set 替换值不算)的次数。
+集合内部维护一个计数器 **modCount**，记录**结构修改**(structural modification：增删元素、改变容量等；仅 set 替换值不算)的次数。
 
 创建迭代器时，把当时的 modCount 快照为迭代器自己的 **expectedModCount**。每次 next() 都检查两者是否相等：
 
@@ -56,7 +56,7 @@ final void checkForComodification() {
 }
 ```
 
-直接 list.remove 使 modCount +1，而迭代器的 expectedModCount 没更新，下一次 next 检查不等即抛异常。这就是 **fail-fast**:一旦检测到迭代期间集合被外部结构修改，立即失败，而不是带着不一致的状态继续遍历(那可能漏元素、重复元素或越界)。
+直接 list.remove 使 modCount +1，而迭代器的 expectedModCount 没更新，下一次 next 检查不等即抛异常。这就是 **fail-fast**：一旦检测到迭代期间集合被外部结构修改，立即失败，而不是带着不一致的状态继续遍历(那可能漏元素、重复元素或越界)。
 
 ## fail-fast 是尽力检测，不是保证
 
@@ -83,7 +83,7 @@ list.removeIf(s -> s.equals("b"));
 
 ## 多线程：用并发集合
 
-fail-fast 只检测单迭代器视角的修改，多线程下既不可靠也不安全。多线程共享集合应改用并发实现(第 10 章):
+fail-fast 只检测单迭代器视角的修改，多线程下既不可靠也不安全。多线程共享集合应改用并发实现(第 10 章)：
 
 - ConcurrentHashMap / CopyOnWriteArrayList 等，其迭代器是**弱一致**或 **fail-safe**(遍历快照)，不抛 ConcurrentModificationException;
 - 或外部加锁保证迭代与修改互斥。

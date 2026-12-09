@@ -49,12 +49,12 @@ System.out.println(list.get(1));   // x
 
 注意 `List` 是接口，`ArrayList`/`LinkedList` 是实现。声明用接口类型，便于替换实现。
 
-## ArrayList:动态数组
+## ArrayList：动态数组
 
-内部是一个 Object 数组。容量不够时**扩容**:新建一个约 1.5 倍容量的数组，把旧元素复制过去。
+内部是一个 Object 数组。容量不够时**扩容**：新建一个约 1.5 倍容量的数组，把旧元素复制过去。
 
 - 随机访问 get(i):O(1)，直接下标；
-- 尾部 add:均摊 O(1)(偶尔触发扩容复制);
+- 尾部 add：均摊 O(1)(偶尔触发扩容复制)；
 - 中间插入/删除 add(i,e)/remove(i):O(n)，要搬移其后元素；
 - 按值查找 contains/indexOf:O(n)。
 
@@ -64,13 +64,13 @@ List<Integer> nums = new ArrayList<>(100);   // 预估容量,减少扩容次数
 
 已知大致规模时传入初始容量，可避免多次扩容复制。
 
-## LinkedList:双向链表
+## LinkedList：双向链表
 
 内部是节点链，每个节点持有前驱与后继引用。
 
-- 头尾 addFirst/addLast/removeFirst/removeLast:O(1);
+- 头尾 addFirst/addLast/removeFirst/removeLast:O(1)；
 - 索引 get(i):O(n)，要从头或尾遍历到 i;
-- 中间插入/删除：定位 O(n)，但**已持有节点引用**时改指针 O(1);
+- 中间插入/删除：定位 O(n)，但**已持有节点引用**时改指针 O(1)；
 - 额外内存：每个节点两个引用开销，比 ArrayList 更占空间。
 
 LinkedList 同时实现了 Deque，可当队列/双端队列用(第 3 篇讲)。

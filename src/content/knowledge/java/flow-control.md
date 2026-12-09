@@ -26,7 +26,7 @@ sources:
 
 程序默认一行一行往下走，流程控制就是让它能分支、能循环。分支用 if 和 switch，循环用 for 和 while。这一篇全部过一遍，例子都能直接跑。
 
-## if:分支
+## if：分支
 
 ```mermaid
 flowchart TD
@@ -57,7 +57,7 @@ if (score >= 60)
     System.out.println("恭喜");   // 缩进骗人:这行不在 if 里,永远执行
 ```
 
-## switch:多选
+## switch：多选
 
 同一个变量要和好几个固定值比较时，switch 比一串 else if 清楚。老式写法：
 
@@ -98,7 +98,7 @@ String label = switch (day) {
 
 多个值用逗号并列。分支里要写好几行时，用花括号包起来，用 `yield` 返回结果。新代码建议一律用箭头写法，老式写法在读旧项目时认识就行。
 
-## for:循环
+## for：循环
 
 知道要循环几次，用 for:
 
@@ -149,8 +149,8 @@ do {
 
 ## break 和 continue
 
-- `break`:整个循环立刻结束，跳出去执行后面的代码；
-- `continue`:本轮剩下的代码跳过，直接进入下一轮。
+- `break`：整个循环立刻结束，跳出去执行后面的代码；
+- `continue`：本轮剩下的代码跳过，直接进入下一轮。
 
 ```java
 for (int i = 1; i <= 10; i++) {

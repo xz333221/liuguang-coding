@@ -153,7 +153,7 @@ npx playwright test --shard=3/3
 
 ## 几个常见的坑
 
-- `waitForTimeout`: 代码里出现 `await page.waitForTimeout(2000)`，说明在拿固定睡眠赌加载时间。机器快就白等，机器慢还是红。换成对目标状态的断言。
+- `waitForTimeout`： 代码里出现 `await page.waitForTimeout(2000)`，说明在拿固定睡眠赌加载时间。机器快就白等，机器慢还是红。换成对目标状态的断言。
 - 用 `isVisible()` 做等待： 它立刻返回当前状态，元素还没出现就是 `false`，不会重试。要等就用 `expect(locator).toBeVisible()`。
 - 严格模式撞上多个元素： 报 `strict mode violation`，把定位器收窄到具体的行、卡片或对话框，不要加 `.first()` 糊过去。
 - 用例互相依赖： 上一条建了订单，下一条去查。Playwright 默认每条用例一个新 context，顺序一改就全崩。需要串行的场景显式用 `test.describe.serial`，并接受它不能分片。

@@ -20,22 +20,22 @@ sources:
 
 synchronized 能解决竞态，但有些场景只需"一个线程改了，别的线程立刻看见"，不需要互斥。volatile 就是为此而生。要理解它，先要理解 Java 内存模型(JMM)为什么会让"看见"成为问题。
 
-## JMM:主内存与工作内存
+## JMM：主内存与工作内存
 
 JMM(Java Memory Model)规定：所有共享变量在**主内存**；每个线程有自己的**工作内存**(缓存/寄存器的抽象)，读写先在工作内存进行，再同步回主内存。由此产生三类问题：
 
-- **可见性**:线程 A 改了变量，线程 B 的工作内存还是旧值，看不见；
-- **有序性**:编译器/CPU 会**重排序**指令以优化，单线程语义不变，但多线程下可能观察到乱序；
-- **原子性**:long/double 的读写在 32 位 JVM 上可能拆成两次(现代 JVM 基本保证)，复合操作(i++)天然非原子。
+- **可见性**：线程 A 改了变量，线程 B 的工作内存还是旧值，看不见；
+- **有序性**：编译器/CPU 会**重排序**指令以优化，单线程语义不变，但多线程下可能观察到乱序；
+- **原子性**：long/double 的读写在 32 位 JVM 上可能拆成两次(现代 JVM 基本保证)，复合操作(i++)天然非原子。
 
 ## volatile 的两条保证
 
 给变量加 volatile:
 
-1. **可见性**:写立即刷回主内存，读直接从主内存取，其它线程立刻可见；
-2. **禁止重排序**:volatile 写之前的操作不会重排到写之后，读之后的操作不会重排到读之前(内存屏障)。
+1. **可见性**：写立即刷回主内存，读直接从主内存取，其它线程立刻可见；
+2. **禁止重排序**：volatile 写之前的操作不会重排到写之后，读之后的操作不会重排到读之前(内存屏障)。
 
-**不保证原子性**:`volatile int i; i++` 仍会丢失更新，因为 i++ 是读-改-写复合操作。需要原子自增用 AtomicInteger(第 5 篇)或 synchronized。
+**不保证原子性**：`volatile int i; i++` 仍会丢失更新，因为 i++ 是读-改-写复合操作。需要原子自增用 AtomicInteger(第 5 篇)或 synchronized。
 
 ```java
 volatile boolean running = true;   // 一个线程写,其它线程读,合适
@@ -75,13 +75,13 @@ volatile boolean running = true;   // 一个线程写,其它线程读,合适
   <figcaption>可见性问题来自「副本各存一份」;volatile 保证写入立刻回到主内存、读取强制重新拉取。</figcaption>
 </figure>
 
-## happens-before:可见性的判据
+## happens-before：可见性的判据
 
 JMM 用 happens-before 关系定义"一个操作的结果对另一个操作可见"。常用规则：
 
 - 程序顺序：同线程内前面的操作 happens-before 后面的；
 - monitor 锁：unlock happens-before 后续对同一锁的 lock;
-- volatile:写 happens-before 后续对它的读；
+- volatile：写 happens-before 后续对它的读；
 - 线程：start() happens-before 该线程内任何动作；线程内动作 happens-before 其它线程从 join() 返回；
 - 传递性：A hb B、B hb C ⇒ A hb C。
 
@@ -105,7 +105,7 @@ class Singleton {
 }
 ```
 
-`new Singleton()` 实际三步：分配内存 → 初始化对象 → 把引用指向内存。步骤 2/3 可能重排为 1→3→2:引用已非 null 但对象未初始化。另一线程第一次检查见非 null 直接返回，拿到**半初始化对象**。volatile 禁止该重排，保证看到非 null 时对象已初始化完成。
+`new Singleton()` 实际三步：分配内存 → 初始化对象 → 把引用指向内存。步骤 2/3 可能重排为 1→3→2：引用已非 null 但对象未初始化。另一线程第一次检查见非 null 直接返回，拿到**半初始化对象**。volatile 禁止该重排，保证看到非 null 时对象已初始化完成。
 
 ## 小结
 

@@ -48,14 +48,14 @@ provided 编译可见但打包不含(运行环境提供);runtime 编译不可见
 
 传递依赖的 scope 会"降级":compile 依赖的 runtime 传递为 runtime,test 不传递等(见官方传递表)。
 
-**版本冲突仲裁**(dependency mediation):
+**版本冲突仲裁**(dependency mediation)：
 
-- **最近优先**:依赖树中路径最短的版本胜出。A→B→C1.0 与 A→C2.0,C2.0 路径短胜出；
-- **声明优先**:路径同长时，pom 中先声明的依赖所带版本胜出。
+- **最近优先**：依赖树中路径最短的版本胜出。A→B→C1.0 与 A→C2.0,C2.0 路径短胜出；
+- **声明优先**：路径同长时，pom 中先声明的依赖所带版本胜出。
 
 仲裁结果可能不是你要的版本 → NoSuchMethodError/ClassNotFoundException(编译用新版、运行被仲裁成旧版)。
 
-## dependencyManagement:统一版本不引入
+## dependencyManagement：统一版本不引入
 
 在父 pom 或 BOM 的 dependencyManagement 声明 GAV+version,**只锁版本不实际引入**；子模块 dependencies 里写 GA 不写 version 即继承锁定版本。Spring Boot 的 spring-boot-dependencies BOM 就是此机制，统一几百个依赖版本。
 

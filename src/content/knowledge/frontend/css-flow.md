@@ -27,8 +27,8 @@ sources:
 
 正常流(normal flow)是浏览器在没有额外布局声明时使用的默认排版规则。它把盒子分成两类：
 
-- 块级盒子(block-level box):在包含块内从上到下堆叠，默认占满包含块宽度，高度由内容决定；
-- 行内盒子(inline-level box):在同一行内从左到右排列，宽度由内容决定，一行放不下就在行盒(line box)边界换行。
+- 块级盒子(block-level box)：在包含块内从上到下堆叠，默认占满包含块宽度，高度由内容决定；
+- 行内盒子(inline-level box)：在同一行内从左到右排列，宽度由内容决定，一行放不下就在行盒(line box)边界换行。
 
 包含块(containing block)是元素计算尺寸与定位的参照矩形。普通块级元素的包含块通常是最近的块级祖先的内容盒。
 
@@ -54,11 +54,11 @@ span, em {
 
 display 决定盒子生成哪种类型的盒子，以及内部使用哪种格式化上下文。
 
-- block:块级盒子，可设置宽高与四个方向的 margin;
-- inline:行内盒子，width 和 height 不生效，垂直方向的 margin 不占据空间，盒子高度由 font-size 与 line-height 决定；
-- inline-block:外部按行内元素参与同行排列，内部按块级容器处理，可以设置宽高；
-- none:不生成盒子，从渲染树中移除，不占空间；
-- flow-root:生成块级盒子并创建新的 BFC，是替代 clearfix 的现代写法。
+- block：块级盒子，可设置宽高与四个方向的 margin;
+- inline：行内盒子，width 和 height 不生效，垂直方向的 margin 不占据空间，盒子高度由 font-size 与 line-height 决定；
+- inline-block：外部按行内元素参与同行排列，内部按块级容器处理，可以设置宽高；
+- none：不生成盒子，从渲染树中移除，不占空间；
+- flow-root：生成块级盒子并创建新的 BFC，是替代 clearfix 的现代写法。
 
 ```css
 .tag {
@@ -77,9 +77,9 @@ inline-block 元素底部会出现基线留白，原因是它按行内基线对�
 
 元素不再参与正常流排布，称为脱离文档流(out of flow)。常见有三种：
 
-1. float:盒子浮动到当前行的左侧或右侧，后续行内内容绕排，块级盒子会忽略它的高度；
-2. position: absolute:相对最近的定位祖先定位，完全脱离流，不保留原位置；
-3. position: fixed:相对视口定位，页面滚动时位置不变。
+1. float：盒子浮动到当前行的左侧或右侧，后续行内内容绕排，块级盒子会忽略它的高度；
+2. position: absolute：相对最近的定位祖先定位，完全脱离流，不保留原位置；
+3. position: fixed：相对视口定位，页面滚动时位置不变。
 
 代价主要有三项：
 

@@ -77,13 +77,13 @@ try (Connection conn = DriverManager.getConnection(url, "order_app", pwd);
 Class.forName("com.mysql.cj.jdbc.Driver");
 ```
 
-这是 JDBC 4 之前的写法，靠显式加载类来触发静态块注册驱动。**JDBC 4 起不需要了**:驱动 jar 的 `META-INF/services/java.sql.Driver` 里写了实现类名，`DriverManager` 用 SPI 自动发现。
+这是 JDBC 4 之前的写法，靠显式加载类来触发静态块注册驱动。**JDBC 4 起不需要了**：驱动 jar 的 `META-INF/services/java.sql.Driver` 里写了实现类名，`DriverManager` 用 SPI 自动发现。
 
 所以现在报 `No suitable driver found`，原因只有两个：驱动依赖没进 classpath，或者 URL 写错了(前缀不认识)。而不是「忘了 Class.forName」。
 
 Spring Boot 里连 URL 都不用写，`spring.datasource.url` 一配，自动配置就建好了 `DataSource`。
 
-## PreparedStatement:预编译挡注入
+## PreparedStatement：预编译挡注入
 
 ```java
 // 正确:占位符,值单独传给数据库,不参与 SQL 解析
@@ -142,10 +142,10 @@ Spring 的 `JdbcTemplate` 消掉了前两项(回调 + 把 `SQLException` 转成 
 ## 小结
 
 - 四个接口：`DriverManager` 建连接、`Connection` 管会话与事务、`PreparedStatement` 执行、`ResultSet` 取值；
-- 列下标从 1 开始，`next()` 先移游标；`getInt` 分不清 NULL，用包装类型或 `wasNull()`;
+- 列下标从 1 开始，`next()` 先移游标；`getInt` 分不清 NULL，用包装类型或 `wasNull()`；
 - JDBC 4 用 SPI 自动发现驱动，`No suitable driver` 是依赖或 URL 的问题；
 - 占位符让参数只当值，拼接字符串才有注入；
-- 批量要 `addBatch` + 分批 `executeBatch`,MySQL 还要 `rewriteBatchedStatements=true`;
+- 批量要 `addBatch` + 分批 `executeBatch`,MySQL 还要 `rewriteBatchedStatements=true`；
 - 事务绑定在连接上；业务不直接写 JDBC 是因为样板太多，不是因为它不能用。
 
 下一篇换一种世界观：JPA / Hibernate，以对象模型为中心访问数据库。

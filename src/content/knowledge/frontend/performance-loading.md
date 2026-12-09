@@ -74,7 +74,7 @@ CSSOM ─┘
 
 ## 关键资源用 preload
 
-`preload` 是「这个资源我马上要用，请以较高优先级去拿」。它解决的是「资源藏得太深，浏览器发现得太晚」:
+`preload` 是「这个资源我马上要用，请以较高优先级去拿」。它解决的是「资源藏得太深，浏览器发现得太晚」：
 
 ```html
 <!-- 字体:CSS 里才引用,发现得晚,且必须 crossorigin -->
@@ -93,7 +93,7 @@ CSSOM ─┘
 
 ## 把带宽让给 LCP 元素
 
-`fetchpriority` 是给单个请求标优先级的提示，取值 `high`、`low`、`auto`:
+`fetchpriority` 是给单个请求标优先级的提示，取值 `high`、`low`、`auto`：
 
 ```html
 <!-- 首屏主图,别让它排在几十个脚本后面 -->
@@ -109,7 +109,7 @@ CSSOM ─┘
 
 ## 非关键 CSS 的处理
 
-首屏用不到的样式，可以改成异步加载。经典写法是先用一个不阻塞的 `media` 拿下来，加载完再切成 `all`:
+首屏用不到的样式，可以改成异步加载。经典写法是先用一个不阻塞的 `media` 拿下来，加载完再切成 `all`：
 
 ```html
 <link rel="stylesheet" href="/print.css" media="print" onload="this.media='all'">
@@ -124,8 +124,8 @@ CSSOM ─┘
 
 几个常见反例：
 
-- 给每个 `<img>` 都配一条 `preload`:请求翻倍，还挤占了 HTML 与 CSS 的带宽；
-- `preload` 一个 `as="script"` 但页面里用的是 `type="module"`:模块与普通脚本是两套加载逻辑，命中不了；
+- 给每个 `<img>` 都配一条 `preload`：请求翻倍，还挤占了 HTML 与 CSS 的带宽；
+- `preload` 一个 `as="script"` 但页面里用的是 `type="module"`：模块与普通脚本是两套加载逻辑，命中不了；
 - 预加载了首屏用不到的大图：它抢在 CSS 前面，首屏反而更慢。
 
 判断标准很简单：这个资源是否在首屏渲染的必经之路上，且浏览器发现它的时间明显晚于理想时间。两条都成立才值得写一条 `preload`。

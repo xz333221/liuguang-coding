@@ -42,9 +42,9 @@ DOM(Document Object Model，文档对象模型)是浏览器解析 HTML 后得到
 
 这三个类型是继承关系，理解它们的从属关系能避免调用不存在的方法：
 
-- `Node`:所有节点的基类，提供 `parentNode`、`childNodes`、`appendChild`、`removeChild` 一类通用能力；
-- `Document`:整棵树的入口，继承 `Node`，额外提供 `getElementById`、`querySelector`、`createElement`;
-- `Element`:标签对应的节点，继承 `Node`，额外提供 `classList`、`innerHTML`、`getAttribute`。
+- `Node`：所有节点的基类，提供 `parentNode`、`childNodes`、`appendChild`、`removeChild` 一类通用能力；
+- `Document`：整棵树的入口，继承 `Node`，额外提供 `getElementById`、`querySelector`、`createElement`；
+- `Element`：标签对应的节点，继承 `Node`，额外提供 `classList`、`innerHTML`、`getAttribute`。
 
 文本节点是 `Text`，继承 `Node` 但不是 `Element`，所以没有 `classList`。`childNodes` 包含文本与注释节点，`children` 只包含元素节点，日常遍历大多用后者。
 
@@ -66,16 +66,16 @@ const items = document.querySelectorAll('#list li');
 console.log(items.length); // 1
 ```
 
-`querySelectorAll` 返回静态 `NodeList`:取到之后 DOM 再变化，这个集合不会更新。`getElementsByClassName` 与 `element.children` 返回动态 `HTMLCollection`,DOM 一变集合跟着变。遍历时优先 `querySelectorAll` 配合 `for...of`，结果可预期。
+`querySelectorAll` 返回静态 `NodeList`：取到之后 DOM 再变化，这个集合不会更新。`getElementsByClassName` 与 `element.children` 返回动态 `HTMLCollection`,DOM 一变集合跟着变。遍历时优先 `querySelectorAll` 配合 `for...of`，结果可预期。
 
 ## 创建、插入与删除
 
 `document.createElement(tag)` 创建游离节点，此时它还不在文档中，插入之后才会上屏。
 
-- `parent.append(node)` 与 `parent.prepend(node)`:插到子节点末尾或开头；
-- `node.before(x)` 与 `node.after(x)`:插到该节点的兄弟位置；
-- `node.remove()`:从父节点摘除；
-- `node.replaceWith(x)`:用新节点替换自己。
+- `parent.append(node)` 与 `parent.prepend(node)`：插到子节点末尾或开头；
+- `node.before(x)` 与 `node.after(x)`：插到该节点的兄弟位置；
+- `node.remove()`：从父节点摘除；
+- `node.replaceWith(x)`：用新节点替换自己。
 
 ```js
 const list = document.getElementById('list');
@@ -181,7 +181,7 @@ document.getElementById('clear').addEventListener('click', () => {
 
 - DOM 是文档解析后的节点树，Document、Element、Text 都继承自 Node;
 - `querySelectorAll` 返回静态集合，`getElementsByClassName` 与 `children` 返回动态集合；
-- 创建用 `createElement`，插入用 `append`/`prepend`/`before`/`after`，删除用 `remove`，替换用 `replaceWith`;
+- 创建用 `createElement`，插入用 `append`/`prepend`/`before`/`after`，删除用 `remove`，替换用 `replaceWith`；
 - `textContent` 只处理文本，`innerHTML` 解析标签，用户输入一律用前者；
 - attribute 是 HTML 字符串，property 是对象字段，状态类属性以 property 为准；
 - 批量插入先放进 `DocumentFragment`，再一次性挂到文档上。

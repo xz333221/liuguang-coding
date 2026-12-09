@@ -38,7 +38,7 @@ ApplicationContext 是 IoC 容器，管理的对象称 **Bean**。Bean 由容器
 注册 Bean 的方式：
 
 - 组件扫描：@Component/@Service/@Repository/@Controller/@RestController 标注类，被 @ComponentScan 发现；
-- @Configuration + @Bean:方法返回值注册为 Bean，适合第三方类(无法加注解);
+- @Configuration + @Bean：方法返回值注册为 Bean，适合第三方类(无法加注解)；
 - 自动配置：Boot 按条件注册(第 3 篇)。
 
 ## 三种注入方式
@@ -53,16 +53,16 @@ class OrderService {
 }
 ```
 
-- **构造器注入(推荐)**:依赖不可变(final)、对象创建即完整、脱离容器可 new 测试、暴露过多依赖(构造器参数长提示类职责过重);
-- **Setter 注入**:可选/可重配置依赖，对象可半初始化；
-- **字段注入(@Autowired 字段)**:最简洁但依赖隐藏、无法 final、脱离容器难实例化测试，官方不推荐。
+- **构造器注入(推荐)**：依赖不可变(final)、对象创建即完整、脱离容器可 new 测试、暴露过多依赖(构造器参数长提示类职责过重)；
+- **Setter 注入**：可选/可重配置依赖，对象可半初始化；
+- **字段注入(@Autowired 字段)**：最简洁但依赖隐藏、无法 final、脱离容器难实例化测试，官方不推荐。
 
 单构造器可省 @Autowired；多构造器需标注或用 @Autowired 指定。按类型装配，同类型多 Bean 用 @Qualifier 或 @Primary 区分。
 
 ## 作用域
 
-- singleton(默认):容器一个；
-- prototype:每次 getBean/注入新实例；
+- singleton(默认)：容器一个；
+- prototype：每次 getBean/注入新实例；
 - request/session/application:Web 环境每请求/会话/ServletContext 一个。
 
 单例注入 prototype 会"冻结"为注入时那一个；需每次新实例用 ObjectProvider/lookup-method/@Scope(proxyMode)。

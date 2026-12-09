@@ -48,9 +48,9 @@ module hello.world {
 }
 ```
 
-- `module hello.world`:模块名，命名规范同包名；
-- `requires java.xml`:声明依赖。不声明就用不了那个模块的类，编译直接报错；java.base 自动引入，不用写；
-- `exports com.flowdash.sample`:把指定包开放给别的模块。不 export 的包，外面连 public 类都访问不到。
+- `module hello.world`：模块名，命名规范同包名；
+- `requires java.xml`：声明依赖。不声明就用不了那个模块的类，编译直接报错；java.base 自动引入，不用写；
+- `exports com.flowdash.sample`：把指定包开放给别的模块。不 export 的包，外面连 public 类都访问不到。
 
 最后一条是模块最硬的地方：**public 不再等于全世界可见**。跨模块访问，必须对方明确 exports 了那个包。上一篇说的「包级私有组织内部代码」，模块又加了一道更外的墙。
 
@@ -71,7 +71,7 @@ hello-world
 javac -d bin src/module-info.java src/com/flowdash/sample/*.java
 ```
 
-打成 jar(带主类):
+打成 jar(带主类)：
 
 ```bash
 jar --create --file hello.jar --main-class com.flowdash.sample.Main -C bin .
@@ -85,7 +85,7 @@ java --module-path hello.jar --module hello.world
 
 --module-path 列模块 jar,--module 指定跑哪个模块的主类。这个 hello.jar 既是普通 jar(java -jar 也能跑)，也是模块 jar，取决于你怎么启动它。
 
-## jmod 与 jlink:裁一个自己的 JRE
+## jmod 与 jlink：裁一个自己的 JRE
 
 JDK 还有个 jmod 命令，能把 jar 转成 .jmod 文件：
 
@@ -114,7 +114,7 @@ jre/bin/java --module hello.world
 说实话：大多数业务项目今天仍跑在 classpath 上，Maven 依赖管理得挺好，模块化改造收益有限。模块真正的主场是：
 
 - JDK 自身和基础库的组织；
-- 需要 jlink 定制运行时分发的场景(客户端、容器镜像瘦身);
+- 需要 jlink 定制运行时分发的场景(客户端、容器镜像瘦身)；
 - 强隔离需求的平台型代码(明确 exports，未导出的包外部无法访问)。
 
 学习阶段的目标是：见到 module-info.java 知道是什么，见到 --module-path 知道怎么跑，知道 jlink 能裁 JRE。不必把自己的练习项目模块化。

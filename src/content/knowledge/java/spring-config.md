@@ -60,7 +60,7 @@ properties 是平铺的 `key=value`，一行一条，没有缩进问题，配置
 
 ## @Value 与 @ConfigurationProperties
 
-取单个值最直接的办法是 `@Value`:
+取单个值最直接的办法是 `@Value`：
 
 ```java
 @Service
@@ -116,12 +116,12 @@ public class MailProperties {
 
 环境变量名由属性名转换而来：字母大写，`.` 换成 `_`，比如 `SPRING_DATASOURCE_URL` 对应 `spring.datasource.url`。名字里带连字符的 key 在环境变量中不保证能正确绑定，这类配置改用命令行参数传入更稳。
 
-## profile:一套代码，多套配置
+## profile：一套代码，多套配置
 
 profile 是一组配置的命名分组。激活方式有三种，效果一样：
 
 - 配置文件里写 `spring.profiles.active: dev`，作为默认值；
-- 环境变量 `SPRING_PROFILES_ACTIVE=prod`;
+- 环境变量 `SPRING_PROFILES_ACTIVE=prod`；
 - 命令行 `--spring.profiles.active=prod`。
 
 激活 `prod` 后，`application-prod.yml` 和 `application.yml` 一起加载，前者覆盖后者。没显式激活时，`spring.profiles.default` 决定默认值，不设就是 `default`。

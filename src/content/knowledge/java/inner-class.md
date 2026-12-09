@@ -17,7 +17,7 @@ sources:
 
 类通常定义在包里，互相平级。Java 还允许把类定义在另一个类内部，统称内部类(Nested Class)。日常业务代码写得不多，但框架源码里到处都是，不认识就读不下去。内部类分三种，逐个看。
 
-## Inner Class:依附于外部实例
+## Inner Class：依附于外部实例
 
 ```mermaid
 flowchart TD
@@ -44,7 +44,7 @@ class Outer {
 }
 ```
 
-Inner 定义在 Outer 内部，它和普通类最大的区别：**实例不能单独存在，必须依附一个 Outer 实例**:
+Inner 定义在 Outer 内部，它和普通类最大的区别：**实例不能单独存在，必须依附一个 Outer 实例**：
 
 ```java
 Outer outer = new Outer("流光");
@@ -58,7 +58,7 @@ Inner 还有个特权：能访问 Outer 的 private 字段和方法。它的作�
 
 编译后，Outer 生成 Outer.class,Inner 生成 Outer$Inner.class——$ 符号是内部类的文件名标记，见到别当成乱码。
 
-## Anonymous Class:连名字都省了
+## Anonymous Class：连名字都省了
 
 有时只想临时实现一个接口，用一次，专门定义个类太啰嗦。匿名类在 new 的同时把实现写出来：
 
@@ -95,7 +95,7 @@ Runnable r = () -> System.out.println("跑起来");
 
 一行顶十行。第 7 章细讲。现在写新代码，函数式接口一律 Lambda；匿名类留给需要多个方法、或需要继承类的场合。
 
-## Static Nested Class:独立的嵌套类
+## Static Nested Class：独立的嵌套类
 
 加 static 的内部类，性质完全不同：
 

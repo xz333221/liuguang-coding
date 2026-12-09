@@ -32,7 +32,7 @@ flowchart TD
   G["方法引用"] --> H["静态 / 实例 / 特定对象 / 构造器"]
 ```
 
-Lambda 不是独立的"函数类型"，它必须赋值给一个**函数式接口**:只含**一个抽象方法**的接口(SAM,Single Abstract Method)。例如：
+Lambda 不是独立的"函数类型"，它必须赋值给一个**函数式接口**：只含**一个抽象方法**的接口(SAM,Single Abstract Method)。例如：
 
 ```java
 @FunctionalInterface
@@ -61,7 +61,7 @@ s -> s.toUpperCase()                        // 单参数省括号;单表达式�
 
 ## 变量捕获：effectively final
 
-Lambda 可以引用外部的局部变量，但该变量必须是 **effectively final**:初始化后不再被赋值(不要求写 final 关键字):
+Lambda 可以引用外部的局部变量，但该变量必须是 **effectively final**：初始化后不再被赋值(不要求写 final 关键字)：
 
 ```java
 int factor = 3;
@@ -91,15 +91,15 @@ names.stream().map(String::toUpperCase).forEach(System.out::println);
 
 ## 与匿名内部类的区别
 
-- **this 指向**:Lambda 内的 this 指向**外层类**实例；匿名类内的 this 指向匿名类自身；
-- **编译产物**:匿名类生成独立 class 文件；Lambda 编译为 invokedynamic 指令，运行时由 LambdaMetafactory 生成实现类，不产生额外 class 文件；
-- **状态**:匿名类可有自己的字段；Lambda 只能捕获外部变量。
+- **this 指向**：Lambda 内的 this 指向**外层类**实例；匿名类内的 this 指向匿名类自身；
+- **编译产物**：匿名类生成独立 class 文件；Lambda 编译为 invokedynamic 指令，运行时由 LambdaMetafactory 生成实现类，不产生额外 class 文件；
+- **状态**：匿名类可有自己的字段；Lambda 只能捕获外部变量。
 
 需要持有状态或覆写多个方法时用匿名类/普通类；只传单一行为用 Lambda。
 
 ## 小结
 
-- Lambda 目标是函数式接口(单一抽象方法);
+- Lambda 目标是函数式接口(单一抽象方法)；
 - 单参数省括号、单表达式省 {} 与 return;
 - 捕获局部变量须 effectively final；字段不受限；
 - 方法引用四种：静态 / 特定对象实例 / 任意对象实例 / 构造器；

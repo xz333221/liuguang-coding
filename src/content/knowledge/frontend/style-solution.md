@@ -183,4 +183,4 @@ export const button = style({
 - Tailwind 按源码文本扫描生成，类名必须是完整字面量，内容来源要显式配置；
 - 运行期 CSS-in-JS 的成本随组件数增长，SSR 还要处理注入顺序；
 - 零运行时方案把样式计算挪到构建期，代价是构建链变重；
-- 覆盖第三方组件的顺序是改变量 → `:where()` 加 `@layer` → `!important`;
+- 覆盖第三方组件的顺序是改变量 → `:where()` 加 `@layer` → `!important`；

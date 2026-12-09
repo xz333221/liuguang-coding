@@ -21,7 +21,7 @@ sources:
     note: display、icons、start_url 等字段的含义与可安装条件。
 ---
 
-上一篇把左右方向的硬编码换成了 `margin-inline-start` 这类逻辑属性，界面在 RTL 环境下终于不再错位。语言本地化解决的是「看得懂」，这一篇解决「打不开」:地铁里断网，页面不该只剩一只恐龙。
+上一篇把左右方向的硬编码换成了 `margin-inline-start` 这类逻辑属性，界面在 RTL 环境下终于不再错位。语言本地化解决的是「看得懂」，这一篇解决「打不开」：地铁里断网，页面不该只剩一只恐龙。
 
 ## Service Worker 是页面之外的一层代理
 
@@ -186,7 +186,7 @@ Chrome 的安装条件大致是：manifest 里 `name` 或 `short_name` 至少有
 
 - 改完代码刷新没变化：Service Worker 还在用旧缓存。DevTools 的 Application → Service Workers 勾 `Update on reload`，或临时勾 `Bypass for network`。
 - `sw.js` 自己也被缓存：注册时传 `{ updateViaCache: 'none' }`，并给它配 `Cache-Control: no-cache`。
-- 注册成功却没有 controller:首次安装后当前页面要刷新一次才被接管，这是正常行为。
+- 注册成功却没有 controller：首次安装后当前页面要刷新一次才被接管，这是正常行为。
 - 更新检查不是实时的：浏览器在导航时或每 24 小时左右检查一次脚本是否变化。
 
 ## 小结

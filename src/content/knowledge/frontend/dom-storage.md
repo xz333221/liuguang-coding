@@ -93,9 +93,9 @@ function readCookie(name) {
 
 三个高频坑：
 
-- **不写 `Path`**:默认路径是当前页面所在目录。在 `/user/profile` 下设的 Cookie，回到 `/` 首页读不到，现象是「登录了但首页还是未登录」。
-- **值里有分号或中文**:必须 `encodeURIComponent`，否则 `;` 会把值截断，中文在部分场景下变成乱码。
-- **超过 4KB**:`name=value` 合计超过约 4096 字节，浏览器直接丢弃这条 Cookie，且不报错。
+- **不写 `Path`**：默认路径是当前页面所在目录。在 `/user/profile` 下设的 Cookie，回到 `/` 首页读不到，现象是「登录了但首页还是未登录」。
+- **值里有分号或中文**：必须 `encodeURIComponent`，否则 `;` 会把值截断，中文在部分场景下变成乱码。
+- **超过 4KB**：`name=value` 合计超过约 4096 字节，浏览器直接丢弃这条 Cookie，且不报错。
 
 ## localStorage
 
@@ -112,7 +112,7 @@ console.log(localStorage.length);
 
 同步意味着阻塞主线程。一次 `JSON.stringify` 几 MB 的对象再 `setItem`，主线程会被按住几十毫秒，期间点击、滚动全部无响应。存储量大或者写入频繁时，应该换 IndexedDB。
 
-存满时 `setItem` 抛出 `QuotaExceededError`。这是个 `DOMException`,`name` 是 `'QuotaExceededError'`，不是 `Error` 的普通子类判断能覆盖的：
+存满时 `setItem` 抛出 `QuotaExceededError`。这是个 `DOMException`，`name` 是 `'QuotaExceededError'`，不是 `Error` 的普通子类判断能覆盖的：
 
 ```js
 try {
@@ -162,7 +162,7 @@ req.onsuccess = () => {
 req.onerror = () => console.error(req.error);
 ```
 
-版本号只增不减。已有用户的数据库版本是 1，你把代码改成 `open('shop', 2)`，浏览器就会为这些用户再跑一次 `onupgradeneeded`,`event.oldVersion` 是 1。在升级回调里用 `if (oldVersion < 1)` 分段建表，才能兼容从任意旧版本升上来的情况。
+版本号只增不减。已有用户的数据库版本是 1，你把代码改成 `open('shop', 2)`，浏览器就会为这些用户再跑一次 `onupgradeneeded`，`event.oldVersion` 是 1。在升级回调里用 `if (oldVersion < 1)` 分段建表，才能兼容从任意旧版本升上来的情况。
 
 读写走事务，结果是 `IDBRequest`，靠 `onsuccess` 回调，不是 Promise:
 
@@ -179,20 +179,20 @@ function addOrder(db, order) {
 
 事务有个硬约束：只在当前任务内有效。一旦回到事件循环(比如 `await fetch(...)` 之后)而事务里没有排队中的请求，它就自动提交了，之后再操作同一个事务会抛 `TransactionInactiveError`。正确顺序是先把要写的数据准备好，再开事务，事务里只做同步的 IDB 调用。
 
-另一个坑是 `onblocked`:用户开着两个标签页，旧标签页还持有旧版本连接，新标签页的升级请求会卡住，直到旧连接关闭。监听 `db.onversionchange` 并主动 `db.close()`，可以避免用户看到「一直转圈」。
+另一个坑是 `onblocked`：用户开着两个标签页，旧标签页还持有旧版本连接，新标签页的升级请求会卡住，直到旧连接关闭。监听 `db.onversionchange` 并主动 `db.close()`，可以避免用户看到「一直转圈」。
 
 ## 怎么选
 
-- 服务端需要读到、体积很小、要跨请求保持：`Cookie`，会话类 Cookie 交给服务端设 `HttpOnly`;
+- 服务端需要读到、体积很小、要跨请求保持：`Cookie`，会话类 Cookie 交给服务端设 `HttpOnly`；
 - 纯前端的少量配置、主题、草稿：`localStorage`，记得 `try` 和 JSON 序列化；
 - 成百上千条记录、要按字段查询、要存图片或文件：`IndexedDB`，用 `navigator.storage.estimate()` 可以查当前用量与配额；
-- 登录 token:优先放 `HttpOnly` Cookie。放 localStorage 意味着任何一个 XSS 都能把它读走。
+- 登录 token：优先放 `HttpOnly` Cookie。放 localStorage 意味着任何一个 XSS 都能把它读走。
 
 ## 小结
 
 - Cookie 约 4KB，随同源请求自动发送，`HttpOnly` 防脚本读取，`SameSite` 防跨站携带；
 - `document.cookie` 读是一整串、写只能写一条，删除要 `Max-Age=0` 且 `Path`、`Domain` 对齐；
-- `localStorage` 同步阻塞主线程，每个源 5MB 量级，写满抛 `QuotaExceededError`;
+- `localStorage` 同步阻塞主线程，每个源 5MB 量级，写满抛 `QuotaExceededError`；
 - `storage` 事件只在其他标签页触发，当前页要靠自己更新；
 - IndexedDB 的结构变更只在 `onupgradeneeded` 里做，版本号只增不减；
 - IndexedDB 的事务绑在任务上，`await` 跨任务之后不能继续用同一个事务。

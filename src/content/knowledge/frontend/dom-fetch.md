@@ -25,7 +25,7 @@ sources:
 
 ## 只有网络层失败才 reject
 
-`fetch` 返回的 Promise 在两种情况下会 reject:请求发不出去(断网、DNS 失败、连接被拒)，或者被 CORS 拦下。这两种都表现为一个 `TypeError`,`message` 是 `Failed to fetch`。
+`fetch` 返回的 Promise 在两种情况下会 reject：请求发不出去(断网、DNS 失败、连接被拒)，或者被 CORS 拦下。这两种都表现为一个 `TypeError`，`message` 是 `Failed to fetch`。
 
 HTTP 状态码不在其中。404、500、401 全都会让 Promise 正常 resolve,`response.status` 如实反映：
 
@@ -49,7 +49,7 @@ async function getJSON(url) {
 }
 ```
 
-还有一类 `status: 0` 的响应，出现在 `mode: 'no-cors'` 的请求里。这种响应是 opaque 的，`ok` 恒为 `false`,`status` 恒为 `0`,body 读不出来。跨域要拿数据就得让对方配 CORS,`no-cors` 只能用来发一些不关心结果的请求。
+还有一类 `status: 0` 的响应，出现在 `mode: 'no-cors'` 的请求里。这种响应是 opaque 的，`ok` 恒为 `false`，`status` 恒为 `0`,body 读不出来。跨域要拿数据就得让对方配 CORS,`no-cors` 只能用来发一些不关心结果的请求。
 
 ## 请求配置
 
@@ -110,7 +110,7 @@ while (true) {
 }
 ```
 
-`reader.read()` 每次返回 `{ done, value }`,`value` 是 `Uint8Array`。拼成文本要用 `TextDecoder`，注意多字节字符可能被切在两个 chunk 之间，得用 `decoder.decode(chunk, { stream: true })` 保留残余字节。
+`reader.read()` 每次返回 `{ done, value }`，`value` 是 `Uint8Array`。拼成文本要用 `TextDecoder`，注意多字节字符可能被切在两个 chunk 之间，得用 `decoder.decode(chunk, { stream: true })` 保留残余字节。
 
 进度条有两个已知偏差：`Content-Length` 是压缩后的大小(响应头带 `Content-Encoding: gzip` 时)，而后面的字节是解压后的，算出来的百分比会虚高；分块传输(chunked)时压根没有 `Content-Length`。精确进度只能在服务端返回准确长度时才有。
 
@@ -136,7 +136,7 @@ try {
 }
 ```
 
-取消时抛出的也是 `DOMException`,`name` 为 `'AbortError'`，和网络失败要分开处理，否则超时会被当成接口错误上报。浏览器另外提供了 `AbortSignal.timeout(3000)`，省掉手动定时器。
+取消时抛出的也是 `DOMException`，`name` 为 `'AbortError'`，和网络失败要分开处理，否则超时会被当成接口错误上报。浏览器另外提供了 `AbortSignal.timeout(3000)`，省掉手动定时器。
 
 注意取消只终止前端的等待，请求可能已经到达服务端并执行了写操作。对 `POST` 做取消，要考虑服务端的幂等。
 
@@ -187,9 +187,9 @@ async function download(url, filename) {
 
 ## 小结
 
-- `fetch` 只在网络层失败与 CORS 失败时 reject,4xx / 5xx 正常 resolve，判断成功必须看 `response.ok`;
+- `fetch` 只在网络层失败与 CORS 失败时 reject,4xx / 5xx 正常 resolve，判断成功必须看 `response.ok`；
 - 响应体是 `ReadableStream`，转换方法读一次就消费掉，`bodyUsed` 为真后再读会报错；
 - 流式读取可以边下边算进度，但 `Content-Length` 在压缩与分块场景下不可靠；
 - 取消靠 `AbortSignal`，抛出的 `AbortError` 要和真实失败分开处理；
-- 上传用 `FormData` 且不设 `Content-Type`,`boundary` 必须由浏览器生成；
+- 上传用 `FormData` 且不设 `Content-Type`，`boundary` 必须由浏览器生成；
 - 下载用 `Blob` 加 `URL.createObjectURL`，用完要 `revokeObjectURL`。

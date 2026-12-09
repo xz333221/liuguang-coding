@@ -133,7 +133,7 @@ maxmemory-policy allkeys-lru
 
 - Redis 是内存键值数据库，持久化为可选项；
 - Docker 部署最快，`redis-cli` 连接后以 `PING` 验证；
-- 缓存键应设置过期时间，遍历键使用 `SCAN` 而非 `KEYS`;
+- 缓存键应设置过期时间，遍历键使用 `SCAN` 而非 `KEYS`；
 - 适合缓存、会话、计数、排行与轻量队列，不适合作为唯一数据源或承担复杂查询；
 - 上线前必须配置 `bind`、`requirepass` 与 `maxmemory`。
 

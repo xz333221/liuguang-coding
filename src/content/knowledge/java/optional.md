@@ -33,7 +33,7 @@ flowchart TD
   H["不要做字段 / 参数 / 集合元素"] --> I["避免 isPresent + get 反模式"]
 ```
 
-Optional<T> 是一个最多装一个非 null 值的容器。设计意图是**方法返回类型**，表达"可能查不到":
+Optional<T> 是一个最多装一个非 null 值的容器。设计意图是**方法返回类型**，表达"可能查不到"：
 
 ```java
 public Optional<User> findById(long id) {
@@ -48,7 +48,7 @@ public Optional<User> findById(long id) {
 
 - `Optional.of(v)`:v 必须非 null，否则抛 NPE;
 - `Optional.ofNullable(v)`:v 可 null,null 则 empty;
-- `Optional.empty()`:显式空。
+- `Optional.empty()`：显式空。
 
 ## 转换：map / flatMap / filter
 
@@ -71,7 +71,7 @@ opt.ifPresent(v -> System.out.println(v));  // 有值才消费
 opt.ifPresentOrElse(v -> use(v), () -> log());  // JDK9,两分支
 ```
 
-**orElse 与 orElseGet 的关键区别**:orElse 的参数**无论是否为空都会求值**;orElseGet 的 supplier 只在空时调用。默认值构造昂贵(查库、新建对象)时用 orElseGet，避免白白执行：
+**orElse 与 orElseGet 的关键区别**：orElse 的参数**无论是否为空都会求值**;orElseGet 的 supplier 只在空时调用。默认值构造昂贵(查库、新建对象)时用 orElseGet，避免白白执行：
 
 ```java
 // 错误:即使 opt 有值, expensive() 也会执行
@@ -82,11 +82,11 @@ opt.orElseGet(() -> expensive());
 
 ## 反模式：不要这样用
 
-- **isPresent + get**:等价于 null 检查还更啰嗦，失去 Optional 意义；用 map/orElse/ifPresent 替代；
-- **用作字段**:Optional 不可序列化，作字段增加负担；字段用可空类型 + 文档说明；
-- **用作方法参数**:调用方被迫包装，重载爆炸；参数用可空类型或重载；
-- **用作集合元素/Map 值**:Optional 不是为容器元素设计，嵌套难读；
-- **get() 不检查**:空时抛异常，与 null dereference 无异。
+- **isPresent + get**：等价于 null 检查还更啰嗦，失去 Optional 意义；用 map/orElse/ifPresent 替代；
+- **用作字段**：Optional 不可序列化，作字段增加负担；字段用可空类型 + 文档说明；
+- **用作方法参数**：调用方被迫包装，重载爆炸；参数用可空类型或重载；
+- **用作集合元素/Map 值**：Optional 不是为容器元素设计，嵌套难读；
+- **get() 不检查**：空时抛异常，与 null dereference 无异。
 
 Optional 是**返回值**的语义工具，不是通用的"null 替代品"。
 

@@ -23,7 +23,7 @@ sources:
 
 这一篇讲两种「装数据」的类：JavaBean 和枚举，顺带讲 JDK 16 的记录类 record——它是 JavaBean 在不可变场景下的现代替代。
 
-## JavaBean:一种约定
+## JavaBean：一种约定
 
 ```mermaid
 flowchart TD
@@ -37,7 +37,7 @@ flowchart TD
 JavaBean 是一套命名约定：
 
 - 字段 private;
-- 每个字段配 public 的 getter/setter:`getXxx()` / `setXxx(...)`,boolean 字段可以用 `isXxx()`;
+- 每个字段配 public 的 getter/setter:`getXxx()` / `setXxx(...)`,boolean 字段可以用 `isXxx()`；
 - 有一个 public 无参构造方法。
 
 ```java
@@ -54,15 +54,15 @@ public class Student {
 }
 ```
 
-约定本身平平无奇，值钱的是**框架按约定办事**:Spring、MyBatis、Jackson 这些框架通过反射扫描 getXxx/setXxx，自动完成「数据库列 → 字段」「JSON 键 → 属性」的映射。你不用写任何映射代码，只要遵守命名规则。属性名由方法名推导：getName → name,isPassed → passed。
+约定本身平平无奇，值钱的是**框架按约定办事**：Spring、MyBatis、Jackson 这些框架通过反射扫描 getXxx/setXxx，自动完成「数据库列 → 字段」「JSON 键 → 属性」的映射。你不用写任何映射代码，只要遵守命名规则。属性名由方法名推导：getName → name,isPassed → passed。
 
 字段和 getter 类型不一致、方法名拼错，框架就认不出这个属性，而且常常不报错，只是默默丢数据。排查「字段没被注入」时，先核对命名约定。
 
 getter/setter 手写啰嗦，IDE 一键生成(IDEA 里 Alt+Insert)。后面学了 Lombok 的 @Data 还能省掉这一步，但原理要懂：生成的就是这套约定代码。
 
-## record:不可变数据载体
+## record：不可变数据载体
 
-很多类只是「装几个值」:坐标、DTO、查询结果。给它们写全套 JavaBean 样板，纯属体力活。JDK 16 正式引入 record:
+很多类只是「装几个值」：坐标、DTO、查询结果。给它们写全套 JavaBean 样板，纯属体力活。JDK 16 正式引入 record:
 
 ```java
 public record Point(int x, int y) {}
@@ -72,7 +72,7 @@ public record Point(int x, int y) {}
 
 - 两个 private final 字段；
 - 全参构造方法；
-- 访问器 `x()`、`y()`(注意没有 get 前缀);
+- 访问器 `x()`、`y()`(注意没有 get 前缀)；
 - 基于全部字段的 equals、hashCode、toString。
 
 ```java
@@ -155,7 +155,7 @@ enum Weekday {
 }
 ```
 
-枚举本质是 class:构造方法 private(不许外面 new)，可以有字段、方法，甚至实现接口。每个常量还能各自覆写方法，做到「每个常量自己的行为」，读框架源码时会见到。
+枚举本质是 class：构造方法 private(不许外面 new)，可以有字段、方法，甚至实现接口。每个常量还能各自覆写方法，做到「每个常量自己的行为」，读框架源码时会见到。
 
 枚举也能进 switch，第 2 章的箭头 switch 配枚举特别简洁：
 
@@ -169,6 +169,6 @@ String type = switch (day) {
 ## 小结
 
 - JavaBean = private 字段 + getter/setter + 无参构造的约定，框架靠反射按约定映射；
-- 纯数据不可变载体用 record:一行生成构造器、访问器、equals/hashCode/toString；紧凑构造器加校验；
-- 枚举把常量变成类型，编译期查错；比较用 ==(全局唯一实例);
+- 纯数据不可变载体用 record：一行生成构造器、访问器、equals/hashCode/toString；紧凑构造器加校验；
+- 枚举把常量变成类型，编译期查错；比较用 ==(全局唯一实例)；
 - 别依赖 ordinal()，要编号就加字段；枚举是 class，能有字段和方法。

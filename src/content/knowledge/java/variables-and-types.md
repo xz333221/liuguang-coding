@@ -65,7 +65,7 @@ public class Main {
 }
 ```
 
-保存为 `Main.java`,`java Main.java` 直接跑(第 1 章讲过)。
+保存为 `Main.java`，`java Main.java` 直接跑(第 1 章讲过)。
 
 两个要点：
 

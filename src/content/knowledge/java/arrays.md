@@ -93,7 +93,7 @@ System.out.println(b.length);  // 3,长度是属性,不带括号
 b[1] = 100;                    // 改第二个
 ```
 
-最后一个元素的下标是 `length - 1`。下标越界不会编译报错，运行时抛 `ArrayIndexOutOfBoundsException`:
+最后一个元素的下标是 `length - 1`。下标越界不会编译报错，运行时抛 `ArrayIndexOutOfBoundsException`：
 
 ```java
 System.out.println(b[3]);   // 运行时炸:下标 3 不存在
@@ -146,7 +146,7 @@ a ──┐
 b ──┘
 ```
 
-想要一份独立的副本，用 `Arrays.copyOf`:
+想要一份独立的副本，用 `Arrays.copyOf`：
 
 ```java
 int[] c = Arrays.copyOf(a, a.length);

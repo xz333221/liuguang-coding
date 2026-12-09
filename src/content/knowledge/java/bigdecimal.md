@@ -20,7 +20,7 @@ sources:
 
 第 2 章说过，long 最大 922 亿亿，再大就溢出；double 算 0.1 + 0.2 得不到 0.3。密码学要几百位的整数，财务要一分不差的金额，这两个场景标准库给了专门的类：BigInteger 和 BigDecimal。
 
-## BigInteger:任意大的整数
+## BigInteger：任意大的整数
 
 ```mermaid
 flowchart TD
@@ -32,7 +32,7 @@ flowchart TD
   F --> G["按数值比较用 compareTo"]
 ```
 
-BigInteger 内部用 int 数组模拟任意长度的整数，没有上限(只受内存限制):
+BigInteger 内部用 int 数组模拟任意长度的整数，没有上限(只受内存限制)：
 
 ```java
 BigInteger a = new BigInteger("123456789012345678901234567890");
@@ -54,11 +54,11 @@ a.pow(10);       // 10 次方
 
 valueOf 接收 long，更大的数用字符串构造。BigInteger 也是不可变类：每个运算返回新对象，原对象不动。和包装类型一样，别用 == 比，用 equals(或 compareTo)。
 
-## BigDecimal:精确小数
+## BigDecimal：精确小数
 
 double 的问题根源是二进制表示不了 0.1 这类十进制小数。BigDecimal 换思路：用「任意精度整数 + 小数位数(scale)」表示小数，0.1 就是整数 1 配 scale 1，精确无误。
 
-**构造必须用字符串**:
+**构造必须用字符串**：
 
 ```java
 BigDecimal a = new BigDecimal("0.1");
@@ -112,7 +112,7 @@ new BigDecimal("1.0").compareTo(new BigDecimal("1.00")); // 0,数值相等
 
 1.0 和 1.00 数值一样，但 scale 不同，equals 判不等。所以**按数值比较用 compareTo(...) == 0**，别用 equals。这也意味着 BigDecimal 当 HashSet 元素、HashMap key 时要小心：1.0 和 1.00 会被当成两个 key。
 
-输出时，toPlainString 保证不出科学计数法(toString 在 scale 很小时会输出 1E+2 这类形式):
+输出时，toPlainString 保证不出科学计数法(toString 在 scale 很小时会输出 1E+2 这类形式)：
 
 ```java
 new BigDecimal("100").stripTrailingZeros().toPlainString();   // "100"
@@ -124,7 +124,7 @@ stripTrailingZeros 去掉多余的尾零，展示金额时常用。
 
 两条主流方案：
 
-- BigDecimal:直观，运算自带精度控制，注意上面的构造与比较规则；
+- BigDecimal：直观，运算自带精度控制，注意上面的构造与比较规则；
 - long 存「分」:12.34 元存成 1234，整数运算零误差，显示时再除 100。数据库字段用整型，聚合求和都快。
 
 两者都对，团队统一一种就行。唯独不能用 double 存钱——0.1 + 0.2 的误差累积起来，对账时会哭。

@@ -1,6 +1,6 @@
 ---
 title: 映射类型与工具类型
-summary: '映射类型用 keyof 拿键、in 遍历、T[K] 取值，从已有类型推导出新类型。修饰符能加也能减，-? 与 -readonly 去掉可选和只读，as 子句可以改键名。Partial、Pick、Omit 都是映射类型的封装，ReturnType、Awaited 靠条件类型加 infer 从函数里取信息。'
+summary: '映射类型用 keyof 拿键、in 遍历、T[K] 取值，从已有类型推导出新类型。修饰符能加也能减，-？ 与 -readonly 去掉可选和只读，as 子句可以改键名。Partial、Pick、Omit 都是映射类型的封装，ReturnType、Awaited 靠条件类型加 infer 从函数里取信息。'
 category: frontend
 node: frontend-ts-utility
 order: 64
@@ -66,7 +66,7 @@ type FullUser = Concrete<OptionalUser>
 // 三个字段都变回必填
 ```
 
-`keyof T` 得到 `'id' | 'name' | 'email'`,`in` 逐个取出，像 `for...of` 遍历联合一样。这种 `[K in keyof T]` 的写法叫同态映射(homomorphic mapped type)，它会自动保留原类型的 `readonly` 与 `?` 修饰，不需要你重复写。
+`keyof T` 得到 `'id' | 'name' | 'email'`，`in` 逐个取出，像 `for...of` 遍历联合一样。这种 `[K in keyof T]` 的写法叫同态映射(homomorphic mapped type)，它会自动保留原类型的 `readonly` 与 `?` 修饰，不需要你重复写。
 
 修饰符前面加 `-` 就是移除，`-?` 去掉可选，`-readonly` 去掉只读，`+` 是默认行为可以省略。`Concrete<OptionalUser>` 把三个字段变回必填，这在「表单校验之后拿到完整数据」的场景里很常用。
 
@@ -128,7 +128,7 @@ type Keys = Exclude<keyof User, 'email'>   // 'id' | 'name'
 
 ## 条件类型与 infer
 
-条件类型的写法像三元表达式，判断的是「能否赋值」:
+条件类型的写法像三元表达式，判断的是「能否赋值」：
 
 ```ts
 type IsString<T> = T extends string ? true : false
@@ -168,8 +168,8 @@ type Y = ToArray2<string | number>  // (string | number)[]
 
 ## 小结
 
-- 映射类型是 `[K in keyof T]` 加 `T[K]`，同态映射会自动保留 `?` 与 `readonly`;
+- 映射类型是 `[K in keyof T]` 加 `T[K]`，同态映射会自动保留 `?` 与 `readonly`；
 - `-?` 与 `-readonly` 用来移除修饰，`as` 子句能改键名、返回 `never` 能过滤键；
-- `Partial`、`Pick`、`Omit`、`Record` 都是映射类型的封装，`ReturnType`、`Parameters`、`Awaited` 靠 `infer`;
+- `Partial`、`Pick`、`Omit`、`Record` 都是映射类型的封装，`ReturnType`、`Parameters`、`Awaited` 靠 `infer`；
 - `Omit` 作用于键，`Exclude` 作用于联合，两者经常套在一起用；
 - 条件类型在裸类型参数上分发，用 `[T] extends [U]` 包一层可以关掉。

@@ -95,7 +95,7 @@ function step(now) {
 requestAnimationFrame(step);
 ```
 
-用 `transform` 而不是 `left`:位移在合成阶段处理，不触发布局，也不触发重绘。
+用 `transform` 而不是 `left`：位移在合成阶段处理，不触发布局，也不触发重绘。
 
 ## rAF 与 setTimeout 的差别
 
@@ -124,7 +124,7 @@ const id = setInterval(() => {
 setTimeout(() => clearInterval(id), 600);
 ```
 
-间隔设 100ms，回调自己花了 120ms，实际节奏变成「执行完立刻下一次」，间隔被吃光。要等上一次结束再计时，用递归 `setTimeout`:
+间隔设 100ms，回调自己花了 120ms，实际节奏变成「执行完立刻下一次」，间隔被吃光。要等上一次结束再计时，用递归 `setTimeout`：
 
 ```js
 function poll() {
@@ -148,6 +148,6 @@ let timer = setTimeout(poll, 1000);
 - `setTimeout` 只保证「不早于」，主线程忙就顺延，0 延迟实际约 1ms;
 - 浏览器对嵌套超过 5 层的定时器强制 4ms 下限，Node 没有这条规则；
 - 渲染发生在微任务清空之后、下一帧开始时，一帧内多次改 DOM 只算一次；
-- `requestAnimationFrame` 对齐刷新率、后台暂停，动画优先用它，位移用 `transform`;
-- `setInterval` 的间隔会被回调耗时挤掉，需要等上一次结束就用递归 `setTimeout`;
+- `requestAnimationFrame` 对齐刷新率、后台暂停，动画优先用它，位移用 `transform`；
+- `setInterval` 的间隔会被回调耗时挤掉，需要等上一次结束就用递归 `setTimeout`；
 - 定时器 id 要保存，页面切走或组件卸载时必须清理。

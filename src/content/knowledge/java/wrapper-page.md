@@ -45,7 +45,7 @@ new LambdaQueryWrapper<User>().eq(User::getName, name);
 
 `LambdaQueryWrapper` 通过方法引用拿到字段名，再由 `@TableField` / 驼峰规则翻译成列名。列名改了、字段删了，编译直接失败，不会等到线上报 `Unknown column`。新代码优先用它，`QueryWrapper` 只在字段是动态拼接时才用得上。
 
-更新用 `LambdaUpdateWrapper`:
+更新用 `LambdaUpdateWrapper`：
 
 ```java
 new LambdaUpdateWrapper<User>()
@@ -79,7 +79,7 @@ q.eq(User::getStatus, 1)
 
 不嵌套的话会拼成 `status = 1 and name is null or name like ?`，优先级一变语义就错了。判断技巧：只要用了 `or()`，就想一下「这段需不需要括号」。
 
-`select` 限制返回列，避免 `select *`:
+`select` 限制返回列，避免 `select *`：
 
 ```java
 q.select(User::getId, User::getName);
@@ -110,7 +110,7 @@ result.getTotal();       // 总条数
 result.getPages();       // 总页数
 ```
 
-`selectPage` 会执行两条 SQL:一条 `count(*)`，一条带 `limit` 的查询。分页参数由插件改写进 SQL，所以**不注册插件时不会有任何报错**，只是 `limit` 从来没被加上，你拿到的是全表数据。这是线上最常见的一类事故：本地数据少看不出来，上线后一次查出十万行。
+`selectPage` 会执行两条 SQL：一条 `count(*)`，一条带 `limit` 的查询。分页参数由插件改写进 SQL，所以**不注册插件时不会有任何报错**，只是 `limit` 从来没被加上，你拿到的是全表数据。这是线上最常见的一类事故：本地数据少看不出来，上线后一次查出十万行。
 
 `IPage<T>` 是接口，`Page<T>` 是它的常用实现。Service 层返回 `IPage` 便于替换实现，但要序列化给前端时通常转成自定义的 `PageResult`，别直接把 `Page` 暴露出去——它带了一堆前端用不上的字段。
 
@@ -128,8 +128,8 @@ public class User {
 
 配置好之后：
 
-- `selectById` / `selectList` 自动追加 `deleted = 0`;
-- `deleteById` 变成 `update t_user set deleted = 1 where id = ?`;
+- `selectById` / `selectList` 自动追加 `deleted = 0`；
+- `deleteById` 变成 `update t_user set deleted = 1 where id = ?`；
 - `updateById` 也会带上 `deleted = 0` 的条件。
 
 全局配置可以省掉每个实体上的注解：
@@ -153,7 +153,7 @@ mybatis-plus:
 Wrapper 适合单表、条件可枚举的查询。下面这些写 XML 更清楚：
 
 - 多表 join、子查询、`group by` 聚合；
-- 需要 `union`、窗口函数、复杂 `case when`;
+- 需要 `union`、窗口函数、复杂 `case when`；
 - 条件由业务规则动态生成，Java 侧拼出来的链式调用已经比 SQL 更难读。
 
 判断标准很简单：**这段 Wrapper 你隔一周还看得懂吗**。看不懂就换回 XML,SQL 至少是声明式的。

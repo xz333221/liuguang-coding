@@ -97,7 +97,7 @@ grid 同理，自动排列从 inline-start 开始，RTL 下第一列在右侧。
 | 品牌 logo、含文字的图标 | 不镜像 |
 | 数字、公式、图表坐标轴 | 不镜像 |
 
-镜像图标有两种做法：准备一套 RTL 图标资源，或者用 `transform: scaleX(-1)`:
+镜像图标有两种做法：准备一套 RTL 图标资源，或者用 `transform: scaleX(-1)`：
 
 ```css
 [dir="rtl"] .icon-back {
@@ -170,7 +170,7 @@ RTL 段落里出现英文单词、数字、URL 时，浏览器用 Unicode 双向
 
 ## 小结
 
-- 方向由 `dir` 属性控制，标在 `html` 上，用户生成内容用 `dir="auto"`;
+- 方向由 `dir` 属性控制，标在 `html` 上，用户生成内容用 `dir="auto"`；
 - 布局用逻辑属性，`margin-inline-start`、`text-align: start`、`inset-inline-end` 自动跟随方向；
 - flex 与 grid 的主轴随 `dir` 翻转，不要再用 `row-reverse` 手工镜像；
 - 方向性图标要镜像，播放键、时钟、logo、数字不镜像；

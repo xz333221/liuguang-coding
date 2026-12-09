@@ -39,9 +39,9 @@ list.includes(-0)             // true
 new Set([NaN, NaN]).size      // 1
 ```
 
-`===` 要求类型相同且值相同，两个例外：`NaN === NaN` 是 `false`,`+0 === -0` 是 `true`。`Object.is` 与 `===` 只在这两处不同。
+`===` 要求类型相同且值相同，两个例外：`NaN === NaN` 是 `false`，`+0 === -0` 是 `true`。`Object.is` 与 `===` 只在这两处不同。
 
-第三种口径叫 SameValueZero，用在 `includes`、`Map`、`Set` 里：它认为 `NaN` 等于 `NaN`,`+0` 等于 `-0`。
+第三种口径叫 SameValueZero，用在 `includes`、`Map`、`Set` 里：它认为 `NaN` 等于 `NaN`，`+0` 等于 `-0`。
 
 三种口径的取舍：判值相等用 `===`；判 `NaN` 用 `Number.isNaN`；容器里查成员的行为由 SameValueZero 决定，不用自己记，知道 `includes` 认 `NaN` 就够。
 
@@ -125,7 +125,7 @@ JSON.parse(JSON.stringify(o))
 | 类实例 | 变成普通对象，原型丢失 |
 | getter | 求值后按普通属性复制 |
 
-JSON 那一版把 `Date` 变成字符串，`NaN` 变成 `null`,`undefined` 和函数直接丢掉，循环引用抛 `TypeError`。字段少、类型简单的配置对象可以凑合，带日期或可能为 `undefined` 的数据不要用。
+JSON 那一版把 `Date` 变成字符串，`NaN` 变成 `null`，`undefined` 和函数直接丢掉，循环引用抛 `TypeError`。字段少、类型简单的配置对象可以凑合，带日期或可能为 `undefined` 的数据不要用。
 
 两种方式都做不到「保留类与原型」，需要这类拷贝时只能自己写递归，或者引入专门的库。
 
@@ -150,7 +150,7 @@ frozen.nested.b = 2   // 成功,frozen.nested 指向的对象没被冻结
 
 改动路径上的每一层都新建，没动到的分支共享引用。这也是浅拷贝在状态管理里够用的原因：只有被改的那条路径需要复制。
 
-只改一层就写一层展开，层层都改才需要递归或 `immer` 这类库。用结构共享的好处是上层可以靠引用比较判断「变没变」,`next.user !== state.user` 就是明确信号。
+只改一层就写一层展开，层层都改才需要递归或 `immer` 这类库。用结构共享的好处是上层可以靠引用比较判断「变没变」，`next.user !== state.user` 就是明确信号。
 
 `Object.freeze` 只冻结第一层。给 `frozen` 自身加属性或换掉它的属性：非严格模式静默失败，严格模式抛 `TypeError`；但 `frozen.nested` 指向的对象不在冻结范围内，改它的属性照样生效。它能防住「整个对象被替换」，防不住嵌套修改，和浅拷贝的边界是同一个。
 
@@ -161,5 +161,5 @@ frozen.nested.b = 2   // 成功,frozen.nested 指向的对象没被冻结
 - `==` 的规则多，实际只保留 `value == null` 这一种用法；
 - 展开、`slice`、`Object.assign` 都是浅拷贝，嵌套对象仍共享；
 - `structuredClone` 支持循环引用，但克隆不了函数与 DOM 节点，类实例会丢原型；
-- JSON 深拷贝会丢函数与 `undefined`，把 `Date` 变字符串、`NaN` 变 `null`;
+- JSON 深拷贝会丢函数与 `undefined`，把 `Date` 变字符串、`NaN` 变 `null`；
 - 不可变更新只复制改动路径上的层，其余共享引用。

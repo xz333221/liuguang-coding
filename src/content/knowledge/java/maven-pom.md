@@ -24,9 +24,9 @@ sources:
 
 每个构件(项目/依赖)由三元组唯一标识：
 
-- **groupId**:组织/项目域，如 com.example;
-- **artifactId**:项目名，如 order-service;
-- **version**:版本，如 1.0.0(SNAPSHOT 表开发中快照)。
+- **groupId**：组织/项目域，如 com.example;
+- **artifactId**：项目名，如 order-service;
+- **version**：版本，如 1.0.0(SNAPSHOT 表开发中快照)。
 
 加上 packaging(jar/war/pom)与 classifier 可进一步区分。仓库按 GAV 路径存放：groupId 转目录/artifactId/version/文件。
 
@@ -90,9 +90,9 @@ flowchart TD
 
 ## 三套生命周期
 
-- **clean**:pre-clean → clean → post-clean，清理 target;
-- **default**:validate → compile → test → package → verify → install → deploy 等 23 阶段，构建主流程；
-- **site**:pre-site → site → post-site → site-deploy，生成项目文档站点。
+- **clean**：pre-clean → clean → post-clean，清理 target;
+- **default**：validate → compile → test → package → verify → install → deploy 等 23 阶段，构建主流程；
+- **site**：pre-site → site → post-site → site-deploy，生成项目文档站点。
 
 **阶段本身不干活**，由绑定到阶段的**插件目标(goal)**执行。如 compile 阶段绑 maven-compiler-plugin:compile,test 绑 surefire:test,package 绑 jar:jar。执行 `mvn package` 会按序执行 default 生命周期到 package 的所有阶段(含 compile、test)。
 

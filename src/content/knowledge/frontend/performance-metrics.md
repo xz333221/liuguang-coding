@@ -27,9 +27,9 @@ sources:
 
 Core Web Vitals(核心网页指标，简称 CWV)是 Google 提出的一组体验指标，现在有三项，分别对应加载、交互、视觉稳定：
 
-- LCP(Largest Contentful Paint，最大内容绘制):视口内最大的一块内容画出来的时间点；
-- INP(Interaction to Next Paint，交互到下一次绘制):用户操作到界面给出下一帧反馈的延迟；
-- CLS(Cumulative Layout Shift，累积布局偏移):整次访问里意外位移的累计分数。
+- LCP(Largest Contentful Paint，最大内容绘制)：视口内最大的一块内容画出来的时间点；
+- INP(Interaction to Next Paint，交互到下一次绘制)：用户操作到界面给出下一帧反馈的延迟；
+- CLS(Cumulative Layout Shift，累积布局偏移)：整次访问里意外位移的累计分数。
 
 阈值按第 75 百分位的访问算，不看平均值：
 

@@ -33,8 +33,8 @@ flowchart TD
 
 HashMap 非线程安全(并发 put 可能丢数据/死循环，JDK7 头插法扩容);Hashtable 全表 synchronized 太粗。ConcurrentHashMap 的演进：
 
-- **JDK7**:Segment 分段锁，默认 16 段，不同段可并发写；
-- **JDK8**:取消 Segment，改为 **CAS + synchronized 锁单个桶头节点**。空桶 CAS 插入，非空桶 synchronized 锁头节点；读全程无锁(volatile + Unsafe 可见性)。并发度 = 桶数量，远高于分段。
+- **JDK7**：Segment 分段锁，默认 16 段，不同段可并发写；
+- **JDK8**：取消 Segment，改为 **CAS + synchronized 锁单个桶头节点**。空桶 CAS 插入，非空桶 synchronized 锁头节点；读全程无锁(volatile + Unsafe 可见性)。并发度 = 桶数量，远高于分段。
 
 注意：复合操作仍需原子 API:`putIfAbsent`、`compute`、`merge`、`replace`，不要"先 get 再 put"。size() 是估算值(分段计数累加)，弱一致。
 
@@ -59,23 +59,23 @@ n.compareAndSet(0, 1);        // 预期 0 才设 1
 
 CAS 的三个问题：
 
-- **ABA**:值 A→B→A,CAS 见仍是 A 认为没变。用 AtomicStampedReference(版本号)解决；
-- **自旋开销**:高竞争下反复失败重试浪费 CPU;
-- **单变量**:CAS 只保证一个变量，多变量需锁或 AtomicReference 封装对象。
+- **ABA**：值 A→B→A,CAS 见仍是 A 认为没变。用 AtomicStampedReference(版本号)解决；
+- **自旋开销**：高竞争下反复失败重试浪费 CPU;
+- **单变量**：CAS 只保证一个变量，多变量需锁或 AtomicReference 封装对象。
 
-## LongAdder:高竞争计数
+## LongAdder：高竞争计数
 
-AtomicLong 高竞争下所有线程 CAS 同一个值，失败率高。LongAdder **分段累加**:内部 Cell 数组，不同线程哈希到不同 Cell 各自 CAS，读时 sum() 累加。竞争分散，吞吐高；代价是 sum 弱一致、占内存多于 AtomicLong。统计计数(监控 QPS)用 LongAdder，需要精确瞬时值/compareAndSet 用 AtomicLong。
+AtomicLong 高竞争下所有线程 CAS 同一个值，失败率高。LongAdder **分段累加**：内部 Cell 数组，不同线程哈希到不同 Cell 各自 CAS，读时 sum() 累加。竞争分散，吞吐高；代价是 sum 弱一致、占内存多于 AtomicLong。统计计数(监控 QPS)用 LongAdder，需要精确瞬时值/compareAndSet 用 AtomicLong。
 
-## BlockingQueue:生产者消费者
+## BlockingQueue：生产者消费者
 
 阻塞队列 put/take 在满/空时阻塞线程，天然支撑生产者-消费者模型，免去手写 wait/notify:
 
-- ArrayBlockingQueue:有界数组；
-- LinkedBlockingQueue:可选有界链表；
-- SynchronousQueue:不存元素，直接交接；
-- PriorityBlockingQueue:无界优先堆；
-- DelayQueue:延迟到期才可取。
+- ArrayBlockingQueue：有界数组；
+- LinkedBlockingQueue：可选有界链表；
+- SynchronousQueue：不存元素，直接交接；
+- PriorityBlockingQueue：无界优先堆；
+- DelayQueue：延迟到期才可取。
 
 线程池的 workQueue 就是 BlockingQueue。offer/poll 带超时版本避免永久阻塞。
 

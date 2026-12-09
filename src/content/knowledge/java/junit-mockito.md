@@ -53,8 +53,8 @@ class CalculatorTest {
 }
 ```
 
-- @Test 标记测试方法；@BeforeEach/@AfterEach 每方法前后；@BeforeAll/@AfterAll 全类一次(静态);
-- 断言：assertEquals/assertTrue/assertNull/assertThrows/assertAll(组合);
+- @Test 标记测试方法；@BeforeEach/@AfterEach 每方法前后；@BeforeAll/@AfterAll 全类一次(静态)；
+- 断言：assertEquals/assertTrue/assertNull/assertThrows/assertAll(组合)；
 - @DisplayName 可读名；@Disabled 跳过；@Tag 分组。
 
 ## 参数化测试
@@ -69,7 +69,7 @@ void adds(int a, int b, int expected) {
 
 @ValueSource/@CsvSource/@MethodSource 提供数据，一个方法跑多组，覆盖边界(0、负数、空、极大)而不复制方法。
 
-## Mockito:隔离依赖
+## Mockito：隔离依赖
 
 测 Service 时不想真连数据库/发 HTTP，用 mock 替换依赖：
 
@@ -98,15 +98,15 @@ class OrderServiceTest {
 
 - @Mock 创建模拟对象，@InjectMocks 注入被测对象；
 - when(...).thenReturn/thenThrow 打桩；any()/eq() 参数匹配；
-- verify 验证调用次数/参数；never()/times(n);
+- verify 验证调用次数/参数；never()/times(n)；
 - spy 包装真实对象部分打桩(慎用，易掩盖设计问题)。
 
 ## 测试原则
 
-- **独立可重复**:不依赖执行顺序、外部状态、当前时间/随机(注入 Clock/Random);
-- **覆盖边界与异常**:空、null、0、负、越界、并发；
-- **测行为不测实现**:断言可观察结果与交互，不绑死内部私有细节；
-- **快**:单元测试不连真实 IO，集成测试另分层(@Tag/失败安全);
+- **独立可重复**：不依赖执行顺序、外部状态、当前时间/随机(注入 Clock/Random)；
+- **覆盖边界与异常**：空、null、0、负、越界、并发；
+- **测行为不测实现**：断言可观察结果与交互，不绑死内部私有细节；
+- **快**：单元测试不连真实 IO，集成测试另分层(@Tag/失败安全)；
 - 命名表达意图：方法名/DisplayName 说清"什么条件→什么结果"。
 
 ## Maven 集成

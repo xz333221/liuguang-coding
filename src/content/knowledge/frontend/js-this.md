@@ -59,7 +59,7 @@ new Person().tag             // 'p',this 是新建的对象
 | 3 | `obj.fn()` | `obj` |
 | 4(最低) | `fn()` | 严格模式 `undefined`，否则 `globalThis` |
 
-`bind` 过的函数仍然可以被 `new`:这时绑定被忽略，`this` 是新建的对象。构造函数不会被 `bind` 锁死，这一点在写工厂函数时有用。
+`bind` 过的函数仍然可以被 `new`：这时绑定被忽略，`this` 是新建的对象。构造函数不会被 `bind` 锁死，这一点在写工厂函数时有用。
 
 显式传 `null` 或 `undefined` 时，非严格模式会把 `this` 换成 `globalThis`，严格模式保持原样。`f.call(null)` 在前者里 `this` 是整个全局对象，在后者里就是 `null`。两种模式都不报错，差别只在方法内部读到什么。
 
@@ -82,7 +82,7 @@ console.log(counter.count)  // 0,方法体根本没跑完
 
 `inc()` 是默认绑定，点号没了，`this` 也是。模块与 `class` 内部默认严格模式，`this` 是 `undefined`，所以取 `this.count` 直接抛错。
 
-非严格模式的脚本里更隐蔽：`this` 是 `globalThis`，不报错，而是把 `globalThis.count` 写成了 `NaN`,`counter.count` 一直是 0。静默写错对象比抛错更难查，要等到别处读 `counter.count` 才发现不对。
+非严格模式的脚本里更隐蔽：`this` 是 `globalThis`，不报错，而是把 `globalThis.count` 写成了 `NaN`，`counter.count` 一直是 0。静默写错对象比抛错更难查，要等到别处读 `counter.count` 才发现不对。
 
 定时器与回调里最常见：
 
@@ -166,5 +166,5 @@ api('/users')  // 'https://example.com/users'
 - `obj.fn()` 的 `this` 是 `obj`，把 `fn` 摘出来单独调用就退回默认绑定；
 - `bind` 返回新函数，绑定不可再改，`call` 和 `apply` 只影响当次调用；
 - 箭头函数没有自己的 `this`，由定义位置决定，`bind` 无效；
-- 严格模式下默认绑定的 `this` 是 `undefined`，非严格模式是 `globalThis`;
+- 严格模式下默认绑定的 `this` 是 `undefined`，非严格模式是 `globalThis`；
 - 判定时先排除箭头函数，再看调用表达式的最后一步。

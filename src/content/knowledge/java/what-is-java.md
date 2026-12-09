@@ -35,7 +35,7 @@ Java 是 Sun 公司在 1995 年发布的一门编程语言，作者是 James Gos
 今天 Java 主要用在三个地方：
 
 - 互联网和企业应用的后台，国内大量电商、银行、支付系统都是 Java 写的；
-- Android 应用，Android 开发长期以 Java 为主(现在 Kotlin 也很多，Kotlin 同样跑在 JVM 上);
+- Android 应用，Android 开发长期以 Java 为主(现在 Kotlin 也很多，Kotlin 同样跑在 JVM 上)；
 - 大数据平台，Hadoop、Spark、Flink 都是 Java 或 Scala 开发的。
 
 注意：Java 和 JavaScript 没有关系。前者跑在 JVM 上，后者跑在浏览器和 Node.js 里，除了名字像，是两门完全不同的语言。
@@ -101,11 +101,11 @@ JRE(Java Runtime Environment,Java 运行环境)是 JVM 加上核心类库。光�
 
 JDK(Java Development Kit,Java 开发工具包)是 JRE 再加上一套开发工具。装完 JDK，在它的 `bin` 目录下能看到这些可执行文件：
 
-- `java`:就是 JVM 的启动入口，运行 Java 程序就是启动它；
-- `javac`:编译器，把 `.java` 源码编译成 `.class` 字节码；
-- `jar`:把一堆 `.class` 打包成一个 `.jar` 文件，方便发布；
-- `javadoc`:从源码注释里生成文档；
-- `jshell`:交互式命令行，敲一行执行一行，试 API 很方便。
+- `java`：就是 JVM 的启动入口，运行 Java 程序就是启动它；
+- `javac`：编译器，把 `.java` 源码编译成 `.class` 字节码；
+- `jar`：把一堆 `.class` 打包成一个 `.jar` 文件，方便发布；
+- `javadoc`：从源码注释里生成文档；
+- `jshell`：交互式命令行，敲一行执行一行，试 API 很方便。
 
 所以三者的关系写成等式就是：JDK = JRE + 开发工具，JRE = JVM + 核心类库。你要写代码，就装 JDK，装了 JDK 就什么都不缺了。
 
@@ -183,7 +183,7 @@ void main() {
 }
 ```
 
-不用写类声明，不用写 `public static`,`IO` 也不用 import，编译器会自动处理。这样第一天就能把程序跑起来，类、方法、修饰符这些概念留到后面再学。
+不用写类声明，不用写 `public static`，`IO` 也不用 import，编译器会自动处理。这样第一天就能把程序跑起来，类、方法、修饰符这些概念留到后面再学。
 
 注意：这是给入门学习行方便的写法。正式项目里仍然写 `class` 和 `public static void main(String[] args)`，因为不写类声明时编译器生成的隐式类没有名字，别的代码没法引用它。
 

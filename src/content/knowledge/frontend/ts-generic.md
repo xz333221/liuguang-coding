@@ -117,7 +117,7 @@ function bad<T = string, U>(a: T, b: U) {}
 
 ## 泛型用在接口与类上
 
-接口带类型参数，描述的是「装着某种东西的容器」:
+接口带类型参数，描述的是「装着某种东西的容器」：
 
 ```ts
 interface Box<T> {
@@ -148,9 +148,9 @@ s.push(1)
 s.push('a')   // 报错:Argument of type 'string' is not assignable to parameter of type 'number'
 ```
 
-`new Stack<number>()` 之后整个实例的方法签名都绑定了 `number`,`items` 也是 `number[]`，塞字符串当场报错。不写类型参数时 TS 会尝试从构造参数推，推不出就是 `unknown`。
+`new Stack<number>()` 之后整个实例的方法签名都绑定了 `number`，`items` 也是 `number[]`，塞字符串当场报错。不写类型参数时 TS 会尝试从构造参数推，推不出就是 `unknown`。
 
-推断失败不报错，这是泛型里最隐蔽的一类问题。`new Stack()` 得到 `Stack<unknown>`,`push(1)` 通过，读出来却是 `unknown`，错误被推到使用处才暴露。看到 `unknown` 混进业务类型，先检查是不是漏了类型参数。
+推断失败不报错，这是泛型里最隐蔽的一类问题。`new Stack()` 得到 `Stack<unknown>`，`push(1)` 通过，读出来却是 `unknown`，错误被推到使用处才暴露。看到 `unknown` 混进业务类型，先检查是不是漏了类型参数。
 
 ## 泛型不参与运行
 

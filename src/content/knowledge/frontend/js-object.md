@@ -43,7 +43,7 @@ const port = config.port ?? 3000   // 0 被保留
 
 两种访问方式等价，方括号里可以放变量，所以拼键名、遍历时都用方括号。取不到属性返回 `undefined`，只有对 `undefined` 再取属性才会抛 `TypeError`。
 
-`??` 与 `||` 的差别在于 `0`、`''`、`false`:前者保留，后者会被替换成默认值。端口号、分页大小这类可能是 0 的字段，必须用 `??`。
+`??` 与 `||` 的差别在于 `0`、`''`、`false`：前者保留，后者会被替换成默认值。端口号、分页大小这类可能是 0 的字段，必须用 `??`。
 
 ## 属性属于谁
 
@@ -171,12 +171,12 @@ p.greet()      // 'hi, a'
 对应关系：
 
 - `greet` 定义在 `Person.prototype` 上，并且不可枚举，所以 `Object.keys(p)` 拿不到它；
-- `#id` 是每个实例自己的字段，外部访问是语法错误，不是 `undefined`;
+- `#id` 是每个实例自己的字段，外部访问是语法错误，不是 `undefined`；
 - `static` 方法挂在构造函数本身，不挂在原型上；
-- `class` 声明也会提升，但在初始化之前处于 TDZ，提前使用抛 `ReferenceError`;
+- `class` 声明也会提升，但在初始化之前处于 TDZ，提前使用抛 `ReferenceError`；
 - 不加 `new` 调用类会抛 `TypeError: Class constructor cannot be invoked without 'new'`。
 
-`extends` 把两条链都接上：`Object.getPrototypeOf(Child.prototype)` 是 `Parent.prototype`,`Object.getPrototypeOf(Child)` 是 `Parent`。子类构造函数里必须先 `super()` 再用 `this`，因为 `this` 由父类创建。
+`extends` 把两条链都接上：`Object.getPrototypeOf(Child.prototype)` 是 `Parent.prototype`，`Object.getPrototypeOf(Child)` 是 `Parent`。子类构造函数里必须先 `super()` 再用 `this`，因为 `this` 由父类创建。
 
 ## 别改内置原型
 
@@ -184,12 +184,12 @@ p.greet()      // 'hi, a'
 
 要扩展就写成普通函数，`Object.keys(obj)` 而不是 `obj.keys()`。这是标准库这两年的方向：方法放到构造函数上，不放到实例上。
 
-需要纯粹的键值容器时用 `Object.create(null)`，它没有原型：`dict.toString` 是 `undefined`,`'toString' in dict` 也是 `false`，存用户输入的键名时不用担心 `__proto__`、`constructor` 这类键名搞出意外行为。
+需要纯粹的键值容器时用 `Object.create(null)`，它没有原型：`dict.toString` 是 `undefined`，`'toString' in dict` 也是 `false`，存用户输入的键名时不用担心 `__proto__`、`constructor` 这类键名搞出意外行为。
 
 ## 小结
 
-- 属性查找先自身后原型，终点是 `null`,`Object.prototype` 的原型就是 `null`;
-- `in` 查原型链，`Object.hasOwn` 只看自身，遍历用 `Object.keys`;
+- 属性查找先自身后原型，终点是 `null`，`Object.prototype` 的原型就是 `null`；
+- `in` 查原型链，`Object.hasOwn` 只看自身，遍历用 `Object.keys`；
 - `new` 四步：建对象、连原型、执行构造函数、按返回值决定结果；
 - `instanceof` 沿原型链查构造函数是否出现过；
 - `class` 是原型的语法，方法不可枚举，`#` 字段是真正的私有；

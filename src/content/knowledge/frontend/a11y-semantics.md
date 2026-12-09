@@ -29,10 +29,10 @@ sources:
 
 浏览器默认可聚焦的元素不多：
 
-- 带 `href` 的 `a`;
+- 带 `href` 的 `a`；
 - `button`;
-- `input`(除了 `type="hidden"`)、`select`、`textarea`;
-- `summary`(在 `details` 内部);
+- `input`(除了 `type="hidden"`)、`select`、`textarea`；
+- `summary`(在 `details` 内部)；
 - 带 `contenteditable` 的元素。
 
 `div`、`span`、`img` 都不在其中。给 `div` 绑 `onclick`，鼠标能点，键盘按 Tab 却停不下来，后续所有按键都落空。
@@ -125,7 +125,7 @@ el.addEventListener('keydown', (event) => {
 </div>
 ```
 
-`aria-modal="true"` 只是告诉辅助技术「当前只看这一块」，它不拦 Tab，也不拦鼠标。背景要真正不可交互，用 `inert`:
+`aria-modal="true"` 只是告诉辅助技术「当前只看这一块」，它不拦 Tab，也不拦鼠标。背景要真正不可交互，用 `inert`：
 
 ```js
 const app = document.querySelector('#app')
@@ -133,7 +133,7 @@ app.inert = true   // 打开弹窗:背景不可聚焦、不可点击、对辅助
 app.inert = false  // 关闭后恢复
 ```
 
-坑在于只写 `aria-modal` 不写 `inert`:屏幕阅读器用户在浏览模式下仍能读到背景文字，按 Tab 也能跑出去。反过来，只用 `pointer-events: none` 只能挡鼠标，挡不住键盘。
+坑在于只写 `aria-modal` 不写 `inert`：屏幕阅读器用户在浏览模式下仍能读到背景文字，按 Tab 也能跑出去。反过来，只用 `pointer-events: none` 只能挡鼠标，挡不住键盘。
 
 ## 跳过导航与顺序检查
 

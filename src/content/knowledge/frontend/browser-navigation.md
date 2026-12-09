@@ -32,7 +32,7 @@ https://user:pass@example.com:8443/blog/post?id=42#comments
 scheme   userinfo  host       port  path      query  fragment
 ```
 
-- scheme(协议): `https`，同时决定默认端口与是否加密；
+- scheme(协议)： `https`，同时决定默认端口与是否加密；
 - host: 域名，需要解析成 IP 地址；
 - port: 省略时按协议取默认值，HTTP 为 80,HTTPS 为 443;
 - path 与 query: 交给服务器定位资源；
@@ -124,9 +124,9 @@ Service Worker 是注册在某个源下的脚本，充当页面与网络之间�
 
 除缓存外，导航还可以借助资源提示：
 
-- `preload`: 提前加载当前页面确定要用的资源，如关键字体与首屏图片；
-- `prefetch`: 空闲时预取后续可能访问的资源；
-- `prerender`: 预先渲染整个页面，支持范围有限，按浏览器实现。
+- `preload`： 提前加载当前页面确定要用的资源，如关键字体与首屏图片；
+- `prefetch`： 空闲时预取后续可能访问的资源；
+- `prerender`： 预先渲染整个页面，支持范围有限，按浏览器实现。
 
 ## 一次完整链路的时序
 

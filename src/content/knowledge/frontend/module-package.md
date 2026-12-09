@@ -91,8 +91,8 @@ package.json 通常不写死版本，而是写范围：
 
 两个命令的行为不同：
 
-- `npm install`: 锁文件存在且与 package.json 不冲突时按锁文件安装；新增或升级依赖时重新解析并更新锁文件。
-- `npm ci`: 只按锁文件安装。先删除 node_modules，要求锁文件存在且与 package.json 一致，不一致直接报错退出，全程不改写锁文件。
+- `npm install`： 锁文件存在且与 package.json 不冲突时按锁文件安装；新增或升级依赖时重新解析并更新锁文件。
+- `npm ci`： 只按锁文件安装。先删除 node_modules，要求锁文件存在且与 package.json 一致，不一致直接报错退出，全程不改写锁文件。
 
 CI 与部署环境用后者：
 
@@ -107,7 +107,7 @@ npm run build
 
 CI 里跑 npm install 会让每次构建重新解析范围。上游某天发了一个新 PATCH，构建结果就变了，而代码一行没动；更隐蔽的情况是锁文件被 CI 改写却没有提交，本地与线上再次分叉。
 
-锁文件必须进版本库。合并冲突时不要手工拼 JSON:先合到一边，重新执行 npm install 让 npm 按 package.json 重新解析，再跑一遍测试确认。
+锁文件必须进版本库。合并冲突时不要手工拼 JSON：先合到一边，重新执行 npm install 让 npm 按 package.json 重新解析，再跑一遍测试确认。
 
 ## 重复依赖与 peerDependencies
 

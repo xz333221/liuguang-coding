@@ -27,15 +27,15 @@ sources:
 
 一个事件被触发后，传播路径固定为三段：
 
-1. **捕获阶段**:从 `window` 向下，经过 `document`、`html`、`body`，逐层到达目标元素的父节点；
-2. **目标阶段**:到达事件真正发生的元素，即 `event.target`;
-3. **冒泡阶段**:从目标元素向上，逐层回到 `window`。
+1. **捕获阶段**：从 `window` 向下，经过 `document`、`html`、`body`，逐层到达目标元素的父节点；
+2. **目标阶段**：到达事件真正发生的元素，即 `event.target`；
+3. **冒泡阶段**：从目标元素向上，逐层回到 `window`。
 
 绝大多数事件都会冒泡，`focus`、`blur`、`mouseenter`、`mouseleave` 例外。只有冒泡阶段能让祖先知道子元素上发生了什么，事件委托就建立在这个性质上。
 
 ## 注册监听与 capture 参数
 
-`addEventListener(type, listener, options)` 注册监听器。第三个参数常写成布尔值，等价于 `options.capture`:
+`addEventListener(type, listener, options)` 注册监听器。第三个参数常写成布尔值，等价于 `options.capture`：
 
 ```js
 const outer = document.getElementById('outer');
@@ -55,25 +55,25 @@ outer.addEventListener('click', () => console.log('outer 冒泡'));
 
 `options` 还有三个常用字段：
 
-- `once: true`:监听器执行一次后自动移除；
-- `passive: true`:承诺监听器不会调用 `preventDefault`，浏览器因此不必等待它执行完再滚动；
-- `signal`:传入 `AbortSignal`，调用 `abort()` 时监听器自动移除，复用第 7 章的取消机制。
+- `once: true`：监听器执行一次后自动移除；
+- `passive: true`：承诺监听器不会调用 `preventDefault`，浏览器因此不必等待它执行完再滚动；
+- `signal`：传入 `AbortSignal`，调用 `abort()` 时监听器自动移除，复用第 7 章的取消机制。
 
 ## target 与 currentTarget
 
 事件对象上两个属性容易混淆：
 
-- `event.target`:事件最初发生的元素，不随传播改变；
-- `event.currentTarget`:当前正在执行监听器的元素，等于 `this`。
+- `event.target`：事件最初发生的元素，不随传播改变；
+- `event.currentTarget`：当前正在执行监听器的元素，等于 `this`。
 
-给 `ul` 注册监听器、点击内部 `li` 时，`target` 是 `li`,`currentTarget` 是 `ul`。停止传播后，`target` 也不会变。
+给 `ul` 注册监听器、点击内部 `li` 时，`target` 是 `li`，`currentTarget` 是 `ul`。停止传播后，`target` 也不会变。
 
 ## 阻止传播与取消默认行为
 
 两个方法名字接近，作用完全不同：
 
-- `event.stopPropagation()`:阻止事件继续沿捕获或冒泡路径传播，祖先上的监听器不再执行；
-- `event.preventDefault()`:阻止浏览器对该事件的默认动作，例如链接跳转、表单提交、复选框切换。
+- `event.stopPropagation()`：阻止事件继续沿捕获或冒泡路径传播，祖先上的监听器不再执行；
+- `event.preventDefault()`：阻止浏览器对该事件的默认动作，例如链接跳转、表单提交、复选框切换。
 
 ```js
 const link = document.querySelector('a.read-more');

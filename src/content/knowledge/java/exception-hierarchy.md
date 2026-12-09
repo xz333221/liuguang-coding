@@ -1,5 +1,5 @@
 ---
-title: 异常体系:Error / Exception / Checked
+title: 异常体系：Error / Exception / Checked
 summary: 'Java 用 Throwable 统一表示异常与错误：Error 是 JVM 层面的严重问题，Exception 是程序可处理的异常；checked 异常编译期强制处理，RuntimeException 与 Error 不强制。'
 category: java
 node: java-exception-hierarchy
@@ -20,7 +20,7 @@ sources:
 
 前面的章节里，程序出错时往往直接停下并打印一段堆栈。那段堆栈就是一个异常对象被抛出后留下的痕迹。这一篇先弄清 Java 把"出错"分成了哪几类，以及编译器对每一类的态度。
 
-## Throwable:异常与错误的共同父类
+## Throwable：异常与错误的共同父类
 
 Java 里所有能被抛出的对象都继承自 `Throwable`。它有两个直接子类，分工明确：
 
@@ -71,16 +71,16 @@ Throwable
 
 Error 表示运行环境本身出了严重问题，例如：
 
-- `OutOfMemoryError`:堆内存耗尽，无法再分配对象；
-- `StackOverflowError`:方法调用层数过深，栈空间耗尽(常见于无终止条件的递归)。
+- `OutOfMemoryError`：堆内存耗尽，无法再分配对象；
+- `StackOverflowError`：方法调用层数过深，栈空间耗尽(常见于无终止条件的递归)。
 
 这类问题不是业务逻辑能修复的，捕获它们通常没有意义。不要写 `catch (Error e)` 或 `catch (Throwable t)` 去兜底，那会把内存耗尽这类致命状态也吞掉，让程序带着损坏的状态继续运行。
 
-## Exception:程序可以处理的异常
+## Exception：程序可以处理的异常
 
 Exception 表示程序运行中可预期、可处理的意外情况，例如文件不存在、网络中断、参数非法。它再分成两类，区别在于**编译器是否强制你处理**。
 
-### checked:编译期强制处理
+### checked：编译期强制处理
 
 除 RuntimeException 及其子类之外的 Exception 都是 checked 异常，典型如 `IOException`、`SQLException`、`ClassNotFoundException`。
 
@@ -117,7 +117,7 @@ RuntimeException 及其子类是 unchecked 异常，编译器不强制处理。�
 | ArithmeticException | 整数除零 |
 | IllegalArgumentException | 参数不合法 |
 
-这类异常大多代表**编程错误**:空引用没检查、下标算错、类型转错。正确的做法是修复代码逻辑，而不是到处 catch 把它们掩盖掉。
+这类异常大多代表**编程错误**：空引用没检查、下标算错、类型转错。正确的做法是修复代码逻辑，而不是到处 catch 把它们掩盖掉。
 
 ## 一张表对照
 

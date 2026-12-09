@@ -29,10 +29,10 @@ sources:
 margin → border → padding → content  (由外到内)
 ```
 
-- content:内容区，文字、图片或子元素实际占据的部分；
-- padding:内边距，内容与边框之间的空白，背景色会延伸到这里；
-- border:边框，围绕内边距；
-- margin:外边距，盒子与其他盒子之间的空白，始终透明。
+- content：内容区，文字、图片或子元素实际占据的部分；
+- padding：内边距，内容与边框之间的空白，背景色会延伸到这里；
+- border：边框，围绕内边距；
+- margin：外边距，盒子与其他盒子之间的空白，始终透明。
 
 <figure class="lg-figure">
   <svg class="lg-diagram" viewBox="0 0 760 330" role="img" aria-label="盒模型的四层结构：margin、border、padding、content，右侧对比 content-box 与 border-box 的宽度计算">
@@ -94,7 +94,7 @@ margin → border → padding → content  (由外到内)
 
 行内盒(inline)随文字流排列，宽高由内容决定，`width`、`height` 不生效；垂直方向的 padding 与 border 会绘制出来，但不撑开行高；垂直 margin 不生效。`span`、`a`、`strong` 默认是行内。
 
-需要行内排列又能设置宽高时，用 `inline-block`:
+需要行内排列又能设置宽高时，用 `inline-block`：
 
 ```html
 <style>
@@ -145,10 +145,10 @@ img { max-width: 100%; height: auto; }
 
 当内容超出盒子的 content 区，`overflow` 决定如何处理：
 
-- `visible`:默认值，内容溢出到盒子外；
-- `hidden`:裁剪溢出部分，不显示滚动条；
-- `scroll`:总是显示滚动条；
-- `auto`:需要时显示滚动条。
+- `visible`：默认值，内容溢出到盒子外；
+- `hidden`：裁剪溢出部分，不显示滚动条；
+- `scroll`：总是显示滚动条；
+- `auto`：需要时显示滚动条。
 
 ```css
 .panel { max-height: 200px; overflow: auto; }

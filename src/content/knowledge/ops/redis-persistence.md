@@ -66,9 +66,9 @@ appendfsync everysec
 
 `appendfsync` 决定刷盘时机：
 
-- `always`:每条命令执行 `fsync`，数据最安全，性能开销最大；
-- `everysec`:每秒执行一次，默认值，最多丢失一秒数据；
-- `no`:由操作系统决定刷盘时机，性能最高，丢失窗口不可控。
+- `always`：每条命令执行 `fsync`，数据最安全，性能开销最大；
+- `everysec`：每秒执行一次，默认值，最多丢失一秒数据；
+- `no`：由操作系统决定刷盘时机，性能最高，丢失窗口不可控。
 
 多数业务使用 `everysec`。若要求任何一条写入都不能丢失，应选择具备事务日志的关系型数据库，而不是将 Redis 调整为 `always`。
 
@@ -94,7 +94,7 @@ auto-aof-rewrite-min-size 64mb
 ## 策略选择
 
 - 纯缓存、可从数据库重建：可以关闭持久化，重启后为空实例；
-- 会话、计数等丢失影响较大的数据：启用 AOF，使用 `everysec`;
+- 会话、计数等丢失影响较大的数据：启用 AOF，使用 `everysec`；
 - 接近主存储：同时启用 RDB 与 AOF。AOF 保证秒级数据完整，RDB 用于冷备与快速恢复；
 - 不建议只启用 AOF。保留周期性 RDB 有助于备份、迁移与故障排查。
 
@@ -143,11 +143,11 @@ redis-cli INFO keyspace
 redis-cli INFO persistence
 ```
 
-- `rdb_last_bgsave_status`:最近一次快照是否成功；
-- `rdb_last_save_time`:最近一次成功保存的时间，长时间未更新需排查；
+- `rdb_last_bgsave_status`：最近一次快照是否成功；
+- `rdb_last_save_time`：最近一次成功保存的时间，长时间未更新需排查；
 - `aof_last_write_status`:AOF 写入是否正常；
-- `aof_rewrite_in_progress`:是否存在进行中的重写；
-- `aof_last_bgrewrite_status`:最近一次重写的结果。
+- `aof_rewrite_in_progress`：是否存在进行中的重写；
+- `aof_last_bgrewrite_status`：最近一次重写的结果。
 
 同时应配置磁盘空间告警。AOF 写入失败通常先由磁盘写满引起，随后 Redis 拒绝写入，业务层才会出现明显错误。
 

@@ -88,10 +88,10 @@ li.active ~ li { color: #999; }                /* 通用兄弟:active 之后的�
 
 伪类是加到选择器末尾的关键字，用来匹配处于某种状态或位置的元素，不改变 DOM 结构。几个常用的：
 
-- `:hover`:指针悬停在元素上；
-- `:focus-visible`:元素获得键盘焦点，且浏览器判断需要显示焦点指示；
-- `:first-child` / `:last-child`:元素是父元素的第一个或最后一个子元素；
-- `:nth-child(an+b)`:按位置匹配，`2n` 表示偶数，`odd` 表示奇数。
+- `:hover`：指针悬停在元素上；
+- `:focus-visible`：元素获得键盘焦点，且浏览器判断需要显示焦点指示；
+- `:first-child` / `:last-child`：元素是父元素的第一个或最后一个子元素；
+- `:nth-child(an+b)`：按位置匹配，`2n` 表示偶数，`odd` 表示奇数。
 
 ```css
 .button:hover { background: #0a7; }

@@ -1,5 +1,5 @@
 ---
-title: Servlet 与请求生命周期:Boot 底下那层
+title: Servlet 与请求生命周期：Boot 底下那层
 summary: 'Servlet 规范有三个角色：Servlet 处理请求生成响应、Filter 在请求链上拦截、Listener 监听容器事件；Tomcat 是实现规范的容器，负责连接、HTTP 解析与线程调度，一个应用一个 ServletContext；一次请求经 Filter 链进入 DispatcherServlet，由 HandlerMapping 找到 Controller 方法；Filter 在容器层，HandlerInterceptor 在 MVC 层。'
 category: java
 node: java-spring-servlet
@@ -38,19 +38,19 @@ flowchart LR
 
 Servlet 规范定义了三个可插拔的组件：
 
-- **Servlet**:接收请求、生成响应。你写的每个 Controller，最终都由一个 Servlet(`DispatcherServlet`)接手；
-- **Filter**:在请求进入 Servlet 之前、响应离开之后做拦截，能改请求头、能直接返回、能放行或拦住；
-- **Listener**:监听容器事件，比如应用启动、session 创建销毁、属性变更。
+- **Servlet**：接收请求、生成响应。你写的每个 Controller，最终都由一个 Servlet(`DispatcherServlet`)接手；
+- **Filter**：在请求进入 Servlet 之前、响应离开之后做拦截，能改请求头、能直接返回、能放行或拦住；
+- **Listener**：监听容器事件，比如应用启动、session 创建销毁、属性变更。
 
-三者都注册在 `ServletContext` 上。可以把它理解成一个应用的「公共抽屉」:容器启动时按配置把 Servlet、Filter、Listener 放进去，请求来了按路径取对应的 Servlet。
+三者都注册在 `ServletContext` 上。可以把它理解成一个应用的「公共抽屉」：容器启动时按配置把 Servlet、Filter、Listener 放进去，请求来了按路径取对应的 Servlet。
 
 ## 容器：Tomcat 做了什么
 
 Tomcat、Jetty、Undertow 都是 Servlet 规范的实现。它们干的活比想象中多：
 
-- 监听端口，接受 TCP 连接，把字节流解析成 `HttpServletRequest`;
+- 监听端口，接受 TCP 连接，把字节流解析成 `HttpServletRequest`；
 - 管理线程池，每个请求分配一个工作线程，处理完归还；
-- 按 URL 找到匹配的 Servlet 并调用 `service()`;
+- 按 URL 找到匹配的 Servlet 并调用 `service()`；
 - 把 `HttpServletResponse` 里的状态码、头、body 序列化回字节流。
 
 `ServletContext` 一个应用一个，和进程同生共死；`HttpSession` 一个会话一个，靠 Cookie 里的 `JSESSIONID` 认人。
@@ -91,7 +91,7 @@ public class HelloServlet extends HttpServlet {
 }
 ```
 
-注册方式两种。原生写法是 `@WebServlet("/hello")` 加 `@ServletComponentScan`;Boot 风格是用 `ServletRegistrationBean`:
+注册方式两种。原生写法是 `@WebServlet("/hello")` 加 `@ServletComponentScan`;Boot 风格是用 `ServletRegistrationBean`：
 
 ```java
 @Bean
@@ -102,7 +102,7 @@ ServletRegistrationBean<HelloServlet> hello() {
 
 注意：`HttpServlet` 的 `service()` 会按请求方法分发到 `doGet` / `doPost`，你重写哪个就只支持哪个，没重写的返回 405。
 
-## Filter:容器层的拦截
+## Filter：容器层的拦截
 
 Filter 比 Servlet 更常用。统一编码、请求日志、JWT 校验这些「所有请求都要过一遍」的事，放这里最合适：
 
@@ -125,7 +125,7 @@ public class TraceFilter extends OncePerRequestFilter {
 }
 ```
 
-`@Component` 注册的 Filter 默认对所有路径生效。要控制路径和顺序，用 `FilterRegistrationBean`:
+`@Component` 注册的 Filter 默认对所有路径生效。要控制路径和顺序，用 `FilterRegistrationBean`：
 
 ```java
 @Bean
@@ -155,11 +155,11 @@ FilterRegistrationBean<TraceFilter> traceFilter() {
 
 ## 小结
 
-- Servlet 规范三个角色：`Servlet` 处理请求、`Filter` 拦截链路、`Listener` 监听事件，都注册在 `ServletContext`;
+- Servlet 规范三个角色：`Servlet` 处理请求、`Filter` 拦截链路、`Listener` 监听事件，都注册在 `ServletContext`；
 - Tomcat 负责连接、HTTP 解析、线程调度和 URL 匹配，`ServletContext` 一应用一个，`HttpSession` 一会话一个；
 - 内嵌服务器就是把 Tomcat 打成依赖，`main` 里启动，不用外置容器；
 - 请求链路：连接 → 解析 → Filter 链 → DispatcherServlet → HandlerMapping → Interceptor → Controller → 消息转换器；
-- Filter 在容器层(编码、CORS、traceId),Interceptor 在 MVC 层(能拿 handler 与注解);
+- Filter 在容器层(编码、CORS、traceId),Interceptor 在 MVC 层(能拿 handler 与注解)；
 - 注册：Servlet 用 `ServletRegistrationBean`,Filter 用 `@Component` 或 `FilterRegistrationBean` 控路径与顺序。
 
 第 13 章到这里。下一篇把视角拉到系统之间：微服务里注册中心、配置中心、网关各自解决什么问题。

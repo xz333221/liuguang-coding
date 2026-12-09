@@ -42,7 +42,7 @@ React 不给 key 会打印 `Each child in a list should have a unique "key" prop
 两边对「数组变了」的判定也不一样，这决定了你怎么改数据：
 
 - Vue 3 用 `Proxy` 包裹数组，`push`、`splice`、`sort` 以及按下标赋值都会被拦截，改完直接触发更新；
-- React 只比较引用，`push` 之后必须 `setList([...list, item])` 才会渲染，`sort` 也一样，要 `setList([...list].sort(cmp))`;
+- React 只比较引用，`push` 之后必须 `setList([...list, item])` 才会渲染，`sort` 也一样，要 `setList([...list].sort(cmp))`；
 - 在 React 里对同一个数组 `sort` 后再传回去，原数组已经被改了，前后引用却相同，是最难查的一类「不更新」。
 
 列表渲染的写法只有一两行，出错时却往往不在这一两行里，而在数据怎么变、key 怎么给。
@@ -119,7 +119,7 @@ Vue 有两个指令，React 只有表达式。
 
 **数字 0 会被渲染出来**。`&&` 返回的是左值本身，`0` 是合法子节点，于是 `{list.length && <List />}` 在长度为 0 时会在页面上渲染出一个 `0`。要写成 `{list.length > 0 && <List />}`，或者用三元表达式。
 
-**Vue 3 里 `v-if` 优先级高于 `v-for`**。同一个元素上写 `<li v-for="u in users" v-if="u.active">`,`v-if` 拿不到循环变量 `u`，直接报错。先用 `computed` 过滤出 `activeUsers` 再循环。Vue 2 的优先级相反，迁移项目时这段要专门检查。
+**Vue 3 里 `v-if` 优先级高于 `v-for`**。同一个元素上写 `<li v-for="u in users" v-if="u.active">`，`v-if` 拿不到循环变量 `u`，直接报错。先用 `computed` 过滤出 `activeUsers` 再循环。Vue 2 的优先级相反，迁移项目时这段要专门检查。
 
 **在渲染中改状态**。列表项渲染时调用 `setState` 或修改响应式数据，轻则警告，重则无限循环。需要「渲染后修正」的逻辑，放到副作用里(第 12 章讲生命周期那篇)。
 

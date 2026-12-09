@@ -154,7 +154,7 @@ test('价格卡片视觉无变化', async ({ page }) => {
 
 - axe 只能查规则层面的硬错误，语义、键盘与朗读要人判断；
 - 端到端里用 `@axe-core/playwright` 扫全页，组件测试里用 `jest-axe` 扫局部；
-- `withTags(['wcag2a', 'wcag2aa'])` 是常见范围，`exclude` 优于 `disableRules`;
-- 对比度在背景图、渐变、半透明上算不准，会标成 `incomplete`;
+- `withTags(['wcag2a', 'wcag2aa'])` 是常见范围，`exclude` 优于 `disableRules`；
+- 对比度在背景图、渐变、半透明上算不准，会标成 `incomplete`；
 - 视觉回归的阈值按区域调，`threshold` 管单像素，`maxDiffPixelRatio` 管占比；
 - 字体渲染跨平台不同，本地与 CI 用同一个镜像跑截图。

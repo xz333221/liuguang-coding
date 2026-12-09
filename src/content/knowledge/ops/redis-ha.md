@@ -78,7 +78,7 @@ sentinel down-after-milliseconds mymaster 5000
 sentinel failover-timeout mymaster 60000
 ```
 
-`2` 为法定票数(quorum):至少两个 Sentinel 判定主节点不可达，才会标记客观下线并启动选举。Sentinel 应部署奇数个，通常为 3 个，分布在不同主机。
+`2` 为法定票数(quorum)：至少两个 Sentinel 判定主节点不可达，才会标记客观下线并启动选举。Sentinel 应部署奇数个，通常为 3 个，分布在不同主机。
 
 客户端不直接配置主节点地址，而是先向 Sentinel 查询：
 
@@ -117,7 +117,7 @@ redis-cli --cluster create \
 运维中需要明确以下几点：
 
 - 每个节点需要开放两个端口：客户端端口(如 7000)与集群总线端口(默认端口加 10000，即 17000)，两者都必须在防火墙放行；
-- 多键命令、事务与 Lua 脚本涉及的键必须位于同一槽。可通过 `{}` 哈希标签强制同槽，例如 `user:{1001}:profile` 与 `user:{1001}:account`;
+- 多键命令、事务与 Lua 脚本涉及的键必须位于同一槽。可通过 `{}` 哈希标签强制同槽，例如 `user:{1001}:profile` 与 `user:{1001}:account`；
 - 扩容通过迁移槽完成，无需停机。`redis-cli --cluster reshard` 可在运行中迁移；
 - 升级主节点时，先执行 `CLUSTER FAILOVER` 将主节点切换至副本，升级后再切回，影响较小；
 - Cluster 不提供强一致。异步复制下，主节点回复客户端后、完成副本同步前发生故障，该段写入可能丢失。`WAIT` 可以降低概率，但不改变一致性模型。

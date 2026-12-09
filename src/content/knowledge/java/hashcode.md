@@ -50,7 +50,7 @@ System.out.println(key1 == key2);      // false,不是同一个对象
 System.out.println(map.get(key2));     // 123,照样取到
 ```
 
-key2 和 key1 不是同一个对象，但 String 覆写了 equals 和 hashCode:内容相同 → hashCode 相同 → 定位到同一个桶 → equals 判定相等 → 取出 123。
+key2 和 key1 不是同一个对象，但 String 覆写了 equals 和 hashCode：内容相同 → hashCode 相同 → 定位到同一个桶 → equals 判定相等 → 取出 123。
 
 ## 契约：两条
 
@@ -104,7 +104,7 @@ Objects.hash 把各字段的哈希组合成一个 int，内部处理了 null。�
 
 字段选择的两个反例都违反契约：
 
-- equals 比 name+age,hashCode 只算 name:不相等的对象哈希大量相同，性能退化(不违反正确性，但浪费);
+- equals 比 name+age,hashCode 只算 name：不相等的对象哈希大量相同，性能退化(不违反正确性，但浪费)；
 - equals 比 name+age,hashCode 算了 name+age+score:equals 相等的对象可能哈希不同，直接违反契约。
 
 ## 两个延伸提醒

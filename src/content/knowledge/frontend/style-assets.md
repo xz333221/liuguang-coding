@@ -88,7 +88,7 @@ sources:
 }
 ```
 
-`font-display` 的五个取值差别在「阻塞多久」和「之后换不换」:
+`font-display` 的五个取值差别在「阻塞多久」和「之后换不换」：
 
 | 取值 | 阻塞期 | 之后 |
 | --- | --- | --- |
@@ -98,7 +98,7 @@ sources:
 | `fallback` | 约 100ms | 3s 内到就换，之后不换 |
 | `optional` | 约 100ms | 由浏览器决定，弱网下可能整次不用 |
 
-正文用 `swap`: 首屏立刻可读，字体到了再替换。标题可以用 `optional`，避免大字号替换时整块跳动。
+正文用 `swap`： 首屏立刻可读，字体到了再替换。标题可以用 `optional`，避免大字号替换时整块跳动。
 
 `swap` 的代价是布局抖动： 后备字体与 web 字体的字宽不同，替换瞬间换行位置全变。用 `size-adjust` 把后备字体的度量调到接近：
 
@@ -161,7 +161,7 @@ body {
 
 - 图标用内联 SVG 或 sprite,`stroke="currentColor"` 加 `width: 1em`，自动跟随文字颜色与字号；
 - sprite 的 `symbol` id 必须全页唯一，跨文档 `<use>` 有同源与样式继承限制；
-- 正文 `font-display: swap`，标题可用 `optional`,`size-adjust` 减小替换时的抖动；
+- 正文 `font-display: swap`，标题可用 `optional`，`size-adjust` 减小替换时的抖动；
 - 中文靠 `unicode-range` 切片按需下载，切片后不要整份 preload;
 - 字体 preload 必须带 `as="font"`、`type` 与 `crossorigin`，只给首屏真正用的那一份；
 - 图片给宽高比、给 `srcset` 与 `sizes`，首屏图不要 `lazy`。

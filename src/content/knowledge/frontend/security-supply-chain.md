@@ -38,7 +38,7 @@ npm explain postcss           # 同上,信息更全
 问题在于每多一层就多一个信任点：
 
 - 某个包被作者转手，新维护者加一段读环境变量的代码；
-- 某个包被抢注(作者删号后别人用同名注册);
+- 某个包被抢注(作者删号后别人用同名注册)；
 - 某个包的依赖范围写得太松，`^1.0.0` 自动升到一个被投毒的版本；
 - 某个包的 `postinstall` 脚本在安装时执行任意命令。
 
@@ -104,7 +104,7 @@ ignore-scripts=true
 代价是 `esbuild`、`puppeteer`、`sharp`、`husky` 这类依赖脚本的包会装不上或功能缺失。实际操作上分环境：
 
 - CI 与生产构建：开 `ignore-scripts=true`，只在确知需要的项目上按包放行；
-- 本地开发：默认关闭，新装依赖后手动跑一次 `npm rebuild <pkg>`;
+- 本地开发：默认关闭，新装依赖后手动跑一次 `npm rebuild <pkg>`；
 - 用 `npm ci --ignore-scripts` 做一次干净安装，再按需 `npm rebuild` 指定的几个包。
 
 pnpm 10 起默认就不执行依赖的生命周期脚本，需要显式在 `pnpm.onlyBuiltDependencies` 里列出放行的包名，这个默认值更合理。
@@ -154,7 +154,7 @@ typosquatting 指注册与热门包拼写相近的名字，等人装错：
 
 用它的前提是知道自己在做什么：强制提升可能让某个包拿到与它声明范围不符的版本，运行时行为可能变。改完要跑测试，并且在下一次升级依赖时重新审视——这些 override 应该随着上游修复而删除，攒着不管就成了技术债。
 
-## SRI:锁住 CDN 上的脚本
+## SRI：锁住 CDN 上的脚本
 
 第三方 CDN 上的脚本(`<script src="https://cdn.example.com/lib.js">`)完全在对方控制下，对方被入侵你就跟着中招。SRI(Subresource Integrity，子资源完整性)用哈希锁住内容：
 

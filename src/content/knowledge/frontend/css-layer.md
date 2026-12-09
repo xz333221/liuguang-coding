@@ -107,7 +107,7 @@ a { color: #b42318; }
 @import url("./vendor.css") layer(vendor);
 ```
 
-`@import` 必须位于样式表开头(除 `@charset` 与 `@layer` 语句外),`layer()` 把导入内容整体放进指定层。也可以在构建工具里配置，不必修改第三方源码。
+`@import` 必须位于样式表开头(除 `@charset` 与 `@layer` 语句外)，`layer()` 把导入内容整体放进指定层。也可以在构建工具里配置，不必修改第三方源码。
 
 ## @scope
 

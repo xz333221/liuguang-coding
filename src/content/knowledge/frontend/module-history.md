@@ -108,7 +108,7 @@ console.log(PI);               // 3.14159
 
 - 静态结构：import 只能出现在模块顶层，模块路径必须是字符串字面量。依赖关系在代码执行前就能确定，构建工具据此生成完整的依赖图。
 - 实时绑定(live binding):import 得到的是导出变量的绑定，不是一次性拷贝。导出方改变变量的值，导入方读到新值。
-- 顶层 await:模块顶层可以直接 await，依赖该模块的代码会等它完成后再执行。
+- 顶层 await：模块顶层可以直接 await，依赖该模块的代码会等它完成后再执行。
 
 ```js
 // config.js
@@ -142,7 +142,7 @@ type="module" 带来几个固定行为：脚本默认 defer，等价于在文档
 两类模块的加载机制不同，混用时有明确边界：
 
 - ESM 导入 CommonJS:default 导入拿到 module.exports 整体；命名导入依赖工具对 CommonJS 源码的静态分析，动态拼接的导出属性可能识别不到。
-- CommonJS 导入 ESM:历史上不可行，因为 ESM 可能包含顶层 await，无法同步完成加载。较新的 Node 版本对不含顶层 await 的 ESM 放开了 require，浏览器与打包器不保证同样的行为，通用做法仍是使用 import() 动态加载。
+- CommonJS 导入 ESM：历史上不可行，因为 ESM 可能包含顶层 await，无法同步完成加载。较新的 Node 版本对不含顶层 await 的 ESM 放开了 require，浏览器与打包器不保证同样的行为，通用做法仍是使用 import() 动态加载。
 
 新项目统一一种模块格式，需要兼容时在边界层做适配，不要在同一份源码里同时写 require 与 import。
 

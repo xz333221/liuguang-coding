@@ -43,9 +43,9 @@ java -cp out com.flowdash.Main
 
 规则逐条看：
 
-- classpath 的每一项是一个**目录**或一个 **jar 文件**;
+- classpath 的每一项是一个**目录**或一个 **jar 文件**；
 - 目录项要从包的根算起。类在 out/com/flowdash/Main.class,classpath 写 out，不是 out/com/flowdash;
-- 多项之间用分隔符：Windows 是 `;`,Linux 和 macOS 是 `:`;
+- 多项之间用分隔符：Windows 是 `;`,Linux 和 macOS 是 `:`；
 - 不指定 -cp 时，默认是当前目录 `.`。
 
 ```bash
@@ -64,12 +64,12 @@ jar 项直接定位到 jar 内部的类，不用解压。lib 目录下 jar 很�
 
 清单没写对，运行时就报找不到类，常见两个：
 
-- `ClassNotFoundException`:加载时主动找某个类没找到，常出现在 Class.forName、引了编译期有运行期没有的依赖；
-- `NoClassDefFoundError`:编译时这个类还在，运行时没了(或者它的静态初始化炸了)。
+- `ClassNotFoundException`：加载时主动找某个类没找到，常出现在 Class.forName、引了编译期有运行期没有的依赖；
+- `NoClassDefFoundError`：编译时这个类还在，运行时没了(或者它的静态初始化炸了)。
 
 排查思路都一样：确认那个类到底在哪个目录 / jar 里，再看 classpath 有没有包含它。IDE 里跑没事、命令行跑报错，九成是两边 classpath 不一致。
 
-## jar:类的压缩包
+## jar：类的压缩包
 
 一个项目几百个 .class 散着放不好分发。jar 就是把它们按包目录结构打成一个 zip 包，外加一份元信息：
 
@@ -139,8 +139,8 @@ Class-Path 里的路径相对 jar 所在目录，空格分隔。这样 -jar 也�
 
 ## 小结
 
-- classpath 是目录与 jar 的搜索清单，目录从包根算起，分隔符 Windows 用 ; 其他用 :;
+- classpath 是目录与 jar 的搜索清单，目录从包根算起，分隔符 Windows 用 ; 其他用 :；
 - 默认 classpath 是当前目录；标准库不用写进去；
 - jar 是按包结构打包的类容器，manifest 的 Main-Class 让 java -jar 找到主类；
-- -jar 忽略 -cp:依赖走 manifest 的 Class-Path、改用 -cp 列全、或打胖 jar;
+- -jar 忽略 -cp：依赖走 manifest 的 Class-Path、改用 -cp 列全、或打胖 jar;
 - ClassNotFoundException / NoClassDefFoundError 先查类在哪，再查清单有没有包含。

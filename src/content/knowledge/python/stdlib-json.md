@@ -1,6 +1,6 @@
 ---
 title: 序列化：json / csv / pickle
-summary: 'json 的类型映射与常用参数(ensure_ascii/indent/default);自定义对象的序列化与反序列化;csv 的编码、换行与 DictReader;pickle 的能力与不安全性。'
+summary: 'json 的类型映射与常用参数(ensure_ascii/indent/default)；自定义对象的序列化与反序列化；csv 的编码、换行与 DictReader;pickle 的能力与不安全性。'
 category: python
 node: python-stdlib-json
 order: 38
@@ -18,7 +18,7 @@ sources:
     note: 读写器、方言与换行处理。
 ---
 
-序列化把内存对象变成可存储、可传输的字节流,反序列化再还原。json 面向跨语言交换,csv 面向表格,pickle 面向 Python 内部对象。三者用途不同,不能互相替代。
+序列化把内存对象变成可存储、可传输的字节流，反序列化再还原。json 面向跨语言交换，csv 面向表格，pickle 面向 Python 内部对象。三者用途不同，不能互相替代。
 
 ## json 的类型映射
 
@@ -31,7 +31,7 @@ sources:
 | True / False | true / false |
 | None | null |
 
-tuple 会被序列化成数组,反序列化回来是 list,类型信息丢失。datetime、Decimal、自定义类都不在映射表里,直接 `dumps` 会抛 TypeError。
+tuple 会被序列化成数组，反序列化回来是 list，类型信息丢失。datetime、Decimal、自定义类都不在映射表里，直接 `dumps` 会抛 TypeError。
 
 ```python
 import json
@@ -49,14 +49,14 @@ back = json.loads(text)
 }
 ```
 
-- `ensure_ascii=False`:保留中文,否则输出 `\uXXXX`;
-- `indent=2`:缩进便于阅读,线上传输可省略;
-- `sort_keys=True`:键排序,便于 diff;
-- `separators=(",", ":")`:紧凑格式,减少体积。
+- `ensure_ascii=False`：保留中文，否则输出 `\uXXXX`；
+- `indent=2`：缩进便于阅读，线上传输可省略；
+- `sort_keys=True`：键排序，便于 diff;
+- `separators=(",", ":")`：紧凑格式，减少体积。
 
 ## 自定义对象的序列化
 
-方式一:转换后再 dumps。
+方式一：转换后再 dumps。
 
 ```python
 from dataclasses import asdict
@@ -64,7 +64,7 @@ from dataclasses import asdict
 json.dumps(asdict(user), ensure_ascii=False)
 ```
 
-方式二:用 `default` 钩子处理不支持的类型。
+方式二：用 `default` 钩子处理不支持的类型。
 
 ```python
 from datetime import datetime, date
@@ -79,9 +79,9 @@ def encode(obj):
 json.dumps(payload, default=encode, ensure_ascii=False)
 ```
 
-`default` 只对"json 不认识的对象"调用,返回可序列化的值。金额用字符串编码,避免 float 精度损失;时间用 ISO 8601,跨语言可读。
+`default` 只对"json 不认识的对象"调用，返回可序列化的值。金额用字符串编码，避免 float 精度损失；时间用 ISO 8601，跨语言可读。
 
-反序列化时用 `object_hook` 还原成对象:
+反序列化时用 `object_hook` 还原成对象：
 
 ```python
 def decode(d):
@@ -106,11 +106,11 @@ with path.open("w", encoding="utf-8") as f:
     json.dump(cfg, f, ensure_ascii=False, indent=2)
 ```
 
-`dump`/`load` 直接操作文件对象,`dumps`/`loads` 操作字符串。写文件时显式 `encoding="utf-8"`,否则仍然受平台默认编码影响。
+`dump`/`load` 直接操作文件对象，`dumps`/`loads` 操作字符串。写文件时显式 `encoding="utf-8"`，否则仍然受平台默认编码影响。
 
-json 没有"追加"语义:修改后要整体重写。需要并发写入时先写临时文件再 `os.replace`,避免读到半截内容。
+json 没有"追加"语义：修改后要整体重写。需要并发写入时先写临时文件再 `os.replace`，避免读到半截内容。
 
-## csv:表格
+## csv：表格
 
 ```python
 import csv
@@ -127,15 +127,15 @@ with open("out.csv", "w", newline="", encoding="utf-8") as f:
     writer.writerows(rows)
 ```
 
-要点:
+要点：
 
-- **必须 `newline=""`**:否则 Windows 上会多出空行,这是 csv 模块的硬性要求;
-- `DictReader`/`DictWriter` 按表头读写,比下标更稳;
-- 含逗号、引号、换行的字段由 csv 模块自动加引号,不要手工拼接;
-- 中文用 `utf-8`,给 Excel 打开时可能需要 `utf-8-sig`(带 BOM);
-- 数值字段读出来是字符串,需要显式 `int()`/`float()` 转换。
+- **必须 `newline=""`**：否则 Windows 上会多出空行，这是 csv 模块的硬性要求；
+- `DictReader`/`DictWriter` 按表头读写，比下标更稳；
+- 含逗号、引号、换行的字段由 csv 模块自动加引号，不要手工拼接；
+- 中文用 `utf-8`，给 Excel 打开时可能需要 `utf-8-sig`(带 BOM)；
+- 数值字段读出来是字符串，需要显式 `int()`/`float()` 转换。
 
-csv 适合结构简单的表格。嵌套结构、类型多样、需要跨语言时用 json;数据量大时再考虑 Parquet 等列式格式,不在标准库范围内。
+csv 适合结构简单的表格。嵌套结构、类型多样、需要跨语言时用 json；数据量大时再考虑 Parquet 等列式格式，不在标准库范围内。
 
 ## pickle:Python 专用
 
@@ -146,11 +146,11 @@ payload = pickle.dumps(obj)
 obj = pickle.loads(payload)
 ```
 
-pickle 能序列化几乎任意 Python 对象,包括类实例、函数引用、循环引用。代价是:
+pickle 能序列化几乎任意 Python 对象，包括类实例、函数引用、循环引用。代价是：
 
-- **只能 Python 读**,跨语言不通;
-- **与类定义强绑定**:类改了模块路径或字段,pickle 可能无法还原;
-- **不安全**:反序列化时会执行类与 `__reduce__` 中的逻辑,加载不可信数据等于执行任意代码。
+- **只能 Python 读**，跨语言不通；
+- **与类定义强绑定**：类改了模块路径或字段，pickle 可能无法还原；
+- **不安全**：反序列化时会执行类与 `__reduce__` 中的逻辑，加载不可信数据等于执行任意代码。
 
 ```text
 # 绝对不能这样
@@ -181,8 +181,8 @@ flowchart TD
 
 ## 小结
 
-- json 的类型映射有限,tuple 变 list,自定义类型用 `default` 与 `object_hook`;
-- 中文用 `ensure_ascii=False`,文件读写显式 utf-8;
-- csv 必须 `newline=""`,`DictReader`/`DictWriter` 按表头更稳;
-- pickle 只能用于可信的 Python 内部数据,不可加载不可信输入;
+- json 的类型映射有限，tuple 变 list，自定义类型用 `default` 与 `object_hook`；
+- 中文用 `ensure_ascii=False`，文件读写显式 utf-8;
+- csv 必须 `newline=""`，`DictReader`/`DictWriter` 按表头更稳；
+- pickle 只能用于可信的 Python 内部数据，不可加载不可信输入；
 - 选型按"跨语言、表格、内部对象"三类需求划分。

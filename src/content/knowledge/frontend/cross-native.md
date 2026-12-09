@@ -25,7 +25,7 @@ sources:
 
 ## React Native 映射原生控件
 
-RN 不画界面，它把组件翻译成原生控件：`<View>` 变成 iOS 的 `UIView`、Android 的 `android.view.View`,`<Text>` 变成 `UILabel` 或 `TextView`。你在 JS 里写声明式组件，原生侧负责真正的布局与绘制。
+RN 不画界面，它把组件翻译成原生控件：`<View>` 变成 iOS 的 `UIView`、Android 的 `android.view.View`，`<Text>` 变成 `UILabel` 或 `TextView`。你在 JS 里写声明式组件，原生侧负责真正的布局与绘制。
 
 ```jsx
 import { View, Text, FlatList, StyleSheet } from 'react-native';
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
 - 没有单位。`fontSize: 15` 是逻辑像素，写成 `'15px'` 直接不生效，也没有 `rem`、`em`、`vw`。
 - 没有 CSS 级联与选择器。样式是普通对象，`StyleSheet.create` 只是注册与复用，不存在 `.row .title` 这种组合选择，也不支持 `display: grid` 与伪元素。
 
-更麻烦的是，同一个 `View` 在两端映射到不同控件，原生的默认行为会漏出来：阴影在 iOS 用 `shadowOffset` 加 `shadowRadius`,Android 只认 `elevation`;`overflow: 'hidden'` 在 Android 上对绝对定位的子元素常常失效。
+更麻烦的是，同一个 `View` 在两端映射到不同控件，原生的默认行为会漏出来：阴影在 iOS 用 `shadowOffset` 加 `shadowRadius`,Android 只认 `elevation`；`overflow: 'hidden'` 在 Android 上对绝对定位的子元素常常失效。
 
 ## 桥、JSI 与新架构
 
@@ -134,7 +134,7 @@ flutter build web --wasm     # 产出 skwasm 版本,需要跨源隔离头
 flutter build web            # 默认 CanvasKit
 ```
 
-- CanvasKit:把 Skia 编译成 WebAssembly，下载体积在 MB 量级，用 WebGL 绘制。首屏要等 wasm 加载完，弱网下白屏时间明显。
+- CanvasKit：把 Skia 编译成 WebAssembly，下载体积在 MB 量级，用 WebGL 绘制。首屏要等 wasm 加载完，弱网下白屏时间明显。
 - skwasm:CanvasKit 的多线程版本，依赖 `SharedArrayBuffer`，因此服务器必须发 `Cross-Origin-Opener-Policy: same-origin` 与 `Cross-Origin-Embedder-Policy: require-corp`。少了这两个头，页面直接起不来。
 - 早期的 HTML 渲染器用 DOM 与 CSS 拼界面，体积小、可被搜索引擎读到，但和移动端效果对不上，已在后续版本中移除。
 

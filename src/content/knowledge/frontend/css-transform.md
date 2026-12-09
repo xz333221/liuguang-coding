@@ -37,10 +37,10 @@ sources:
 }
 ```
 
-- `translate(x, y)`: 平移，`translateX` / `translateY` / `translate3d` 是分项形式；
-- `scale(sx, sy)`: 缩放，单参数表示等比；
-- `rotate(angle)`: 旋转，正值为顺时针；
-- `skew(ax, ay)`: 倾斜，单位为角度。
+- `translate(x, y)`： 平移，`translateX` / `translateY` / `translate3d` 是分项形式；
+- `scale(sx, sy)`： 缩放，单参数表示等比；
+- `rotate(angle)`： 旋转，正值为顺时针；
+- `skew(ax, ay)`： 倾斜，单位为角度。
 
 百分比参照元素自身尺寸： `translateX(50%)` 移动自身宽度的一半，与 `left: 50%` 参照包含块不同。这个差异常用于居中： `left: 50%; transform: translateX(-50%)`。
 

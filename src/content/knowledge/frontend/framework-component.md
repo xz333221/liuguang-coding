@@ -147,11 +147,11 @@ function PriceInput({ initial }) {
 }
 ```
 
-父级换了一个 `initial`,`value` 不会跟着变。要么别用 state(直接受控)，要么加 `key={initial}` 让组件重建。Vue 里对应的是 `watch` props 再赋值，但多数时候说明这个状态本来就不该存在。
+父级换了一个 `initial`，`value` 不会跟着变。要么别用 state(直接受控)，要么加 `key={initial}` 让组件重建。Vue 里对应的是 `watch` props 再赋值，但多数时候说明这个状态本来就不该存在。
 
 **解构 props**。Vue 3.4 及以前，`const { title } = defineProps(...)` 会把 props 变成普通值，后续变化不响应。3.5 起编译器对解构做了处理，但跨版本的项目里还是写 `props.title` 最稳。
 
-**在组件内部再定义组件**:
+**在组件内部再定义组件**：
 
 ```jsx
 function Outer() {

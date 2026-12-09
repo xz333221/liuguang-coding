@@ -1,6 +1,6 @@
 ---
 title: 提交信息与 Change log 规范
-summary: '提交信息是给未来的人看的变更说明。采用 Conventional Commits 格式：type(scope): subject 写清类型与一句话摘要，正文解释动机与影响，footer 标注破坏性变更与关联 issue。规范化的提交可以直接生成 Change log。'
+summary: '提交信息是给未来的人看的变更说明。采用 Conventional Commits 格式：type(scope)： subject 写清类型与一句话摘要，正文解释动机与影响，footer 标注破坏性变更与关联 issue。规范化的提交可以直接生成 Change log。'
 category: collab
 node: collab-git-message
 order: 207
@@ -117,7 +117,7 @@ Change log 面向用户，按版本分组，写清新功能、修复、破坏性
 
 ## 小结
 
-- 提交信息按 type(scope): subject 写摘要，正文解释动机，footer 关联 issue；
+- 提交信息按 type(scope)： subject 写摘要，正文解释动机，footer 关联 issue；
 - type 决定 Change log 分组，团队要统一并用工具校验；
 - 一个提交只做一件事，用 add -p 拆分；
 - 破坏性变更必须标注 BREAKING CHANGE；

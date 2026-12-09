@@ -76,7 +76,7 @@ var g = function () {}
 g()             // TypeError: g is not a function
 ```
 
-`var a = 1` 拆成两步：`var a` 抬到顶部并初始化为 `undefined`,`a = 1` 留在原位置。所以在赋值前访问不报错，拿到 `undefined`。
+`var a = 1` 拆成两步：`var a` 抬到顶部并初始化为 `undefined`，`a = 1` 留在原位置。所以在赋值前访问不报错，拿到 `undefined`。
 
 函数声明连函数体一起提升，可以在定义之前调用；函数表达式只提升变量名，赋值之前调用会得到 `TypeError`。
 
@@ -160,7 +160,7 @@ outer()
 
 - `var` 属于函数作用域，`let` 和 `const` 属于块级作用域；
 - `var` 提升后是 `undefined`，函数声明整体提升，函数表达式不提升函数体；
-- `let` 和 `const` 也提升但不初始化，声明之前访问落进 TDZ，抛 `ReferenceError`;
+- `let` 和 `const` 也提升但不初始化，声明之前访问落进 TDZ，抛 `ReferenceError`；
 - `const` 锁的是绑定，对象内容仍可修改，深度冻结要另做；
 - `for` 配 `let` 每次迭代新建绑定，闭包才能各自记住当轮的计数；
 - 作用域链按定义位置确定，与调用位置无关。

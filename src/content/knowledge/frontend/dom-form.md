@@ -75,9 +75,9 @@ console.log(form.email === form.elements.email); // true,捷径写法
 
 三个方法名字像，用途完全不同：
 
-- `form.checkValidity()` 或 `input.checkValidity()`:跑一遍校验，返回布尔值，失败时在控件上触发 `invalid` 事件，但**不弹提示**;
-- `reportValidity()`:同样校验，失败时让浏览器显示原生气泡提示，并聚焦第一个错误控件；
-- `setCustomValidity(msg)`:塞一条自定义错误信息，非空字符串即视为校验失败；传空字符串清除。
+- `form.checkValidity()` 或 `input.checkValidity()`：跑一遍校验，返回布尔值，失败时在控件上触发 `invalid` 事件，但**不弹提示**；
+- `reportValidity()`：同样校验，失败时让浏览器显示原生气泡提示，并聚焦第一个错误控件；
+- `setCustomValidity(msg)`：塞一条自定义错误信息，非空字符串即视为校验失败；传空字符串清除。
 
 ```js
 const pwd = form.elements.pwd;
@@ -94,7 +94,7 @@ confirm.addEventListener('input', () => {
 
 `setCustomValidity` 设过非空字符串后，该控件会一直处于 `customError` 状态，哪怕后来输入正确了也不会自动恢复。忘记清空是这一块最常见的 bug，表现是「怎么改都提交不了，而且没有提示」。
 
-控件的 `validity` 对象是所有规则的汇总，`validity.valid` 为 `true` 表示全部通过。`invalid` 事件不冒泡，所以想在 `form` 上统一处理错误样式，`addEventListener` 的第三个参数必须传 `true`,`false` 收不到任何一条。
+控件的 `validity` 对象是所有规则的汇总，`validity.valid` 为 `true` 表示全部通过。`invalid` 事件不冒泡，所以想在 `form` 上统一处理错误样式，`addEventListener` 的第三个参数必须传 `true`，`false` 收不到任何一条。
 
 ## 接管提交
 
@@ -131,7 +131,7 @@ form.noValidate = true;      // 等价于 <form novalidate>
 - `disabled` 的控件跳过，连同它的值；
 - 未勾选的 `checkbox`、未选中的 `radio` 跳过；
 - `select multiple` 选了几项就出现几条同名记录；
-- `file` 类型加入 `File` 对象，没选文件则加入一个空的 `File`;
+- `file` 类型加入 `File` 对象，没选文件则加入一个空的 `File`；
 - 提交按钮的值默认不包含，除非作为第二个参数传进去。
 
 ```js
@@ -189,6 +189,6 @@ form.addEventListener('submit', async (event) => {
 - 控件靠 `name` 进入提交数据，`form.elements` 是稳定的访问入口，`form.xxx` 会与表单自身属性冲突；
 - 校验规则优先写在 HTML 上，`validity` 对象汇总所有失败原因；
 - `checkValidity` 只返回结果，`reportValidity` 才显示提示，`setCustomValidity` 需要手动清空；
-- `submit` 事件在原生校验通过后才触发，要接管就用 `novalidate`,`requestSubmit` 走校验而 `submit` 不走；
+- `submit` 事件在原生校验通过后才触发，要接管就用 `novalidate`，`requestSubmit` 走校验而 `submit` 不走；
 - `FormData` 只收集可提交控件，禁用、无 `name`、未勾选的一律跳过；
-- 文件以 `File` 对象进入 `FormData`,`append` 累加同名键，`set` 覆盖。
+- 文件以 `File` 对象进入 `FormData`，`append` 累加同名键，`set` 覆盖。

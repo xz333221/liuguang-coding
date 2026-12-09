@@ -57,7 +57,7 @@ try (InputStream in = new BufferedInputStream(new FileInputStream("a.bin"))) {
 
 序列化把对象图转成字节序列，便于存盘或网络传输；反序列化还原。Java 原生机制：
 
-- 类实现 `Serializable`(标记接口，无方法);
+- 类实现 `Serializable`(标记接口，无方法)；
 - ObjectOutputStream.writeObject / ObjectInputStream.readObject;
 - 引用的对象也须可序列化，递归整个对象图。
 
@@ -75,16 +75,16 @@ try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("u.bin
 
 ## transient 与 serialVersionUID
 
-- **transient**:标记字段不参与序列化(敏感字段、可重算的缓存)；反序列化后为默认值；
-- **serialVersionUID**:版本标识。反序列化时比对流中的与本地类的 UID，不一致抛 InvalidClassException。显式声明固定值，可在类小幅演进(加字段)时保持兼容；不声明则由编译器按类结构生成，类一改 UID 就变，旧数据读不出。
+- **transient**：标记字段不参与序列化(敏感字段、可重算的缓存)；反序列化后为默认值；
+- **serialVersionUID**：版本标识。反序列化时比对流中的与本地类的 UID，不一致抛 InvalidClassException。显式声明固定值，可在类小幅演进(加字段)时保持兼容；不声明则由编译器按类结构生成，类一改 UID 就变，旧数据读不出。
 
 static 字段属于类不属于对象，也不序列化。
 
 ## 原生序列化的局限
 
-- **安全**:反序列化不可信数据可触发 gadget 链执行任意代码(著名漏洞来源)；不要反序列化外部输入；
-- **兼容**:Java 原生格式与语言绑定，跨语言/跨系统无法读；类结构演进脆弱；
-- **体积与性能**:格式冗余，比 JSON/Protobuf 大且慢。
+- **安全**：反序列化不可信数据可触发 gadget 链执行任意代码(著名漏洞来源)；不要反序列化外部输入；
+- **兼容**：Java 原生格式与语言绑定，跨语言/跨系统无法读；类结构演进脆弱；
+- **体积与性能**：格式冗余，比 JSON/Protobuf 大且慢。
 
 因此跨系统数据交换优先 **JSON**(Jackson/Gson)或 Protobuf;Java 原生序列化仅用于可信内部场景(如 RMI、会话复制)，且需过滤反序列化类(JEP 290 ObjectInputFilter)。
 

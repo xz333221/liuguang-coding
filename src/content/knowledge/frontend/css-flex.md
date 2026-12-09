@@ -598,7 +598,7 @@ Flex 项目的 min-width 默认是 `auto`，含义是「不得小于内容的 mi
   <figcaption>只写 flex: 1 时，white-space: nowrap 让项目的最小宽度等于整行文字宽度；补上 min-width: 0 后省略号才会出现。</figcaption>
 </figure>
 
-只写 flex: 1 时，white-space: nowrap 让文字的 min-content 宽度等于整行文字宽度，省略号不会出现；补上 min-width: 0 后，项目才允许收缩到内容宽度以下，省略号正常显示。这是 Flex 布局最常见的溢出原因，网格项目同理，可以用 minmax(0, 1fr) 处理。
+只写 flex: 1 时，white-space: nowrap 让文字的 min-content 宽度等于整行文字宽度，省略号不会出现；补上 min-width: 0 后，项目才允许收缩到内容宽度以下，省略号正常显示。这是 Flex 布局最常见的溢出原因，网格项目同理，可以用 minmax(0， 1fr) 处理。
 
 竖直方向有同样的问题。一个 column 方向、需要内部滚动的容器，如果某段内容很长，容器会被撑高而不出现滚动条，此时要给该子项设 `min-height: 0`，让它在交叉轴（此处为竖直）上可以收缩。
 

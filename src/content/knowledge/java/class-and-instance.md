@@ -45,7 +45,7 @@ class Student {
 }
 ```
 
-class 就是模板：它规定了「学生」这种东西有哪些字段(name、age、score)，但本身不是任何一个具体的学生。按模板造出来的具体对象，叫实例(instance):
+class 就是模板：它规定了「学生」这种东西有哪些字段(name、age、score)，但本身不是任何一个具体的学生。按模板造出来的具体对象，叫实例(instance)：
 
 ```java
 Student s1 = new Student();
@@ -63,9 +63,9 @@ s2.score = 95;
 
 拆开看这条语句：
 
-- `Student s1`:声明一个 Student 类型的变量 s1;
-- `new Student()`:造一个 Student 实例；
-- `=`:把实例的引用交给变量 s1。
+- `Student s1`：声明一个 Student 类型的变量 s1;
+- `new Student()`：造一个 Student 实例；
+- `=`：把实例的引用交给变量 s1。
 
 注意最后一句的措辞：变量里装的**是指向对象的引用**。对象在堆内存里，变量里只保存指向它的引用。这个区别后面讲相等比较、讲传参时会反复用到，先记住。
 
@@ -148,7 +148,7 @@ class Student {
 
 private 的字段，类外面访问不到，编译直接报错。外面想读，走 getName；想改，走 setScore——而 setScore 里可以加检查，拒绝不合理的值。这叫封装：对象的状态由对象自己维护，外部只能通过它公开的方法访问。
 
-注意 setName 里的 `this.name = name`:等号左边的 this.name 是字段，右边的 name 是参数，两者同名，靠 this 区分。这是 this 最常见的用途。
+注意 setName 里的 `this.name = name`：等号左边的 this.name 是字段，右边的 name 是参数，两者同名，靠 this 区分。这是 this 最常见的用途。
 
 getter/setter 不是必须成对出现。有的字段只读不给 setter，有的内部状态根本不暴露。原则是：能少暴露就少暴露。
 
@@ -166,7 +166,7 @@ System.out.println(s1.name);   // 小红
 
 `s2 = s1` 复制的是引用，不是对象。改 s2.name,s1 那边看得见，因为本来就是同一个对象。第 2 章数组的 `b = a` 是一回事。
 
-引用还可以是 null，表示「什么都没指」:
+引用还可以是 null，表示「什么都没指」：
 
 ```java
 Student s = null;

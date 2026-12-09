@@ -1,5 +1,5 @@
 ---
-title: 微服务一览:Spring Cloud 与注册 / 配置 / 网关
+title: 微服务一览：Spring Cloud 与注册 / 配置 / 网关
 summary: '拆成多个进程后，单体里靠方法调用完成的事变成跨网络调用：注册中心维护实例清单、配置中心集中下发配置、网关统一入口并做鉴权限流、客户端负载均衡与 OpenFeign 完成调用、熔断与链路追踪兜住不稳定；Spring Cloud 是这些组件的集合，用 Release Train 与 BOM 统一版本。'
 category: java
 node: java-spring-cloud
@@ -89,9 +89,9 @@ Nacos 的 dataId 约定是 `${spring.application.name}-${profile}.yml`，加 `@R
 
 网关是唯一对外暴露的端口，后面所有服务都在内网。Spring Cloud Gateway 的核心概念只有三个：
 
-- **路由(Route)**:id + 目标 uri + 断言 + 过滤器；
-- **断言(Predicate)**:匹配条件，路径、方法、请求头、时间窗口，全部匹配才转发；
-- **过滤器(Filter)**:转发前后改写请求与响应，加头、去头、限流、重试。
+- **路由(Route)**：id + 目标 uri + 断言 + 过滤器；
+- **断言(Predicate)**：匹配条件，路径、方法、请求头、时间窗口，全部匹配才转发；
+- **过滤器(Filter)**：转发前后改写请求与响应，加头、去头、限流、重试。
 
 ```yaml
 spring:
@@ -128,9 +128,9 @@ public interface InventoryClient {
 
 ## 稳定性：熔断、限流、追踪
 
-- **熔断**:连续失败达到阈值就打开断路器，后续请求直接走降级逻辑，不再打在已经挂掉的下游上。Resilience4j 是 Spring Cloud 官方推荐的实现，Sentinel 在国内更常见，带控制台；
-- **限流**:在网关或服务入口限制 QPS，保护自己不被流量打穿；
-- **链路追踪**:请求进网关时生成 traceId，跨服务传递，每段调用一个 spanId。Micrometer Tracing 把 traceId 写进日志的 MDC，一个 `grep` 就能把五个服务的日志拼成一条链。
+- **熔断**：连续失败达到阈值就打开断路器，后续请求直接走降级逻辑，不再打在已经挂掉的下游上。Resilience4j 是 Spring Cloud 官方推荐的实现，Sentinel 在国内更常见，带控制台；
+- **限流**：在网关或服务入口限制 QPS，保护自己不被流量打穿；
+- **链路追踪**：请求进网关时生成 traceId，跨服务传递，每段调用一个 spanId。Micrometer Tracing 把 traceId 写进日志的 MDC，一个 `grep` 就能把五个服务的日志拼成一条链。
 
 这三件事是拆分之后的基本配套。没有它们，一次故障的定位时间会从十分钟变成一天。
 

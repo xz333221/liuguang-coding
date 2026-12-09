@@ -22,9 +22,9 @@ Spring 框架强大但配置繁琐。Spring Boot 在其上做"约定优于配置
 
 ## 三个核心能力
 
-- **starter**:如 spring-boot-starter-web 一次引入 Spring MVC + Jackson + 内嵌 Tomcat + 校验，版本由 Boot BOM 统一；
-- **自动配置**:按 classpath 有什么类/Bean/配置，自动注册合理默认 Bean(见第 3 篇);
-- **内嵌服务器 + 可执行 jar**:java -jar app.jar 直接运行，无需外置 Tomcat,main 方法即入口。
+- **starter**：如 spring-boot-starter-web 一次引入 Spring MVC + Jackson + 内嵌 Tomcat + 校验，版本由 Boot BOM 统一；
+- **自动配置**：按 classpath 有什么类/Bean/配置，自动注册合理默认 Bean(见第 3 篇)；
+- **内嵌服务器 + 可执行 jar**：java -jar app.jar 直接运行，无需外置 Tomcat,main 方法即入口。
 
 ## 启动类
 
@@ -39,9 +39,9 @@ public class OrderApplication {
 
 @SpringBootApplication 组合三个注解：
 
-- @SpringBootConfiguration:本质 @Configuration，标记配置类；
-- @EnableAutoConfiguration:开启自动配置(导入 AutoConfiguration.imports);
-- @ComponentScan:扫描启动类所在包及子包的 @Component/@Service/@Repository/@Controller。
+- @SpringBootConfiguration：本质 @Configuration，标记配置类；
+- @EnableAutoConfiguration：开启自动配置(导入 AutoConfiguration.imports)；
+- @ComponentScan：扫描启动类所在包及子包的 @Component/@Service/@Repository/@Controller。
 
 故启动类放根包，业务代码放子包，保证被扫描。
 
@@ -65,10 +65,10 @@ com.example.order
 SpringApplication.run 大致：
 
 1. 创建 SpringApplication，推断应用类型(SERVLET/REACTIVE/NONE)，加载初始化器/监听器；
-2. 准备 Environment(配置源：命令行 > 系统属性 > application.yml 等);
-3. 创建 ApplicationContext(AnnotationConfigServletWebServerApplicationContext);
+2. 准备 Environment(配置源：命令行 > 系统属性 > application.yml 等)；
+3. 创建 ApplicationContext(AnnotationConfigServletWebServerApplicationContext)；
 4. 准备上下文：注册启动类、执行 initializer;
-5. **refresh 容器**:扫描组件 → 执行自动配置 → 实例化/注入 Bean → 初始化回调；
+5. **refresh 容器**：扫描组件 → 执行自动配置 → 实例化/注入 Bean → 初始化回调；
 6. 创建并启动内嵌 Web 服务器(Tomcat)，注册 DispatcherServlet;
 7. 发布 ApplicationReadyEvent，执行 ApplicationRunner/CommandLineRunner。
 

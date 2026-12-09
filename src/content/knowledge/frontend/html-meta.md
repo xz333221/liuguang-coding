@@ -50,13 +50,13 @@ HTTP 响应头的 `Content-Type` 也带 charset，且优先级更高；`meta` �
 
 预期：手机打开页面时，布局宽度与屏幕宽度一致，文字保持设定大小，不会整体缩小。
 
-不要加 `user-scalable=no` 或 `maximum-scale=1`:它们禁止用户放大，降低可访问性。响应式布局还需要 CSS 媒体查询配合，第 3 章会展开。
+不要加 `user-scalable=no` 或 `maximum-scale=1`：它们禁止用户放大，降低可访问性。响应式布局还需要 CSS 媒体查询配合，第 3 章会展开。
 
 ## description 与 Open Graph
 
 `meta name="description"` 给出一句话摘要，搜索引擎可能在结果页展示它。它不直接提高排名，但影响点击率。
 
-社交平台读取 Open Graph 协议的 meta，属性名用 `property`:常用字段有 `og:title`、`og:description`、`og:image` 与 `og:url`。
+社交平台读取 Open Graph 协议的 meta，属性名用 `property`：常用字段有 `og:title`、`og:description`、`og:image` 与 `og:url`。
 
 ```html
 <meta name="description" content="面向初学者的 HTML 教程,从文档结构讲到语义化。">
@@ -73,8 +73,8 @@ HTTP 响应头的 `Content-Type` 也带 charset，且优先级更高；`meta` �
 
 两种加载策略：
 
-- `defer`:并行下载，HTML 解析完成后按文档顺序执行，在 `DOMContentLoaded` 之前；
-- `async`:并行下载，下载完立即执行，顺序不确定，适合统计、广告这类独立脚本。
+- `defer`：并行下载，HTML 解析完成后按文档顺序执行，在 `DOMContentLoaded` 之前；
+- `async`：并行下载，下载完立即执行，顺序不确定，适合统计、广告这类独立脚本。
 
 `type="module"` 的脚本默认具有 `defer` 行为，并运行在严格模式与独立作用域中，可以用 `import` 引入其他模块。内联的普通 `script` 会忽略 `defer` 与 `async`。
 
@@ -116,8 +116,8 @@ HTML 解析
 
 实践中的默认组合：
 
-- 关键 CSS 放 `head`，首屏不用的样式拆出去或加 `media`;
-- 业务脚本用 `defer`，独立第三方脚本用 `async`;
+- 关键 CSS 放 `head`，首屏不用的样式拆出去或加 `media`；
+- 业务脚本用 `defer`，独立第三方脚本用 `async`；
 - 首屏图片不加 `loading="lazy"`，其余图片加；
 - 跨域关键域名用 `preconnect`，首屏必需的字体或图片可以 `preload`，但不要滥用。
 
@@ -128,6 +128,6 @@ HTML 只声明结构与资源，这些资源怎样改变外观由 CSS 决定。�
 - `meta charset` 放在 `head` 前 1024 字节内，避免编码判断错误导致乱码；
 - viewport 用 `width=device-width` 与 `initial-scale=1`，不要禁止缩放；
 - `description` 影响搜索摘要，Open Graph 用 `property` 定义分享信息；
-- 普通 `script` 阻断解析，`defer` 保序延后，`async` 下载完立即执行，`module` 默认 `defer`;
+- 普通 `script` 阻断解析，`defer` 保序延后，`async` 下载完立即执行，`module` 默认 `defer`；
 - `stylesheet` 阻断渲染，`preload` 提前下载当前页必需资源，`preconnect` 提前建连；
 - 资源策略按首屏需要选择，`preload` 与 `preconnect` 不作为默认配置。

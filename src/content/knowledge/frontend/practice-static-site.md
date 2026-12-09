@@ -25,7 +25,7 @@ sources:
 
 ## 先定目录
 
-小站点最容易乱在「文件放哪」:样式放在页面同级叫 `style.css`，做第二页时再复制一份，改一次颜色要改三个地方。
+小站点最容易乱在「文件放哪」：样式放在页面同级叫 `style.css`，做第二页时再复制一份，改一次颜色要改三个地方。
 
 ```text
 my-site/
@@ -44,7 +44,7 @@ my-site/
 
 三条约定：
 
-- 页面就是 `.html` 文件，放在希望它出现的 URL 路径上。`notes/index.html` 对应 `/notes/`,`notes/build.html` 对应 `/notes/build.html`;
+- 页面就是 `.html` 文件，放在希望它出现的 URL 路径上。`notes/index.html` 对应 `/notes/`，`notes/build.html` 对应 `/notes/build.html`；
 - 样式与脚本收进 `src/`，全站只有一份，每个页面 `<link>` 同一个文件；
 - `public/` 里的东西按原路径拷进产物，适合 favicon、`robots.txt`、PDF 这类不需要处理的资源。
 
@@ -150,7 +150,7 @@ npm run build     # 生产构建,产物写在 dist/
 npm run preview   # 按 dist 起静态服务器
 ```
 
-多页站点还要告诉 Rollup 有哪几个 HTML 入口，默认只认根目录的 `index.html`:
+多页站点还要告诉 Rollup 有哪几个 HTML 入口，默认只认根目录的 `index.html`：
 
 ```js
 // vite.config.js

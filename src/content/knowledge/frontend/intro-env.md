@@ -27,10 +27,10 @@ sources:
 
 前端代码就是文本文件，任何编辑器都能写。VS Code 免费、跨平台，内置 HTML/CSS/JavaScript 的语法高亮与 Emmet 补全，适合作为默认选择。装上之后建议再补几个插件：
 
-- Live Server:启动一个本地静态服务器，保存文件后自动刷新页面；
-- Prettier:统一缩进、引号与换行，保存时自动格式化；
-- ESLint:在编辑阶段提示 JavaScript 的语法与常见逻辑问题；
-- Chinese (Simplified) Language Pack:可选，把界面菜单换成中文。
+- Live Server：启动一个本地静态服务器，保存文件后自动刷新页面；
+- Prettier：统一缩进、引号与换行，保存时自动格式化；
+- ESLint：在编辑阶段提示 JavaScript 的语法与常见逻辑问题；
+- Chinese (Simplified) Language Pack：可选，把界面菜单换成中文。
 
 设置里把「Format On Save」打开，再把默认编码确认为 UTF-8。HTML 文件头部写 `<meta charset="UTF-8">`，两处一致，中文才不会变成乱码。
 
@@ -99,7 +99,7 @@ has been blocked by CORS policy
 
 - 页面空白：先看 Console 是否报错，再看 Network 里 HTML 是否返回 200;
 - 样式不生效：在 Elements 里看规则是否被划掉，划掉说明被更高优先级的规则覆盖；
-- 资源 404:在 Network 里按状态码筛选，核对请求路径的大小写与目录层级。
+- 资源 404：在 Network 里按状态码筛选，核对请求路径的大小写与目录层级。
 
 ## 小结
 

@@ -27,11 +27,11 @@ sources:
 
 `background` 是一组子属性的简写，常用的有：
 
-- `background-color`:背景色；
-- `background-image`:背景图或渐变；
-- `background-position`:图片在盒子中的位置；
-- `background-size`:图片的缩放方式，`cover` 铺满并裁剪，`contain` 完整显示；
-- `background-repeat`:是否平铺。
+- `background-color`：背景色；
+- `background-image`：背景图或渐变；
+- `background-position`：图片在盒子中的位置；
+- `background-size`：图片的缩放方式，`cover` 铺满并裁剪，`contain` 完整显示；
+- `background-repeat`：是否平铺。
 
 ```css
 .hero { background: linear-gradient(120deg, hsl(215 70% 25%), hsl(190 60% 35%)) center / cover no-repeat; }
@@ -109,7 +109,7 @@ sources:
 
 ## 溢出裁剪与圆角
 
-`border-radius` 只改变盒子的绘制轮廓，不自动裁剪子元素。图片放在圆角容器里会露出直角，需要配合 `overflow: hidden`:
+`border-radius` 只改变盒子的绘制轮廓，不自动裁剪子元素。图片放在圆角容器里会露出直角，需要配合 `overflow: hidden`：
 
 ```css
 .media { border-radius: 12px; overflow: hidden; }
@@ -160,6 +160,6 @@ sources:
 - `background` 管理颜色、图片、渐变、位置、尺寸与重复，多层背景用逗号分隔；
 - `border` 必须给出样式才能显示，`border-radius` 用长度或百分比控制圆角；
 - `outline` 不占空间，焦点样式应保留可见的轮廓或等价替代；
-- `box-shadow` 支持多层与 `inset`;`filter` 作用于元素自身，`backdrop-filter` 作用于背后内容；
+- `box-shadow` 支持多层与 `inset`；`filter` 作用于元素自身，`backdrop-filter` 作用于背后内容；
 - 圆角容器裁剪子元素需要 `overflow: hidden`，阴影与裁剪应分层放置；
 - 这些装饰属性解决单个盒子的外观，多个盒子如何排列由下一章的文档流、Flex 与 Grid 负责。

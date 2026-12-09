@@ -21,7 +21,7 @@ sources:
     note: yield 双向通信与 next(value) 的讲解。
 ---
 
-前面几篇处理的是「一个异步结果什么时候到」。分页列表、流式响应、一批陆续产生的事件是一串值，需要另一套约定来描述「下一个值还没准备好」:迭代协议。它比 Promise 更早进入语言，也支撑着 `for...of`、展开运算符与解构。
+前面几篇处理的是「一个异步结果什么时候到」。分页列表、流式响应、一批陆续产生的事件是一串值，需要另一套约定来描述「下一个值还没准备好」：迭代协议。它比 Promise 更早进入语言，也支撑着 `for...of`、展开运算符与解构。
 
 ## 迭代协议的两个角色
 
@@ -97,7 +97,7 @@ console.log(g.next('stop'));   // { value: '已结束', done: true }
 
 `next(value)` 的值会成为上一次暂停处那个 `yield` 表达式的返回值，这是双向通信。第一次 `next()` 传的参数被丢弃：函数刚启动，还没有暂停的 `yield` 可以接收它。
 
-生成器对象自带 `Symbol.iterator` 且返回自身，所以可以直接 `for...of`:
+生成器对象自带 `Symbol.iterator` 且返回自身，所以可以直接 `for...of`：
 
 ```js
 function* take(iterable, n) {
@@ -125,7 +125,7 @@ console.log([...all()]);             // [1, 2, 3, 4]
 
 ## 异步迭代
 
-异步生成器把 `yield` 换成「等一个 Promise 再交出去」，消费者用 `for await...of`:
+异步生成器把 `yield` 换成「等一个 Promise 再交出去」，消费者用 `for await...of`：
 
 ```js
 async function* fetchPages(base, total) {
@@ -149,7 +149,7 @@ for await (const list of fetchPages('/api/users', 3)) {
 
 迭代器用完即废。`const it = arr[Symbol.iterator]()` 之后拿 `it` 传给两个函数，第二个函数从中间接着读，结果少一半。要传「可重复遍历的东西」，传数组或可迭代对象，别传迭代器。
 
-`for...of` 提前退出会调用 `return()`。生成器里如果有 `finally`,`break`、`throw`、`return` 离开循环时都会执行：
+`for...of` 提前退出会调用 `return()`。生成器里如果有 `finally`，`break`、`throw`、`return` 离开循环时都会执行：
 
 ```js
 function* reader() {
@@ -175,9 +175,9 @@ for (const step of reader()) {
 
 ## 小结
 
-- 可迭代协议要求 `Symbol.iterator`，迭代器协议要求 `next()` 返回 `{ value, done }`;
+- 可迭代协议要求 `Symbol.iterator`，迭代器协议要求 `next()` 返回 `{ value, done }`；
 - `for...of`、展开、解构都走这套协议，普通对象不可迭代，用 `Object.entries()` 转换；
 - `function*` 返回生成器，`yield` 暂停并交出值，`next(value)` 把值送回暂停点；
 - 生成器对象可迭代且只消费一次，需要重复遍历时每次重新调用生成器函数；
 - `for...of` 提前退出会调 `return()`，生成器里的 `finally` 因此能执行清理；
-- `async function*` 提供 `Symbol.asyncIterator`,`for await...of` 按消费速度逐个拉取，天然限速。
+- `async function*` 提供 `Symbol.asyncIterator`，`for await...of` 按消费速度逐个拉取，天然限速。

@@ -21,7 +21,7 @@ sources:
     note: 录制流程、火焰图与 Bottom-Up 视图的读法。
 ---
 
-前两篇做出了两个能跑的站点，跑不起来的部分才是日常。调试的难点不在工具，在「先看哪个面板」:方向错了，再熟练的快捷键也只是在错误的地方翻找。这一篇按症状归类，把五个面板的操作路径走一遍。
+前两篇做出了两个能跑的站点，跑不起来的部分才是日常。调试的难点不在工具，在「先看哪个面板」：方向错了，再熟练的快捷键也只是在错误的地方翻找。这一篇按症状归类，把五个面板的操作路径走一遍。
 
 ## 按症状找面板
 
@@ -36,7 +36,7 @@ sources:
 
 顺序上先排除「请求没发」和「脚本报错」这两类，它们占了故障的大半，而且判断只需要几秒。样式和性能问题通常有明确的现象描述，反而好定位。
 
-## Elements:改样式
+## Elements：改样式
 
 右键页面元素 →「检查」,Elements 面板会定位到对应节点。右侧 Styles 里从上到下是命中的规则，优先级高的在上面：
 
@@ -50,7 +50,7 @@ Computed 标签给出最终计算值，`width`、`margin`、`font-size` 都是�
 
 这里的修改只作用在当前文档的内存副本上，刷新即还原。它用来验证猜测，不用来改代码。
 
-## Network:看请求
+## Network：看请求
 
 打开 Network 后刷新页面，列表才有内容。顶部筛选栏点 `Fetch/XHR` 可以滤掉图片字体，表头右键能加 `Priority`、`Protocol`、`Initiator` 这些列。
 
@@ -85,9 +85,9 @@ TTFB 大说明服务端慢，查数据库和接口；Content Download 大说明�
 
 页面跳转后列表会清空，勾上 `Preserve log` 才能留住上一页的请求。排查登录跳转、表单提交这类跨页流程必须勾。
 
-## Console:比 `log` 多得多
+## Console：比 `log` 多得多
 
-Console 自带一套命令行 API，只在面板里存在，写进代码会报 `$0 is not defined`:
+Console 自带一套命令行 API，只在面板里存在，写进代码会报 `$0 is not defined`：
 
 ```js
 $0                          // Elements 里当前选中的节点
@@ -110,7 +110,7 @@ console.table(rows, ['id', 'status', 'amount'])
 
 Sources 面板里的断点比 `console.log` 精确：在行号上点一下打断点，右键可以加条件(只有 `id === 42` 时停)，右侧面板能看调用栈与作用域链。临时插一句 `debugger` 效果一样，记得提交前删掉。
 
-## Performance:火焰图
+## Performance：火焰图
 
 录制流程固定：开一个无痕窗口，打开 Performance 面板，点齿轮把 CPU 降到 4x 或 6x 模拟中端机，点录制(或 `Ctrl+E`)，操作三到五秒，停止。
 
@@ -133,15 +133,15 @@ Main     ▇▇▇▇▇▇▇▇▇▇▇▇▇▇   一条长条 = 一个任�
 
 `Screenshots` 勾上会录下每一帧的画面，配合火焰图能对上「卡的那一下屏幕是什么样」，代价是录制文件变大。
 
-## Application:状态存哪了
+## Application：状态存哪了
 
 Application 面板左边是按存储类型分的树：
 
-- Local Storage / Session Storage:按来源分组，可以直接改值、删键，改完要刷新页面才生效；
-- Cookies:能看到名称、值、`Domain`、`Path`、`Expires`、`HttpOnly`、`SameSite`。标了 `HttpOnly` 的值这里是空的，那是设计如此，不是 bug;
-- IndexedDB:展开能看到库、表与记录，调试离线数据时用；
+- Local Storage / Session Storage：按来源分组，可以直接改值、删键，改完要刷新页面才生效；
+- Cookies：能看到名称、值、`Domain`、`Path`、`Expires`、`HttpOnly`、`SameSite`。标了 `HttpOnly` 的值这里是空的，那是设计如此，不是 bug;
+- IndexedDB：展开能看到库、表与记录，调试离线数据时用；
 - Cache Storage:Service Worker 缓存了哪些请求，一条条列出来，可以单独删；
-- Service Workers:状态、更新按钮、`Update on reload`、`Bypass for network`。这三个开关决定了你看到的是新代码还是旧缓存。
+- Service Workers：状态、更新按钮、`Update on reload`、`Bypass for network`。这三个开关决定了你看到的是新代码还是旧缓存。
 
 右上角 `Clear site data` 一次清掉当前来源的全部存储，排查「清缓存就好了」类问题最快。但它清不掉 CDN 和浏览器 HTTP 缓存，那部分要在 Network 里勾 `Disable cache`。
 
@@ -150,7 +150,7 @@ Application 面板左边是按存储类型分的树：
 - 开着 DevTools 测性能：面板本身有开销，再加上一堆扩展，数据比真实用户差一截。用无痕窗口，关掉扩展；
 - 在 Elements 改了样式没反应，就怀疑选择器写错：先看 Computed 里那条属性的最终值和来源，多半是行内样式或 `!important` 压着；
 - Network 里找不到某个请求：先看筛选器是不是停在 `Fetch/XHR` 之外，再看有没有勾 `Preserve log`，最后确认请求是不是由 Service Worker 直接返回的；
-- 改了代码刷新没变化：优先怀疑 Service Worker,Application 里勾 `Update on reload`，不行再 `Clear site data`;
+- 改了代码刷新没变化：优先怀疑 Service Worker,Application 里勾 `Update on reload`，不行再 `Clear site data`；
 - 看到 304 就以为请求没发：304 是协商缓存命中，请求发了、服务端也回了，只是响应体没传。要复现真实响应，勾 Disable cache 或加 `Cache-Control: no-cache`。
 
 ## 小结

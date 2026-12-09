@@ -1,6 +1,6 @@
 ---
 title: 日期时间：LocalDate / LocalDateTime 与时区
-summary: 'JDK 8 的 java.time 取代旧 Date:类型不可变、月份 1~12、格式化线程安全。LocalDateTime 不带时区，跨时区用 ZonedDateTime，存时刻用 Instant。格式化认准 yyyy-MM-dd HH:mm:ss。'
+summary: 'JDK 8 的 java.time 取代旧 Date：类型不可变、月份 1~12、格式化线程安全。LocalDateTime 不带时区，跨时区用 ZonedDateTime，存时刻用 Instant。格式化认准 yyyy-MM-dd HH:mm:ss。'
 category: java
 node: java-core-datetime
 order: 32
@@ -38,7 +38,7 @@ flowchart TD
 java.util.Date 和 SimpleDateFormat 有几个硬伤：
 
 - Date 是**可变**的，setTime 能改，多线程共享要加锁；
-- 月份从 0 开始： new Date(2026, 10, 18) 其实是 11 月，年份还要减 1900，反人类；
+- 月份从 0 开始： new Date(2026， 10， 18) 其实是 11 月，年份还要减 1900，反人类；
 - SimpleDateFormat **线程不安全**，多线程共用一个实例会解析出乱七八糟的结果，这是线上事故常客。
 
 java.time 把这些问题一次修掉：类型几乎全不可变，月份 1~12，星期 1~7 表示周一到周日，DateTimeFormatter 线程安全。
@@ -69,11 +69,11 @@ LocalDateTime dt = LocalDateTime.of(2026, 11, 18, 15, 30, 0);
 LocalDateTime dt2 = LocalDateTime.parse("2026-11-18T15:30:00");
 ```
 
-注意中间那个 **T**:ISO 8601 规定的日期时间分隔符。直接打印这些类型，输出的就是 ISO 格式，日志里很整齐。
+注意中间那个 **T**：ISO 8601 规定的日期时间分隔符。直接打印这些类型，输出的就是 ISO 格式，日志里很整齐。
 
 ## 加减与调整
 
-链式调用，返回新对象(不可变):
+链式调用，返回新对象(不可变)：
 
 ```java
 LocalDateTime dt = LocalDateTime.of(2026, 11, 18, 15, 30, 0);
@@ -86,7 +86,7 @@ dt.withHour(9).withMinute(0);   // 2026-11-18T09:00
 
 比较用 isBefore / isAfter / isEqual，别自己拼字符串比。
 
-## DateTimeFormatter:自定义格式
+## DateTimeFormatter：自定义格式
 
 ISO 格式之外的显示与解析，用 DateTimeFormatter:
 
@@ -124,7 +124,7 @@ ZonedDateTime z = dt.atZone(ZoneId.of("Asia/Shanghai"));
 
 时区 ID 用「洲/城市」格式，别用 CST 这类缩写，有歧义(CST 能指四个时区)。
 
-## Instant:时间线上的一个点
+## Instant：时间线上的一个点
 
 Instant 表示 UTC 时间线上的一个时刻，内部是从 1970-01-01T00:00:00Z 起的秒数加纳秒：
 
@@ -136,7 +136,7 @@ Instant from = Instant.ofEpochSecond(1763451045);
 
 它和时区无关，全球任何地方调 Instant.now() 拿到的是同一个时刻。**存储与传输用 Instant(或 epoch 毫秒)，展示时再转成用户时区的 ZonedDateTime**——这是日期时间的最佳实践，数据库存 UTC，前端按本地时区渲染，服务器迁移、用户出国都不乱。
 
-两个时刻之间的间隔用 Duration(秒、纳秒级)，两个日期之间的间隔用 Period(年、月、日级):
+两个时刻之间的间隔用 Duration(秒、纳秒级)，两个日期之间的间隔用 Period(年、月、日级)：
 
 ```java
 Duration d = Duration.between(t1, t2);
@@ -147,7 +147,7 @@ p.getMonths();
 
 ## 小结
 
-- 新代码用 java.time:不可变、月份 1~12、格式化线程安全；旧 Date/Calendar 别碰；
+- 新代码用 java.time：不可变、月份 1~12、格式化线程安全；旧 Date/Calendar 别碰；
 - LocalDate / LocalTime / LocalDateTime 按粒度选，of 创建、parse 解析、plus/minus/with 运算；
 - 格式化 ofPattern("yyyy-MM-dd HH:mm:ss"),HH 是 24 小时制，yyyy 别写成 YYYY;
 - LocalDateTime 无时区；跨时区用 ZonedDateTime.withZoneSameInstant;

@@ -34,8 +34,8 @@ flowchart TD
 
 自定义异常的第一步是选父类，这决定了它是否 checked:
 
-- 继承 `RuntimeException`(unchecked):表示**业务规则违反或编程错误**，调用方通常无法在编译期预知，也不应被强制逐层 catch。绝大多数业务异常选这条；
-- 继承 `Exception`(checked):表示**调用方必须面对的外部失败**，希望编译器强制调用方处理。只有当你确实想强制契约时才选。
+- 继承 `RuntimeException`(unchecked)：表示**业务规则违反或编程错误**，调用方通常无法在编译期预知，也不应被强制逐层 catch。绝大多数业务异常选这条；
+- 继承 `Exception`(checked)：表示**调用方必须面对的外部失败**，希望编译器强制调用方处理。只有当你确实想强制契约时才选。
 
 ```java
 public class InsufficientBalanceException extends RuntimeException {

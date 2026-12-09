@@ -90,7 +90,7 @@ function area(s: Shape): number {
 
 `switch` 里每个 `case` 都把 `s` 收窄成对应分支，`s.r`、`s.w` 都是确定的类型。这比用 `instanceof` 判断类更稳，因为标签是数据的一部分，序列化之后依然在。
 
-`assertNever` 的作用是把「漏了一个分支」变成编译错误。给 `Shape` 加第四种形态而忘了写 `case` 时，`default` 里的 `s` 不再是 `never`,`assertNever(s)` 立刻报错。
+`assertNever` 的作用是把「漏了一个分支」变成编译错误。给 `Shape` 加第四种形态而忘了写 `case` 时，`default` 里的 `s` 不再是 `never`，`assertNever(s)` 立刻报错。
 
 ## 自定义守卫
 

@@ -56,7 +56,7 @@ total('19.9', 2)
 
 编辑器里当场标红，`npm run build` 也会失败。错误从「用户点开页面」提前到「保存文件」。
 
-检查完的类型不会被送到浏览器。`tsc` 的产物是普通 `.js`:
+检查完的类型不会被送到浏览器。`tsc` 的产物是普通 `.js`：
 
 ```bash
 npx tsc --noEmit     # 只检查,不产出任何文件
@@ -152,5 +152,5 @@ total('19.9', 2)   // 报错,和 .ts 里一样
 - JavaScript 的类型错误在运行时才暴露，`NaN` 与 `undefined` 会静默向后传播；
 - `tsc` 只做静态检查，注解、`interface`、`type` 在产物里被擦除，`enum` 与 `namespace` 例外；
 - `strict` 是一组开关，`strictNullChecks` 与 `noImplicitAny` 决定了检查的实际强度；
-- 迁移用 `allowJs` 纳入、`checkJs` 或 `// @ts-check` 逐个开启，新文件直接写 `.ts`;
+- 迁移用 `allowJs` 纳入、`checkJs` 或 `// @ts-check` 逐个开启，新文件直接写 `.ts`；
 - `any` 会传染，要表达未知用 `unknown`，并在使用前收窄。

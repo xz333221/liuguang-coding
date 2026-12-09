@@ -38,10 +38,10 @@ sources:
 .button:active { transform: translateY(1px); }
 ```
 
-- `transition-property`: 参与过渡的属性，`all` 会监听全部可动画属性，调试成本高，按需列出；
-- `transition-duration`: 时长，默认 `0s`，不写时长就没有动画；
-- `transition-timing-function`: 缓动，默认 `ease`;
-- `transition-delay`: 延迟，可为负值，表示从动画中间开始。
+- `transition-property`： 参与过渡的属性，`all` 会监听全部可动画属性，调试成本高，按需列出；
+- `transition-duration`： 时长，默认 `0s`，不写时长就没有动画；
+- `transition-timing-function`： 缓动，默认 `ease`；
+- `transition-delay`： 延迟，可为负值，表示从动画中间开始。
 
 过渡只在属性值发生变化时触发。元素从 `display: none` 变为可见、页面首次渲染，都不会产生过渡。需要入场动画时，使用 `@keyframes` 或 `@starting-style`。
 
@@ -96,10 +96,10 @@ animation: fade-in 240ms ease-out 80ms 1 both;
 
 `animation-fill-mode` 决定动画开始前与结束后是否保留关键帧的值：
 
-- `none`: 不保留，回到元素原本的样式；
-- `forwards`: 结束后保留最后一帧；
-- `backwards`: 延迟期间先应用第一帧；
-- `both`: 前后都保留。
+- `none`： 不保留，回到元素原本的样式；
+- `forwards`： 结束后保留最后一帧；
+- `backwards`： 延迟期间先应用第一帧；
+- `both`： 前后都保留。
 
 ```css
 @keyframes fade-in {
@@ -129,7 +129,7 @@ animation: fade-in 240ms ease-out 80ms 1 both;
 }
 ```
 
-`steps(4, end)` 用于四帧雪碧图或数字跳动；`step-start` 等价于 `steps(1, start)`,`step-end` 等价于 `steps(1, end)`。连续插值会产生中间帧，逐帧动画需要离散切换时只能用 `steps()`。
+`steps(4, end)` 用于四帧雪碧图或数字跳动；`step-start` 等价于 `steps(1, start)`，`step-end` 等价于 `steps(1, end)`。连续插值会产生中间帧，逐帧动画需要离散切换时只能用 `steps()`。
 
 ## prefers-reduced-motion
 

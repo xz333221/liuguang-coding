@@ -89,11 +89,11 @@ h1 { letter-spacing: -0.01em; }
 
 `white-space` 决定空白字符与换行符如何处理：
 
-- `normal`:默认值，连续空白折叠为一个空格，自动换行；
-- `nowrap`:空白折叠，但不自动换行；
-- `pre`:保留空格与换行，不自动换行；
-- `pre-wrap`:保留空格与换行，同时自动换行；
-- `pre-line`:折叠连续空格，保留换行，自动换行。
+- `normal`：默认值，连续空白折叠为一个空格，自动换行；
+- `nowrap`：空白折叠，但不自动换行；
+- `pre`：保留空格与换行，不自动换行；
+- `pre-wrap`：保留空格与换行，同时自动换行；
+- `pre-line`：折叠连续空格，保留换行，自动换行。
 
 ```css
 pre, code { white-space: pre-wrap; }  /* 保留缩进,长行自动折行 */
@@ -112,7 +112,7 @@ pre, code { white-space: pre-wrap; }  /* 保留缩进,长行自动折行 */
 
 `white-space: nowrap` 阻止换行，`overflow: hidden` 裁掉超出部分，`text-overflow: ellipsis` 在裁剪处画省略号。少任何一个，效果都不出现。
 
-多行截断使用 `-webkit-line-clamp`:
+多行截断使用 `-webkit-line-clamp`：
 
 ```css
 .clamp {
@@ -156,7 +156,7 @@ pre, code { white-space: pre-wrap; }  /* 保留缩进,长行自动折行 */
 ## 小结
 
 - `font-family` 按回退链取第一个可用字体，末尾写通用族，含空格的字体名加引号；
-- 字号用 `rem` 跟随用户设置，根字号保持 100%;
+- 字号用 `rem` 跟随用户设置，根字号保持 100%；
 - `line-height` 用无单位值，继承时按子元素字号重新计算；
 - 字重取决于字体提供的档位，可变字体支持连续调节；
 - `white-space` 控制空白与换行，单行截断需要 overflow、nowrap、text-overflow 三个属性；

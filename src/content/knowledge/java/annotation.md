@@ -61,13 +61,13 @@ public void createOrder() { ... }
 
 ## 元注解：约束注解本身
 
-- **@Target**:能贴在哪里。ElementType.TYPE(类/接口)、METHOD、FIELD、PARAMETER、CONSTRUCTOR、LOCAL_VARIABLE 等；不写则处处可贴；
-- **@Retention**:保留到哪个阶段(见下);
-- **@Documented**:纳入 javadoc;
-- **@Inherited**:类上的注解可被子类继承(仅对类有效，方法/接口无效);
-- **@Repeatable**(JDK8):允许同一位置重复贴，需指定容器注解。
+- **@Target**：能贴在哪里。ElementType.TYPE(类/接口)、METHOD、FIELD、PARAMETER、CONSTRUCTOR、LOCAL_VARIABLE 等；不写则处处可贴；
+- **@Retention**：保留到哪个阶段(见下)；
+- **@Documented**：纳入 javadoc;
+- **@Inherited**：类上的注解可被子类继承(仅对类有效，方法/接口无效)；
+- **@Repeatable**(JDK8)：允许同一位置重复贴，需指定容器注解。
 
-## RetentionPolicy:三档保留
+## RetentionPolicy：三档保留
 
 | 策略 | 保留到 | 典型 |
 | --- | --- | --- |
@@ -92,7 +92,7 @@ if (m.isAnnotationPresent(Audit.class)) {
 ## 注解处理器：两条路线
 
 - **编译期**(SOURCE/CLASS):Annotation Processing Tool(APT)在编译时生成代码，Lombok、MapStruct 走这条；
-- **运行时**(RUNTIME):反射读取 + 动态代理/容器注册，Spring 走这条。
+- **运行时**(RUNTIME)：反射读取 + 动态代理/容器注册，Spring 走这条。
 
 定义注解时先想清楚由谁、在哪个阶段处理，再选 Retention 与 Target。
 
@@ -104,4 +104,4 @@ if (m.isAnnotationPresent(Audit.class)) {
 - Retention 三档：SOURCE/CLASS/RUNTIME，仅 RUNTIME 可反射读；
 - 反射 getAnnotation 读取；编译期 APT 与运行时反射是两条处理路线。
 
-下一章进入 IO 与 NIO:字节流、字符流与缓冲。
+下一章进入 IO 与 NIO：字节流、字符流与缓冲。

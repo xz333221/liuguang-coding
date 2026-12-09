@@ -42,7 +42,7 @@ dist/
 
 本地验证产物用 `npm run preview` 或 `npx serve dist`，别双击 `index.html`，原因和开发时一样：`file://` 下模块加载不了。第 20 章讲静态站点那篇讲过这个坑。
 
-## base:子路径部署的白屏
+## base：子路径部署的白屏
 
 部署到 `https://example.com/` 这种根路径，默认配置就对。部署到 `https://user.github.io/my-site/` 或公司域名的 `/app/` 下，必须告诉构建工具这段前缀：
 
@@ -117,7 +117,7 @@ Netlify 用 `_redirects` 文件，一行 `/*  /index.html  200`;GitHub Pages 没
 
 兜底规则要排除两类路径：API 前缀，和真实存在的静态文件。`try_files` 里的 `$uri` 先尝试命中文件，天然处理了第二类；`rewrites` 写在平台配置里，通常要把 `/api` 单独排除。多页站点不需要兜底，每张页面本来就是真实文件，加了反而会把真正的 404 变成首页。
 
-## CI:构建与发布
+## CI：构建与发布
 
 构建放到 CI 上，本地只负责提交。好处是依赖版本、Node 版本、构建命令都写死在配置里，谁发都一样。
 

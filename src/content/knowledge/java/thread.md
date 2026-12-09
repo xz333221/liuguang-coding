@@ -83,15 +83,15 @@ Thread.State 枚举：
 
 ## sleep / join / yield
 
-- `sleep(ms)`:当前线程限期等待，**不释放锁**;
-- `join()`:当前线程等待目标线程结束；
-- `yield()`:提示调度器让出 CPU，仅建议，不保证。
+- `sleep(ms)`：当前线程限期等待，**不释放锁**；
+- `join()`：当前线程等待目标线程结束；
+- `yield()`：提示调度器让出 CPU，仅建议，不保证。
 
 sleep 与 wait 的关键区别：sleep 不释放锁，wait 释放锁且需在 synchronized 内调用。
 
 ## 中断：协作式信号
 
-Java 不强制杀线程(stop 已废弃，不安全)。中断是**协作式**:interrupt() 设置中断标志，由线程自己检查并决定退出：
+Java 不强制杀线程(stop 已废弃，不安全)。中断是**协作式**：interrupt() 设置中断标志，由线程自己检查并决定退出：
 
 ```java
 Thread t = new Thread(() -> {

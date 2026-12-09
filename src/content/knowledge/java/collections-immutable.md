@@ -20,7 +20,7 @@ sources:
 
 集合默认是可变的，任何持有引用的代码都能改它。当集合要被共享、缓存或作为对象内部状态返回时，可变性就是隐患。这一篇讲不可变集合的几种创建方式，以及"真不可变"与"只读视图"的关键区别。
 
-## List.of / Set.of / Map.of:真不可变
+## List.of / Set.of / Map.of：真不可变
 
 ```mermaid
 flowchart TD
@@ -45,11 +45,11 @@ Set<Integer> s = Set.of(1, 2, 3);   // 重复元素抛 IllegalArgumentException
 
 特点：迭代顺序不保证(除 List.of 按给定顺序)；内部紧凑存储，比可变实现更省内存；天然线程安全(无可变状态)。
 
-JDK10 起另有 `copyOf(coll)`:把已有集合复制为不可变集合；若传入的已是不可变 of 集合则直接返回，不复制。
+JDK10 起另有 `copyOf(coll)`：把已有集合复制为不可变集合；若传入的已是不可变 of 集合则直接返回，不复制。
 
-## Collections.unmodifiableXxx:只读视图
+## Collections.unmodifiableXxx：只读视图
 
-`Collections.unmodifiableList(list)` 返回一个**视图**(view):包装原集合，拦截修改操作抛异常，但**读操作转发到原集合**。因此：
+`Collections.unmodifiableList(list)` 返回一个**视图**(view)：包装原集合，拦截修改操作抛异常，但**读操作转发到原集合**。因此：
 
 ```java
 List<String> base = new ArrayList<>(List.of("a"));
@@ -74,7 +74,7 @@ System.out.println(view);   // [a, b] —— 视图跟着变!
 
 对象内部持有可变集合时，getter 直接返回内部引用会让外部绕过封装修改状态。两种防御：
 
-- 返回不可变副本：`return List.of(internal.toArray(...))` 或 `List.copyOf(internal)`;
+- 返回不可变副本：`return List.of(internal.toArray(...))` 或 `List.copyOf(internal)`；
 - 返回视图但确保内部引用不外泄：`return Collections.unmodifiableList(internal)`(内部不再被别处修改)。
 
 构造器接收外部集合时同理：拷贝一份再持有，避免外部后续修改影响对象状态。
@@ -94,9 +94,9 @@ public class Group {
 ## Collections 其它常用工具
 
 - `sort(list, comparator)`、`reverse`、`shuffle`;
-- `emptyList()/singletonList(x)`:不可变的空/单元素集合；
-- `synchronizedList(list)`:包装为方法级同步(迭代仍需手动加锁，不如并发集合);
-- `checkedList(list, type)`:运行时类型检查包装(泛型擦除后的补充防线)。
+- `emptyList()/singletonList(x)`：不可变的空/单元素集合；
+- `synchronizedList(list)`：包装为方法级同步(迭代仍需手动加锁，不如并发集合)；
+- `checkedList(list, type)`：运行时类型检查包装(泛型擦除后的补充防线)。
 
 ## 小结
 

@@ -1,5 +1,5 @@
 ---
-title: 函数式接口:Function / Consumer / Supplier
+title: 函数式接口：Function / Consumer / Supplier
 summary: 'JDK 内置函数式接口按"输入→输出"形状划分：Function 转换、Consumer 消费、Supplier 供给、Predicate 判断；可用 andThen/compose/negate 组合；基本类型特化避免装箱。'
 category: java
 node: java-functional-interface
@@ -53,7 +53,7 @@ Predicate<Integer> positive = n -> n > 0;
 
 ## @FunctionalInterface 的作用
 
-该注解是**编译期检查**:标注的接口若抽象方法不止一个，编译报错。它不改变运行时行为，也不是 Lambda 的必要条件(未标注的单抽象方法接口同样可作 Lambda 目标)。加上它是向读者与编译器声明意图。
+该注解是**编译期检查**：标注的接口若抽象方法不止一个，编译报错。它不改变运行时行为，也不是 Lambda 的必要条件(未标注的单抽象方法接口同样可作 Lambda 目标)。加上它是向读者与编译器声明意图。
 
 ## 组合：andThen / compose / negate
 
@@ -108,4 +108,4 @@ interface TriFunction<A, B, C, R> {
 - 基本类型用 Int/Long/Double 特化版避免装箱；
 - 形状不匹配再自定义，保持单一抽象方法。
 
-下一篇讲 Stream:把这些函数串成集合处理的流水线。
+下一篇讲 Stream：把这些函数串成集合处理的流水线。

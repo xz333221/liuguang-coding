@@ -108,8 +108,8 @@ new DataInputStream(new BufferedInputStream(new FileInputStream("a.bin")));
 
 ## flush 与 close
 
-- **flush**:把缓冲区数据强制写出，流仍可继续用；
-- **close**:释放资源，通常先 flush 再关闭；关闭后不可再用。
+- **flush**：把缓冲区数据强制写出，流仍可继续用；
+- **close**：释放资源，通常先 flush 再关闭；关闭后不可再用。
 
 用 try-with-resources(第 4 章)自动 close，避免泄漏。包装流关闭时会连带关闭被包装的内层流，只需关最外层。
 
@@ -118,7 +118,7 @@ new DataInputStream(new BufferedInputStream(new FileInputStream("a.bin")));
 - 字节流 InputStream/OutputStream 处理二进制；字符流 Reader/Writer 处理文本；
 - InputStreamReader/OutputStreamWriter 是编码桥，显式指定 UTF-8;
 - read 返回实际长度、-1 为结束；循环读直到 -1;
-- 装饰器层层包装叠加能力(缓冲、数据类型);
+- 装饰器层层包装叠加能力(缓冲、数据类型)；
 - flush 写出缓冲、close 释放；try-with-resources 自动关闭，关最外层即可。
 
 下一篇讲缓冲的收益与序列化。

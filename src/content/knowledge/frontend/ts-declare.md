@@ -76,7 +76,7 @@ export function request(url: string) {
 
 包提供类型有三条路径，优先级从高到低：
 
-1. 包自己的 `package.json` 里写了 `types`(或 `typings`)字段，指向入口 `.d.ts`;
+1. 包自己的 `package.json` 里写了 `types`(或 `typings`)字段，指向入口 `.d.ts`；
 2. 包的 `exports` 里按条件给出 `types`，现代包用这一种；
 3. 都没有时，装 `@types/包名`，来源是 DefinitelyTyped 仓库。
 
@@ -99,7 +99,7 @@ export function request(url: string) {
 
 ## 三个 tsconfig 选项
 
-`node_modules/@types` 下的包默认会被全部加载进全局作用域，这一点经常让人意外：装了个 `@types/node`,`setTimeout` 的返回值突然从 `number` 变成了 `NodeJS.Timeout`。控制它的就是下面几项。
+`node_modules/@types` 下的包默认会被全部加载进全局作用域，这一点经常让人意外：装了个 `@types/node`，`setTimeout` 的返回值突然从 `number` 变成了 `NodeJS.Timeout`。控制它的就是下面几项。
 
 ```json
 {
@@ -170,7 +170,7 @@ declare global {
 ## 小结
 
 - `.d.ts` 只有类型没有实现，`tsc --declaration` 能从源码生成；
-- `declare` 声明「运行时存在」,`declare module` 给无类型包补签名，`declare global` 扩展全局且文件必须是模块；
+- `declare` 声明「运行时存在」，`declare module` 给无类型包补签名，`declare global` 扩展全局且文件必须是模块；
 - 类型来源优先看包自己的 `types` 字段与 `exports.types`，再装 `@types/*`，版本要跟着主包走；
 - `types` 是全局类型的白名单，`typeRoots` 改查找目录，两者只影响自动引入；
 - `skipLibCheck` 只跳过声明文件内部的检查，业务代码照样受检。

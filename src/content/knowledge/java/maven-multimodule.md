@@ -65,18 +65,18 @@ flowchart TD
 
 继承 groupId/version/properties/dependencies/dependencyManagement/build 配置等，子模块只写差异。父的 dependencyManagement 统一锁版本，子 dependencies 不写 version。
 
-**聚合与继承区别**:聚合是"一起构建"(modules)，继承是"复用配置"(parent)。可只聚合不继承、只继承不聚合，但实践常合一：父既 modules 又被子 parent。
+**聚合与继承区别**：聚合是"一起构建"(modules)，继承是"复用配置"(parent)。可只聚合不继承、只继承不聚合，但实践常合一：父既 modules 又被子 parent。
 
 ## reactor 构建顺序与 -pl/-am
 
 - 默认全模块按拓扑序；
 - `mvn -pl order-web -am install`:-pl 指定模块，-am(also make)连带构建它依赖的上游模块；
-- `-rf :order-service` 从某模块恢复构建(失败后续跑);
+- `-rf :order-service` 从某模块恢复构建(失败后续跑)；
 - 模块间引用需上游已 install 到本地仓库(或同 reactor 内)，否则找不到 SNAPSHOT。
 
 ## 版本与 BOM 实践
 
-- 全模块统一 version，父 properties 定义 revision 配合 flatten-maven-plugin 简化(可选);
+- 全模块统一 version，父 properties 定义 revision 配合 flatten-maven-plugin 简化(可选)；
 - 第三方版本集中在父 dependencyManagement 或导入 BOM;
 - 子模块不重复声明 version，避免漂移；
 - 发布时父与子同版本一起 deploy。

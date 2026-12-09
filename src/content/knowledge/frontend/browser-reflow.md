@@ -27,9 +27,9 @@ sources:
 
 浏览器把改动分成三档，代价依次降低：
 
-- 重排(reflow，即 layout):几何变了，重新算位置与尺寸，通常连带重绘与重新合成；
-- 重绘(repaint):几何没变，颜色、背景、阴影变了，重新生成绘制指令并光栅化；
-- 只合成(composite):只改变换或透明度，合成线程直接处理，主线程不参与。
+- 重排(reflow，即 layout)：几何变了，重新算位置与尺寸，通常连带重绘与重新合成；
+- 重绘(repaint)：几何没变，颜色、背景、阴影变了，重新生成绘制指令并光栅化；
+- 只合成(composite)：只改变换或透明度，合成线程直接处理，主线程不参与。
 
 | 改动 | 布局 | 绘制 | 合成 | 例子 |
 | --- | --- | --- | --- | --- |
@@ -94,8 +94,8 @@ items.forEach((item, i) => {
 
 合成层(compositing layer)是合成线程独立处理的一张图。满足以下条件之一的元素通常会被提升：
 
-- 有 3D 变换，如 `translate3d()`、`rotateX()`;
-- 声明了 `will-change: transform` 或 `will-change: opacity`;
+- 有 3D 变换，如 `translate3d()`、`rotateX()`；
+- 声明了 `will-change: transform` 或 `will-change: opacity`；
 - 正在执行 `transform` 或 `opacity` 动画，具体行为随实现；
 - `position: fixed` 或 `sticky` 的元素；
 - `video`、`canvas`、`iframe` 等替换元素；
@@ -166,7 +166,7 @@ rAF 回调在样式计算与布局之前执行，此时写入的样式会在同�
 - Layout 块多且耗时长：查几何属性，查循环里的读写交替；
 - Recalculate Style 耗时长：选择器太复杂，或者改动了根节点上的类与 CSS 变量；
 - Paint 耗时长：大面积阴影、渐变、滤镜；
-- 只有 Composite Layers:已在合成线程，通常不用管。
+- 只有 Composite Layers：已在合成线程，通常不用管。
 
 Layout 块旁边出现粉色的 Layout Shift 标记，是元素在没有交互时移动了位置，属于 CLS 的问题，与重排开销不是一回事。前者影响视觉稳定性，后者影响帧耗时。
 

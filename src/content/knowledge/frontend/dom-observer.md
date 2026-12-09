@@ -114,7 +114,7 @@ const ro = new ResizeObserver((entries) => {
 ro.observe(document.querySelector('.chart-box'));
 ```
 
-`entry.contentRect` 给的是 `width`、`height`、`top`、`left`;`contentBoxSize` 与 `borderBoxSize` 是数组(为了支持多列布局，横排书写模式下取 `[0]`)。要用哪种盒子，可以在 `observe` 的第二个参数里指定 `{ box: 'border-box' }`，默认是 `content-box`。
+`entry.contentRect` 给的是 `width`、`height`、`top`、`left`；`contentBoxSize` 与 `borderBoxSize` 是数组(为了支持多列布局，横排书写模式下取 `[0]`)。要用哪种盒子，可以在 `observe` 的第二个参数里指定 `{ box: 'border-box' }`，默认是 `content-box`。
 
 回调时机在布局之后、绘制之前。也就是说在回调里读到的尺寸是这一帧最终生效的值，不会读到一半的中间态。但也正因为如此，如果在回调里改了被观察元素的尺寸，浏览器会在下一帧再次触发回调，形成循环。循环次数超限时，控制台会出现：
 
@@ -178,8 +178,8 @@ window.addEventListener('popstate', (event) => {
 ## 小结
 
 - 滚动相关的判断优先交给观察者，避免在 `scroll` 里读布局属性造成强制同步布局；
-- `IntersectionObserver` 的 `rootMargin` 决定提前量，`threshold` 决定回调时机，`observe` 后立刻有一次回调，必须判断 `isIntersecting`;
+- `IntersectionObserver` 的 `rootMargin` 决定提前量，`threshold` 决定回调时机，`observe` 后立刻有一次回调，必须判断 `isIntersecting`；
 - `ResizeObserver` 在布局后、绘制前回调，`transform` 不触发，回调里改自身尺寸会导致循环；
-- `pushState` 不触发 `popstate`，也不发起请求，同源限制不满足时抛 `SecurityError`;
+- `pushState` 不触发 `popstate`，也不发起请求，同源限制不满足时抛 `SecurityError`；
 - `popstate` 只在前进后退时触发，首次加载不触发，初始化要手动渲染一次；
 - `history.scrollRestoration = 'manual'` 接管滚动恢复，但要在数据渲染完成后再滚。

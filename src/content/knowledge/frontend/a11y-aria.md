@@ -86,7 +86,7 @@ btn.addEventListener('keydown', (event) => {
 
 预期：读屏播报「删除 report.pdf，按钮」。名称由两段拼起来，可见的「删除」仍在名称里，语音控制说「点击 删除」也能命中。
 
-`aria-label` 覆盖可见文本时要小心。按钮上写着「提交」,`aria-label` 写成「发送」，语音控制用户说「点击 提交」就会失败，因为辅助技术只认后者。可见文本和名称一致是最省事的做法。
+`aria-label` 覆盖可见文本时要小心。按钮上写着「提交」，`aria-label` 写成「发送」，语音控制用户说「点击 提交」就会失败，因为辅助技术只认后者。可见文本和名称一致是最省事的做法。
 
 `aria-describedby` 提供的是描述，播报在名称之后，通常用来关联错误提示或格式说明，不能拿它当名称。
 
@@ -132,10 +132,10 @@ Tab 会停在按钮上，读屏没有任何输出，用户不知道自己在哪�
 
 动态出现的提示(保存成功、表单错误、搜索结果数量)需要 `aria-live` 才会被播报。两个值差别很大：
 
-- `polite`:等用户当前朗读结束后再播，适合大多数状态提示；
-- `assertive`:立即打断当前朗读，只留给错误等紧急信息。
+- `polite`：等用户当前朗读结束后再播，适合大多数状态提示；
+- `assertive`：立即打断当前朗读，只留给错误等紧急信息。
 
-`role="status"` 等价于 `aria-live="polite"` 加 `aria-atomic="true"`,`role="alert"` 等价于 `assertive` 加原子播报，用角色比手写属性更稳。
+`role="status"` 等价于 `aria-live="polite"` 加 `aria-atomic="true"`，`role="alert"` 等价于 `assertive` 加原子播报，用角色比手写属性更稳。
 
 ```js
 const status = document.querySelector('#status')
@@ -163,7 +163,7 @@ notify('已保存')
 
 - 第一条规则是能用原生就不用 ARIA，原生元素的行为由浏览器实现；
 - `role` 只改变播报，`role="button"` 仍要补 `tabindex`、回车与空格；
-- 名称优先级为 `aria-labelledby`、`aria-label`、宿主语言来源、`title`;
+- 名称优先级为 `aria-labelledby`、`aria-label`、宿主语言来源、`title`；
 - `aria-expanded` 等状态必须随 UI 同步，属性放触发元素而不是面板；
-- `aria-hidden` 不能罩住可聚焦元素，隐藏背景用 `inert`;
+- `aria-hidden` 不能罩住可聚焦元素，隐藏背景用 `inert`；
 - live 区域要先用空容器占位再改文本，`polite` 为主，`assertive` 只给错误。

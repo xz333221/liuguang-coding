@@ -92,7 +92,7 @@ await user.click(within(dialog).getByRole('button', { name: '确定' }))
 
 `fireEvent` 直接派发一个 DOM 事件。`fireEvent.change(input, { target: { value: 'abc' } })` 把值设上去，派发一次 `change`，中间没有按键、没有焦点、也不检查元素是不是被禁用。
 
-`userEvent` 按真实顺序走一遍： `type` 会逐字符触发 `keydown`、`beforeinput`、`input`、`keyup`,`click` 会先检查 `pointer-events` 和可见性，再移动焦点。
+`userEvent` 按真实顺序走一遍： `type` 会逐字符触发 `keydown`、`beforeinput`、`input`、`keyup`，`click` 会先检查 `pointer-events` 和可见性，再移动焦点。
 
 ```tsx
 // 只派发一个事件,适合验证某个具体的事件处理器
@@ -139,7 +139,7 @@ await waitFor(() => {
 
 - class 名： `expect(el).toHaveClass('btn-primary')` 改一次样式就红，而且它不表达任何用户可见的行为；
 - 组件内部的 state 或 hook 调用次数： 这是实现，换写法就废；
-- i18n 的 key: 用户看到的是翻译后的文案，不是 `common.save`;
+- i18n 的 key: 用户看到的是翻译后的文案，不是 `common.save`；
 - 快照化的整段 HTML: 见第 16 章讲单元测试那篇，没人 review 得快照等于没有。
 
 该断言的是： 元素在不在、文案对不对、是不是禁用、`aria-invalid` 有没有设、请求带没带上正确的参数。

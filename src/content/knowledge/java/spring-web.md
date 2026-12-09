@@ -55,16 +55,16 @@ class OrderController {
 }
 ```
 
-- @RestController = @Controller + @ResponseBody，方法返回值直接序列化为 JSON(Jackson);
+- @RestController = @Controller + @ResponseBody，方法返回值直接序列化为 JSON(Jackson)；
 - @GetMapping/@PostMapping/@PutMapping/@DeleteMapping/@PatchMapping 映射 HTTP 方法；
 - 类级 @RequestMapping 定前缀，方法级定子路径。
 
 ## 参数绑定
 
-- @PathVariable:路径占位 /orders/{id};
-- @RequestParam:查询串 ?page=1，可 defaultValue/required;
-- @RequestBody:请求体 JSON 反序列化为对象；
-- @RequestHeader / @CookieValue:头/Cookie;
+- @PathVariable：路径占位 /orders/{id}；
+- @RequestParam：查询串 ?page=1，可 defaultValue/required;
+- @RequestBody：请求体 JSON 反序列化为对象；
+- @RequestHeader / @CookieValue：头/Cookie;
 - 无注解的简单类型默认按 @RequestParam，复杂对象默认按表单绑定(ModelAttribute)。
 
 ## 校验

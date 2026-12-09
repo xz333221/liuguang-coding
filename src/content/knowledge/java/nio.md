@@ -20,15 +20,15 @@ sources:
 
 传统 IO(BIO)是面向流、阻塞的：一个连接一个线程，read 没数据就挂起。NIO(New IO)改为面向**缓冲**与**通道**，并支持非阻塞与多路复用，用少量线程服务大量连接。这一篇讲三大组件。
 
-## Buffer:带状态的数据块
+## Buffer：带状态的数据块
 
 Buffer 是一块内存加三个指针：
 
-- **capacity**:容量，创建后不变；
-- **position**:下一个读/写的位置；
-- **limit**:读/写的边界(最多到哪)。
+- **capacity**：容量，创建后不变；
+- **position**：下一个读/写的位置；
+- **limit**：读/写的边界(最多到哪)。
 
-写模式：position 从 0 递增，limit = capacity。写完后调 **flip()**:limit = 当前 position,position = 0，切换为读模式。读完调 **clear()**(position=0, limit=capacity)或 **compact()**(保留未读数据)准备再写。
+写模式：position 从 0 递增，limit = capacity。写完后调 **flip()**：limit = 当前 position,position = 0，切换为读模式。读完调 **clear()**(position=0， limit=capacity)或 **compact()**(保留未读数据)准备再写。
 
 ```java
 ByteBuffer buf = ByteBuffer.allocate(1024);
@@ -41,11 +41,11 @@ buf.clear();                // 复位准备再写
 
 忘记 flip 是最常见错误：读模式没切换，读到空或越界。
 
-## Channel:双向通道
+## Channel：双向通道
 
 Channel 是数据传输的端点，可向 Buffer 读/写(双向)，区别于单向的流：
 
-- FileChannel:文件读写，支持 map(内存映射)、transferTo(零拷贝);
+- FileChannel：文件读写，支持 map(内存映射)、transferTo(零拷贝)；
 - SocketChannel / ServerSocketChannel:TCP 客户端/服务端，可配置非阻塞；
 - DatagramChannel:UDP。
 
@@ -60,12 +60,12 @@ try (FileChannel ch = FileChannel.open(Path.of("a.txt"), StandardOpenOption.READ
 }
 ```
 
-## Selector:多路复用
+## Selector：多路复用
 
 Selector 让**一个线程**监听多个 Channel 的就绪事件(可读/可写/可连接)，避免一连接一线程：
 
-1. Channel 配置非阻塞 `configureBlocking(false)`;
-2. 注册到 Selector，指定感兴趣的事件(OP_READ / OP_WRITE / OP_ACCEPT / OP_CONNECT);
+1. Channel 配置非阻塞 `configureBlocking(false)`；
+2. 注册到 Selector，指定感兴趣的事件(OP_READ / OP_WRITE / OP_ACCEPT / OP_CONNECT)；
 3. 线程循环 `selector.select()` 阻塞直到有事件就绪；
 4. 遍历 `selectedKeys()` 处理就绪通道，处理后移除 key。
 

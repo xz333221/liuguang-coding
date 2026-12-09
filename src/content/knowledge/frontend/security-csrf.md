@@ -167,8 +167,8 @@ function checkOrigin(req, res, next) {
 ## 小结
 
 - CSRF 靠浏览器自动带 Cookie 成立，攻击者不需要读响应；
-- `SameSite=Lax` 已是默认值，挡掉大部分跨站 POST;`Strict` 会打断外链进来的登录态；`None` 必须配 `Secure`;
-- Cookie 作用域越小越好，会话 Cookie 用 `__Host-` 前缀，别设父域 `Domain`;
+- `SameSite=Lax` 已是默认值，挡掉大部分跨站 POST;`Strict` 会打断外链进来的登录态；`None` 必须配 `Secure`；
+- Cookie 作用域越小越好，会话 Cookie 用 `__Host-` 前缀，别设父域 `Domain`；
 - 同步器令牌要求攻击者读不到页面内容，是最可靠的一层；双提交省状态但对子域敏感；
 - `Origin` 校验由浏览器写入且脚本改不了，注意 `null` 与缺失的情况；
 - GET 只读，写操作一律 POST 起，并叠加令牌或自定义头。

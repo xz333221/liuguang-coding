@@ -54,7 +54,7 @@ Content-Security-Policy: default-src 'self'; img-src 'self' https://cdn.example.
 
 `object-src 'none'` 建议无脑加上，`<object>`、`<embed>` 现在几乎没有正当用途，却是历史上不少绕过的入口。
 
-## nonce:每次响应一个新值
+## nonce：每次响应一个新值
 
 域名白名单的问题在于，只要某个 CDN 上有一个能上传文件的路径，攻击者就能把脚本传上去，再从你的白名单域名加载。
 

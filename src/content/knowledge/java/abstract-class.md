@@ -41,7 +41,7 @@ abstract class Shape {
 
 `abstract double area();` 只有签名，没有方法体，分号直接结束。它是一份契约：凡是我的子类，必须提供 area 的实现。
 
-带抽象方法的类必须声明为 abstract。抽象类**不能实例化**:
+带抽象方法的类必须声明为 abstract。抽象类**不能实例化**：
 
 ```java
 Shape s = new Shape();   // 编译错误:Shape 是抽象的,无法实例化
@@ -97,7 +97,7 @@ Shape[] shapes = { new Rect(3, 4), new Circle(5) };
 System.out.println(totalArea(shapes));   // 12 + 78.54 = 90.54
 ```
 
-和 Income 的例子一个套路：totalArea 只认识 Shape，新加一种三角形，它一行不用改。抽象类在这里的作用是「定义规范」:它保证所有 Shape 都有 area，多态才有得调。
+和 Income 的例子一个套路：totalArea 只认识 Shape，新加一种三角形，它一行不用改。抽象类在这里的作用是「定义规范」：它保证所有 Shape 都有 area，多态才有得调。
 
 ## 抽象类里可以有具体成员
 

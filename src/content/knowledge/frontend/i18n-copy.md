@@ -93,7 +93,7 @@ const message = `已删除 ${count} 个文件`
 | 波兰文 | one、few、many、other | 1 plik,2 pliki,5 plików |
 | 阿拉伯文 | zero、one、two、few、many、other | 0、1、2、3 到 10、11 到 99、100 以上 |
 
-判断落在哪一类不要自己写条件。用 `Intl.PluralRules`:
+判断落在哪一类不要自己写条件。用 `Intl.PluralRules`：
 
 ```js
 const ru = new Intl.PluralRules('ru')
@@ -167,7 +167,7 @@ new Intl.RelativeTimeFormat('zh-CN', { numeric: 'auto' }).format(-1, 'day')  // 
 
 - 文案按 key 存进资源文件，key 用语义化英文，不放 HTML;
 - 整句作为一个 key 加占位符，不要拼接语法片段，语序归翻译；
-- 复数用 ICU `plural`，必须提供 `other`，类别判断交给 `Intl.PluralRules`;
+- 复数用 ICU `plural`，必须提供 `other`，类别判断交给 `Intl.PluralRules`；
 - 数字、货币、日期、相对时间都走 `Intl`，显式传 locale;
 - 时间以 UTC 存储，展示时用 IANA 时区名转换，不保存固定偏移；
 - `lang` 标在 `html` 上，混排的外语片段局部再标。

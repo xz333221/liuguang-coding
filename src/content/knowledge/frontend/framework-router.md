@@ -64,7 +64,7 @@ const router = createRouter({
 })
 ```
 
-React 用组件树描述同一件事，把 `children` 写成嵌套的 `<Route>`:父级 `<Route path="/" element={<Layout />}>` 下挂 `<Route index element={<Home />} />` 与 `<Route path="user/:id" element={<User />} />`，布局组件里放一个 `<Outlet />` 做出口。
+React 用组件树描述同一件事，把 `children` 写成嵌套的 `<Route>`：父级 `<Route path="/" element={<Layout />}>` 下挂 `<Route index element={<Home />} />` 与 `<Route path="user/:id" element={<User />} />`，布局组件里放一个 `<Outlet />` 做出口。
 
 嵌套路由的实际价值是布局复用：`Layout` 里的侧边栏与头部只挂载一次，切换子路由时只有 `<router-view>` / `<Outlet>` 那部分替换。侧边栏的滚动位置、展开状态因此能保留。
 

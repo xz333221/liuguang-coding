@@ -64,7 +64,7 @@ Object 里定义了几个所有对象都有的方法：toString()、equals()、h
 
 为什么不许多继承？两个父类有同名方法时，子类该用谁的？这类歧义会让语言规则复杂一大圈。Java 用「单继承 + 多接口」绕开了这个问题，接口那篇再讲。
 
-## protected:给子类开的门
+## protected：给子类开的门
 
 父类的 private 字段，子类访问不到：
 
@@ -88,7 +88,7 @@ class Person {
 }
 ```
 
-protected 的可见范围是「继承树内部」:子类、子类的子类都能访问。四种访问权限(private、默认、protected、public)的完整规则，包与作用域那篇有张表。
+protected 的可见范围是「继承树内部」：子类、子类的子类都能访问。四种访问权限(private、默认、protected、public)的完整规则，包与作用域那篇有张表。
 
 实际写代码，protected 字段要克制：它等于向所有子类敞开了内部状态，子类改起来没有检查。更常见的做法是字段保持 private，给子类提供 protected 的方法。
 
@@ -130,7 +130,7 @@ public Student(String name, int age, int score) {
 
 顺序很好理解：先把父类那部分初始化好，再初始化自己新增的部分。和 this(...) 一样，super(...) 也必须放在构造方法第一行，所以 this(...) 和 super(...) 不能同时出现——一个构造方法只能有一个「第一行」。
 
-## super:指向父类
+## super：指向父类
 
 方法里用 super 可以访问父类的字段和方法。字段不冲突时，super.name、this.name、name 三者等价。真正必须用 super 的场景是覆写之后：
 
@@ -188,11 +188,11 @@ if (p instanceof Student s) {
 
 这个写法叫模式匹配，后面 equals 的编写里会大量用到。
 
-## final 与 sealed:限制继承
+## final 与 sealed：限制继承
 
-- `final class`:禁止被继承，String 就是 final 类；
+- `final class`：禁止被继承，String 就是 final 类；
 - `final` 方法：禁止被子类覆写；
-- `sealed class ... permits A, B`(JDK 17 正式):只允许名单里的类继承。
+- `sealed class ... permits A, B`(JDK 17 正式)：只允许名单里的类继承。
 
 sealed 用于「我知道这个体系只该有哪几个成员」的场景，比如形状只有圆、方、三角。框架里防止继承被滥用时会见到，日常业务代码用得少。
 
@@ -213,6 +213,6 @@ class Student extends Person {
 - extends 复用父类功能，子类只写新增；Java 单继承，所有类的根是 Object;
 - private 子类访问不了，protected 向继承树开放；
 - 子类不继承构造方法；子类构造方法第一行必须 super(...)，父类没有无参构造时要显式写；
-- 向上转型永远安全；向下转型可能 ClassCastException，先 instanceof(JDK 16 起可模式匹配一步到位);
+- 向上转型永远安全；向下转型可能 ClassCastException，先 instanceof(JDK 16 起可模式匹配一步到位)；
 - final 禁止继承 / 覆写，sealed 限定子类名单；
 - is-a 用继承，has-a 用组合。
