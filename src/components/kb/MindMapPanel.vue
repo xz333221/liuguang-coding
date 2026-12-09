@@ -24,6 +24,8 @@ const theme = ref<MindMapTheme>({})
 const mapRef = ref<MapHandle | null>(null)
 const stageRef = ref<MapHandle | null>(null)
 const fullscreen = ref(false)
+/** 嵌入态默认锁定：滚轮优先滚动页面。点「编辑」后才把滚轮/拖动交给导图。 */
+const interactive = ref(false)
 
 function applyTheme() {
   const light = document.documentElement.dataset.theme === 'light'
@@ -108,6 +110,15 @@ onBeforeUnmount(() => {
         :hide-canvas-actions="true"
         class="lg-mindmap-canvas"
       />
+      <div v-if="!interactive" class="lg-mindmap-lock">
+        <button type="button" class="lg-mindmap-edit" data-mindmap-edit @click="interactive = true">
+          编辑
+        </button>
+        <span class="lg-mindmap-lock-hint">滚动页面优先</span>
+      </div>
+      <button v-else type="button" class="lg-mindmap-done" data-mindmap-done @click="interactive = false">
+        完成
+      </button>
       <button type="button" class="lg-mindmap-expand" data-mindmap-expand @click="fullscreen = true">
         全屏查看
       </button>
@@ -152,10 +163,49 @@ onBeforeUnmount(() => {
   height: 100%;
 }
 
+/* 嵌入态锁定层：拦住导图的滚轮缩放与拖拽，滚轮继续冒泡给页面滚动 */
+.lg-mindmap-lock {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 18px;
+}
+
+.lg-mindmap-edit,
+.lg-mindmap-done {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.7rem;
+  z-index: 3;
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--muted);
+  font-size: 0.72rem;
+  transition: color 0.18s;
+}
+
+.lg-mindmap-edit:hover,
+.lg-mindmap-done:hover {
+  color: var(--ink);
+}
+
+.lg-mindmap-lock-hint {
+  position: absolute;
+  top: 2.15rem;
+  left: 0.7rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  color: var(--muted);
+  font-size: 0.66rem;
+}
+
 .lg-mindmap-expand {
   position: absolute;
   top: 0.6rem;
   right: 0.7rem;
+  z-index: 3;
   padding: 0.22rem 0.6rem;
   background: color-mix(in srgb, var(--surface) 88%, transparent);
   color: var(--muted);
