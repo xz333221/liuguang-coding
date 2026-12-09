@@ -12,7 +12,9 @@ import { nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vu
  * 带代码节点的导图在 460px 的嵌入区域内只能看个轮廓,所以右上角留了「全屏查看」:
  * 全屏里画布够大,节点里的代码才读得清。
  */
-const props = withDefaults(defineProps<{ src: string; height?: number }>(), { height: 460 })
+const props = withDefaults(defineProps<{ src: string; height?: number }>(), {
+  height: 460,
+})
 
 interface MapHandle {
   resetView?: () => void
@@ -24,7 +26,7 @@ const theme = ref<MindMapTheme>({})
 const mapRef = ref<MapHandle | null>(null)
 const stageRef = ref<MapHandle | null>(null)
 const fullscreen = ref(false)
-/** 嵌入态默认锁定：滚轮优先滚动页面。点「编辑」后才把滚轮/拖动交给导图。 */
+/** 嵌入态默认预览：滚轮优先滚动页面；点眼睛图标关闭预览后，滚轮/拖动交给导图。 */
 const interactive = ref(false)
 
 function applyTheme() {
@@ -110,14 +112,48 @@ onBeforeUnmount(() => {
         :hide-canvas-actions="true"
         class="lg-mindmap-canvas"
       />
-      <div v-if="!interactive" class="lg-mindmap-lock">
-        <button type="button" class="lg-mindmap-edit" data-mindmap-edit @click="interactive = true">
-          编辑
-        </button>
-        <span class="lg-mindmap-lock-hint">滚动页面优先</span>
-      </div>
-      <button v-else type="button" class="lg-mindmap-done" data-mindmap-done @click="interactive = false">
-        完成
+      <div v-if="!interactive" class="lg-mindmap-lock"></div>
+      <button
+        type="button"
+        class="lg-mindmap-eye"
+        :class="{ 'is-off': interactive }"
+        :title="interactive ? '开启预览（锁定缩放与拖动）' : '关闭预览（可缩放与拖动）'"
+        :aria-label="interactive ? '开启预览' : '关闭预览'"
+        :aria-pressed="!interactive"
+        data-mindmap-preview-toggle
+        @click="interactive = !interactive"
+      >
+        <svg
+          v-if="!interactive"
+          viewBox="0 0 24 24"
+          width="15"
+          height="15"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
+          <circle cx="12" cy="12" r="2.6" />
+        </svg>
+        <svg
+          v-else
+          viewBox="0 0 24 24"
+          width="15"
+          height="15"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m3 3 18 18" />
+          <path d="M10.6 6.2A10.3 10.3 0 0 1 12 6c6 0 9.5 6 9.5 6a17.6 17.6 0 0 1-2.8 3.5" />
+          <path d="M6.7 6.8A17.4 17.4 0 0 0 2.5 12s3.5 6 9.5 6c1.3 0 2.5-.3 3.6-.7" />
+        </svg>
       </button>
       <button type="button" class="lg-mindmap-expand" data-mindmap-expand @click="fullscreen = true">
         全屏查看
@@ -171,34 +207,29 @@ onBeforeUnmount(() => {
   border-radius: 18px;
 }
 
-.lg-mindmap-edit,
-.lg-mindmap-done {
+.lg-mindmap-eye {
   position: absolute;
-  top: 0.6rem;
-  left: 0.7rem;
+  top: 0.55rem;
+  left: 0.65rem;
   z-index: 3;
-  padding: 0.22rem 0.6rem;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
   color: var(--muted);
-  font-size: 0.72rem;
-  transition: color 0.18s;
+  transition: color 0.18s, background 0.18s;
 }
 
-.lg-mindmap-edit:hover,
-.lg-mindmap-done:hover {
+.lg-mindmap-eye:hover {
   color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
 }
 
-.lg-mindmap-lock-hint {
-  position: absolute;
-  top: 2.15rem;
-  left: 0.7rem;
-  padding: 0.1rem 0.5rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 80%, transparent);
-  color: var(--muted);
-  font-size: 0.66rem;
+.lg-mindmap-eye.is-off {
+  color: var(--ink);
 }
 
 .lg-mindmap-expand {
