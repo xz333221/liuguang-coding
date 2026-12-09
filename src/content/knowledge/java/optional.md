@@ -33,7 +33,7 @@ flowchart TD
   H["不要做字段 / 参数 / 集合元素"] --> I["避免 isPresent + get 反模式"]
 ```
 
-Optional<T> 是一个最多装一个非 null 值的容器。设计意图是**方法返回类型**，表达"可能查不到"：
+`Optional<T>` 是一个最多装一个非 null 值的容器。设计意图是**方法返回类型**，表达"可能查不到"：
 
 ```java
 public Optional<User> findById(long id) {
@@ -58,7 +58,7 @@ Optional<String> name = findById(1)
         .filter(s -> !s.isBlank());  // 不满足则变 empty
 ```
 
-map 的函数若本身返回 Optional，用 flatMap 避免嵌套 Optional<Optional<T>>。
+map 的函数若本身返回 Optional，用 flatMap 避免嵌套 `Optional<Optional<T>>`。
 
 ## 取值：orElse / orElseGet / orElseThrow / ifPresent
 

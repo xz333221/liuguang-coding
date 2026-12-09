@@ -50,7 +50,7 @@ jstack -l <pid>         # 附加锁信息(owned/waiting)
 
 用途：
 
-- **CPU 飙高**：top -Hp <pid> 找高 CPU 线程 tid，转 16 进制，jstack 里 nid=0x… 定位代码行；
+- **CPU 飙高**：`top -Hp <pid>` 找高 CPU 线程 tid，转 16 进制，jstack 里 nid=0x… 定位代码行；
 - **死锁**：jstack 末尾直接报 "Found one Java-level deadlock"；
 - **阻塞/等待**：看线程状态 BLOCKED/WAITING 与持锁/等锁关系。
 

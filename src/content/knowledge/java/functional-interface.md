@@ -34,13 +34,13 @@ flowchart LR
 
 | 接口 | 抽象方法 | 形状 | 用途 |
 | --- | --- | --- | --- |
-| Function<T,R> | R apply(T t) | T → R | 转换 |
-| Consumer<T> | void accept(T t) | T → 无 | 消费(打印、写入) |
-| Supplier<T> | T get() | 无 → T | 供给(工厂、懒加载) |
-| Predicate<T> | boolean test(T t) | T → boolean | 判断/过滤 |
-| BiFunction<T,U,R> | R apply(T t, U u) | (T,U) → R | 双参转换 |
-| UnaryOperator<T> | T apply(T t) | T → T | 同类型转换(Function 特例) |
-| BinaryOperator<T> | T apply(T t, T u) | (T,T) → T | 同类型归约(reduce 用) |
+| `Function<T,R>` | `R apply(T t)` | T → R | 转换 |
+| `Consumer<T>` | `void accept(T t)` | T → 无 | 消费(打印、写入) |
+| `Supplier<T>` | `T get()` | 无 → T | 供给(工厂、懒加载) |
+| `Predicate<T>` | `boolean test(T t)` | T → boolean | 判断/过滤 |
+| `BiFunction<T,U,R>` | `R apply(T t, U u)` | (T,U) → R | 双参转换 |
+| `UnaryOperator<T>` | `T apply(T t)` | T → T | 同类型转换(Function 特例) |
+| `BinaryOperator<T>` | `T apply(T t, T u)` | (T,T) → T | 同类型归约(reduce 用) |
 
 ```java
 Function<String, Integer> len = String::length;
@@ -75,9 +75,9 @@ andThen 是"我之后接你",compose 是"我之前先你"。Consumer 也有 andT
 
 ## 基本类型特化：避免装箱
 
-泛型接口不能用基本类型作类型参数，Function<Integer,Integer> 会装箱拆箱。JDK 提供特化版：
+泛型接口不能用基本类型作类型参数，`Function<Integer,Integer>` 会装箱拆箱。JDK 提供特化版：
 
-- IntFunction<R>、ToIntFunction<T>、IntUnaryOperator、IntPredicate、IntConsumer、IntSupplier;
+- `IntFunction<R>`、`ToIntFunction<T>`、`IntUnaryOperator`、`IntPredicate`、`IntConsumer`、`IntSupplier`;
 - 以及 Long / Double 对应版本。
 
 ```java

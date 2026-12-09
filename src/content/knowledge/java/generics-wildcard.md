@@ -45,7 +45,7 @@ static void print(List<?> list) {
 
 ## 上界 ? extends T：只读(producer)
 
-`List<? extends Number>` 表示"元素是 Number 或 Number 的某个子类"。可以接受 List<Integer>、List<Double>：
+`List<? extends Number>` 表示"元素是 Number 或 Number 的某个子类"。可以接受 `List<Integer>`、`List<Double>`：
 
 ```java
 static double sum(List<? extends Number> list) {
@@ -62,7 +62,7 @@ static double sum(List<? extends Number> list) {
 
 ## 下界 ? super T：只写(consumer)
 
-`List<? super Integer>` 表示"元素是 Integer 或 Integer 的某个父类"。可以接受 List<Integer>、List<Number>、List<Object>：
+`List<? super Integer>` 表示"元素是 Integer 或 Integer 的某个父类"。可以接受 `List<Integer>`、`List<Number>`、`List<Object>`：
 
 ```java
 static void fill(List<? super Integer> list) {

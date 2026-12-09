@@ -109,9 +109,9 @@ public class StringToInteger implements Converter<String, Integer> {
 }
 ```
 
-## 泛型与继承：List<String> 不是 List<Object> 的子类型
+## 泛型与继承：`List<String>` 不是 `List<Object>` 的子类型
 
-String 是 Object 的子类，但 `List<String>` **不是** `List<Object>` 的子类型。否则就能通过 List<Object> 的引用往 List<String> 里 add Integer，破坏类型安全：
+String 是 Object 的子类，但 `List<String>` **不是** `List<Object>` 的子类型。否则就能通过 `List<Object>` 的引用往 `List<String>` 里 add Integer，破坏类型安全：
 
 ```java
 List<String> strs = new ArrayList<>();
@@ -129,6 +129,6 @@ List<String> strs = new ArrayList<>();
 - 泛型类 `class Box<T>`：类型参数作用于整个类；
 - 泛型方法 `<T> T first(...)`：类型参数只作用于该方法，调用时多可推断；
 - 类型参数命名约定 T/E/K/V/R；
-- List<String> 不是 List<Object> 的子类型；数组协变、泛型不变，优先用集合。
+- `List<String>` 不是 `List<Object>` 的子类型；数组协变、泛型不变，优先用集合。
 
 下一篇讲通配符 ? extends 与 ? super，以及 PECS 原则。
