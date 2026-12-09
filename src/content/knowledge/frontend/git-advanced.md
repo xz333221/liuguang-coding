@@ -1,8 +1,8 @@
 ---
 title: 进阶操作：cherry-pick、rebase 与 bisect
 summary: 'cherry-pick 把指定提交复制到当前分支，适合挑拣修复；交互式 rebase 可以合并、重排、改写提交，适合整理本地历史；bisect 用二分法定位引入问题的提交，适合排查回归。三者都会改写或检查历史，使用前要明确边界。'
-category: frontend
-node: frontend-git-advanced
+category: collab
+node: collab-git-advanced
 order: 206
 level: 深入
 tags: [Git, cherry-pick, rebase, bisect, 提交整理]

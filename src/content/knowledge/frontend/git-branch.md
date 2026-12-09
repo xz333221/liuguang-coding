@@ -1,8 +1,8 @@
 ---
 title: 分支策略：主干开发与特性分支
 summary: '分支是指向提交的可移动指针，创建与切换的成本极低。团队要选一套分支模型：Git Flow 适合版本化发布，GitHub Flow 适合持续部署，trunk-based 适合高频集成。核心是短分支、小提交、保护主干与清晰的合并规则。'
-category: frontend
-node: frontend-git-branch
+category: collab
+node: collab-git-branch
 order: 203
 level: 进阶
 tags: [Git, 分支策略, Git Flow, GitHub Flow, trunk-based]

@@ -16,6 +16,7 @@
 
 import { aiChapters } from './aiOutline'
 import { bigdataChapters } from './bigdataOutline'
+import { collabChapters } from './collabOutline'
 import { frontendChapters } from './frontendOutline'
 import { javaChapters } from './javaOutline'
 import { opsChapters } from './opsOutline'
@@ -53,10 +54,19 @@ export const catalog: Category[] = [
     id: 'frontend',
     name: '前端',
     intro:
-      '按 23 章走完:HTML 与 CSS → JavaScript 语言与异步 → DOM 与浏览器 → 工程化 → Git 与协作 → TypeScript → 框架与数据 → 性能、测试、安全、可访问性 → 跨端与实战。',
+      '按 22 章走完:HTML 与 CSS → JavaScript 语言与异步 → DOM 与浏览器 → 工程化与 TypeScript → 框架与数据 → 性能、测试、安全、可访问性 → 跨端与实战。',
     status: 'active',
     numbered: true,
     children: frontendChapters,
+  },
+  {
+    id: 'collab',
+    name: '工程协作',
+    intro:
+      '按 3 章走完:Git 基础 → 分支与协作 → 团队流程。版本控制是协作的地基,提交、检查与评审都要能重复。',
+    status: 'active',
+    numbered: true,
+    children: collabChapters,
   },
   {
     id: 'backend',

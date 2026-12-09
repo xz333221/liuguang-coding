@@ -1,8 +1,8 @@
 ---
 title: 提交信息与 Change log 规范
 summary: '提交信息是给未来的人看的变更说明。采用 Conventional Commits 格式：type(scope): subject 写清类型与一句话摘要，正文解释动机与影响，footer 标注破坏性变更与关联 issue。规范化的提交可以直接生成 Change log。'
-category: frontend
-node: frontend-git-message
+category: collab
+node: collab-git-message
 order: 207
 level: 入门
 tags: [Git, Commit Message, Conventional Commits, Change log]

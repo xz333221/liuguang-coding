@@ -1,8 +1,8 @@
 ---
 title: Git 钩子与 GitHub Actions 持续集成
 summary: 'Git 钩子在关键动作前后自动执行脚本：pre-commit 做格式化与 lint，commit-msg 校验提交信息，pre-push 跑测试。GitHub Actions 在远端执行完整 CI：安装依赖、lint、测试、构建与部署，两者配合把质量问题挡在合并之前。'
-category: frontend
-node: frontend-git-hooks
+category: collab
+node: collab-git-hooks
 order: 208
 level: 进阶
 tags: [Git, Hooks, Husky, GitHub Actions, CI]

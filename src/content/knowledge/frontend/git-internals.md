@@ -1,8 +1,8 @@
 ---
 title: Git 原理：快照、对象与分支指针
 summary: 'Git 把每次提交保存成完整快照，底层是 blob、tree、commit、tag 四类对象，用内容哈希串成有向无环图。分支只是一枚指向提交的指针，HEAD 指向当前分支。理解对象模型，merge、rebase、reset 的行为都能推导出来。'
-category: frontend
-node: frontend-git-internals
+category: collab
+node: collab-git-internals
 order: 201
 level: 进阶
 tags: [Git, 对象模型, 快照, 分支指针, HEAD]

@@ -1,8 +1,8 @@
 ---
 title: 常用命令：add、commit、status、log 与 diff
 summary: '日常 Git 操作围绕工作区、暂存区与仓库的三区流转：status 看状态，add 暂存，commit 提交，log 看历史，diff 看差异。掌握 add -p、log 过滤与 diff 范围，就能覆盖大多数协作场景。'
-category: frontend
-node: frontend-git-commands
+category: collab
+node: collab-git-commands
 order: 202
 level: 入门
 tags: [Git, git add, git commit, git log, git diff]

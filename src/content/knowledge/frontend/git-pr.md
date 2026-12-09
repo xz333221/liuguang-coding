@@ -1,8 +1,8 @@
 ---
 title: PR、Issue 与代码评审流程
 summary: 'Pull Request 把分支改动变成可讨论、可检查、可回滚的合并单元。PR 要写清背景、改动与测试，关联 Issue；评审关注正确性、可读性、测试与安全；合并方式按团队规范选择 merge、squash 或 rebase。'
-category: frontend
-node: frontend-git-pr
+category: collab
+node: collab-git-pr
 order: 209
 level: 进阶
 tags: [Git, Pull Request, Issue, 代码评审, 协作]

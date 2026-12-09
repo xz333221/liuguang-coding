@@ -1,8 +1,8 @@
 ---
 title: 撤销操作：reset、revert、restore 与 checkout
 summary: '撤销先分清改动在哪一层：工作区用 restore，暂存区用 restore --staged，本地提交用 reset，已推送的提交用 revert。reset 的三种模式决定是否保留暂存与工作区，reflog 是误操作后的最后一道保险。'
-category: frontend
-node: frontend-git-undo
+category: collab
+node: collab-git-undo
 order: 204
 level: 进阶
 tags: [Git, reset, revert, restore, reflog]

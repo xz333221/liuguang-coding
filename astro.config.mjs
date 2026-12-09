@@ -17,6 +17,18 @@ const ttsProxy = process.env.TTS_PROXY
 export default defineConfig({
   site: 'https://coding.flowdash.cn',
   base,
+  // Git 章从「前端」迁到「工程协作」一级分类后,旧地址 301 到新地址
+  redirects: {
+    '/frontend/git-internals': '/collab/git-internals',
+    '/frontend/git-commands': '/collab/git-commands',
+    '/frontend/git-branch': '/collab/git-branch',
+    '/frontend/git-undo': '/collab/git-undo',
+    '/frontend/git-remote': '/collab/git-remote',
+    '/frontend/git-advanced': '/collab/git-advanced',
+    '/frontend/git-message': '/collab/git-message',
+    '/frontend/git-hooks': '/collab/git-hooks',
+    '/frontend/git-pr': '/collab/git-pr',
+  },
   // 构建输出目录可被环境变量覆盖(蓝绿发布用:构建到 dist-next,成功后再切):
   //   ASTRO_OUT_DIR=dist-next npm run build
   outDir: process.env.ASTRO_OUT_DIR ?? './dist',
