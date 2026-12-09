@@ -118,6 +118,7 @@ sources:
        width="640" height="360">
   <figcaption>图 1:2026 年上半年月活跃用户趋势。</figcaption>
 </figure>
+
 ```
 
 ## alt 与可访问名称

@@ -54,6 +54,7 @@ Promise 内部只有一个状态字段：`pending`（等待）、`fulfilled`（�
   </svg>
   <figcaption>Promise 是单向状态机：pending 只能落定一次；落定后的回调统一走微任务，所以顺序可预测。</figcaption>
 </figure>
+
 ```js
 const p = new Promise((resolve) => {
   resolve(1);

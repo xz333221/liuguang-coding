@@ -1,11 +1,10 @@
 import type { InterviewGroup } from '../types'
 
-/** DOM、BOM 与请求:JD 第 4 条 */
+/** DOM、BOM 与请求*/
 export const domGroup: InterviewGroup = {
   id: 'fe-dom',
   name: 'DOM、BOM 与网络请求',
-  intro: 'JD 点名的 DOM / BOM / Ajax / JSON 都在这里，再加上跨域与存储这两个必问项。',
-  jd: [4],
+  intro: 'DOM / BOM / Ajax / JSON 是前端面试的常见主题，再加上跨域与存储这两个必问项。',
   questions: [
     {
       id: 'fe-dom-event',

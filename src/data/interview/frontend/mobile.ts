@@ -1,11 +1,10 @@
 import type { InterviewGroup } from '../types'
 
-/** 移动端 H5 与适配:JD 第 6 条 */
+/** 移动端 H5 与适配*/
 export const mobileGroup: InterviewGroup = {
   id: 'fe-mobile',
   name: '移动端 H5 与适配',
-  intro: 'JD 明确要求 PC 与 H5 适配经验。这一组的题目几乎都在真机上踩过才有答案。',
-  jd: [6],
+  intro: 'PC 与 H5 适配是移动端面试的高频主题，这一组的题目几乎都在真机上处理过才有答案。',
   questions: [
     {
       id: 'fe-mobile-adapt',

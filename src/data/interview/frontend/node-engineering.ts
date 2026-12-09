@@ -1,11 +1,10 @@
 import type { InterviewGroup } from '../types'
 
-/** Node.js:JD 第 3 条 */
+/** Node.js*/
 export const nodeGroup: InterviewGroup = {
   id: 'fe-node',
   name: 'Node.js 与服务端能力',
-  intro: 'JD 把 Node.js 和 JavaScript 并列要求"精通"，通常是想找能自己搭 BFF、做 SSR 与工具链的人。',
-  jd: [3],
+  intro: 'Node.js 与 JavaScript 常被放在一起考察，通常关注能否自己搭 BFF、做 SSR 与工具链。',
   questions: [
     {
       id: 'fe-node-eventloop',
@@ -182,12 +181,11 @@ function compose(middlewares) {
   ],
 }
 
-/** 工程化与构建:JD 第 8 条 */
+/** 工程化与构建*/
 export const engineeringGroup: InterviewGroup = {
   id: 'fe-engineering',
   name: '工程化与构建',
-  intro: 'JD 第 8 条要求了解 ES6 与工程化工具。这一组考的是"为什么这么配"，不是背配置项。',
-  jd: [8],
+  intro: '工程化这一组考察 ES6 与工程化工具的理解，重点是配置背后的理由，不需要背配置项。',
   questions: [
     {
       id: 'fe-eng-vite-webpack',

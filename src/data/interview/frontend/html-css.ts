@@ -1,11 +1,10 @@
 import type { InterviewGroup } from '../types'
 
-/** HTML 与语义化:JD 第 2、7 条 */
+/** HTML 与语义化*/
 export const htmlGroup: InterviewGroup = {
   id: 'fe-html',
   name: 'HTML 与语义化',
   intro: '标签选得对不对，决定了浏览器、搜索引擎和屏幕阅读器能不能读懂这个页面。',
-  jd: [2, 7],
   questions: [
     {
       id: 'fe-html-semantics',
@@ -147,12 +146,11 @@ export const htmlGroup: InterviewGroup = {
   ],
 }
 
-/** CSS 布局与页面架构:JD 第 2、7 条 */
+/** CSS 布局与页面架构*/
 export const cssGroup: InterviewGroup = {
   id: 'fe-css',
   name: 'CSS 布局与页面架构',
   intro: '盒模型、包含块、层叠上下文这三条线，决定了绝大多数"样式为什么不生效"。',
-  jd: [2, 7],
   questions: [
     {
       id: 'fe-css-box',

@@ -96,6 +96,7 @@ del a, b
   </svg>
   <figcaption>引用计数即时但怕循环引用；循环 GC 定期扫描容器对象，把「只被循环引用」的不可达对象回收掉。</figcaption>
 </figure>
+
 ```python
 import gc
 

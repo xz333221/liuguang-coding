@@ -1,11 +1,10 @@
 import type { InterviewGroup } from '../types'
 
-/** Vue 框架:JD 第 4 条(至少精通一种框架) */
+/** Vue 框架*/
 export const vueGroup: InterviewGroup = {
   id: 'fe-vue',
   name: 'Vue 框架',
-  intro: 'JD 的技能标签里有 Vue。按"响应式 → 组件 → 渲染 → 工程"的顺序问，是这类岗位的常见路径。',
-  jd: [4],
+  intro: 'Vue 这一组按"响应式 → 组件 → 渲染 → 工程"的顺序组织，覆盖常见的考察路径。',
   questions: [
     {
       id: 'fe-vue-reactivity',

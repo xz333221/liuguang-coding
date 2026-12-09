@@ -13,10 +13,7 @@ export function getStaticPaths() {
 
 const { category } = Astro.props
 const total = countQuestions(category)
-// JD 每条要求由哪些组覆盖,页顶对照表用
-const coverage = category.jd.map((_, index) =>
-  category.groups.filter((group) => group.jd.includes(index + 1)),
-)
+
 ---
 
 <DocsLayout
@@ -35,30 +32,13 @@ const coverage = category.jd.map((_, index) =>
   <h1 class="text-[1.75rem] leading-[1.3] font-medium tracking-tight md:text-[2rem]">
     {category.name}面试题
   </h1>
-  <p class="mt-3 text-[0.82rem] text-muted">{category.role}</p>
+
   <p class="mt-4 max-w-[36em] text-[0.95rem] leading-relaxed text-muted">{category.intro}</p>
   <p class="mt-3 max-w-[36em] text-[0.88rem] leading-relaxed text-muted">
     共 <span class="font-mono">{total}</span> 题，分 <span class="font-mono">{category.groups.length}</span> 组。
     答案默认折起，先自己答一遍再展开对照;通读时点「展开全部」。
   </p>
 
-  <details class="lg-qa-jd mt-6">
-    <summary>对照 JD 原文（{category.jd.length} 条）</summary>
-    <ol class="lg-qa-jd-list">
-      {
-        category.jd.map((item, index) => (
-          <li>
-            <p>{item}</p>
-            <p class="lg-qa-jd-cover">
-              {coverage[index].length > 0
-                ? `对应:${coverage[index].map((group) => group.name).join('、')}`
-                : '暂未拆题'}
-            </p>
-          </li>
-        ))
-      }
-    </ol>
-  </details>
 
   <div class="lg-term-tools mt-8">
     <label class="lg-term-search">
@@ -101,7 +81,7 @@ const coverage = category.jd.map((_, index) =>
           <span class="lg-meta ml-2" data-section-count>{group.questions.length}</span>
         </h2>
         <p class="mt-2 max-w-[36em] text-[0.85rem] leading-relaxed text-muted">{group.intro}</p>
-        <p class="mt-1 text-[0.75rem] text-muted">对应 JD 第 {group.jd.join('、')} 条</p>
+
         <div class="mt-5 grid gap-3">
           {group.questions.map((question, index) => (
             <InterviewCard question={question} index={index + 1} groupId={group.id} />

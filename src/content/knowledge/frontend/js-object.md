@@ -105,6 +105,7 @@ Object.keys(obj)                 // ['own'],只列出自身可枚举属性
   </svg>
   <figcaption>原型链是一条单向查找链：自己的属性优先，找不到就交给原型，直到 null 才返回 undefined。</figcaption>
 </figure>
+
 ```js
 const animal = { speak() { return 'sound' } }
 const dog = Object.create(animal)

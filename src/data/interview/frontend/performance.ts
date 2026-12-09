@@ -1,11 +1,10 @@
 import type { InterviewGroup } from '../types'
 
-/** 浏览器渲染与性能:JD 第 2、6 条 */
+/** 浏览器渲染与性能*/
 export const performanceGroup: InterviewGroup = {
   id: 'fe-performance',
   name: '浏览器渲染与性能优化',
-  intro: 'JD 两次提到性能优化。这里按"渲染管线 → 指标 → 手段 → 排查"串成一条能讲清的线。',
-  jd: [2, 6],
+  intro: '性能优化按"渲染管线 → 指标 → 手段 → 排查"串成一条完整的回答线。',
   questions: [
     {
       id: 'fe-perf-navigation',

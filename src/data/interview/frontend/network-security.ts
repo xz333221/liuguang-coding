@@ -1,11 +1,10 @@
 import type { InterviewGroup } from '../types'
 
-/** 网络、缓存与安全:JD 第 5 条(Web 标准与重构)延伸出的必问项 */
+/** 网络、缓存与安全*/
 export const networkSecurityGroup: InterviewGroup = {
   id: 'fe-network-security',
   name: '网络、缓存与安全',
   intro: '缓存决定线上性能与发布正确性，安全决定会不会出事故。这两块几乎每场面试都会问。',
-  jd: [5, 6],
   questions: [
     {
       id: 'fe-net-http-cache',

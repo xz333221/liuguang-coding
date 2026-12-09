@@ -1,15 +1,14 @@
 import type { InterviewGroup } from '../types'
 
-/** 架构、重构与项目表达:JD 第 1、3、5、7 条 */
+/** 架构、重构与项目表达*/
 export const practiceGroup: InterviewGroup = {
   id: 'fe-practice',
   name: '架构、重构与项目表达',
-  intro: 'JD 要的是"有良好架构能力、有成功作品"。这一组没有标准答案，给的是可复用的回答骨架。',
-  jd: [1, 3, 5, 7],
+  intro: '这一组考察架构能力与项目表达，没有标准答案，给的是可复用的回答骨架。',
   questions: [
     {
       id: 'fe-prac-separation',
-      question: 'JD 里的"表现与数据分离"你怎么理解？在项目里怎么落地？',
+      question: '你如何理解"表现与数据分离"？在项目里怎么落地？',
       level: '进阶',
       brief:
         '让数据只描述事实、视图只负责呈现，两者通过明确的契约连接；落地就是分层：请求层拿数据、状态层管客户端态、视图层只读渲染。',
@@ -104,7 +103,7 @@ components/ 只接收 props 渲染,不 import api
     },
     {
       id: 'fe-prac-ux',
-      question: 'JD 要求"对用户体验和交互流程有深入理解"，前端能做什么？',
+      question: '你如何理解"对用户体验和交互流程有深入理解"？前端能做什么？',
       level: '进阶',
       brief:
         '把状态做全（加载、空、错误、成功、无权限），把反馈做即时（乐观更新与骨架屏），把可访问性与容错做扎实，再用数据验证。',

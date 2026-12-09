@@ -24,13 +24,11 @@ export interface InterviewQuestion {
   see?: string[]
 }
 
-/** 一组题:一个面试话题,对应 JD 里的一条或几条要求 */
+/** 一组题:一个面试话题,包含一组相关题目 */
 export interface InterviewGroup {
   id: string
   name: string
   intro: string
-  /** 对应 JD 的第几条要求(1 起) */
-  jd: number[]
   questions: InterviewQuestion[]
 }
 
@@ -39,9 +37,5 @@ export interface InterviewCategory {
   id: string
   name: string
   intro: string
-  /** 题目来源说明:哪个岗位、什么级别 */
-  role: string
-  /** JD 原文逐条,页面顶部对照展示 */
-  jd: string[]
   groups: InterviewGroup[]
 }

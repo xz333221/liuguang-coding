@@ -1,11 +1,10 @@
 import type { InterviewGroup } from '../types'
 
-/** JavaScript 语言核心:JD 第 3、4、8 条 */
+/** JavaScript 语言核心*/
 export const jsGroup: InterviewGroup = {
   id: 'fe-js',
   name: 'JavaScript 语言核心',
   intro: '类型、作用域、this、原型、异步这五条线，是前端面试问得最深也最容易露怯的地方。',
-  jd: [3, 4, 8],
   questions: [
     {
       id: 'fe-js-types',
