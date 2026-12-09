@@ -138,10 +138,6 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-/* flow-mindmap 0.6.x：根节点标题被 .zm-text 的 200px 上限裁切，按布局宽度完整展示 */
-.lg-mindmap :deep(.zm-node.is-root .zm-text) {
-  max-width: none;
-}
 
 .lg-mindmap {
   position: relative;
