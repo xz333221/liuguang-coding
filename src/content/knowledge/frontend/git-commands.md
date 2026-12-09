@@ -6,7 +6,7 @@ node: collab-git-commands
 order: 202
 level: 入门
 tags: [Git, git add, git commit, git log, git diff]
-updated: 2026-12-08
+updated: 2026-12-09
 mindmap: git-commands.mindmap.json
 terms: []
 sources:
@@ -128,6 +128,12 @@ git config --global core.autocrlf input   # Windows 下统一换行
 ```
 
 别名只影响本地，团队可以各自配置。换行符配置要统一，否则跨平台协作会出现整文件 diff。
+
+## 工具：zen-gitsync
+
+同时维护多个仓库时，逐个执行 `git add`、`git commit`、`git push` 比较耗时。zen-gitsync 提供可视化 Git 面板：选中文件、填写提交信息后一键完成暂存、提交与推送；也可以根据 diff 生成提交信息、定时后台同步，并在一个界面内管理分支、远程、Stash、Tag 与自定义命令流。
+
+工具地址：[zen-gitsync](https://zen-gitsync.flowdash.cn/)
 
 ## 小结
 
