@@ -64,7 +64,7 @@ Map<String, Integer> map = new HashMap<>();
 int v = map.get("不存在的key") + 1;   // get 返回 null,拆箱 NPE
 ```
 
-get 返回 Integer，可能是 null；`+ 1` 触发拆箱，炸。这类 NPE 堆栈指向一行看起来人畜无害的算式，排查时先想「这里有没有包装类型参与了运算」。防御写法：先判空，或者用 getOrDefault：
+get 返回 Integer，可能是 null；`+ 1` 触发拆箱，报错。这类 NPE 堆栈指向一行看起来人畜无害的算式，排查时先想「这里有没有包装类型参与了运算」。防御写法：先判空，或者用 getOrDefault：
 
 ```java
 int v = map.getOrDefault("不存在的key", 0) + 1;
@@ -110,7 +110,7 @@ Integer n = null;
 int x = true ? n : 0;   // NPE!
 ```
 
-两个分支一个是 Integer 一个是 int，表达式整体按 int 算，n 被拆箱——null 拆箱，炸。三元两边类型不一致时，编译器会做拆箱 / 提升统一类型，这是语言规范定的，不是 bug。
+两个分支一个是 Integer 一个是 int，表达式整体按 int 算，n 被拆箱——null 拆箱，报错。三元两边类型不一致时，编译器会做拆箱 / 提升统一类型，这是语言规范定的，不是 bug。
 
 ## 装箱还影响重载挑选
 

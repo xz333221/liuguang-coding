@@ -40,7 +40,7 @@
     },
     {
       "id": "pitfall",
-      "text": "坑",
+      "text": "常见问题",
       "children": [
         { "id": "pitfall-scope", "text": "序号要跨渲染保留", "children": [] },
         { "id": "pitfall-cleanup", "text": "effect 清理两件事", "children": [] },

@@ -78,7 +78,7 @@ sources:
 
 `flex-direction: row` 的主轴起点就是 inline 轴的起点。RTL 下起点在右边，整个顺序自动镜像，不需要写 `row-reverse`。一个 `display: flex` 加 `gap: 8px` 的工具栏，LTR 下从左往右排，RTL 下从右往左排，样式表一个字都不用改。
 
-坑在于用 `row-reverse` 去实现「图标在右」的布局。这样写等于把方向写死在代码里：RTL 下起点已经在右，再 reverse 一次，图标跑回左边，变成双重翻转。
+问题在于用 `row-reverse` 去实现「图标在右」的布局。这样写等于把方向写死在代码里：RTL 下起点已经在右，再 reverse 一次，图标跑回左边，变成双重翻转。
 
 grid 同理，自动排列从 inline-start 开始，RTL 下第一列在右侧。`grid-template-columns: 200px 1fr` 在 RTL 下，固定的 200px 那一列就跑到右边，模板不用改。
 
@@ -131,7 +131,7 @@ RTL 段落里出现英文单词、数字、URL 时，浏览器用 Unicode 双向
 
 不要用 U+200E、U+202B 这些不可见的 Unicode 控制符调方向。它们在编辑器里看不见，复制粘贴会丢，维护的人根本不知道问题出在哪。用元素和属性，语义清楚。
 
-## 定位与 transform 的坑
+## 定位与 transform 的常见问题
 
 绝对定位的偏移是物理的。徽标用 `right: -4px` 挂在右上角，RTL 下它仍在右上，而右上已经成了内容的起始侧：
 

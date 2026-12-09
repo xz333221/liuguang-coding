@@ -145,7 +145,7 @@ qc.invalidateQueries({ queryKey: ['orders'], refetchType: 'none' });
 
 改完列表里某一项， 与其失效整个列表再全量拉一遍， 不如 `setQueryData` 就地改。列表很长、接口很慢时， 差别很明显。
 
-## 坑
+## 常见问题
 
 | 现象 | 原因 | 改法 |
 | --- | --- | --- |

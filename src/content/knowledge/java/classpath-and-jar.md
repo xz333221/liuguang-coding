@@ -65,7 +65,7 @@ jar 项直接定位到 jar 内部的类，不用解压。lib 目录下 jar 很�
 清单没写对，运行时就报找不到类，常见两个：
 
 - `ClassNotFoundException`：加载时主动找某个类没找到，常出现在 Class.forName、引了编译期有运行期没有的依赖；
-- `NoClassDefFoundError`：编译时这个类还在，运行时没了(或者它的静态初始化炸了)。
+- `NoClassDefFoundError`：编译时这个类还在，运行时没了(或者它的静态初始化失败)。
 
 排查思路都一样：确认那个类到底在哪个目录 / jar 里，再看 classpath 有没有包含它。IDE 里跑没事、命令行跑报错，九成是两边 classpath 不一致。
 

@@ -143,7 +143,7 @@ mybatis-plus:
       logic-not-delete-value: 0
 ```
 
-两个坑必须知道：
+两个常见问题必须知道：
 
 1. **手写 XML 的 SQL 不会自动加条件**。你自己写的 `select` 要显式写 `deleted = 0`，否则删掉的数据会冒出来；
 2. **唯一索引要重新设计**。`user_name` 唯一时，删掉的行还占着这个名字，再注册同名用户就冲突。常见做法是把唯一索引改成 `(user_name, deleted)` 或者删除时把名字写成 `name_deleted_时间戳`。

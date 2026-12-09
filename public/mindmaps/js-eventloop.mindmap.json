@@ -8,7 +8,7 @@
       "children": [
         { "id": "stack-frame", "text": "调用压帧、返回弹出", "children": [] },
         { "id": "stack-empty", "text": "栈空才取下一个任务", "children": [] },
-        { "id": "stack-error", "text": "栈外的错接不住", "children": [] }
+        { "id": "stack-error", "text": "栈外错误无法捕获", "children": [] }
       ]
     },
     {
@@ -30,11 +30,19 @@
       ]
     },
     {
+      "id": "chromium",
+      "text": "Chromium 消息泵",
+      "children": [
+        { "id": "chromium-default", "text": "MessagePumpDefault::Run 为 for (;;)", "children": [] },
+        { "id": "chromium-win", "text": "MessagePumpForUI::DoRunLoop 同样循环", "children": [] }
+      ]
+    },
+    {
       "id": "starve",
       "text": "微任务饥饿",
       "children": [
         { "id": "starve-cause", "text": "不断产生新微任务", "children": [] },
-        { "id": "starve-sign", "text": "页面卡死且不报错", "children": [] },
+        { "id": "starve-sign", "text": "页面失去响应且不报错", "children": [] },
         { "id": "starve-find", "text": "Performance 看长任务", "children": [] }
       ]
     },

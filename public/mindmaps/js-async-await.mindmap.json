@@ -40,7 +40,7 @@
     },
     {
       "id": "pitfalls",
-      "text": "常见坑",
+      "text": "常见问题",
       "children": [
         { "id": "pitfalls-foreach", "text": "forEach 不等待回调", "children": [] },
         { "id": "pitfalls-swallow", "text": "没人接的拒绝被吞", "children": [] },

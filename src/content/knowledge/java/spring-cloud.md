@@ -124,7 +124,7 @@ public interface InventoryClient {
 
 方法签名就是请求，注解就是路径与方法，序列化交给消息转换器。调用方看起来像本地方法，底下是一次 HTTP 请求——这个「像」要记住，否则容易忘了它会超时、会失败。
 
-超时是必须显式配的：`spring.cloud.openfeign.client.config.default.connectTimeout` 与 `readTimeout`。默认值在分布式环境下往往太长，一个卡住的下游能把上游线程吃光。
+超时是必须显式配的：`spring.cloud.openfeign.client.config.default.connectTimeout` 与 `readTimeout`。默认值在分布式环境下往往太长，一个停滞的下游能把上游线程吃光。
 
 ## 稳定性：熔断、限流、追踪
 
@@ -152,7 +152,7 @@ Spring Cloud 按年份发布「列车」，一列车里的组件版本互相兼�
 </dependencyManagement>
 ```
 
-具体哪个 train 配哪个 Spring Boot 版本，**只能查官方兼容表**，不要凭印象写。版本对不上时的报错通常很隐蔽：启动成功，某个自动配置悄悄不生效，运行时才炸。这是微服务项目里最常见的一类「玄学问题」。
+具体哪个 train 配哪个 Spring Boot 版本，**只能查官方兼容表**，不要凭印象写。版本对不上时的报错通常很隐蔽：启动成功，某个自动配置悄悄不生效，运行时才报错。这是微服务项目里最常见的一类「玄学问题」。
 
 ## 小结
 

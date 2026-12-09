@@ -108,7 +108,7 @@ re.match(r"(?:ab)+", "ababab").group()
 
 ## findall 与分组
 
-`findall` 的行为随分组变化，是最容易踩的坑：
+`findall` 的行为随分组变化，是最容易出错的地方：
 
 ```python
 re.findall(r"\d+", "a1 b22")              # ['1', '22'] 无分组:整个匹配

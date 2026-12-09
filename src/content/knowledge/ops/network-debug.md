@@ -77,7 +77,7 @@ tcpdump -i eth0 -nn -w /tmp/cap.pcap 'tcp[tcpflags] & tcp-syn != 0'
 
 - 只有 SYN 没有 SYN-ACK：请求到了但对端没回，查后端监听与防火墙；
 - 有 SYN-ACK 但客户端没 ACK：回程路由或防火墙问题；
-- 三次握手完成但没有 HTTP 数据：应用层卡住；
+- 三次握手完成但没有 HTTP 数据：应用层停滞；
 - 大量 RST：端口未监听或被中间设备重置。
 
 ## 代理与 TLS 拦截

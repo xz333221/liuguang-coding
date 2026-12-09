@@ -130,7 +130,7 @@ export default defineConfig({
 
 开发期的模块图是「用到的才编译」，构建期必须看到全部代码才能安全删除未使用的导出。同一个项目 dev 启动几秒、build 花上一分钟，是两条链路的正常差异，不是配置写坏了。
 
-## ESM 与 CJS 混用的坑
+## ESM 与 CJS 混用的常见问题
 
 - 命名导入缺失： 只发 CommonJS 的包，在 dev 里 `import { debounce } from 'pkg'` 可能报找不到导出。预构建靠静态分析 CommonJS 源码推断导出名，`module.exports = factory()` 这类动态结果推不出来。把包加进 optimizeDeps.include，或改成默认导入再取属性。
 - 子路径被 exports 挡住： 包声明 exports 字段后，`import 'pkg/dist/index.js'` 会解析失败，因为这个子路径没有导出。用包提供的入口，或换一个暴露了该子路径的版本。

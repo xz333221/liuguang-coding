@@ -99,7 +99,7 @@ OOM 自动留 dump、GC 日志滚动保留，事后才有得分析。-Xms=-Xmx �
 | --- | --- | --- |
 | CPU 高 | top -Hp + jstack nid | Arthas thread -n |
 | 内存涨/OOM | jstat -gcutil + jmap histo | dump + MAT 支配树 |
-| 卡死/慢 | jstack 看 BLOCKED/死锁 | Arthas trace 耗时 |
+| 无响应/慢 | jstack 看 BLOCKED/死锁 | Arthas trace 耗时 |
 | GC 频繁 | jstat FGC + gc 日志 | 调堆/收集器/查泄漏 |
 
 ## 小结

@@ -91,7 +91,7 @@ kafka-topics.sh --bootstrap-server localhost:9092 \
 
 键压缩适合“每个 key 只保留最新值”的场景，例如配置同步；普通事件流用删除策略。
 
-## 常见坑
+## 常见问题
 
 - **副本因子 1**：节点故障即丢分区；
 - **min.insync.replicas 与 acks 不匹配**：可靠性预期落空；

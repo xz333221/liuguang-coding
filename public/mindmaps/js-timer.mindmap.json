@@ -40,7 +40,7 @@
     },
     {
       "id": "pitfalls",
-      "text": "常见坑",
+      "text": "常见问题",
       "children": [
         { "id": "pitfalls-drift", "text": "setInterval 节奏漂移", "children": [] },
         { "id": "pitfalls-recursive", "text": "递归 setTimeout 修法", "children": [] },

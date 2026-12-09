@@ -30,7 +30,7 @@ cycle("AB")                 # A, B, A, B, ... 无限
 repeat("x", 3)              # x, x, x
 ```
 
-这三个都不会自行结束，必须配合 `islice`、`zip`、显式 `break` 或条件消费，否则会耗尽内存或卡死。`count` 常用于给记录编号，`cycle` 用于轮询配色、轮转节点。
+这三个都不会自行结束，必须配合 `islice`、`zip`、显式 `break` 或条件消费，否则会耗尽内存或长时间阻塞。`count` 常用于给记录编号，`cycle` 用于轮询配色、轮转节点。
 
 ```python
 from itertools import islice

@@ -57,7 +57,7 @@ http_requests_total{method="GET",status="500"} 12
 http_request_duration_seconds_bucket{le="0.5"} 1024
 ```
 
-标签要有边界：`status`、`method`、`route` 可以，用户 ID、订单号不能做标签，否则时间序列数量爆炸。
+标签要有边界：`status`、`method`、`route` 可以，用户 ID、订单号不能做标签，否则时间序列数量爆报错。
 
 ## 告警设计
 
@@ -89,7 +89,7 @@ http_request_duration_seconds_bucket{le="0.5"} 1024
 
 看板不是越多越好，值班时需要一屏看到“是否正常、哪里异常”。
 
-## 常见坑
+## 常见问题
 
 - **只监控 CPU**：CPU 正常但错误率飙升；
 - **平均延迟**：长尾被平均掉；

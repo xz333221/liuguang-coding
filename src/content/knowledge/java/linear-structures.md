@@ -81,7 +81,7 @@ it.next(); it.remove();    // 迭代器已在位置上,删除才是真 O(1)
 
 ## 链表的两个基本操作
 
-反转，三指针原地搞定：
+反转，三指针原地完成：
 
 ```java
 Node prev = null, cur = head;

@@ -40,7 +40,7 @@
     },
     {
       "id": "pitfalls",
-      "text": "常见坑",
+      "text": "常见问题",
       "children": [
         { "id": "pitfalls-once", "text": "迭代器用完即废", "children": [] },
         { "id": "pitfalls-break", "text": "break 触发 return", "children": [] },

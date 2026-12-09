@@ -119,7 +119,7 @@ find /data/logs -name '*.log' -mtime +7 -print
 find . -name '*.log' -mtime +7 -delete   # 删除前先 -print 核对
 ```
 
-## 常见坑
+## 常见问题
 
 - **管道吞掉错误**：只看最后一条命令的退出码，配合 `pipefail`；
 - **`rm $var` 未加引号**：路径含空格时误删；

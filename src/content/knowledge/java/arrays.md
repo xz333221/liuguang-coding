@@ -96,7 +96,7 @@ b[1] = 100;                    // 改第二个
 最后一个元素的下标是 `length - 1`。下标越界不会编译报错，运行时抛 `ArrayIndexOutOfBoundsException`：
 
 ```java
-System.out.println(b[3]);   // 运行时炸:下标 3 不存在
+System.out.println(b[3]);   // 运行时抛出异常:下标 3 不存在
 ```
 
 编译器不管下标范围，因为它经常是变量，只有运行时才知道。所以循环遍历的条件写 `i < b.length`，上一篇强调的边界差一在这里最常犯。

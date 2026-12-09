@@ -144,7 +144,7 @@ function fakeNew(Ctor, ...args) {
 }
 ```
 
-第 4 步是坑：`return {}` 会顶掉新对象，`return 1` 被忽略。函数也算对象，`return function () {}` 同样会顶掉。
+第 4 步是易错点：`return {}` 会顶掉新对象，`return 1` 被忽略。函数也算对象，`return function () {}` 同样会顶掉。
 
 `instanceof` 就是沿这条链找：只要构造函数的 `prototype` 出现在对象的原型链上，结果就是 `true`。所以 `p instanceof Person` 为真，`p instanceof Object` 也为真。
 
@@ -184,7 +184,7 @@ p.greet()      // 'hi, a'
 
 要扩展就写成普通函数，`Object.keys(obj)` 而不是 `obj.keys()`。这是标准库这两年的方向：方法放到构造函数上，不放到实例上。
 
-需要纯粹的键值容器时用 `Object.create(null)`，它没有原型：`dict.toString` 是 `undefined`，`'toString' in dict` 也是 `false`，存用户输入的键名时不用担心 `__proto__`、`constructor` 这类键名搞出意外行为。
+需要纯粹的键值容器时用 `Object.create(null)`，它没有原型：`dict.toString` 是 `undefined`，`'toString' in dict` 也是 `false`，存用户输入的键名时不用担心 `__proto__`、`constructor` 这类键名产生意外行为。
 
 ## 小结
 

@@ -1,6 +1,6 @@
 ---
 title: 动效与 prefers-reduced-motion
-summary: '动效是增强，必须先能关掉；系统声明减少动态时，把时长压到 0.01ms 而不是 animation: none，因为事件仍会派发，依赖 transitionend 收尾的逻辑才不会卡住。'
+summary: '动效是增强，必须先能关掉；系统声明减少动态时，把时长压到 0.01ms 而不是 animation: none，因为事件仍会派发，依赖 transitionend 收尾的逻辑才不会停滞。'
 category: frontend
 node: frontend-style-motion
 order: 82
@@ -106,7 +106,7 @@ overlay.addEventListener('transitionend', () => overlay.remove())
 
 `0.01ms` 保留了完整的事件序列： 开始与结束落在同一帧，视觉上等于瞬时，但依赖事件的逻辑照常跑。这就是兜底代码不用 `0` 的原因。
 
-`animation-iteration-count: 1` 会让无限循环的骨架屏与旋转指示器停下，看起来像卡死。加载中的语义不能丢，给它单独放行：
+`animation-iteration-count: 1` 会让无限循环的骨架屏与旋转指示器停下，看起来像停止响应。加载中的语义不能丢，给它单独放行：
 
 ```css
 @media (prefers-reduced-motion: reduce) {
@@ -151,6 +151,6 @@ element.animate(
 - 动效只负责反馈与空间关系，缺了不丢信息，是增强不是必需；
 - 时长按距离定，常见 80-320ms，超过 400ms 会被感知为卡；
 - 只动 `transform` 与 `opacity`，其余属性每帧都会触发布局或重绘；
-- 减少动态偏好下把时长压到 0.01ms，`transitionend` 仍会派发，收尾逻辑不会卡住；
+- 减少动态偏好下把时长压到 0.01ms，`transitionend` 仍会派发，收尾逻辑不会停滞；
 - `transition-duration: 0s` 与 `animation: none` 会让依赖事件收尾的逻辑永远等下去；
 - 无限循环的加载指示器要单独放行，`scroll-behavior`、自动播放与 JS 动画都要各自处理。

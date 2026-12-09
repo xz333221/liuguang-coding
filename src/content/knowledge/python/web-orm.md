@@ -125,7 +125,7 @@ count = session.scalar(select(func.count()).select_from(User))
 - `select()` 构建语句，`where`/`order_by`/`limit` 链式组合；
 - `session.scalars()` 返回单列标量流，`session.execute()` 返回行；
 - 更新与删除用 `update()`/`delete()`，批量操作避免逐条对象修改；
-- 复杂查询直接写 SQL 片段(`text()`)，不要为了纯 ORM 把可读性弄差。
+- 复杂查询直接写 SQL 片段(`text()`)，不要为了纯 ORM 降低可读性。
 
 ## N+1 与预加载
 

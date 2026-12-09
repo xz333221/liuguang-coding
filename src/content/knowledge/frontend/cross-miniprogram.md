@@ -21,7 +21,7 @@ sources:
     note: 容器侧 WebView 的生命周期回调与 JS 注入接口。
 ---
 
-上一篇把网页装进桌面壳，靠 IPC 换系统能力。手机上还有两种更轻的容器：一种是小程序，代码跑在平台自己的运行时里；另一种是 Hybrid，页面就是普通网页，只是被塞进了 App 的 WebView。
+上一篇把网页装进桌面壳，靠 IPC 换系统能力。手机上还有两种更轻的容器：一种是小程序，代码跑在平台自己的运行时里；另一种是 Hybrid，页面就是普通网页，只是被嵌入 App 的 WebView。
 
 ## 逻辑层与视图层是两个线程
 
@@ -51,7 +51,7 @@ this.setData({ [`list[${index}].done`]: true });
 
 路径写法只把变化的那一个字段送过去，视图层也只 diff 这一处。列表滚动加载、开关切换这类高频更新，差别是几十毫秒和几毫秒。
 
-几个明确的坑：
+几个明确的问题：
 
 - 单次 `setData` 的数据量官方上限是 1024KB，超了直接报错；实际建议压到几十 KB，序列化本身就占主线程。
 - `this.data.list.push(x)` 不会触发渲染。`data` 是普通对象，不是响应式的，改完必须再 `setData` 一次。
@@ -143,7 +143,7 @@ function callNative(method, params = {}) {
 const { latitude, longitude } = await callNative('getLocation');
 ```
 
-桥的三个坑，几乎每个 Hybrid 项目都会遇到：
+桥的三个问题，几乎每个 Hybrid 项目都会遇到：
 
 - 注入时机。iOS 的 `messageHandlers` 在页面加载前由原生配置，但 H5 在 `DOMContentLoaded` 就调用时，对象可能还没挂上，报 `undefined is not an object`。要么原生在 `didCreateWebView` 时就注入，要么 H5 侧轮询一个 ready 标记。
 - 高频调用丢消息。用改 `location.href` 的方式，连续调用时后一次会覆盖前一次；用 iframe 方式，Android 上需要把节点插进 DOM 再移除才生效，而且几十次之后会有明显卡顿。埋点上报要合并成批量。

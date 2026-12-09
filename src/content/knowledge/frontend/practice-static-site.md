@@ -116,7 +116,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 40px 24px; }
 @media (min-width: 720px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 ```
 
-`--measure: 68ch` 把正文行宽锁在 68 个字符，`ch` 是数字 0 的宽度，跟着字号变。行宽超过 80 个字符，眼睛换行时容易串行。`minmax(0, 1fr)` 里的 `0` 不能省，默认最小宽度是 `auto`，一格长 URL 就能把整列顶宽，页面出现横向滚动条，第 4 章 grid 那篇讲过这个坑。
+`--measure: 68ch` 把正文行宽锁在 68 个字符，`ch` 是数字 0 的宽度，跟着字号变。行宽超过 80 个字符，眼睛换行时容易串行。`minmax(0, 1fr)` 里的 `0` 不能省，默认最小宽度是 `auto`，一格长 URL 就能把整列顶宽，页面出现横向滚动条，第 4 章 grid 那篇讲过这个问题。
 
 ## 高亮当前页
 
@@ -178,7 +178,7 @@ export default defineConfig({
 
 `preview` 与 `dev` 不是一回事。dev 按请求转译源码，preview 拿 `dist` 起一个普通静态服务器，只有后者能验证路径、`base` 和产物完整性。上线前跑一次，比上线后对着白屏猜要快。
 
-## 几个必踩的坑
+## 几个常见问题
 
 | 现象 | 原因 | 改法 |
 | --- | --- | --- |

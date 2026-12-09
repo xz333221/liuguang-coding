@@ -106,7 +106,7 @@ proxy.find(1);   // 触发 invoke,织入日志
 - 不能代理 final 类 / final 方法(无法继承/覆写)；
 - 通过方法拦截回调(MethodInterceptor)织入。
 
-Spring AOP 默认：有接口用 JDK 代理，无接口用 CGLIB;Spring Boot 2.x 起默认统一 CGLIB(proxyTargetClass=true)，避免"注入接口类型 vs 实现类型"的坑。
+Spring AOP 默认：有接口用 JDK 代理，无接口用 CGLIB;Spring Boot 2.x 起默认统一 CGLIB(proxyTargetClass=true)，避免"注入接口类型 vs 实现类型"的问题。
 
 ## 与 Spring AOP 的关系
 

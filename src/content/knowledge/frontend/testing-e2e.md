@@ -151,12 +151,12 @@ npx playwright test --shard=3/3
 
 三个 job 并行，每个只跑三分之一。分片按文件切，所以用例分布要均匀。一个文件里塞了 200 条用例，它就会成为木桶最短的那块板。CI 里用矩阵跑这三个 job，见第 16 章讲 CI 门禁那篇。
 
-## 几个常见的坑
+## 几个常见问题
 
 - `waitForTimeout`： 代码里出现 `await page.waitForTimeout(2000)`，说明在拿固定睡眠赌加载时间。机器快就白等，机器慢还是红。换成对目标状态的断言。
 - 用 `isVisible()` 做等待： 它立刻返回当前状态，元素还没出现就是 `false`，不会重试。要等就用 `expect(locator).toBeVisible()`。
 - 严格模式撞上多个元素： 报 `strict mode violation`，把定位器收窄到具体的行、卡片或对话框，不要加 `.first()` 糊过去。
-- 用例互相依赖： 上一条建了订单，下一条去查。Playwright 默认每条用例一个新 context，顺序一改就全崩。需要串行的场景显式用 `test.describe.serial`，并接受它不能分片。
+- 用例互相依赖： 上一条建了订单，下一条去查。Playwright 默认每条用例一个新 context，顺序一改就全部失败。需要串行的场景显式用 `test.describe.serial`，并接受它不能分片。
 - 只在本地绿的用例： 本地连的是 dev 服务器，CI 起的是 preview 产物，路由回退、资源路径的差异会让一批用例只在 CI 红。两边跑同一份产物。
 - 忘了装浏览器： CI 上报 `Executable doesn't exist`，要先跑 `npx playwright install --with-deps chromium`。
 

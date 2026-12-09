@@ -42,7 +42,7 @@
     },
     {
       "id": "pitfall",
-      "text": "坑",
+      "text": "常见问题",
       "children": [
         { "id": "pitfall-buffer", "text": "代理缓冲导致延迟", "children": [] },
         { "id": "pitfall-limit", "text": "同域 6 连接上限", "children": [] },

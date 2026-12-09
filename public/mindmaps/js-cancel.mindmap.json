@@ -40,7 +40,7 @@
     },
     {
       "id": "custom",
-      "text": "自写与坑",
+      "text": "自写与常见问题",
       "children": [
         { "id": "custom-check", "text": "先查 aborted", "children": [] },
         { "id": "custom-share", "text": "共享 controller 的误伤", "children": [] },

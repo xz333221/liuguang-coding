@@ -37,7 +37,7 @@ total('19.9', 2)        // 39.8,靠隐式转换碰巧对
 total('19.9 元', 2)     // NaN,不抛错
 ```
 
-`NaN` 不会中断执行，它会一路参与运算、一路向后传递，直到某处 `toFixed` 或者渲染时才炸。这时候的调用栈指向的是渲染函数，离真正的源头隔了七八层。线上环境更难查：用户看到的是一块空白，控制台只有一行 `Cannot read properties of undefined`。
+`NaN` 不会中断执行，它会一路参与运算、一路向后传递，直到某处 `toFixed` 或者渲染时才报错。这时候的调用栈指向的是渲染函数，离真正的源头隔了七八层。线上环境更难查：用户看到的是一块空白，控制台只有一行 `Cannot read properties of undefined`。
 
 字段改名、少传参数、把字符串当数字用、忘了处理 `null`，这些错误都属于同一类：值在运行时才到达，而代码没有对它的形状做任何约定。
 
@@ -80,7 +80,7 @@ function total(price, count) {
 
 | 选项 | 作用 | 关掉之后的后果 |
 | --- | --- | --- |
-| `strictNullChecks` | `null` 与 `undefined` 不能赋给其他类型 | `undefined` 可以随便塞进 `string` |
+| `strictNullChecks` | `null` 与 `undefined` 不能赋给其他类型 | `undefined` 可以随便放入 `string` |
 | `noImplicitAny` | 推断不出类型时报错 | 参数悄悄变成 `any`，检查全部失效 |
 | `strictFunctionTypes` | 函数参数位置逆变检查 | 回调参数可以随意放宽 |
 | `strictBindCallApply` | `call`、`apply`、`bind` 的参数检查 | 传错参数一声不响 |

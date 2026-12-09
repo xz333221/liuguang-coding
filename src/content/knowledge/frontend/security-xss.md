@@ -113,7 +113,7 @@ function safeHref(input) {
 | JS 字符串 | `const a = '{{x}}'` | `JSON.stringify` |
 | CSS 值 | `style="color:{{x}}"` | 尽量不拼，改用类名 |
 
-两个高频坑。
+两个高频问题。
 
 属性值不加引号：`<a title={{x}}>` 时，输入 `x onmouseover=alert(1)` 里的空格会闭合属性并开一个新属性，后面的编码做得再好也没用。属性值永远加引号。
 

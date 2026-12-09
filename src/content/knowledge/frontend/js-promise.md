@@ -21,7 +21,7 @@ sources:
     note: 状态转换与 then 的执行语义定义。
 ---
 
-上一篇讲清了 `then` 的回调为什么排在微任务队列里，没讲 `then` 为什么每次返回一个新 Promise，也没讲错误怎么从链头一路传到末尾的 `catch`。这两件事不搞清楚，链式调用就只能靠背。
+上一篇讲清了 `then` 的回调为什么排在微任务队列里，没讲 `then` 为什么每次返回一个新 Promise，也没讲错误怎么从链头一路传到末尾的 `catch`。这两件事不清楚，链式调用就只能靠背。
 
 ## 三种状态
 
@@ -146,7 +146,7 @@ const delay = (ms, value, fail = false) =>
 
 - `all([])` 与 `allSettled([])` 立刻 fulfilled，结果是空数组；
 - `any([])` 立刻以 `AggregateError` 拒绝，`errors` 是空数组；
-- `race([])` 永远 pending，不 resolve 也不 reject，`await` 会卡死。
+- `race([])` 永远 pending，不 resolve 也不 reject，`await` 会一直挂起。
 
 ## 手写超时
 

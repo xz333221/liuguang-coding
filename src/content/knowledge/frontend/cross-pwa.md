@@ -74,7 +74,7 @@ self.addEventListener('fetch', (event) => {
 
 `event.waitUntil` 不是可选项。回调同步返回之后，浏览器认为事件处理完毕，可能立刻终止 worker，异步的 `cache.addAll` 会被掐断；传进去的 Promise 让浏览器延长生命周期，直到它 settle。
 
-`install` 最容易踩的坑是 `addAll` 的原子性：清单里任何一个地址返回 404，整个 install 失败，新版本装不上，旧版本继续控制页面。用户刷新十次看到的还是老界面，控制台只有一条 `ServiceWorker registration failed`。预缓存清单要在发布前用脚本核一遍。
+`install` 最容易出错的地方是 `addAll` 的原子性：清单里任何一个地址返回 404，整个 install 失败，新版本装不上，旧版本继续控制页面。用户刷新十次看到的还是老界面，控制台只有一条 `ServiceWorker registration failed`。预缓存清单要在发布前用脚本核一遍。
 
 ## skipWaiting 与 clients.claim 的代价
 
@@ -101,7 +101,7 @@ navigator.serviceWorker.register('/sw.js').then((reg) => {
   });
 });
 
-// 只刷新一次,否则 controllerchange 会把页面刷成死循环
+// 只刷新一次,否则 controllerchange 会导致页面反复刷新
 let refreshing = false;
 navigator.serviceWorker.addEventListener('controllerchange', () => {
   if (refreshing) return;
@@ -141,7 +141,7 @@ async function staleWhileRevalidate(request) {
 
 ## 缓存版本与离线回退页
 
-缓存名就是版本号，发布时改一个字符。改了名，install 会新建空缓存，activate 把不在白名单里的旧缓存全删掉。忘了改名是另一种常见的坑：HTML 已更新，引用的 JS 文件名也变了，但 `caches.match` 命中的仍是上一版资源，现象是「发版了但样式还是旧的」，强制刷新才有用。
+缓存名就是版本号，发布时改一个字符。改了名，install 会新建空缓存，activate 把不在白名单里的旧缓存全删掉。忘了改名是另一种常见的问题：HTML 已更新，引用的 JS 文件名也变了，但 `caches.match` 命中的仍是上一版资源，现象是「发版了但样式还是旧的」，强制刷新才有用。
 
 `fetch` 里还要区分导航请求与资源请求，导航失败时返回离线页，比浏览器自带的错误页体面得多：
 

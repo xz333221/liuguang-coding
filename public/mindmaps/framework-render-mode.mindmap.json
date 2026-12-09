@@ -49,7 +49,7 @@
     },
     {
       "id": "ssr-pitfalls",
-      "text": "SSR 的坑",
+      "text": "SSR 的常见问题",
       "children": [
         { "id": "ssr-pitfalls-window", "text": "没有 window", "children": [] },
         { "id": "ssr-pitfalls-effect", "text": "不跑挂载钩子", "children": [] },

@@ -34,7 +34,7 @@ console.log(res.ok);     // false
 
 `fetch` 的 Promise 只在网络层失败时 reject: 断网、DNS 解析不出来、被 CORS 拦下、请求被 abort。只要响应头到了， 哪怕是 500， Promise 也是 fulfilled。
 
-于是「接口挂了但页面没反应」几乎都是这个原因： 代码写在 `catch` 里判断失败， 而 4xx 根本不走 `catch`。`res.json()` 拿到的是错误响应的正文， 类型不符合预期， 后面在渲染处炸掉， 报错位置离真正的原因隔了好几层。
+于是「接口挂了但页面没反应」几乎都是这个原因： 代码写在 `catch` 里判断失败， 而 4xx 根本不走 `catch`。`res.json()` 拿到的是错误响应的正文， 类型不符合预期， 后面在渲染阶段报错， 报错位置离真正的原因隔了好几层。
 
 正确的入口只有一条： 先看 `res.ok`， 再决定要不要读正文。
 
@@ -48,7 +48,7 @@ console.log(res.ok);     // false
 | HTTP 层 | 404、401、500、503 | `res.ok === false` | 429 与 5xx 可重试， 4xx 不行 |
 | 业务层 | 200 + `{ code: 40001 }` | 自己判响应体 | 一般不可， 重试也是同样结果 |
 
-业务层那行最容易被漏掉。很多后端约定 HTTP 状态永远是 200， 用 `code` 字段区分成败， 前端如果只判 `res.ok`， 会把「余额不足」当成成功， 把 `null` 当成数据塞进列表。
+业务层那行最容易被漏掉。很多后端约定 HTTP 状态永远是 200， 用 `code` 字段区分成败， 前端如果只判 `res.ok`， 会把「余额不足」当成成功， 把 `null` 当成数据放入列表。
 
 还有一种混合情况： 网关返回 200， 里面的 `code` 是 `500`。这时代码必须两层都判， 不能只看一层。
 
@@ -97,7 +97,7 @@ async function request<T>(url: string, init: RequestInit & { timeout?: number } 
 }
 ```
 
-`res.json()` 在正文为空时抛 `SyntaxError: Unexpected end of JSON input`， 204 和 205 必须提前返回。同理， 接口返回 `text/plain` 或 HTML 错误页时也会在这里炸， 所以 `catch(() => null)` 是必要的兜底。
+`res.json()` 在正文为空时抛 `SyntaxError: Unexpected end of JSON input`， 204 和 205 必须提前返回。同理， 接口返回 `text/plain` 或 HTML 错误页时也会在这里报错， 所以 `catch(() => null)` 是必要的兜底。
 
 `AbortSignal.timeout` 触发的拒绝 `name` 是 `TimeoutError`， 和用户主动取消的 `AbortError` 分开， 埋点时能看出是超时多还是用户跑得快。
 
@@ -119,7 +119,7 @@ function shouldRetry(err) {
 }
 ```
 
-值得重试的是「这次不行， 下次可能行」： 429 限流、502 网关错误、503 服务不可用、504 网关超时。400、401、403、404、422 重试多少次都是同一个结果， 401 还要走刷新令牌的流程， 直接重试会打成死循环。
+值得重试的是「这次不行， 下次可能行」： 429 限流、502 网关错误、503 服务不可用、504 网关超时。400、401、403、404、422 重试多少次都是同一个结果， 401 还要走刷新令牌的流程， 直接重试会形成无限重试循环。
 
 500 通常也不该重试。它是服务端代码抛异常， 不是临时拥塞， 重试只会让日志多几倍。
 
@@ -151,7 +151,7 @@ async function withRetry(fn, { retries = 2, base = 300, cap = 8000 } = {}) {
 
 `Retry-After` 是服务端给的答案， 优先级高于自己算的值。它的值有两种格式： 秒数 (`Retry-After: 120`) 和 HTTP 日期 (`Retry-After: Wed, 21 Oct 2026 07:28:00 GMT`)。上面只处理了秒数， 遇到日期格式 `Number()` 会得到 `NaN`， 走回退分支。真要严谨， 先 `Number.isFinite` 判一次， 不是数字就 `Date.parse`。
 
-## 坑
+## 常见问题
 
 | 现象 | 原因 | 改法 |
 | --- | --- | --- |

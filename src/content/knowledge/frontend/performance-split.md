@@ -145,7 +145,7 @@ function prefetchOnIdle(url) {
 
 ## 预取的代价
 
-三个坑：
+三个问题：
 
 - 弱网或计量网络下预取是在抢带宽。可以用 `navigator.connection.saveData` 与 `effectiveType` 判断后跳过；
 - 预取的东西用户没去，流量白花，缓存还可能被挤掉；

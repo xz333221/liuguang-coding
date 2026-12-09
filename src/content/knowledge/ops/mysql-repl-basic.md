@@ -135,7 +135,7 @@ SET GLOBAL rpl_semi_sync_source_enabled = ON;
 - 刚写入立刻读取的场景要走主库，避免“写后读不到”；
 - 从库只读（`read_only` + `super_read_only`），防止误写。
 
-## 常见坑
+## 常见问题
 
 - **server_id 重复**：复制链路会异常，集群内必须唯一；
 - **GTID 未开却用自动定位**：复制无法启动；

@@ -69,7 +69,7 @@ Map<String, User> map = new HashMap<>(1024);
 
 `HashMap` 要求 key 正确实现 `hashCode` 与 `equals`：前者决定落在哪个桶，后者决定桶内是否同一个 key。只重写一个是最常见的 bug——第 3 章 `hashCode` 那篇讲过后果。
 
-注意：`HashMap` 不是线程安全的。并发写可能导致数据丢失甚至死循环(JDK 7 的头插法)，并发场景用 `ConcurrentHashMap`。
+注意：`HashMap` 不是线程安全的。并发写可能导致数据丢失甚至无限循环(JDK 7 的头插法)，并发场景用 `ConcurrentHashMap`。
 
 ## O(n²) 的三个排序
 
@@ -150,7 +150,7 @@ void mergeSort(int[] a, int lo, int hi, int[] tmp) {
 
 对**对象数组**用 TimSort(归并 + 插入的混合)：对象需要稳定排序——先按年龄排、再按部门排，稳定的算法能保住前一次的顺序。`Collections.sort` 和 `List.sort` 也是 TimSort，而且会检查是否已接近有序，最好情况 O(n)。
 
-排序的另一个坑：比较器写错会抛 `IllegalArgumentException: Comparison method violates its general contract!`。原因通常是 `(a, b) -> a.x - b.x` 溢出，或比较器不满足传递性。用 `Comparator.comparingInt(...)` 更安全。
+排序的另一个问题：比较器写错会抛 `IllegalArgumentException: Comparison method violates its general contract!`。原因通常是 `(a, b) -> a.x - b.x` 溢出，或比较器不满足传递性。用 `Comparator.comparingInt(...)` 更安全。
 
 ## 二分查找：有序才有用
 

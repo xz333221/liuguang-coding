@@ -140,7 +140,7 @@ Cookie 本身还要过 `SameSite` 这一关。跨站请求默认只带 `SameSite
 | `allow-modals` | `alert`、`confirm` 等模态框 |
 | `allow-downloads` | 触发下载 |
 
-关键坑：`allow-scripts` 与 `allow-same-origin` 同时给，iframe 里的脚本就拿到同源身份，可以访问父页面的 DOM，也可以移除自己的 `sandbox` 属性再刷新，沙箱等于没开。只有内容确实同源、并且完全信任时才这样组合。
+关键问题：`allow-scripts` 与 `allow-same-origin` 同时给，iframe 里的脚本就拿到同源身份，可以访问父页面的 DOM，也可以移除自己的 `sandbox` 属性再刷新，沙箱等于没开。只有内容确实同源、并且完全信任时才这样组合。
 
 对第三方内容，保留 `allow-scripts`，去掉 `allow-same-origin`，让它落在不透明源(opaque origin)上。此时访问 `localStorage`、`IndexedDB`、`document.cookie` 会失败，需要存储就把数据 `postMessage` 给父页面代管。
 

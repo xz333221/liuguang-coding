@@ -36,7 +36,7 @@ flowchart TD
   G["条件构造器 / 分页 / 逻辑删除"] --> C
 ```
 
-- **MyBatis** 是 SQL 映射框架。你写 SQL，它负责把参数塞进去、把结果集变成对象；
+- **MyBatis** 是 SQL 映射框架。你写 SQL，它负责把参数放进去、把结果集变成对象；
 - **MyBatis-Plus** 是 MyBatis 的增强包。它复用同一个 `SqlSessionFactory`，通过插件与 `BaseMapper` 补上单表 CRUD、条件构造器、分页、逻辑删除、代码生成。
 
 一句话分工：**通用的单表 CRUD 交给 Plus，需要设计 SQL 的地方自己写**。Plus 生成的 SQL 你看不到也改不了，复杂查询硬用条件构造器拼，最后会写出一段比 SQL 更难读的 Java。
@@ -136,7 +136,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 | 批量插入几万条 | XML + `foreach`，配 `rewriteBatchedStatements` |
 | 报表类复杂查询 | XML，必要时直接 `@Select` 写整段 SQL |
 
-最常见的性能坑是「用 CRUD 逐表查，再在内存里拼关联」：查 100 个订单，循环里查 100 次用户，数据库被打 101 次。这种查询应该是一条 join，或者两条 in 查询在内存里按 id 分组——判断依据是「能不能用一次 SQL 表达」，而不是「Plus 能不能少写代码」。
+最常见的性能问题是「用 CRUD 逐表查，再在内存里拼关联」：查 100 个订单，循环里查 100 次用户，数据库被打 101 次。这种查询应该是一条 join，或者两条 in 查询在内存里按 id 分组——判断依据是「能不能用一次 SQL 表达」，而不是「Plus 能不能少写代码」。
 
 ## 小结
 

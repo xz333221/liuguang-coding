@@ -115,7 +115,7 @@ hash 只覆盖脚本的完整内容。打包产物每次构建都变，hash 也�
 
 `'unsafe-inline'` 允许内联脚本执行，它一出现，CSP 对 XSS 的防护基本归零。
 
-更常踩的坑是组合写法：`script-src 'self' 'unsafe-inline' 'nonce-abc123'`。很多人以为这样能「新浏览器用 nonce，老浏览器退到 unsafe-inline」。实际行为相反：nonce 或 hash 存在时，浏览器**忽略** `'unsafe-inline'`。新浏览器严格，老浏览器宽松，于是本地测试一切正常，线上某类用户的 XSS 照样能跑，而你不知道。
+更常易错点是组合写法：`script-src 'self' 'unsafe-inline' 'nonce-abc123'`。很多人以为这样能「新浏览器用 nonce，老浏览器退到 unsafe-inline」。实际行为相反：nonce 或 hash 存在时，浏览器**忽略** `'unsafe-inline'`。新浏览器严格，老浏览器宽松，于是本地测试一切正常，线上某类用户的 XSS 照样能跑，而你不知道。
 
 要么去掉 `'unsafe-inline'`，要么承认没有脚本级防护，不要混着写。
 

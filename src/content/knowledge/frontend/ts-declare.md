@@ -161,7 +161,7 @@ declare global {
 
 `export {}` 的作用是把文件变成模块。少了它，文件是全局脚本，`declare global` 会报 `Augmentations for the global scope can only be directly nested in external modules or ambient module declarations`。这条报错几乎每个人都会遇到一次。
 
-## 三个容易踩的坑
+## 三个容易易错点
 
 - 声明文件没有生效，先看 `include` 有没有覆盖到。`include: ["src"]` 而文件放在根目录 `types/` 下，它就不会被加载，表现为「明明写了声明还是报找不到模块」。
 - 同名模块声明会合并而不是覆盖。给 `express` 补声明时不要重复声明整个 `Request` 接口，只在原接口上加字段，否则会和 `@types/express` 的定义冲突。

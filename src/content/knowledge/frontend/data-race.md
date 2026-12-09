@@ -164,7 +164,7 @@ const failed = settled.filter((r) => r.status === 'rejected');
 
 `allSettled` 等全部结束， 拿到每个的成功或失败。它和池子配合时， 失败不会中断后面排队的任务。
 
-## 坑
+## 常见问题
 
 | 现象 | 原因 | 改法 |
 | --- | --- | --- |

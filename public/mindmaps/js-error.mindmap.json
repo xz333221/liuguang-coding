@@ -22,7 +22,7 @@
     },
     {
       "id": "finally",
-      "text": "finally 的坑",
+      "text": "finally 的常见问题",
       "children": [
         { "id": "finally-always", "text": "总是执行", "children": [] },
         { "id": "finally-return", "text": "return 覆盖返回值", "children": [] },

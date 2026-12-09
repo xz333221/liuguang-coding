@@ -41,10 +41,10 @@
     },
     {
       "id": "pitfall",
-      "text": "常见坑",
+      "text": "常见问题",
       "children": [
         { "id": "pitfall-post", "text": "POST 重试重复下单", "children": [] },
-        { "id": "pitfall-401", "text": "401 重试成死循环", "children": [] },
+        { "id": "pitfall-401", "text": "401 重试成无限循环", "children": [] },
         { "id": "pitfall-json", "text": "空正文 JSON 报错", "children": [] }
       ]
     }

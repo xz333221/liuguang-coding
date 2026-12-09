@@ -81,7 +81,7 @@ sources:
 </select>
 ```
 
-一个订单三件商品，join 会返回三行。MyBatis 按 `orderMap` 的 `<id>` 把三行合并成一个 `Order`，`items` 里装三条明细。这叫**嵌套结果**，一条 SQL 搞定。
+一个订单三件商品，join 会返回三行。MyBatis 按 `orderMap` 的 `<id>` 把三行合并成一个 `Order`，`items` 里装三条明细。这叫**嵌套结果**，一条 SQL 完成。
 
 另一种写法是**嵌套查询**：主查询查出订单，`<association select="...">` 再按 id 查一次用户。
 

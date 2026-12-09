@@ -39,7 +39,7 @@
     },
     {
       "id": "pitfalls",
-      "text": "常见坑",
+      "text": "常见问题",
       "children": [
         { "id": "pitfalls-ime", "text": "输入法组词抖动", "children": [] },
         { "id": "pitfalls-number", "text": "空串转成 0", "children": [] },

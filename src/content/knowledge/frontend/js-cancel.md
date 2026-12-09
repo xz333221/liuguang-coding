@@ -137,7 +137,7 @@ delay(1000, { signal: c.signal }).catch((e) => console.log(e.message)); // 不�
 
 先查 `signal.aborted` 是关键。调用方很可能在 `await` 之前就取消了，此时信号不会再触发 `abort` 事件，只查监听会永远挂着。
 
-## 常见坑
+## 常见问题
 
 | 现象 | 原因 | 改法 |
 | --- | --- | --- |

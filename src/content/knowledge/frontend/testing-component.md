@@ -1,6 +1,6 @@
 ---
 title: 组件测试：Testing Library
-summary: '组件测试在 jsdom 里渲染真实 DOM，验证的是用户能看到和做到的事：输入、点击、出现什么文案。查询按无障碍语义走，getByRole 优先，class 名与 data-testid 是兜底。交互用 userEvent，它按真实顺序派发键盘与指针事件；异步等待交给 findBy 与 waitFor，别把点击塞进 waitFor 里，回调会被反复执行。'
+summary: '组件测试在 jsdom 里渲染真实 DOM，验证的是用户能看到和做到的事：输入、点击、出现什么文案。查询按无障碍语义走，getByRole 优先，class 名与 data-testid 是兜底。交互用 userEvent，它按真实顺序派发键盘与指针事件；异步等待交给 findBy 与 waitFor，别把点击放入 waitFor 里，回调会被反复执行。'
 category: frontend
 node: frontend-testing-component
 order: 93
@@ -154,7 +154,7 @@ expect(submit).toBeDisabled()
 expect(screen.getByLabelText('邮箱')).toHaveAttribute('aria-invalid', 'true')
 ```
 
-## 几个常见的坑
+## 几个常见问题
 
 - 自动清理没生效： Testing Library 靠全局的 `afterEach` 注册 `cleanup`。Vitest 里如果没开 `globals: true`，前一个用例的 DOM 会留在 `document.body` 里，`getByText` 报「找到多个元素」。要么开 globals，要么在 setup 文件里手动 `afterEach(cleanup)`。
 - 断言写在 `await` 前： `expect(screen.getByText('已保存'))` 在点击之后立刻执行，组件还没重新渲染。

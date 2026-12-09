@@ -110,7 +110,7 @@ flowchart TD
 
 - Windows 官方安装器勾 PATH;macOS brew;Linux 系统包管理器；
 - 新开终端验证 python/pip 版本；
-- 商店别名与多版本是 Windows 两大坑，py 启动器管多版本；
+- 商店别名与多版本是 Windows 两大问题，py 启动器管多版本；
 - hello.py 用 print 输出，input + f-string 做交互；
 - 顺手验证 venv 可创建，为第 8 章铺路。
 

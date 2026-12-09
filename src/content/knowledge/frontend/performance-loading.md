@@ -25,7 +25,7 @@ sources:
 
 ## 关键渲染路径
 
-从收到 HTML 第一个字节，到首屏出现内容，中间这条链路叫关键渲染路径(critical rendering path)。链上的每一步都可能卡住后面的所有工作：
+从收到 HTML 第一个字节，到首屏出现内容，中间这条链路叫关键渲染路径(critical rendering path)。链上的每一步都可能阻塞后续工作：
 
 ```text
 HTML 字节

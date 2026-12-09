@@ -1,6 +1,6 @@
 ---
 title: 深浅色、对比度与响应式排版
-summary: '深色主题是另一组语义令牌加 color-scheme，手动切换靠 data-theme 加一个 <head> 里的内联脚本避免白闪；正文对比度 4.5:1、大字号 3:1；字号用 rem 与 clamp 组织，才不会被用户调大的系统字体卡死。'
+summary: '深色主题是另一组语义令牌加 color-scheme，手动切换靠 data-theme 加一个 <head> 里的内联脚本避免白闪；正文对比度 4.5:1、大字号 3:1；字号用 rem 与 clamp 组织，才不会在用户调大系统字体时出现布局问题。'
 category: frontend
 node: frontend-style-theme
 order: 81
@@ -88,7 +88,7 @@ sources:
 
 这个脚本必须放在 `<head>` 里、样式表之前，并且不能加 `defer`。放到 `</body>` 前或 `defer` 之后，首帧已经用浅色画完了，再切深色就是一次白闪。
 
-三个具体的坑：
+三个具体的问题：
 
 - 服务器渲染的页面，首屏 HTML 里可以直接带 `data-theme`，脚本只负责读本地存储纠正，这样连脚本都不需要等。
 - `localStorage` 在部分浏览器的隐私模式下 `setItem` 抛 `QuotaExceededError`，不包 `try` 会让整段脚本中断，后续逻辑全不执行。

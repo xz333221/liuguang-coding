@@ -181,7 +181,7 @@ async function download(url, filename) {
 
 `URL.createObjectURL` 生成的是 `blob:` 开头的临时地址，它绑定在当前文档上，不手动释放就一直占着内存直到页面卸载。循环下载几十个文件而不 `revoke`，内存会一路涨上去。
 
-`blob()` 会把整个文件读进内存，几百 MB 的文件在低端机上容易崩。大文件更适合让服务端返回直链，或者配合 `Content-Disposition: attachment` 让浏览器原生下载。
+`blob()` 会把整个文件读进内存，几百 MB 的文件在低端机上容易崩溃。大文件更适合让服务端返回直链，或者配合 `Content-Disposition: attachment` 让浏览器原生下载。
 
 跨域下载时 `a.download` 会被忽略，浏览器变成直接打开。想指定文件名，只能靠服务端的 `Content-Disposition`。
 

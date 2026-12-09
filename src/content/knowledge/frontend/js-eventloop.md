@@ -6,7 +6,7 @@ node: frontend-js-eventloop
 order: 36
 level: 深入
 tags: [JavaScript, 事件循环, 微任务, 调用栈]
-updated: 2026-11-19
+updated: 2026-12-09
 mindmap: js-eventloop.mindmap.json
 terms: [runtime]
 sources:
@@ -19,9 +19,15 @@ sources:
   - title: javascript.info · 事件循环:微任务和宏任务
     url: https://zh.javascript.info/event-loop
     note: 执行顺序的例子与微任务饥饿的说明。
+  - title: Chromium · message_pump_default.cc
+    url: https://chromium.googlesource.com/chromium/src/+/main/base/message_loop/message_pump_default.cc
+    note: MessagePumpDefault::Run 的 for (;;) 消息泵循环。
+  - title: Chromium · message_pump_win.cc
+    url: https://chromium.googlesource.com/chromium/src/+/main/base/message_loop/message_pump_win.cc
+    note: Windows UI 线程 MessagePumpForUI::DoRunLoop 的循环实现。
 ---
 
-第 6 章最后一篇《错误处理与调试》里，`try/catch` 能接住同步调用栈上的异常：函数抛出，`catch` 就在栈上。把同一段代码塞进 `setTimeout` 回调，`catch` 就接不住了。抛出时栈已经换了一层，外层那个 `try` 早就执行完毕。要弄清这件事，得先知道回调在什么时候才轮到执行。
+第 6 章最后一篇《错误处理与调试》里，`try/catch` 能捕获同步调用栈上的异常：函数抛出，`catch` 就在栈上。把同一段代码放进 `setTimeout` 回调，`catch` 就无法捕获。抛出时栈已经换了一层，外层那个 `try` 早已执行完毕。要理解这件事，需要先明确回调在什么时候执行。
 
 ## 调用栈：一次只跑一个函数
 
@@ -111,7 +117,7 @@ console.log('5');
     <text x="368" y="288" font-size="11.5" fill="var(--muted)" text-anchor="middle">栈空后取下一个宏任务，循环往复</text>
     <text x="248" y="322" font-size="11.5" fill="var(--muted)">需要渲染时，浏览器在这一轮插入样式计算、布局、绘制与合成（60Hz 约 16.7ms 一帧）。</text>
   </svg>
-  <figcaption>事件循环的单位是宏任务：每个宏任务跑完先清空微任务，再决定要不要渲染；微任务无限排入会把渲染饿死。</figcaption>
+  <figcaption>事件循环的单位是宏任务：每个宏任务跑完先清空微任务，再决定要不要渲染；微任务无限排入会让渲染机会持续推迟。</figcaption>
 </figure>
 宏任务遵循「运行至完成」（run-to-completion）：一旦开始就不会被别的任务打断，只能被自己内部的同步代码拖住。
 
@@ -132,7 +138,27 @@ Promise.resolve()
 
 渲染不是每个宏任务后都发生。屏幕刷新率 60Hz 时约每 16.7ms 一帧，浏览器按帧决定是否渲染。一帧里可能已经跑完好几个宏任务，样式只计算一次。
 
-## 微任务会把渲染饿死
+## Chromium 的消息泵
+
+浏览器的事件循环在实现上落在一个消息泵（message pump）里。以 Chromium 的 `base/message_loop/message_pump_default.cc` 为例，`MessagePumpDefault::Run` 是一个 `for (;;)` 循环：
+
+```cpp
+void MessagePumpDefault::Run(Delegate* delegate) {
+  for (;;) {
+    Delegate::NextWorkInfo next_work_info = delegate->DoWork();
+    bool has_more_immediate_work = next_work_info.is_immediate();
+    if (!keep_running_) break;
+    if (has_more_immediate_work) continue;
+    delegate->DoIdleWork();
+    if (!keep_running_) break;
+    // 省略平台相关的等待逻辑
+  }
+}
+```
+
+Windows UI 线程使用 `MessagePumpForUI::DoRunLoop`（`base/message_loop/message_pump_win.cc`），同样在 `for (;;)` 中反复处理 Windows 消息与任务。这个循环负责取任务；JavaScript 的调用栈与微任务检查点由 V8 与 Blink 在任务边界执行。一个任务或微任务清空过程迟迟不返回，消息泵就无法进入下一轮，页面随之失去响应。
+
+## 微任务饥饿：渲染机会被持续推迟
 
 ```js
 function spin() {
@@ -141,9 +167,9 @@ function spin() {
 spin();
 ```
 
-这段代码让页面彻底失去响应。每轮清空微任务时都会产生新的微任务，队列永远清不空，微任务检查点迟迟不结束，浏览器拿不到渲染机会，点击和输入也轮不到处理。控制台里看不到报错，页面只是卡住。
+这段代码会让页面完全失去响应。每轮清空微任务时都会产生新的微任务，队列始终无法清空，微任务检查点无法结束，浏览器得不到渲染机会，点击与输入也无法处理。控制台没有报错，页面只是没有响应。
 
-同样的后果还有两种来源：同步的 `while (true)`，以及几十万条数据的同步排序。前者是微任务饥饿（microtask starvation），后者是单个宏任务过长。Performance 面板里，超过 50ms 的任务会被标红，先看主线程那条轨道上最长的一段。
+同类问题还有两种来源：同步的 `while (true)`，以及几十万条数据的同步排序。前者是微任务饥饿（microtask starvation），后者是单个宏任务过长。Performance 面板里，超过 50ms 的任务会被标红，先看主线程那条轨道上最长的一段。
 
 ## 定时器为什么不准
 
@@ -185,5 +211,5 @@ Promise.resolve().then(() => console.log('promise'));
 - 单线程只有一条调用栈，栈空才取下一个任务，宏任务执行期间不会被打断；
 - 任务分宏任务与微任务，`setTimeout`、I/O、UI 事件是宏任务，Promise 回调与 `queueMicrotask` 是微任务；
 - 每个宏任务结束后清空整条微任务队列，清空完才可能出现渲染机会；
-- 微任务不断产生新微任务时队列清不空，页面卡死且不报错，看 Performance 里的长任务；
+- 微任务不断产生新微任务时队列无法清空，页面失去响应且不报错，可用 Performance 面板定位长任务；
 - `setTimeout` 只保证「至少等待」，主线程忙就顺延，浏览器还有 1ms 与嵌套 4ms 的下限。

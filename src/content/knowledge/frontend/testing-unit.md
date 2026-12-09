@@ -99,7 +99,7 @@ describe('subtotal', () => {
 })
 ```
 
-`it.each` 把一组数据展开成多条用例，失败时标题里带着是哪组参数，比在循环里 `it` 好查。`toThrow` 要传函数而不是调用结果，写成 `expect(subtotal(-1, 100)).toThrow()` 会因为先抛出来而直接让用例崩掉。
+`it.each` 把一组数据展开成多条用例，失败时标题里带着是哪组参数，比在循环里 `it` 好查。`toThrow` 要传函数而不是调用结果，写成 `expect(subtotal(-1, 100)).toThrow()` 会因为先抛出来而直接让用例失败。
 
 异步用例只做一件事： 记得 `await`。
 
@@ -158,11 +158,11 @@ vi.mock('./mailer', () => ({ send }))
 
 快照适合结构稳定、体积小、人能扫一眼的东西： 错误对象的形状、配置合并的结果。不适合整页 HTML。要留在组件里用，`toMatchInlineSnapshot` 把期望值写回测试文件，至少 review 时能看见 diff。
 
-## 几个常见的坑
+## 几个常见问题
 
 - 环境不对： 在 `node` 环境里测组件，报 `document is not defined`；反过来在 jsdom 里测纯函数，每条用例白等几百毫秒。
 - mock 没清： 上一个用例 `mockReturnValue(true)`，这个用例期望 `false`，拿到的是 `true`。开 `clearMocks`，或在 `beforeEach` 里手动清。
-- 假定时器没还原： `vi.useFakeTimers()` 之后忘了 `vi.useRealTimers()`，后面的 `await` 全部卡住，测试超时。
+- 假定时器没还原： `vi.useFakeTimers()` 之后忘了 `vi.useRealTimers()`，后面的 `await` 全部挂起，测试超时。
 - 测到了私有实现： 导出只为了测试而改可见性，说明这层逻辑本该单独抽成模块。
 
 ## 小结

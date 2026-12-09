@@ -145,7 +145,7 @@ for await (const list of fetchPages('/api/users', 3)) {
 
 协议挂在 `Symbol.asyncIterator` 上，`next()` 返回 `Promise<{ value, done }>`。`for await...of` 也接受普通同步可迭代对象，数组里放 Promise 时它不会替你展开——那要用 `Promise.all`。
 
-## 坑
+## 常见问题
 
 迭代器用完即废。`const it = arr[Symbol.iterator]()` 之后拿 `it` 传给两个函数，第二个函数从中间接着读，结果少一半。要传「可重复遍历的东西」，传数组或可迭代对象，别传迭代器。
 

@@ -112,7 +112,7 @@ SELECT user, host, account_locked FROM mysql.user;
 5. 离职人员与临时账号是否清理；
 6. 是否定期审查 `SHOW GRANTS`。
 
-## 常见坑
+## 常见问题
 
 - **用 root 跑应用**：一次注入即可删除整库；
 - **账号 host 写成 `%`**：公网扫描会持续尝试；

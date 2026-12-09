@@ -145,7 +145,7 @@ do {
 
 用得最多的是 for 和 while,do while 认识即可。
 
-注意：while 的条件永远为 true 就是死循环。写循环时先问自己「这个条件什么时候会变 false」，答不上来就别运行。
+注意：while 的条件永远为 true 就是无限循环。写循环时先问自己「这个条件什么时候会变 false」，答不上来就别运行。
 
 ## break 和 continue
 

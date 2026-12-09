@@ -40,7 +40,7 @@
     },
     {
       "id": "pitfalls",
-      "text": "常见坑",
+      "text": "常见问题",
       "children": [
         { "id": "pitfalls-init", "text": "props 初始化 state", "children": [] },
         { "id": "pitfalls-inner", "text": "组件内定义组件", "children": [] },

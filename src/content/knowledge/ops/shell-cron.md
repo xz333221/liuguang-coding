@@ -100,7 +100,7 @@ ExecStart=/opt/ops/job.sh
 TimeoutStartSec=30min
 ```
 
-cron 没有超时控制，脚本卡住会一直占用。用 `timeout` 包裹：
+cron 没有超时控制，脚本停滞会一直占用。用 `timeout` 包裹：
 
 ```bash
 timeout 1800 /opt/ops/job.sh

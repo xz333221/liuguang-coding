@@ -40,7 +40,7 @@
     },
     {
       "id": "decl-pitfall",
-      "text": "常见坑",
+      "text": "常见问题",
       "children": [
         { "id": "decl-pitfall-include", "text": "include 没覆盖", "children": [] },
         { "id": "decl-pitfall-merge", "text": "同名声明会合并", "children": [] },

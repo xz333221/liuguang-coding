@@ -116,7 +116,7 @@ server {
 - 限流：`limit_req_zone` 与 `limit_req`；
 - 访问日志格式：`log_format` 加 `$request_time` 与 `$upstream_response_time`。
 
-## 常见坑
+## 常见问题
 
 - **`root` 与 `alias` 混用**：路径多一层或找不到文件；
 - **`location` 顺序误解**：正则按出现顺序，前缀按最长匹配；

@@ -85,7 +85,7 @@ contextBridge.exposeInMainWorld('api', {
 
 这里最容易写错的一句是 `exposeInMainWorld('ipc', ipcRenderer)`。把整个 `ipcRenderer` 交出去，页面就能 `invoke` 任意 channel，白名单等于没有。只暴露具体方法，参数在主进程侧再校验一遍。
 
-另一个坑是 `contextBridge` 只能传可结构化克隆的值。自定义类的实例过桥之后原型丢失，变成普通对象，`instanceof` 判断全部失效；`Map`、`Set`、`Date` 能过，但 DOM 节点、Promise 包装之外的回调都得自己转一层。传过去一个 `Buffer`，到页面侧可能变成 `Uint8Array`。
+另一个问题是 `contextBridge` 只能传可结构化克隆的值。自定义类的实例过桥之后原型丢失，变成普通对象，`instanceof` 判断全部失效；`Map`、`Set`、`Date` 能过，但 DOM 节点、Promise 包装之外的回调都得自己转一层。传过去一个 `Buffer`，到页面侧可能变成 `Uint8Array`。
 
 ## IPC:invoke 与 handle
 
@@ -116,9 +116,9 @@ ipcMain.handle('config:save', async (_event, data) => {
 
 `userData` 是各平台约定的应用数据目录，不要往安装目录里写，那里在 macOS 和 Windows 上通常不可写。
 
-两个坑。第一，`handle` 里抛出的错误到渲染进程只剩一层包装：`Error: Error invoking remote method 'config:save': Error: invalid payload`，原始 stack 不跨进程，排查时要在主进程打日志。第二，同一个 channel 只能 `handle` 一次，重复注册直接抛异常，热重载时窗口重开、模块重新执行，很容易撞上。
+两个常见问题。第一，`handle` 里抛出的错误到渲染进程只剩一层包装：`Error: Error invoking remote method 'config:save': Error: invalid payload`，原始 stack 不跨进程，排查时要在主进程打日志。第二，同一个 channel 只能 `handle` 一次，重复注册直接抛异常，热重载时窗口重开、模块重新执行，很容易撞上。
 
-慢操作不要用 `ipcRenderer.sendSync`，它会阻塞整个渲染进程，动画和输入一起卡住。
+慢操作不要用 `ipcRenderer.sendSync`，它会阻塞整个渲染进程，动画和输入一起停止响应。
 
 ## 体积、内存与启动
 

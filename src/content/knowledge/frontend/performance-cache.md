@@ -71,7 +71,7 @@ Cache-Control: no-cache
 
 `no-cache` 是「每次使用前必须向服务器确认」。配合 `ETag`，内容没变时回 304，只有几十字节；内容变了回 200 和新 HTML，里面引用的 JS/CSS 已经是新哈希。
 
-几个指令的区别常被搞混：
+几个指令的区别常被混淆：
 
 | 指令 | 存不存 | 每次验证 | 说明 |
 | --- | --- | --- | --- |
@@ -80,7 +80,7 @@ Cache-Control: no-cache
 | `max-age=0, must-revalidate` | 存 | 是 | 与 `no-cache` 接近 |
 | `max-age=31536000, immutable` | 存 | 否 | 带哈希的静态资源 |
 
-真正的坑是把 `no-store` 当成 `no-cache` 用。前者完全不缓存，每次都是完整下载，首屏会明显变慢；后者才是想表达的「每次都确认一下」。
+真正的问题是把 `no-store` 当成 `no-cache` 用。前者完全不缓存，每次都是完整下载，首屏会明显变慢；后者才是想表达的「每次都确认一下」。
 
 ## stale-while-revalidate
 
@@ -120,7 +120,7 @@ Vary: Accept-Encoding
 
 意思是同一 URL 下，gzip 与 br 两份内容要分开缓存。漏了它，可能把 brotli 版本发给不支持 brotli 的客户端。
 
-常见错误是 `Vary: User-Agent`。UA 的取值几乎无限，缓存键随之爆炸，命中率接近零，CDN 形同虚设。要按设备分流，用独立的 URL 或 `Vary` 里放一个取值有限的头。
+常见错误是 `Vary: User-Agent`。UA 的取值几乎无限，缓存键数量激增，命中率接近零，CDN 形同虚设。要按设备分流，用独立的 URL 或 `Vary` 里放一个取值有限的头。
 
 ## 验证缓存是否生效
 

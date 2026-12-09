@@ -110,7 +110,7 @@ journalctl --vacuum-time=14d
 
 systemd 自动收集标准输出与错误，不需要在应用里重定向。注意设置日志保留策略，避免 journal 占满磁盘。
 
-## 常见坑
+## 常见问题
 
 - **改了 unit 不 daemon-reload**：systemd 仍用旧配置；
 - **ExecStart 用相对路径**：工作目录不符合预期；

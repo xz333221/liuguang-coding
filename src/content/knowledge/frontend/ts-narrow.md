@@ -118,7 +118,7 @@ if (isUser(second)) {
 
 TypeScript 5.5 起，`return typeof v === 'string'` 这种单行判断会被自动推断出谓词，不写 `v is string` 也能收窄。判断条件涉及多个字段、需要先做类型断言时推不出来，这时必须手写谓词。
 
-要注意谓词是「你向编译器保证」，函数体写错它不拦。`function isNum(v: unknown): v is number { return true }` 完全合法，运行时照样炸。这也是守卫函数必须配单元测试的原因。
+要注意谓词是「你向编译器保证」，函数体写错它不拦。`function isNum(v: unknown): v is number { return true }` 完全合法，运行时照样报错。这也是守卫函数必须配单元测试的原因。
 
 判断失败时抛错而不是返回布尔，用断言函数：
 
@@ -192,4 +192,4 @@ routes.home.path   // '/',而不是 string
 - 判别联合用一个字面量字段当前提，配 `never` 做穷尽检查，漏分支即编译错误；
 - 自定义守卫靠 `v is T` 谓词，谓词是你对编译器的承诺，写错它不拦；
 - `as` 只换视角不做检查，`satisfies` 检查且保留窄类型，`as const satisfies` 是最常见的组合；
-- 非空断言 `!` 编译后消失，值缺了照样崩，业务代码里用判空替代。
+- 非空断言 `!` 编译后消失，值缺了照样报错，业务代码里用判空替代。

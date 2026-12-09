@@ -109,7 +109,7 @@
     },
     {
       "id": "physical",
-      "text": "物理属性的坑",
+      "text": "物理属性的常见问题",
       "children": [
         {
           "id": "physical-absolute",

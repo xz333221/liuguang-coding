@@ -100,7 +100,7 @@ app.get('/api/orders/:id', async (req, res) => {
 
 这类漏洞叫 IDOR(Insecure Direct Object Reference，越权访问)，常年排在 OWASP Top 10 里。它不需要任何技巧，把 URL 里的 `id` 从 1001 改成 1002 就够了。
 
-还有一类：`userId` 从请求体里取，写成 `await db.order.create({ data: { ...req.body } })`。身份只能从会话推导，不能从请求体接收。这种展开进数据库是最危险的写法之一，它同时打开了批量赋值(把 `role: 'admin'` 塞进来)和越权两个洞。服务端要显式列出允许的字段。
+还有一类：`userId` 从请求体里取，写成 `await db.order.create({ data: { ...req.body } })`。身份只能从会话推导，不能从请求体接收。这种展开进数据库是最危险的写法之一，它同时打开了批量赋值(把 `role: 'admin'` 放进来)和越权两个洞。服务端要显式列出允许的字段。
 
 ## 价格、库存与优惠券
 

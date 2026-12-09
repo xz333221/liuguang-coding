@@ -44,7 +44,7 @@ resp.raise_for_status()            # 4xx/5xx 抛 HTTPError
 
 要点：
 
-- **必须设置 timeout**：默认没有超时，网络卡住会永久挂起；
+- **必须设置 timeout**：默认没有超时，网络无响应会永久挂起；
 - `json=` 参数自动序列化并设置头部，`data=` 发送表单或原始体；
 - `raise_for_status()` 把 4xx/5xx 转成异常，不调用时状态码只是数字；
 - `resp.json()` 解析失败会抛 JSONDecodeError，对不可信响应先检查 content-type。
@@ -166,7 +166,7 @@ requests 用 `stream=True` 配合 `iter_content(chunk_size)`。流式读取必�
 - **POST 自动重试**：造成重复创建；
 - **每次都新建连接**：批量请求慢数倍；
 - **忽略状态码**：把 500 的响应当正常数据解析；
-- **在异步代码里用 requests**：同步阻塞会卡住事件循环，改用 httpx.AsyncClient 或 `to_thread`。
+- **在异步代码里用 requests**：同步阻塞会阻塞事件循环，改用 httpx.AsyncClient 或 `to_thread`。
 
 ## 小结
 

@@ -146,7 +146,7 @@ npx prettier --check .
 
 `--max-warnings=0` 把警告当错误。默认情况下有警告时 ESLint 仍以 0 退出，CI 会放行，no-console 这类 warn 级别的规则等于没开。`prettier --check` 只比对不写文件，格式不一致时以非零码退出。
 
-## 几个常见的坑
+## 几个常见问题
 
 - 忽略没生效： 从 .eslintrc 迁到 flat config 后继续留着 .eslintignore,dist 里的产物被当源码检查，报出大量 no-undef。忽略规则要搬进配置数组。
 - 被忽略的文件传给 ESLint: 暂存区里有被 ignores 排除的文件时，ESLint 会提示该文件被忽略，并可能以非零码退出。在 lint-staged 的命令里加 `--no-warn-ignored`，或把匹配范围收窄。

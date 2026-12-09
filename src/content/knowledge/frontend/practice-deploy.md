@@ -40,7 +40,7 @@ dist/
 
 反过来说，`dist` 不该提交到仓库。它每次构建都变，混在提交历史里，review 时全是几万行的 diff，冲突也无法手工解决。用 `.gitignore` 排除，让 CI 在需要时生成。
 
-本地验证产物用 `npm run preview` 或 `npx serve dist`，别双击 `index.html`，原因和开发时一样：`file://` 下模块加载不了。第 20 章讲静态站点那篇讲过这个坑。
+本地验证产物用 `npm run preview` 或 `npx serve dist`，别双击 `index.html`，原因和开发时一样：`file://` 下模块加载不了。第 20 章讲静态站点那篇讲过这个问题。
 
 ## base：子路径部署的白屏
 

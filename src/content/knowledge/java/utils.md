@@ -113,7 +113,7 @@ public Student(String name) {
 }
 ```
 
-参数非法在入口就炸，好过带着 null 跑到深处才炸。equals 和 hash 在 3.2 节已经用过，这里归个队。
+参数非法在入口就报错，好过带着 null 跑到深处才报错。equals 和 hash 在 3.2 节已经用过，这里归个队。
 
 ## Arrays：数组的杂活
 

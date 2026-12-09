@@ -430,7 +430,7 @@ space-between 与 space-evenly 的区别最容易混：前者两端没有空隙�
 }
 ```
 
-预期结果：三个链接靠左，登录按钮贴最右，所有项目在交叉轴垂直居中。margin: auto 吃掉的那份空间由 flex 自动分配，比 justify-content 更适合只有一个元素要偏移的布局。
+预期结果：三个链接靠左，登录按钮贴最右，所有项目在交叉轴垂直居中。margin: auto 占用的那份空间由 flex 自动分配，比 justify-content 更适合只有一个元素要偏移的布局。
 
 **等高分栏。** 默认 align-items: stretch 让同一行项目在交叉轴拉满，各栏高度自动相等；给每栏 flex: 1 即可分配宽度：
 
@@ -446,7 +446,7 @@ space-between 与 space-evenly 的区别最容易混：前者两端没有空隙�
 }
 ```
 
-**输入框行。** label、输入框、按钮排成一行，输入框吃掉剩余宽度：
+**输入框行。** label、输入框、按钮排成一行，输入框占满剩余宽度：
 
 ```css
 .field-row {
@@ -546,7 +546,7 @@ space-between 与 space-evenly 的区别最容易混：前者两端没有空隙�
     <rect x="524" y="218" width="192" height="24" rx="4" fill="var(--accent)" fill-opacity="0.18" />
     <text x="512" y="278" font-size="11.5" fill="var(--muted)">中间撑满，页脚自然贴底</text>
   </svg>
-  <figcaption>三种骨架的共同点：容器定方向，剩余空间交给 flex: 1 或 margin: auto 去吃掉，不需要算具体宽度。</figcaption>
+  <figcaption>三种骨架的共同点：容器定方向，剩余空间交给 flex: 1 或 margin: auto 去占用，不需要算具体宽度。</figcaption>
 </figure>
 
 body 用 flex: 1 占满页头页脚之外的高度，main 再占满三栏中的剩余宽度。这里的 min-width: 0 是必要配置，原因见下一节。
@@ -592,7 +592,7 @@ Flex 项目的 min-width 默认是 `auto`，含义是「不得小于内容的 mi
     <line x1="498" y1="96" x2="716" y2="96" stroke="var(--ink)" stroke-width="1.5" />
     <text x="408" y="146" font-size="11.5" fill="var(--muted)">允许收缩到内容宽度以下，省略号正常显示</text>
     <text x="408" y="168" font-size="11.5" fill="var(--muted)">overflow: hidden + text-overflow: ellipsis</text>
-    <text x="32" y="216" font-size="12" fill="var(--muted)">竖直方向同理：column 容器里内容过长撑高、没有滚动条时，检查 min-height 是否被默认的 auto 卡住。</text>
+    <text x="32" y="216" font-size="12" fill="var(--muted)">竖直方向同理：column 容器里内容过长撑高、没有滚动条时，检查 min-height 是否被默认的 auto 限制。</text>
     <text x="32" y="240" font-size="12" fill="var(--muted)">记住这条：只要 flex 项目里有超长不换行内容，先给它补 min-width: 0。</text>
   </svg>
   <figcaption>只写 flex: 1 时，white-space: nowrap 让项目的最小宽度等于整行文字宽度；补上 min-width: 0 后省略号才会出现。</figcaption>

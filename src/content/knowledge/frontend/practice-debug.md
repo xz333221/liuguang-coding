@@ -1,6 +1,6 @@
 ---
 title: 调试手册：控制台、网络与性能面板
-summary: '样式不对看 Elements，数据不对看 Network，报错看 Console，卡顿看 Performance，状态丢了看 Application。每个面板给出操作路径、该看哪一列，以及五个「照着做却查错方向」的坑。'
+summary: '样式不对看 Elements，数据不对看 Network，报错看 Console，卡顿看 Performance，状态丢了看 Application。每个面板给出操作路径、该看哪一列，以及五个「照着做却查错方向」的问题。'
 category: frontend
 node: frontend-practice-debug
 order: 113

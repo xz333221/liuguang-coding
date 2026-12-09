@@ -93,7 +93,7 @@ em.remove(found);                  // 删除
 
 持久化上下文里同一主键只有一个对象实例：`find` 两次拿到的是同一个引用。事务结束后对象变成**游离态**，再改字段不会同步到数据库。
 
-`merge` 是把游离态对象的字段复制到上下文里的受管对象上，不是「直接更新一行」。返回值才是受管对象，对入参对象的修改没有意义——这点和直觉相反，是新手最常踩的坑。
+`merge` 是把游离态对象的字段复制到上下文里的受管对象上，不是「直接更新一行」。返回值才是受管对象，对入参对象的修改没有意义——这点和直觉相反，是新手最常易错点。
 
 ## 查询：JPQL 与派生方法
 
@@ -121,7 +121,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
 派生查询适合两三个条件的简单查询；条件一多，方法名会长到没法读，这时候写 `@Query`。需要用到数据库方言特有语法时，`nativeQuery = true` 直接写原生 SQL。
 
-## N+1：JPA 最经典的性能坑
+## N+1：JPA 最经典的性能问题
 
 ```java
 List<Order> orders = repository.findByStatus(PAID);   // 1 条 SQL

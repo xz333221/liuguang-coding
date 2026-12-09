@@ -115,7 +115,7 @@ def test_add(a, b, expected):
 @pytest.mark.parametrize("text", ["", " ", "\t"], ids=["empty", "space", "tab"])
 ```
 
-多个 `parametrize` 叠加会做笛卡尔积，组合数要控制，否则用例爆炸。异常路径用 `pytest.raises`：
+多个 `parametrize` 叠加会做笛卡尔积，组合数要控制，否则用例爆报错。异常路径用 `pytest.raises`：
 
 ```python
 def test_reject_negative():
