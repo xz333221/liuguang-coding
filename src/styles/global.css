@@ -31,7 +31,7 @@
 
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, 'PingFang SC', 'Hiragino Sans GB',
     'Microsoft YaHei', 'Source Han Sans SC', sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: 'Consolas', 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-panel: 18px;
 }
