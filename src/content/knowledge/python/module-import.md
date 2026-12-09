@@ -69,7 +69,7 @@ from . import sibling          # 包内相对导入(第 2 篇)
 ```
 
 - `import a.b`：绑定的是顶层名 `a`，`a.b` 通过属性访问；`__import__("a.b")` 默认返回 a，这也是 `importlib.import_module` 更常用的原因；
-- `from a import name`：先导入 a，再从 a 的命名空间取 name;name 不存在时 ImportError;
+- `from a import name`：先导入 a，再从 a 的命名空间取 name;name 不存在时 ImportError；
 - `from a import *`：导入 `__all__` 声明的名字(没有 `__all__` 时导入不以下划线开头的名字)，在业务代码中避免使用，它让名字来源不可追踪。
 
 `import` 可以放在函数内，起到延迟导入与打破循环的作用，代价是每次调用都要查缓存、且不利于静态分析。常规依赖放模块顶部。
@@ -119,6 +119,6 @@ handler(payload)
 
 - import 分查找、执行、缓存三步，缓存导致模块只执行一次；
 - 查找按 `sys.path` 顺序，项目模块不要与标准库同名；
-- `from x import y` 先导入 x 再取 y,`import *` 不要用于业务代码；
+- `from x import y` 先导入 x 再取 y，`import *` 不要用于业务代码；
 - 循环导入源于导入期互相取名字，拆依赖、延迟导入或只导入模块可解；
 - 运行时确定的模块名用 `importlib.import_module`，不要拼 import 语句。

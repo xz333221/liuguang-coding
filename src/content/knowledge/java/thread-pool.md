@@ -79,8 +79,8 @@ flowchart TD
 
 ## Executors 快捷工厂的隐患
 
-- `newFixedThreadPool` / `newSingleThreadExecutor`:LinkedBlockingQueue **无界**，任务堆积 → OOM;
-- `newCachedThreadPool`:maximumPoolSize = Integer.MAX_VALUE，突发创建大量线程 → OOM;
+- `newFixedThreadPool` / `newSingleThreadExecutor`:LinkedBlockingQueue **无界**，任务堆积 → OOM；
+- `newCachedThreadPool`:maximumPoolSize = Integer.MAX_VALUE，突发创建大量线程 → OOM；
 - `newScheduledThreadPool`:DelayedWorkQueue 无界，同样隐患。
 
 阿里规约等明确禁止用 Executors 快捷工厂，要求手动 new ThreadPoolExecutor 显式指定有界队列与合理 max，让拒绝策略暴露过载而非 OOM。
@@ -98,7 +98,7 @@ flowchart TD
 - 池化复用线程、控并发、缓冲任务、统一管理；
 - 七参数；流转：核心→队列→最大→拒绝；
 - 无界队列使 max 失效；Executors 工厂有 OOM 隐患，手动构造；
-- 拒绝策略默认 Abort，慎用 Discard;
-- CPU 密集 ≈ 核数+1,IO 密集 ≈ 2×核数 起步压测；命名线程、优雅关闭。
+- 拒绝策略默认 Abort，慎用 Discard；
+- CPU 密集 ≈ 核数+1，IO 密集 ≈ 2×核数 起步压测；命名线程、优雅关闭。
 
 下一篇讲并发集合与原子类：无锁/低锁的线程安全工具。

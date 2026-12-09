@@ -82,7 +82,7 @@ self.addEventListener('fetch', (event) => {
 
 嫌这个流程慢，往往会顺手加上 `self.skipWaiting()` 与 `self.clients.claim()`。代价是同一时刻页面跑着旧版 JS，缓存里已经是新文件：旧页面点一个按钮，动态 `import()` 一个已被删掉的 chunk，报 `ChunkLoadError`；新 worker 在 activate 里清掉旧缓存，老页面的图片全部 404。这类问题只在「发布那一刻正好有人开着页面」时出现，日志里很难复现。
 
-更稳的做法是把选择权交给用户：发现 waiting 的 worker 就弹提示，用户点了「刷新」再 `reg.waiting?.postMessage('SKIP_WAITING')`。刷新动作必须去重，`controllerchange` 触发后才 reload:
+更稳的做法是把选择权交给用户：发现 waiting 的 worker 就弹提示，用户点了「刷新」再 `reg.waiting?.postMessage('SKIP_WAITING')`。刷新动作必须去重，`controllerchange` 触发后才 reload：
 
 ```js
 // sw.js:等待页面发来的指令
@@ -191,10 +191,10 @@ Chrome 的安装条件大致是：manifest 里 `name` 或 `short_name` 至少有
 
 ## 小结
 
-- Service Worker 是独立线程的网络代理，脚本地址决定默认作用域，只支持 HTTPS 与 localhost;
+- Service Worker 是独立线程的网络代理，脚本地址决定默认作用域，只支持 HTTPS 与 localhost；
 - `install` 失败会让新版本装不上，预缓存清单必须先校验路径；
 - `event.waitUntil` 才能延长生命周期，否则异步操作会被中途终止；
 - `skipWaiting` 加 `clients.claim` 换来即时更新，代价是新旧资源混用导致白屏或 chunk 加载失败；
 - 缓存名当版本号用，`activate` 里按白名单清理旧缓存；
-- 静态资源用 cache-first,HTML 与接口用 network-first 或 stale-while-revalidate;
+- 静态资源用 cache-first,HTML 与接口用 network-first 或 stale-while-revalidate；
 - 可安装性要求 manifest 与 Service Worker 同时达标，各浏览器判定规则还不一致。

@@ -77,7 +77,7 @@ public class VipDiscount implements DiscountStrategy {
 }
 ```
 
-Spring 把所有实现注入进一个 `List`，启动时建成 Map:
+Spring 把所有实现注入进一个 `List`，启动时建成 Map：
 
 ```java
 @Service

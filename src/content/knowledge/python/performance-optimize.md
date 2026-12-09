@@ -74,7 +74,7 @@ def parse_config(path: str) -> dict:
 
 缓存适合"纯函数 + 参数可哈希 + 调用频繁"。注意：
 
-- 参数不可哈希(list、dict)无法缓存，先转成 tuple/frozenset;
+- 参数不可哈希(list、dict)无法缓存，先转成 tuple/frozenset；
 - 依赖外部状态(文件、时间、数据库)的函数缓存后会返回过期结果；
 - `maxsize` 必须设上限，否则缓存本身就是内存泄漏；
 - 多进程下每个进程一份缓存，不共享。

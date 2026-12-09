@@ -24,8 +24,8 @@ sources:
 
 每个构件(项目/依赖)由三元组唯一标识：
 
-- **groupId**：组织/项目域，如 com.example;
-- **artifactId**：项目名，如 order-service;
+- **groupId**：组织/项目域，如 com.example；
+- **artifactId**：项目名，如 order-service；
 - **version**：版本，如 1.0.0(SNAPSHOT 表开发中快照)。
 
 加上 packaging(jar/war/pom)与 classifier 可进一步区分。仓库按 GAV 路径存放：groupId 转目录/artifactId/version/文件。
@@ -90,7 +90,7 @@ flowchart TD
 
 ## 三套生命周期
 
-- **clean**：pre-clean → clean → post-clean，清理 target;
+- **clean**：pre-clean → clean → post-clean，清理 target；
 - **default**：validate → compile → test → package → verify → install → deploy 等 23 阶段，构建主流程；
 - **site**：pre-site → site → post-site → site-deploy，生成项目文档站点。
 
@@ -105,7 +105,7 @@ flowchart TD
 ## 小结
 
 - GAV 唯一标识构件，仓库按坐标路径存放；
-- pom 声明坐标/properties/dependencies/build plugins;
+- pom 声明坐标/properties/dependencies/build plugins；
 - 标准目录约定优于配置；
 - 三套生命周期，阶段由插件 goal 执行，mvn package 跑到该阶段；
 - 本地仓库缓存，SNAPSHOT 检查更新；dependency:tree 看传递依赖。

@@ -31,7 +31,7 @@ sources:
 字节流 → 字符 → 词法单元 token → 节点 node → DOM 树
 ```
 
-1. **解码**：按 BOM、`Content-Type` 的 charset 或 `<meta charset>` 的声明，把字节解码成字符，常见编码是 UTF-8;
+1. **解码**：按 BOM、`Content-Type` 的 charset 或 `<meta charset>` 的声明，把字节解码成字符，常见编码是 UTF-8；
 2. **词法分析**：tokenizer 按 HTML 的状态机规则切出起始标签、结束标签、属性、文本、注释；
 3. **建树**：tree builder 把 token 交给对应的插入模式，创建节点并挂到树上；
 4. **纠错**：HTML 允许标签不闭合、嵌套错误，解析器按规范补齐，例如表格内容会自动补出 `<tbody>`。

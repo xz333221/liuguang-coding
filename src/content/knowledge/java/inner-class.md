@@ -134,6 +134,6 @@ sn.hello();
 ## 小结
 
 - Inner Class 依附外部实例，outer.new Inner() 创建，Outer.this 访问外部，能访问 private 成员；
-- 匿名类在 new 处定义并实例化，编译为 Outer$1.class；单方法接口优先用 Lambda;
+- 匿名类在 new 处定义并实例化，编译为 Outer$1.class；单方法接口优先用 Lambda；
 - Static Nested Class 独立存在，只能访问外部静态成员，是最常用的内部类形态；
 - 内部类编译产物带 $ 符号；日常少用，读源码必识。

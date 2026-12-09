@@ -179,6 +179,6 @@ markers = ["slow: 慢速集成测试"]
 
 - pytest 用普通 assert 与重写机制给出详细失败信息；
 - fixture 通过参数名注入，`yield` 之后做清理，`conftest.py` 提供共享；
-- 作用域决定生命周期，昂贵资源用 session，状态资源用 function;
+- 作用域决定生命周期，昂贵资源用 session，状态资源用 function；
 - parametrize 生成独立用例，异常用 `pytest.raises(..., match=)`；
 - `tmp_path`、`monkeypatch`、`capsys` 覆盖最常见的测试辅助需求。

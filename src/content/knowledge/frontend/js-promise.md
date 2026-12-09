@@ -82,7 +82,7 @@ p.then((v) => console.log('值：', v)); // 值： 1
 | 抛出的异常 | rejected，原因就是异常 |
 | 什么也不返回 | fulfilled，值是 `undefined` |
 
-所以链要往下传值，就得 `return`。忘了写 `return` 是这条链上最常见的 bug:
+所以链要往下传值，就得 `return`。忘了写 `return` 是这条链上最常见的 bug：
 
 ```js
 Promise.resolve({ id: 7 })
@@ -146,7 +146,7 @@ const delay = (ms, value, fail = false) =>
 
 - `all([])` 与 `allSettled([])` 立刻 fulfilled，结果是空数组；
 - `any([])` 立刻以 `AggregateError` 拒绝，`errors` 是空数组；
-- `race([])` 永远 pending，不 resolve 也不 reject,`await` 会卡死。
+- `race([])` 永远 pending，不 resolve 也不 reject，`await` 会卡死。
 
 ## 手写超时
 

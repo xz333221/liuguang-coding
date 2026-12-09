@@ -78,9 +78,9 @@ getDeclaredXxx 取本类声明的全部成员(含 private);getXxx 取 public(含
 
 ## 代价与边界
 
-- **性能**：反射调用比直接调用慢(无法内联、需访问检查与装箱)；热点路径避免，框架多在启动期反射一次后缓存 Method/Field;
-- **安全**：setAccessible 突破封装，受 SecurityManager / 模块系统(JPMS)限制；强封装下对未开放包反射会抛 InaccessibleObjectException;
-- **编译期检查丢失**：名字写错、签名不匹配到运行时才报 NoSuchFieldException / NoSuchMethodException;
+- **性能**：反射调用比直接调用慢(无法内联、需访问检查与装箱)；热点路径避免，框架多在启动期反射一次后缓存 Method/Field；
+- **安全**：setAccessible 突破封装，受 SecurityManager / 模块系统(JPMS)限制；强封装下对未开放包反射会抛 InaccessibleObjectException；
+- **编译期检查丢失**：名字写错、签名不匹配到运行时才报 NoSuchFieldException / NoSuchMethodException；
 - **可读性**：反射代码绕过了正常类型系统，滥用会让调用关系难以追踪。
 
 业务代码优先用正常调用与多态；反射留给框架与确实需要运行时动态性的场景。

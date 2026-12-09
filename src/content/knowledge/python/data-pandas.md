@@ -107,7 +107,7 @@ pd.merge(orders, users, on="user_id", how="left")
 pd.concat([df1, df2], ignore_index=True)
 ```
 
-- `merge` 类似 SQL join,`how` 取 `inner`/`left`/`right`/`outer`；
+- `merge` 类似 SQL join，`how` 取 `inner`/`left`/`right`/`outer`；
 - 两表同名列但含义不同时用 `left_on`/`right_on` 显式指定；
 - `concat` 沿行或列拼接，`ignore_index=True` 重建行索引；
 - 连接后行数可能变多(一对多)，先用 `df[key].is_unique` 检查键的唯一性。

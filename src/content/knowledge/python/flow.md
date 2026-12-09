@@ -93,7 +93,7 @@ match command.split():
         print("未知命令")
 ```
 
-match 不只是 switch：它能**解构**序列/映射/类实例并绑定变量。case 按序匹配，`_` 通配。守卫用 if:`case [x, y] if x == y:`。注意 case 里的裸名字是**捕获**而非比较常量，比较常量需用点号(如 Color.RED)或字面量。
+match 不只是 switch：它能**解构**序列/映射/类实例并绑定变量。case 按序匹配，`_` 通配。守卫用 if：`case [x, y] if x == y:`。注意 case 里的裸名字是**捕获**而非比较常量，比较常量需用点号(如 Color.RED)或字面量。
 
 ## 循环内改容器
 

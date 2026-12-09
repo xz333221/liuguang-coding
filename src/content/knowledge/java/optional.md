@@ -46,8 +46,8 @@ public Optional<User> findById(long id) {
 
 ## 创建
 
-- `Optional.of(v)`:v 必须非 null，否则抛 NPE;
-- `Optional.ofNullable(v)`:v 可 null,null 则 empty;
+- `Optional.of(v)`:v 必须非 null，否则抛 NPE；
+- `Optional.ofNullable(v)`:v 可 null,null 则 empty；
 - `Optional.empty()`：显式空。
 
 ## 转换：map / flatMap / filter
@@ -100,7 +100,7 @@ Optional 是**返回值**的语义工具，不是通用的"null 替代品"。
 - of(非 null)/ofNullable(可 null)/empty 创建；
 - map/flatMap/filter 转换，orElse/orElseGet/orElseThrow/ifPresent 取值；
 - orElse 立即求值、orElseGet 惰性，昂贵默认值用后者；
-- 不用作字段/参数/集合元素；避免 isPresent+get;
+- 不用作字段/参数/集合元素；避免 isPresent+get；
 - 对外返回用 Optional，内部局部用 null 检查即可。
 
 下一章进入反射与注解：框架如何在运行时读取你的类。

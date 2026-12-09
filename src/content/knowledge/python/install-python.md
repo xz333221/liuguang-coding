@@ -23,7 +23,7 @@ sources:
 ## Windows
 
 1. 到 python.org/downloads 下载最新 3.x 安装包(64 位)；
-2. 运行安装器，**第一屏勾选 "Add python.exe to PATH"**，再点 Install Now;
+2. 运行安装器，**第一屏勾选 "Add python.exe to PATH"**，再点 Install Now；
 3. 新开一个终端(旧终端不会刷新 PATH)，执行：
 
 ```bash
@@ -39,7 +39,7 @@ pip --version
 
 ## macOS
 
-推荐 Homebrew:
+推荐 Homebrew：
 
 ```bash
 brew install python@3.12
@@ -61,7 +61,7 @@ sudo dnf install python3 python3-pip                # Fedora
 
 ## 第一个程序
 
-新建 hello.py:
+新建 hello.py：
 
 ```python
 print("Hello, Python")

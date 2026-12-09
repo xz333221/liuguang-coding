@@ -66,7 +66,7 @@ const items = document.querySelectorAll('#list li');
 console.log(items.length); // 1
 ```
 
-`querySelectorAll` 返回静态 `NodeList`：取到之后 DOM 再变化，这个集合不会更新。`getElementsByClassName` 与 `element.children` 返回动态 `HTMLCollection`,DOM 一变集合跟着变。遍历时优先 `querySelectorAll` 配合 `for...of`，结果可预期。
+`querySelectorAll` 返回静态 `NodeList`：取到之后 DOM 再变化，这个集合不会更新。`getElementsByClassName` 与 `element.children` 返回动态 `HTMLCollection`，DOM 一变集合跟着变。遍历时优先 `querySelectorAll` 配合 `for...of`，结果可预期。
 
 ## 创建、插入与删除
 
@@ -122,7 +122,7 @@ console.log(a.href);                 // https://example.com/index.html
 console.log(a.dataset.role);         // nav
 ```
 
-property 是 DOM 对象上的字段，attribute 是 HTML 源码里的字符串。`value`、`checked`、`selected` 这类状态只有 property 会随用户操作变化，attribute 保持初始值。自定义数据用 `data-*`:HTML 写 `data-user-id`,JS 读 `el.dataset.userId`，中划线自动转成驼峰。
+property 是 DOM 对象上的字段，attribute 是 HTML 源码里的字符串。`value`、`checked`、`selected` 这类状态只有 property 会随用户操作变化，attribute 保持初始值。自定义数据用 `data-*`:HTML 写 `data-user-id`，JS 读 `el.dataset.userId`，中划线自动转成驼峰。
 
 `className` 是整串 class，赋值会覆盖原有值；`classList` 提供 `add`、`remove`、`toggle`、`contains`，按单个类名操作。
 
@@ -179,7 +179,7 @@ document.getElementById('clear').addEventListener('click', () => {
 
 ## 小结
 
-- DOM 是文档解析后的节点树，Document、Element、Text 都继承自 Node;
+- DOM 是文档解析后的节点树，Document、Element、Text 都继承自 Node；
 - `querySelectorAll` 返回静态集合，`getElementsByClassName` 与 `children` 返回动态集合；
 - 创建用 `createElement`，插入用 `append`/`prepend`/`before`/`after`，删除用 `remove`，替换用 `replaceWith`；
 - `textContent` 只处理文本，`innerHTML` 解析标签，用户输入一律用前者；

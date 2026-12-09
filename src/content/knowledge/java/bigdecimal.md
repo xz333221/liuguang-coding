@@ -93,7 +93,7 @@ x.divide(y, 2, RoundingMode.HALF_UP);   // 3.33,四舍五入保留 2 位
 
 RoundingMode 常用 HALF_UP(四舍五入)、HALF_EVEN(银行家舍入，统计场景减少累计偏差)、DOWN(直接截断)。财务默认 HALF_UP，跟着业务规则走。
 
-调整小数位数用 setScale:
+调整小数位数用 setScale：
 
 ```java
 new BigDecimal("3.14159").setScale(2, RoundingMode.HALF_UP);   // 3.14
@@ -103,7 +103,7 @@ new BigDecimal("3.14159").setScale(2, RoundingMode.HALF_UP);   // 3.14
 
 ## equals 的易错点：连位数一起比
 
-BigDecimal 的 equals 同时比数值和 scale:
+BigDecimal 的 equals 同时比数值和 scale：
 
 ```java
 new BigDecimal("1.0").equals(new BigDecimal("1.00"));   // false!
@@ -134,5 +134,5 @@ stripTrailingZeros 去掉多余的尾零，展示金额时常用。
 - BigInteger 任意精度整数，运算走方法，不可变；
 - BigDecimal 用字符串构造，double 构造会带入二进制误差；valueOf 是折中；
 - 除法必须给 scale + RoundingMode，否则除不尽抛异常；运算返回新对象；
-- equals 连 scale 一起比，数值比较用 compareTo == 0；输出用 toPlainString;
+- equals 连 scale 一起比，数值比较用 compareTo == 0；输出用 toPlainString；
 - 金额用 BigDecimal 或 long 存分，别用 double。

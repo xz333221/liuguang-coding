@@ -161,7 +161,7 @@ Wrapper 适合单表、条件可枚举的查询。下面这些写 XML 更清楚�
 ## 小结
 
 - `LambdaQueryWrapper` 用方法引用拿列名，编译期就能发现字段写错；
-- 条件方法的 `boolean` 重载，false 时整段跳过，省掉大量 if;
+- 条件方法的 `boolean` 重载，false 时整段跳过，省掉大量 if；
 - 用 `or()` 时想一下括号，嵌套用 `and(w -> ...)` 表达；
 - 分页必须注册 `MybatisPlusInterceptor`，漏了不报错但会查出全表；
 - `@TableLogic` 让查询与删除自动带条件，手写 SQL 要自己加；

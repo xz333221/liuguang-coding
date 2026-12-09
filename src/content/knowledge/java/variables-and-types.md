@@ -69,7 +69,7 @@ public class Main {
 
 两个要点：
 
-- `=` 是赋值：先算右边的值，再写进左边的变量。`x = x + 100` 就是先算 x + 100，再把结果写回 x;
+- `=` 是赋值：先算右边的值，再写进左边的变量。`x = x + 100` 就是先算 x + 100，再把结果写回 x；
 - `int x = n` 是把 n 当时的值复制一份给 x，之后 x 怎么变都不影响 n。基本类型的变量里装的就是值本身，这一点和引用类型不同，第 3 章会对比。
 
 变量名有规矩：字母、数字、下划线、`$` 组成，不能以数字开头，不能用关键字(`int`、`class` 这些)。约定俗成的写法是驼峰命名：`userName`、`totalCount`；常量全大写加下划线：`MAX_SIZE`。
@@ -157,9 +157,9 @@ int[] scores = {90, 85, 77};
 ## 小结
 
 - 变量先定义后使用，`=` 是赋值；基本类型的赋值是复制一份值，互不影响；
-- 八种基本类型：byte / short / int / long / float / double / char / boolean；整数默认 int，小数默认 double;
-- long 字面量加 L,float 加 f;char 单引号，boolean 只有 true / false;
-- 整数溢出会回绕，浮点数不精确，算钱用 BigDecimal;
+- 八种基本类型：byte / short / int / long / float / double / char / boolean；整数默认 int，小数默认 double；
+- long 字面量加 L,float 加 f;char 单引号，boolean 只有 true / false；
+- 整数溢出会回绕，浮点数不精确，算钱用 BigDecimal；
 - String、数组是引用类型，变量里装的是引用，可以为 null。
 
 下一篇讲运算符：这些变量之间怎么算、按什么顺序算。

@@ -62,9 +62,9 @@ class OrderController {
 ## 参数绑定
 
 - @PathVariable：路径占位 /orders/{id}；
-- @RequestParam：查询串 ?page=1，可 defaultValue/required;
+- @RequestParam：查询串 ?page=1，可 defaultValue/required；
 - @RequestBody：请求体 JSON 反序列化为对象；
-- @RequestHeader / @CookieValue：头/Cookie;
+- @RequestHeader / @CookieValue：头/Cookie；
 - 无注解的简单类型默认按 @RequestParam，复杂对象默认按表单绑定(ModelAttribute)。
 
 ## 校验
@@ -114,8 +114,8 @@ class GlobalExceptionHandler {
 ## 小结
 
 - @RestController 返回 JSON;@*Mapping 映射路由；
-- 参数：PathVariable/RequestParam/RequestBody/Header;
-- @Valid + Bean Validation 校验 DTO;
+- 参数：PathVariable/RequestParam/RequestBody/Header；
+- @Valid + Bean Validation 校验 DTO；
 - 统一 Result(code/message/data),HTTP 状态与业务 code 分工；
 - @RestControllerAdvice 集中异常，未知错误记日志不暴露堆栈。
 

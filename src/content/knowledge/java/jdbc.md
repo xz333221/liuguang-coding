@@ -67,7 +67,7 @@ try (Connection conn = DriverManager.getConnection(url, "order_app", pwd);
 
 `try-with-resources` 按声明逆序关闭：`ResultSet` → `Statement` → `Connection`。漏掉任何一个，连接就不会归还，池很快被借空。
 
-取值的几个细节：`rs.next()` 把游标移到下一行，第一行之前必须调一次，返回 false 说明没有数据；列下标从 1 开始，不是 0;`getInt` 遇到 SQL NULL 返回 0，想区分「没有值」要用 `rs.wasNull()` 或改取包装类型。
+取值的几个细节：`rs.next()` 把游标移到下一行，第一行之前必须调一次，返回 false 说明没有数据；列下标从 1 开始，不是 0；`getInt` 遇到 SQL NULL 返回 0，想区分「没有值」要用 `rs.wasNull()` 或改取包装类型。
 
 ## 驱动从哪来
 
@@ -145,7 +145,7 @@ Spring 的 `JdbcTemplate` 消掉了前两项(回调 + 把 `SQLException` 转成 
 - 列下标从 1 开始，`next()` 先移游标；`getInt` 分不清 NULL，用包装类型或 `wasNull()`；
 - JDBC 4 用 SPI 自动发现驱动，`No suitable driver` 是依赖或 URL 的问题；
 - 占位符让参数只当值，拼接字符串才有注入；
-- 批量要 `addBatch` + 分批 `executeBatch`,MySQL 还要 `rewriteBatchedStatements=true`；
+- 批量要 `addBatch` + 分批 `executeBatch`，MySQL 还要 `rewriteBatchedStatements=true`；
 - 事务绑定在连接上；业务不直接写 JDBC 是因为样板太多，不是因为它不能用。
 
 下一篇换一种世界观：JPA / Hibernate，以对象模型为中心访问数据库。

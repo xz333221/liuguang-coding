@@ -129,7 +129,7 @@ button.addEventListener('click', async () => {
 
 ## 浏览器中的模块
 
-浏览器通过 script 标签加载 ESM:
+浏览器通过 script 标签加载 ESM：
 
 ```html
 <script type="module" src="./main.js"></script>

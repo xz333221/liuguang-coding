@@ -51,7 +51,7 @@ s.setScore(89);      // 自己的方法
 
 ## 单继承，根是 Object
 
-Java 只允许一个类继承自一个类，没有多继承。没写 extends 的类，编译器自动加上 `extends Object`。所以任何类(除了 Object 自己)都有父类，一路往上追，根都是 Object:
+Java 只允许一个类继承自一个类，没有多继承。没写 extends 的类，编译器自动加上 `extends Object`。所以任何类(除了 Object 自己)都有父类，一路往上追，根都是 Object：
 
 ```mermaid
 graph TD
@@ -80,7 +80,7 @@ class Student extends Person {
 }
 ```
 
-想让子类能用，把 private 改成 protected:
+想让子类能用，把 private 改成 protected：
 
 ```java
 class Person {
@@ -210,7 +210,7 @@ class Student extends Person {
 
 ## 小结
 
-- extends 复用父类功能，子类只写新增；Java 单继承，所有类的根是 Object;
+- extends 复用父类功能，子类只写新增；Java 单继承，所有类的根是 Object；
 - private 子类访问不了，protected 向继承树开放；
 - 子类不继承构造方法；子类构造方法第一行必须 super(...)，父类没有无参构造时要显式写；
 - 向上转型永远安全；向下转型可能 ClassCastException，先 instanceof(JDK 16 起可模式匹配一步到位)；

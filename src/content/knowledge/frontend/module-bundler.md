@@ -21,7 +21,7 @@ sources:
     note: esbuild 的转换、打包能力与性能取舍。
 ---
 
-上一篇把依赖从 registry 装进了 node_modules,`import React from 'react'` 在编辑器里能跳转；把同样的路径交给浏览器，它只会去请求 `/react` 并得到 404。构建工具负责把源码与依赖变成浏览器能执行的产物。
+上一篇把依赖从 registry 装进了 node_modules，`import React from 'react'` 在编辑器里能跳转；把同样的路径交给浏览器，它只会去请求 `/react` 并得到 404。构建工具负责把源码与依赖变成浏览器能执行的产物。
 
 ## 浏览器缺的三样东西
 
@@ -46,7 +46,7 @@ Vite 的 dev server 把源码按浏览器原生 ESM 直接提供，不做整包�
 
 依赖走另一套流程：node_modules 里的包在启动时由 esbuild 预构建(pre-bundling)，结果缓存在 node_modules/.vite/deps。两个目的：
 
-- 格式转换：很多包只发 CommonJS,esbuild 把它们转成 ESM;
+- 格式转换：很多包只发 CommonJS,esbuild 把它们转成 ESM；
 - 减少请求：一个包内部可能有上百个文件，预构建合并成一个文件，浏览器只请求一次。
 
 启动耗时与依赖数量相关，与页面数量基本无关。没被请求的页面、没打开的弹窗，代码根本没有进入转译流程。

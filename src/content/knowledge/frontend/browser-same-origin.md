@@ -42,7 +42,7 @@ sources:
 它约束的是读取，不是发送：
 
 - `fetch` 与 XHR：跨源请求可以发出，响应默认不能被脚本读取；
-- iframe：跨源的 `window` 不能读 `contentDocument`，也读不到 DOM;
+- iframe：跨源的 `window` 不能读 `contentDocument`，也读不到 DOM；
 - canvas：跨源图片画进画布后画布被污染，`toDataURL`、`getImageData` 抛 `SecurityError`；
 - 存储：`localStorage`、`IndexedDB`、`Cache Storage` 按源隔离；
 - `script`、`img`、`link`、`video`：可以跨源加载并执行或显示，但脚本读不到它们的内容。

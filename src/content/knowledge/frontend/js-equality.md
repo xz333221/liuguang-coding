@@ -157,7 +157,7 @@ frozen.nested.b = 2   // 成功,frozen.nested 指向的对象没被冻结
 ## 小结
 
 - `===` 不做转换，`NaN` 不等于自身；`Object.is` 只在这两处与它不同；
-- `includes`、`Map`、`Set` 用 SameValueZero,`NaN` 与 `NaN` 相等；
+- `includes`、`Map`、`Set` 用 SameValueZero，`NaN` 与 `NaN` 相等；
 - `==` 的规则多，实际只保留 `value == null` 这一种用法；
 - 展开、`slice`、`Object.assign` 都是浅拷贝，嵌套对象仍共享；
 - `structuredClone` 支持循环引用，但克隆不了函数与 DOM 节点，类实例会丢原型；

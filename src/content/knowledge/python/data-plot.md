@@ -18,7 +18,7 @@ sources:
     note: pyplot 接口与常用图表类型。
 ---
 
-matplotlib 有两套 API:`pyplot` 的全局状态接口与面向对象的 Figure/Axes 接口。前者适合交互式快速出图，后者适合脚本、报告与多子图。生产代码优先面向对象。
+matplotlib 有两套 API：`pyplot` 的全局状态接口与面向对象的 Figure/Axes 接口。前者适合交互式快速出图，后者适合脚本、报告与多子图。生产代码优先面向对象。
 
 ## Figure 与 Axes
 
@@ -33,7 +33,7 @@ ax.set_ylabel("y")
 fig.savefig("plot.png", dpi=150, bbox_inches="tight")
 ```
 
-- Figure 是整张画布，可包含多个 Axes;
+- Figure 是整张画布，可包含多个 Axes；
 - Axes 是一个坐标系，绝大部分绘图方法挂在它上面；
 - `subplots` 同时创建两者，是标准入口。
 
@@ -143,7 +143,7 @@ sns.boxplot(data=df, x="group", y="score")
 
 ## 常见问题
 
-- **混用 pyplot 全局状态与多图**：当前图被意外覆盖，统一用 fig/ax;
+- **混用 pyplot 全局状态与多图**：当前图被意外覆盖，统一用 fig/ax；
 - **中文显示为方块**：字体未配置或运行环境缺字体；
 - **循环里不 close**：内存持续增长；
 - **`show()` 在服务器上阻塞或报错**：用 Agg 后端并保存文件；

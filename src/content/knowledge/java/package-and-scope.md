@@ -67,8 +67,8 @@ import 不引入任何代码，只是告诉编译器「我说的 StringUtil 指�
 
 几条规则：
 
-- `java.lang` 包自动导入，String、System、Math、Integer 都不用写 import;
-- 同包内的类互相使用也不用 import;
+- `java.lang` 包自动导入，String、System、Math、Integer 都不用写 import；
+- 同包内的类互相使用也不用 import；
 - `import java.util.*` 是通配导入，只导入该包下的类，**不含子包**；
 - 两个包的同名类都 import 会冲突，这时留一个 import，另一个写全名。
 

@@ -128,7 +128,7 @@ List<String> strs = new ArrayList<>();
 - 泛型把类型检查提前到编译期，取出元素无需强转；
 - 泛型类 `class Box<T>`：类型参数作用于整个类；
 - 泛型方法 `<T> T first(...)`：类型参数只作用于该方法，调用时多可推断；
-- 类型参数命名约定 T/E/K/V/R;
+- 类型参数命名约定 T/E/K/V/R；
 - List<String> 不是 List<Object> 的子类型；数组协变、泛型不变，优先用集合。
 
 下一篇讲通配符 ? extends 与 ? super，以及 PECS 原则。

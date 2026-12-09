@@ -32,7 +32,7 @@ flowchart TD
   E --> F["在边界校验与规则违反处抛出"]
 ```
 
-自定义异常的第一步是选父类，这决定了它是否 checked:
+自定义异常的第一步是选父类，这决定了它是否 checked：
 
 - 继承 `RuntimeException`(unchecked)：表示**业务规则违反或编程错误**，调用方通常无法在编译期预知，也不应被强制逐层 catch。绝大多数业务异常选这条；
 - 继承 `Exception`(checked)：表示**调用方必须面对的外部失败**，希望编译器强制调用方处理。只有当你确实想强制契约时才选。
@@ -114,7 +114,7 @@ try {
 
 ## 小结
 
-- 业务异常多继承 RuntimeException(unchecked)；确需强制契约才继承 Exception;
+- 业务异常多继承 RuntimeException(unchecked)；确需强制契约才继承 Exception；
 - 携带错误码与上下文，错误码集中管理；
 - 在边界校验与规则违反处抛出，且先校验后修改状态；
 - 包装底层异常必须传 cause，保留根因堆栈；

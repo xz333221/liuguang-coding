@@ -48,7 +48,7 @@ class Temperature:
 
 ## 计算属性与缓存
 
-只读的计算属性不需要 setter:
+只读的计算属性不需要 setter：
 
 ```python
 class Circle:

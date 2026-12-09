@@ -36,8 +36,8 @@ flowchart TD
 
 JavaBean 是一套命名约定：
 
-- 字段 private;
-- 每个字段配 public 的 getter/setter:`getXxx()` / `setXxx(...)`,boolean 字段可以用 `isXxx()`；
+- 字段 private；
+- 每个字段配 public 的 getter/setter：`getXxx()` / `setXxx(...)`，boolean 字段可以用 `isXxx()`；
 - 有一个 public 无参构造方法。
 
 ```java
@@ -62,7 +62,7 @@ getter/setter 手写啰嗦，IDE 一键生成(IDEA 里 Alt+Insert)。后面学�
 
 ## record：不可变数据载体
 
-很多类只是「装几个值」：坐标、DTO、查询结果。给它们写全套 JavaBean 样板，纯属体力活。JDK 16 正式引入 record:
+很多类只是「装几个值」：坐标、DTO、查询结果。给它们写全套 JavaBean 样板，纯属体力活。JDK 16 正式引入 record：
 
 ```java
 public record Point(int x, int y) {}

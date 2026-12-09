@@ -143,7 +143,7 @@ RTL 段落里出现英文单词、数字、URL 时，浏览器用 Unicode 双向
 .badge { position: absolute; top: 0; inset-inline-end: -4px; }
 ```
 
-`transform` 也不感知方向。抽屉从左侧滑入写 `translateX(-100%)` 到 `translateX(0)`,RTL 下应该从右侧滑入，值是正的。CSS 变量能省一点重复，但值本身还是得按方向给两套：
+`transform` 也不感知方向。抽屉从左侧滑入写 `translateX(-100%)` 到 `translateX(0)`，RTL 下应该从右侧滑入，值是正的。CSS 变量能省一点重复，但值本身还是得按方向给两套：
 
 ```css
 .drawer {

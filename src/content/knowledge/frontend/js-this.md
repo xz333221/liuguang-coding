@@ -106,7 +106,7 @@ t.start()
 setTimeout(() => console.log(t.seconds), 10)  // 0
 ```
 
-回调执行时按默认绑定，`this` 不是 `Timer` 实例：浏览器里是 `window`,Node 里是 `Timeout` 对象。`t.seconds` 一直是 0，而且不报错，比直接抛错更难查。
+回调执行时按默认绑定，`this` 不是 `Timer` 实例：浏览器里是 `window`，Node 里是 `Timeout` 对象。`t.seconds` 一直是 0，而且不报错，比直接抛错更难查。
 
 改法三最彻底：实例上的 `tick` 从此是个绑定过的函数，不管之后怎么传。
 
@@ -127,7 +127,7 @@ obj.regular()  // 'a'
 obj.arrow()    // false
 ```
 
-对象字面量不构成作用域，`arrow` 里的 `this` 来自定义它的那一层：CommonJS 模块顶层是 `module.exports`,ESM 顶层是 `undefined`，浏览器的普通脚本里是 `window`，三种都不是 `obj`。
+对象字面量不构成作用域，`arrow` 里的 `this` 来自定义它的那一层：CommonJS 模块顶层是 `module.exports`，ESM 顶层是 `undefined`，浏览器的普通脚本里是 `window`，三种都不是 `obj`。
 
 结论很直接：对象里的方法不要写箭头函数。反过来，需要把外层 `this` 带进回调时，箭头正是对的工具，`start()` 的第一种改法就是这个用法。
 

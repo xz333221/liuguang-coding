@@ -50,7 +50,7 @@ provided 编译可见但打包不含(运行环境提供);runtime 编译不可见
 
 **版本冲突仲裁**(dependency mediation)：
 
-- **最近优先**：依赖树中路径最短的版本胜出。A→B→C1.0 与 A→C2.0,C2.0 路径短胜出；
+- **最近优先**：依赖树中路径最短的版本胜出。A→B→C1.0 与 A→C2.0，C2.0 路径短胜出；
 - **声明优先**：路径同长时，pom 中先声明的依赖所带版本胜出。
 
 仲裁结果可能不是你要的版本 → NoSuchMethodError/ClassNotFoundException(编译用新版、运行被仲裁成旧版)。
@@ -93,13 +93,13 @@ provided 编译可见但打包不含(运行环境提供);runtime 编译不可见
 
 ## 定位冲突
 
-`mvn dependency:tree -Dverbose` 打印完整树并标注 omitted for conflict;`mvn dependency:analyze` 报"用了未声明/声明未用"。冲突时看树确认仲裁结果，再用 dependencyManagement 锁版本或 exclusions 排除。
+`mvn dependency:tree -Dverbose` 打印完整树并标注 omitted for conflict；`mvn dependency:analyze` 报"用了未声明/声明未用"。冲突时看树确认仲裁结果，再用 dependencyManagement 锁版本或 exclusions 排除。
 
 ## 小结
 
 - 六 scope:compile/provided/runtime/test/system/import，控制可见性与传递；
 - 传递依赖自动引入，scope 降级；
-- 冲突仲裁：最近优先 + 声明优先，可能引发运行时 NoSuchMethod;
+- 冲突仲裁：最近优先 + 声明优先，可能引发运行时 NoSuchMethod；
 - dependencyManagement 锁版本不引入(BOM);exclusions 精确排除；
 - dependency:tree -Dverbose 定位，analyze 查未声明/未用。
 

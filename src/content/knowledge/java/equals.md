@@ -95,7 +95,7 @@ class Person {
 拆开看：
 
 1. `o instanceof Person p`：不是 Person(包括 null)直接 false；是的话，instanceof 的模式匹配会直接把 o 绑定为 Person 类型的 p，不用再强转；
-2. 引用类型字段用 `Objects.equals` 比：它内部处理了 null——两个都 null 算相等，一个 null 算不等，不会抛 NullPointerException;
+2. 引用类型字段用 `Objects.equals` 比：它内部处理了 null——两个都 null 算相等，一个 null 算不等，不会抛 NullPointerException；
 3. 基本类型字段直接 ==。
 
 注意参数类型必须是 Object，不能写成 `equals(Person p)`——那是重载，不是覆写，集合调的还是 Object 那个版本。加 @Override 能防住这个手误。
@@ -104,9 +104,9 @@ class Person {
 
 Object 的文档对 equals 定了五条规矩，覆写时必须满足：
 
-- 自反：x.equals(x) 为 true;
-- 对称：x.equals(y) 为 true 则 y.equals(x) 为 true;
-- 传递：x 等于 y,y 等于 z，则 x 等于 z;
+- 自反：x.equals(x) 为 true；
+- 对称：x.equals(y) 为 true 则 y.equals(x) 为 true；
+- 传递：x 等于 y,y 等于 z，则 x 等于 z；
 - 一致：对象状态不变，结果就不变；
 - 对 null:x.equals(null) 永远 false。
 

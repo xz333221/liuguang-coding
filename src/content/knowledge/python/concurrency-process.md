@@ -151,6 +151,6 @@ with ProcessPoolExecutor() as pool:
 
 - 多进程提供真正的 CPU 并行，代价是启动开销与数据传递；
 - 优先 `ProcessPoolExecutor`，需要单进程控制时用 `Process`；
-- Windows 必须写 `__main__` 守卫，函数与数据都要可 pickle;
+- Windows 必须写 `__main__` 守卫，函数与数据都要可 pickle；
 - 进程间用 Queue/Pipe/共享内存通信，避免频繁传大对象；
 - 任务粒度太小时，进程池的收益可能为负。

@@ -34,7 +34,7 @@ scheme   userinfo  host       port  path      query  fragment
 
 - scheme(协议)： `https`，同时决定默认端口与是否加密；
 - host: 域名，需要解析成 IP 地址；
-- port: 省略时按协议取默认值，HTTP 为 80,HTTPS 为 443;
+- port: 省略时按协议取默认值，HTTP 为 80，HTTPS 为 443；
 - path 与 query: 交给服务器定位资源；
 - fragment: 以 `#` 开头，只在浏览器内部使用，不会发给服务器。
 
@@ -146,7 +146,7 @@ Service Worker 是注册在某个源下的脚本，充当页面与网络之间�
 
 - URL 由 scheme、host、port、path、query、fragment 组成，fragment 不参与请求；
 - DNS 逐级命中缓存，`dns-prefetch` 与 `preconnect` 可以提前完成解析与连接；
-- TCP 三次握手建立连接，TLS 1.3 将完整握手压缩到 1-RTT;
-- 强缓存看 `Cache-Control` / `Expires`，协商缓存看 `ETag` / `Last-Modified` 与 304;
+- TCP 三次握手建立连接，TLS 1.3 将完整握手压缩到 1-RTT；
+- 强缓存看 `Cache-Control` / `Expires`，协商缓存看 `ETag` / `Last-Modified` 与 304；
 - Service Worker 位于页面与网络之间，可以拦截请求并实现离线策略；
 - 按阶段测量导航耗时，先定位瓶颈再优化。

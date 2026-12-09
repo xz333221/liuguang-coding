@@ -61,7 +61,7 @@ try (Reader r = new InputStreamReader(new FileInputStream("a.txt"), StandardChar
 
 InputStreamReader / OutputStreamWriter 就是字节↔字符的桥。**显式指定 UTF-8**，不要依赖平台默认编码(Windows 中文环境默认 GBK，跨平台会乱码)。JDK11 起另有 FileReader(path, charset) 等便捷构造器。
 
-按行读文本用 BufferedReader.readLine:
+按行读文本用 BufferedReader.readLine：
 
 ```java
 try (BufferedReader br = Files.newBufferedReader(Path.of("a.txt"), StandardCharsets.UTF_8)) {
@@ -116,8 +116,8 @@ new DataInputStream(new BufferedInputStream(new FileInputStream("a.bin")));
 ## 小结
 
 - 字节流 InputStream/OutputStream 处理二进制；字符流 Reader/Writer 处理文本；
-- InputStreamReader/OutputStreamWriter 是编码桥，显式指定 UTF-8;
-- read 返回实际长度、-1 为结束；循环读直到 -1;
+- InputStreamReader/OutputStreamWriter 是编码桥，显式指定 UTF-8；
+- read 返回实际长度、-1 为结束；循环读直到 -1；
 - 装饰器层层包装叠加能力(缓冲、数据类型)；
 - flush 写出缓冲、close 释放；try-with-resources 自动关闭，关最外层即可。
 

@@ -153,7 +153,7 @@ islands 的代价在跨岛共享。两个岛屿之间不是同一棵组件树，
 
 ## 三个 SSR 特有的坑
 
-**服务端没有 window**。模块顶层写 `localStorage.getItem('theme')`,SSR 时直接抛：
+**服务端没有 window**。模块顶层写 `localStorage.getItem('theme')`，SSR 时直接抛：
 
 ```text
 ReferenceError: localStorage is not defined

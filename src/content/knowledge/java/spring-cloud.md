@@ -136,7 +136,7 @@ public interface InventoryClient {
 
 ## 版本：Release Train
 
-Spring Cloud 按年份发布「列车」，一列车里的组件版本互相兼容，对外只有一个版本号。引入方式是导入 BOM:
+Spring Cloud 按年份发布「列车」，一列车里的组件版本互相兼容，对外只有一个版本号。引入方式是导入 BOM：
 
 ```xml
 <dependencyManagement>

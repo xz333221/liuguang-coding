@@ -63,7 +63,7 @@ public void createOrder() { ... }
 
 - **@Target**：能贴在哪里。ElementType.TYPE(类/接口)、METHOD、FIELD、PARAMETER、CONSTRUCTOR、LOCAL_VARIABLE 等；不写则处处可贴；
 - **@Retention**：保留到哪个阶段(见下)；
-- **@Documented**：纳入 javadoc;
+- **@Documented**：纳入 javadoc；
 - **@Inherited**：类上的注解可被子类继承(仅对类有效，方法/接口无效)；
 - **@Repeatable**(JDK8)：允许同一位置重复贴，需指定容器注解。
 

@@ -90,7 +90,7 @@ finally 的正确用途是释放资源、复位状态，而不是改变返回值
 
 ## try-with-resources：自动关闭资源
 
-手动在 finally 里 close 资源繁琐且易错(close 本身也可能抛异常)。try-with-resources 把资源声明在 try 的括号里，退出 try 块时自动调用 close:
+手动在 finally 里 close 资源繁琐且易错(close 本身也可能抛异常)。try-with-resources 把资源声明在 try 的括号里，退出 try 块时自动调用 close：
 
 ```java
 import java.io.BufferedReader;

@@ -102,7 +102,7 @@ interface TriFunction<A, B, C, R> {
 
 ## 小结
 
-- 按形状复用内置接口：Function/Consumer/Supplier/Predicate/BiFunction/Operator;
+- 按形状复用内置接口：Function/Consumer/Supplier/Predicate/BiFunction/Operator；
 - @FunctionalInterface 是编译期检查，非必需；
 - andThen/compose/negate/and/or 组合小函数；
 - 基本类型用 Int/Long/Double 特化版避免装箱；

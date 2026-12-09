@@ -195,6 +195,6 @@ export function invalidate(prefix = '') {
 
 - 服务端状态与界面状态分开管，前者需要过期与失效，后者不需要；
 - 路由要接管点击、监听 `popstate`，并放行带修饰键的点击；
-- `fetch` 只有网络层失败才 reject,`res.ok` 必须自己判，超时与取消都用 `AbortController`；
+- `fetch` 只有网络层失败才 reject，`res.ok` 必须自己判，超时与取消都用 `AbortController`；
 - loading、empty、error、success 四种界面一个都不能少，竞态用序号或取消挡住；
 - 缓存键带全参数，提交后用前缀失效；需求一多就换成查询库，别把库重写一遍。

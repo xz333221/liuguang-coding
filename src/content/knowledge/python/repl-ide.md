@@ -46,7 +46,7 @@ sources:
 
 把代码写进 .py 文件，`python hello.py` 执行。脚本与 REPL 的关键差别：
 
-- 脚本中表达式**不会自动回显**，要输出必须 print;
+- 脚本中表达式**不会自动回显**，要输出必须 print；
 - 脚本有 `__name__ == "__main__"`(第 8 章)，可区分"被运行"与"被导入"；
 - 文件默认 UTF-8；源码含中文无需声明编码(Python 3 默认)。
 
@@ -54,7 +54,7 @@ sources:
 
 ## IDE：项目级工具
 
-VS Code(装 Python 扩展)或 PyCharm:
+VS Code(装 Python 扩展)或 PyCharm：
 
 - **解释器选择**：把项目指向某个 venv 的 python，补全与运行才用对环境；
 - 补全与跳转：基于类型提示与静态分析(第 8 章)；

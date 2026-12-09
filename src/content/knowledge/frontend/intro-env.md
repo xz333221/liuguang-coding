@@ -56,7 +56,7 @@ Elements 面板左上角还有设备切换按钮，可以按手机尺寸预览�
 
 ## 起一个本地静态服务器
 
-直接双击 HTML 文件也能显示，但更推荐通过本地服务器访问。最直接的方式是用 Node.js 自带的 npx:
+直接双击 HTML 文件也能显示，但更推荐通过本地服务器访问。最直接的方式是用 Node.js 自带的 npx：
 
 ```bash
 npx serve .
@@ -76,7 +76,7 @@ npx serve .
 - HTML 的 `<head>` 里写 `<meta charset="UTF-8">`，让浏览器按 UTF-8 解析文档；
 - 改完文件先保存，再刷新。编辑器里的修改不会自动写进磁盘，浏览器读的始终是磁盘上的文件。
 
-普通刷新可能命中缓存。样式或脚本改了却没有变化时，用硬刷新绕过缓存：Windows 上是 `Ctrl + Shift + R`,macOS 上是 `Cmd + Shift + R`。也可以在 DevTools 的 Network 面板勾选「Disable cache」，保持开发者工具打开时始终重新请求。
+普通刷新可能命中缓存。样式或脚本改了却没有变化时，用硬刷新绕过缓存：Windows 上是 `Ctrl + Shift + R`，macOS 上是 `Cmd + Shift + R`。也可以在 DevTools 的 Network 面板勾选「Disable cache」，保持开发者工具打开时始终重新请求。
 
 ## 为什么不要用 file:// 打开
 
@@ -97,14 +97,14 @@ has been blocked by CORS policy
 
 调试时先定位问题在哪一层，再看对应面板：
 
-- 页面空白：先看 Console 是否报错，再看 Network 里 HTML 是否返回 200;
+- 页面空白：先看 Console 是否报错，再看 Network 里 HTML 是否返回 200；
 - 样式不生效：在 Elements 里看规则是否被划掉，划掉说明被更高优先级的规则覆盖；
 - 资源 404：在 Network 里按状态码筛选，核对请求路径的大小写与目录层级。
 
 ## 小结
 
 - 编辑器负责写文件，浏览器负责运行页面，保存与刷新把两者连接；
-- VS Code 装 Live Server、Prettier、ESLint 即可，编码统一为 UTF-8;
+- VS Code 装 Live Server、Prettier、ESLint 即可，编码统一为 UTF-8；
 - DevTools 五个面板：Elements 看结构与样式，Console 看日志与报错，Network 看请求，Sources 调试脚本，Application 看存储；
 - 用 `npx serve .` 或 Live Server 起本地服务器，通过 `http://localhost` 访问；
 - `file://` 的来源为 null，模块与 fetch 会被拦截，不要用它调试这类页面。

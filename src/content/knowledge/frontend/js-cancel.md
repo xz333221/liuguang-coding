@@ -80,7 +80,7 @@ async function search(keyword, { timeout = 3000 } = {}) {
 }
 ```
 
-`fetch` 接受 `signal`，取消时 Promise 以 `signal.reason` 拒绝。默认的 reason 是 `DOMException`，`name` 为 `AbortError`；像上面这样传了自定义 Error,`catch` 里拿到的就是这个 Error,`err.name` 判不出来，得改成判断 `signal.aborted` 或自定义字段。两种写法不要混。
+`fetch` 接受 `signal`，取消时 Promise 以 `signal.reason` 拒绝。默认的 reason 是 `DOMException`，`name` 为 `AbortError`；像上面这样传了自定义 Error，`catch` 里拿到的就是这个 Error，`err.name` 判不出来，得改成判断 `signal.aborted` 或自定义字段。两种写法不要混。
 
 `res.json()`、`res.text()` 读响应体的阶段同样受 signal 控制，取消会让读取过程抛错。所以「请求已返回、数据还没读完」也是可以中断的。
 
@@ -147,12 +147,12 @@ delay(1000, { signal: c.signal }).catch((e) => console.log(e.message)); // 不�
 | 用 `Promise.race` 做超时，慢请求仍在跑 | `race` 只忽略结果，不取消任务 | 把 signal 传进 `fetch` 或底层 API |
 | 第二个请求报 `signal is already aborted` | 复用了取消过的 controller | 每次请求新建 controller |
 
-第三方库的取消方式各不相同：`XMLHttpRequest` 用 `xhr.abort()`,axios 0.22 之后接受 `signal` 参数，一些老版本用 `CancelToken`。统一到 `signal` 上，业务代码就不必记住每家的写法。
+第三方库的取消方式各不相同：`XMLHttpRequest` 用 `xhr.abort()`，axios 0.22 之后接受 `signal` 参数，一些老版本用 `CancelToken`。统一到 `signal` 上，业务代码就不必记住每家的写法。
 
 ## 小结
 
 - Promise 本身不能取消，`AbortController` 提供了一个外部可以广播的取消信号；
-- `signal` 一次性，`aborted` 与 `reason` 记录状态和原因，取消后要新建 controller;
+- `signal` 一次性，`aborted` 与 `reason` 记录状态和原因，取消后要新建 controller；
 - `fetch` 的请求与响应体读取都受 signal 控制，取消时以 `signal.reason` 拒绝；
 - `AbortSignal.timeout` 省掉手写定时器，`AbortSignal.any` 合并多个取消来源；
 - 自写异步任务要检查 `aborted`、清理定时器或监听、在取消时拒绝；

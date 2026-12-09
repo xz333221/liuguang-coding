@@ -51,7 +51,7 @@ back = json.loads(text)
 
 - `ensure_ascii=False`：保留中文，否则输出 `\uXXXX`；
 - `indent=2`：缩进便于阅读，线上传输可省略；
-- `sort_keys=True`：键排序，便于 diff;
+- `sort_keys=True`：键排序，便于 diff；
 - `separators=(",", ":")`：紧凑格式，减少体积。
 
 ## 自定义对象的序列化
@@ -182,7 +182,7 @@ flowchart TD
 ## 小结
 
 - json 的类型映射有限，tuple 变 list，自定义类型用 `default` 与 `object_hook`；
-- 中文用 `ensure_ascii=False`，文件读写显式 utf-8;
+- 中文用 `ensure_ascii=False`，文件读写显式 utf-8；
 - csv 必须 `newline=""`，`DictReader`/`DictWriter` 按表头更稳；
 - pickle 只能用于可信的 Python 内部数据，不可加载不可信输入；
 - 选型按"跨语言、表格、内部对象"三类需求划分。

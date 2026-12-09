@@ -145,5 +145,5 @@ curl -sI https://example.com/assets/app.7f3c9a.js | grep -i -E 'cache-control|ag
 - 带内容哈希的静态资源配 `max-age=31536000, immutable`，普通刷新也不再验证；
 - HTML 用 `no-cache`，靠 ETag 换 304，新版本才能及时发出去；
 - `no-store` 是完全不缓存，别拿它当 `no-cache` 用；
-- `s-maxage` 控制 CDN,`private` 阻止 CDN 存带身份的响应；
+- `s-maxage` 控制 CDN，`private` 阻止 CDN 存带身份的响应；
 - `Vary` 决定缓存键，`Vary: User-Agent` 会让命中率归零。

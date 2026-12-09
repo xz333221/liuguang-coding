@@ -117,7 +117,7 @@ Spring 的 @Transactional、@Async、自定义切面，底层就是动态代理�
 ## 小结
 
 - 静态代理逐方法转发，膨胀；动态代理集中拦截；
-- JDK 代理基于接口：Proxy.newProxyInstance + InvocationHandler.invoke;
+- JDK 代理基于接口：Proxy.newProxyInstance + InvocationHandler.invoke；
 - CGLIB 基于子类，无接口可用，final 类/方法不可代理；
 - Spring AOP 用动态代理织入横切逻辑；
 - 自调用绕过代理，是事务/切面失效的常见根因。

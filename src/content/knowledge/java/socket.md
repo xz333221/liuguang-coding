@@ -63,7 +63,7 @@ accept 与 read 都阻塞，因此一连接一线程；高并发用 NIO/Netty(�
 
 ## UDP:DatagramSocket
 
-UDP 无连接、不保证可靠与顺序，以数据报(DatagramPacket)为单位，开销小，适合实时音视频、DNS:
+UDP 无连接、不保证可靠与顺序，以数据报(DatagramPacket)为单位，开销小，适合实时音视频、DNS：
 
 ```java
 try (DatagramSocket ds = new DatagramSocket()) {
@@ -78,7 +78,7 @@ try (DatagramSocket ds = new DatagramSocket()) {
 
 ## HttpClient:JDK11 内置
 
-HttpURLConnection 陈旧难用；JDK11 的 java.net.http.HttpClient 支持 HTTP/1.1 与 HTTP/2、同步与异步、WebSocket:
+HttpURLConnection 陈旧难用；JDK11 的 java.net.http.HttpClient 支持 HTTP/1.1 与 HTTP/2、同步与异步、WebSocket：
 
 ```java
 HttpClient client = HttpClient.newHttpClient();
@@ -102,9 +102,9 @@ BodyPublishers 提供 ofString/ofByteArray/ofFile;BodyHandlers 提供 ofString/o
 
 ## 选型
 
-- 简单 HTTP 调用：HttpClient;
-- 复杂需求(连接池、拦截器、重试):OkHttp / Apache HttpClient;
-- 自定义二进制协议 / 长连接：Socket 或 Netty;
+- 简单 HTTP 调用：HttpClient；
+- 复杂需求(连接池、拦截器、重试):OkHttp / Apache HttpClient；
+- 自定义二进制协议 / 长连接：Socket 或 Netty；
 - 实时不可靠传输：UDP。
 
 ## 小结

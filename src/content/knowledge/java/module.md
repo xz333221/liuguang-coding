@@ -39,7 +39,7 @@ Java 9 之前，标准库是一个 60 多 MB 的 rt.jar，不管你用不用，�
 
 ## module-info.java
 
-写一个模块，只需在源码根目录加一个 module-info.java:
+写一个模块，只需在源码根目录加一个 module-info.java：
 
 ```java
 module hello.world {
@@ -56,7 +56,7 @@ module hello.world {
 
 ## 编译、打包、运行
 
-目录结构比普通项目只多一个 module-info.java:
+目录结构比普通项目只多一个 module-info.java：
 
 ```
 hello-world

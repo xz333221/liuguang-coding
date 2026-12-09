@@ -159,8 +159,8 @@ maxmemory-policy allkeys-lru
 
 ## 要点
 
-- 键为字符串，值有 string、hash、list、set、zset 五种基础结构，消息使用 Stream;
-- 计数用 `INCR`，互斥用 `SET NX EX`，对象用 hash，排行用 zset，可靠队列用 Stream;
+- 键为字符串，值有 string、hash、list、set、zset 五种基础结构，消息使用 Stream；
+- 计数用 `INCR`，互斥用 `SET NX EX`，对象用 hash，排行用 zset，可靠队列用 Stream；
 - 大 key 阻塞主线程，热 key 造成单节点过载，上线前应完成扫描；
 - `maxmemory` 与淘汰策略需同时配置。
 

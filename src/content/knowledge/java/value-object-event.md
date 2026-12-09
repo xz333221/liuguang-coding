@@ -21,7 +21,7 @@ sources:
     note: ApplicationEventPublisher 与事务事件监听。
 ---
 
-上一篇的聚合根里，金额用的是 `BigDecimal`,SKU 用的是 `String`。都能跑，但传参时很容易错位：两个 `String`(sku、地址)、两个 `BigDecimal`(金额、折扣)，编译器分不出区别。这一篇讲怎么用值对象把这些「裸类型」包起来，以及聚合之间怎么用事件通信。
+上一篇的聚合根里，金额用的是 `BigDecimal`，SKU 用的是 `String`。都能跑，但传参时很容易错位：两个 `String`(sku、地址)、两个 `BigDecimal`(金额、折扣)，编译器分不出区别。这一篇讲怎么用值对象把这些「裸类型」包起来，以及聚合之间怎么用事件通信。
 
 ## 值对象：没有身份，只有值
 

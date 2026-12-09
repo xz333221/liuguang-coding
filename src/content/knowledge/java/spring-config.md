@@ -162,7 +162,7 @@ spring:
 
 ## 小结
 
-- Boot 默认加载 `application.properties` / `application.yml`,jar 外的 `config/` 目录能覆盖包内配置；
+- Boot 默认加载 `application.properties` / `application.yml`，jar 外的 `config/` 目录能覆盖包内配置；
 - properties 适合扁平配置，yml 适合层级结构；yml 不许 Tab 缩进、冒号后留空格；
 - `@Value` 取零散单值，`@ConfigurationProperties` 做分组绑定，配 `@Validated` 校验、配 processor 补全；
 - 优先级：命令行参数 > 系统属性 > 环境变量 > `application-{profile}.yml` > `application.yml`，逐 key 覆盖；

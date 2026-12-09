@@ -59,7 +59,7 @@ public class ReportServiceProxy implements ReportService {
 
 代理的典型用途：权限校验、访问计数、延迟加载(Hibernate 的实体代理)、远程调用(RPC 把本地方法变成网络请求)、事务与缓存。
 
-手写代理的缺点是每个方法都要转发一遍。第 8 章的 JDK 动态代理把转发收进一个 `InvocationHandler`,Spring 的 `@Transactional` / `@Cacheable` / `@Async` 全走这条路。理解代理，是理解这些注解为什么「同类自调不生效」的前提。
+手写代理的缺点是每个方法都要转发一遍。第 8 章的 JDK 动态代理把转发收进一个 `InvocationHandler`，Spring 的 `@Transactional` / `@Cacheable` / `@Async` 全走这条路。理解代理，是理解这些注解为什么「同类自调不生效」的前提。
 
 ## 装饰器：叠加职责
 
@@ -105,7 +105,7 @@ Notifier notifier = new LogDecorator(new RetryDecorator(new SmsNotifier()));
 
 日志在最外层，重试的每一次都会被记录；反过来套，重试只发生在日志内部，失败的三次只有一条日志。
 
-Java 里最熟悉的装饰器是 IO:`new DataInputStream(new BufferedInputStream(new FileInputStream(f)))`——每层只加一种能力(缓冲、读基本类型)，自由组合。设计上一个关键点：**装饰器必须实现同一接口**，否则不能互相套。这也是它和「在业务类里加几个 if」的本质区别。
+Java 里最熟悉的装饰器是 IO：`new DataInputStream(new BufferedInputStream(new FileInputStream(f)))`——每层只加一种能力(缓冲、读基本类型)，自由组合。设计上一个关键点：**装饰器必须实现同一接口**，否则不能互相套。这也是它和「在业务类里加几个 if」的本质区别。
 
 ## 适配器：转换接口
 

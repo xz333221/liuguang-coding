@@ -100,7 +100,7 @@ names.stream().map(String::toUpperCase).forEach(System.out::println);
 ## 小结
 
 - Lambda 目标是函数式接口(单一抽象方法)；
-- 单参数省括号、单表达式省 {} 与 return;
+- 单参数省括号、单表达式省 {} 与 return；
 - 捕获局部变量须 effectively final；字段不受限；
 - 方法引用四种：静态 / 特定对象实例 / 任意对象实例 / 构造器；
 - Lambda 的 this 指外层，编译为 invokedynamic，无额外 class 文件。

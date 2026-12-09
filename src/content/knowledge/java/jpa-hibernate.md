@@ -36,7 +36,7 @@ flowchart TD
 ```
 
 - **JPA**(Jakarta Persistence API)是一份**规范**，只定义接口与注解，不提供实现；
-- **Hibernate** 是最常用的实现，另有 EclipseLink;
+- **Hibernate** 是最常用的实现，另有 EclipseLink；
 - **Spring Data JPA** 在 Hibernate 之上再包一层：写个接口继承 `JpaRepository`，方法名按约定起，实现类由框架生成。
 
 平时说的「用 JPA」，实际是「用 Hibernate 加 Spring Data JPA 的便利封装」。
@@ -121,7 +121,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
 派生查询适合两三个条件的简单查询；条件一多，方法名会长到没法读，这时候写 `@Query`。需要用到数据库方言特有语法时，`nativeQuery = true` 直接写原生 SQL。
 
-## N+1:JPA 最经典的性能坑
+## N+1：JPA 最经典的性能坑
 
 ```java
 List<Order> orders = repository.findByStatus(PAID);   // 1 条 SQL
@@ -154,8 +154,8 @@ for (Order o : orders) {
 ## 小结
 
 - JPA 是规范，Hibernate 是实现，Spring Data JPA 是再一层的封装；
-- 实体要无参构造、不能 final;`@Enumerated` 必须写 `STRING`；
-- `EntityManager` 维护持久化上下文，脏检查让改动自动变 UPDATE;
+- 实体要无参构造、不能 final；`@Enumerated` 必须写 `STRING`；
+- `EntityManager` 维护持久化上下文，脏检查让改动自动变 UPDATE；
 - `merge` 返回受管对象，改入参无效；事务结束后对象变游离态；
 - JPQL 面向实体，派生查询按方法名生成，复杂条件写 `@Query`；
 - N+1 用 `join fetch`、`@EntityGraph` 或 `batch_fetch_size` 解决，一对多 + 分页要小心内存分页；

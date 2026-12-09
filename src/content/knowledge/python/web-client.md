@@ -124,8 +124,8 @@ async with httpx.AsyncClient(timeout=5.0) as client:
 httpx 的 API 与 requests 接近，额外提供：
 
 - `AsyncClient`：原生异步，配合 asyncio 并发大量请求；
-- HTTP/2 支持(`http2=True`，需要安装 `h2`);
-- 更细的超时配置(`Timeout(connect=, read=, write=, pool=)`);
+- HTTP/2 支持(`http2=True`，需要安装 `h2`)；
+- 更细的超时配置(`Timeout(connect=, read=, write=, pool=)`)；
 - 同步与异步接口结构一致，迁移成本低。
 
 ```python
@@ -173,5 +173,5 @@ requests 用 `stream=True` 配合 `iter_content(chunk_size)`。流式读取必�
 - requests 简单直接，httpx 提供同步与异步双接口；
 - 超时是必填项，连接与读取超时分开配置；
 - Session/Client 复用连接并集中管理默认配置；
-- 只对幂等请求重试，配合退避与 Retry-After;
+- 只对幂等请求重试，配合退避与 Retry-After；
 - 大响应用流式读取，异步并发要限流。

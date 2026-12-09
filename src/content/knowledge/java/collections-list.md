@@ -69,7 +69,7 @@ List<Integer> nums = new ArrayList<>(100);   // 预估容量,减少扩容次数
 内部是节点链，每个节点持有前驱与后继引用。
 
 - 头尾 addFirst/addLast/removeFirst/removeLast:O(1)；
-- 索引 get(i):O(n)，要从头或尾遍历到 i;
+- 索引 get(i):O(n)，要从头或尾遍历到 i；
 - 中间插入/删除：定位 O(n)，但**已持有节点引用**时改指针 O(1)；
 - 额外内存：每个节点两个引用开销，比 ArrayList 更占空间。
 
@@ -106,7 +106,7 @@ for-each 底层就是 Iterator。**遍历过程中直接 list.remove 会触发 f
 
 - List 有序、可重复、按索引；声明用接口类型；
 - ArrayList 动态数组：随机 O(1)、中间增删 O(n)、扩容约 1.5 倍，默认首选；
-- LinkedList 双向链表：头尾 O(1)、索引 O(n)，兼作 Deque;
+- LinkedList 双向链表：头尾 O(1)、索引 O(n)，兼作 Deque；
 - 预估容量减少扩容；
 - 遍历中删除用 iterator.remove / removeIf，避免 fail-fast。
 

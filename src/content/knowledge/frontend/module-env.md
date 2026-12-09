@@ -100,7 +100,7 @@ mode 是 Vite 自己的概念，NODE_ENV 是 Node 的，两者独立：
 | `vite build` | production | production | .env、.env.local、.env.production |
 | `vite build --mode staging` | production | staging | .env、.env.local、.env.staging |
 
-预发环境加一个脚本，再补一份 .env.staging:
+预发环境加一个脚本，再补一份 .env.staging：
 
 ```json
 {
@@ -161,9 +161,9 @@ interface ImportMeta {
 
 ## 小结
 
-- import.meta.env 在构建时被静态替换，改环境变量要重启或重建，浏览器里没有 process.env;
-- MODE、BASE_URL、DEV、PROD 是内置字段，DEV 与 PROD 取决于 NODE_ENV;
+- import.meta.env 在构建时被静态替换，改环境变量要重启或重建，浏览器里没有 process.env；
+- MODE、BASE_URL、DEV、PROD 是内置字段，DEV 与 PROD 取决于 NODE_ENV；
 - 只有 VITE_ 前缀的变量会进客户端，前缀是安全边界，不是命名习惯；
-- 前端没有密钥，敏感调用放服务端，或换成短期令牌与签名 URL;
+- 前端没有密钥，敏感调用放服务端，或换成短期令牌与签名 URL；
 - .env.[mode].local 优先级最高，进程环境变量更高，`*.local` 不入库；
 - --mode 只改 MODE 与加载的文件，不改 NODE_ENV。

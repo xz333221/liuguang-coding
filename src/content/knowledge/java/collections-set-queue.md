@@ -35,7 +35,7 @@ flowchart TD
 
 Set 语义：元素不重复(按 equals 判定)，多数实现无序。
 
-- **HashSet**：内部就是一个 HashMap，元素作 key、一个固定 Object 作 value。add/get 复杂度与 HashMap 相同(平均 O(1))。要求元素正确覆写 hashCode/equals;
+- **HashSet**：内部就是一个 HashMap，元素作 key、一个固定 Object 作 value。add/get 复杂度与 HashMap 相同(平均 O(1))。要求元素正确覆写 hashCode/equals；
 - **LinkedHashSet**：HashSet + 双向链表，保持**插入序**；
 - **TreeSet**：红黑树，按自然顺序或 Comparator **排序**,O(log n)；元素须可比较。
 
@@ -97,7 +97,7 @@ System.out.println(pq.poll());   // 3
 
 - Set 不重复：HashSet(基于 HashMap)、LinkedHashSet(插入序)、TreeSet(排序)；
 - Queue 两套 API：优先 offer/poll/peek(失败返回特殊值)，少用 add/remove/element(失败抛异常)；
-- Deque 双端；ArrayDeque 作栈与队列的首选，优于 Stack/LinkedList;
+- Deque 双端；ArrayDeque 作栈与队列的首选，优于 Stack/LinkedList；
 - PriorityQueue 是堆，poll 按优先级，迭代不有序。
 
 下一篇讲 fail-fast：为什么遍历集合时直接 remove 会抛 ConcurrentModificationException。

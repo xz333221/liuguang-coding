@@ -69,7 +69,7 @@ console.log(form.email === form.elements.email); // true,捷径写法
 
 `pattern` 会被隐式加上 `^(?:...)$`，不用自己写首尾锚点。写 `pattern="\d{4}"` 在 HTML 里有效，但如果同一个正则写在 JS 字符串里，得写成 `'\\d{4}'`，少一层转义就变成 `d{4}`。
 
-`type="number"` 的值仍然是字符串，`input.value` 返回 `"18"` 而不是 `18`。输入了无法解析的内容(比如 `1e`),`value` 是空字符串，此时 `validity.badInput` 为 `true`。
+`type="number"` 的值仍然是字符串，`input.value` 返回 `"18"` 而不是 `18`。输入了无法解析的内容(比如 `1e`)，`value` 是空字符串，此时 `validity.badInput` 为 `true`。
 
 ## 三种校验方法
 
@@ -114,7 +114,7 @@ form.noValidate = true;      // 等价于 <form novalidate>
 
 `submit` 事件只在原生校验通过后才触发。也就是说，表单里有一个空的 `required` 输入框时，点提交根本进不了监听器，`preventDefault` 也没机会调用。要让自定义逻辑接管，加 `novalidate`，或者给提交按钮单独加 `formnovalidate`。
 
-还有两个容易踩的 API:
+还有两个容易踩的 API：
 
 - `form.requestSubmit()` 会走完整流程，包含校验与 `submit` 事件，等价于用户点按钮；
 - `form.submit()` 直接提交，不校验、不触发 `submit` 事件。

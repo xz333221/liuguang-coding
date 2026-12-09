@@ -30,7 +30,7 @@ JMM(Java Memory Model)规定：所有共享变量在**主内存**；每个线程
 
 ## volatile 的两条保证
 
-给变量加 volatile:
+给变量加 volatile：
 
 1. **可见性**：写立即刷回主内存，读直接从主内存取，其它线程立刻可见；
 2. **禁止重排序**：volatile 写之前的操作不会重排到写之后，读之后的操作不会重排到读之前(内存屏障)。
@@ -80,7 +80,7 @@ volatile boolean running = true;   // 一个线程写,其它线程读,合适
 JMM 用 happens-before 关系定义"一个操作的结果对另一个操作可见"。常用规则：
 
 - 程序顺序：同线程内前面的操作 happens-before 后面的；
-- monitor 锁：unlock happens-before 后续对同一锁的 lock;
+- monitor 锁：unlock happens-before 后续对同一锁的 lock；
 - volatile：写 happens-before 后续对它的读；
 - 线程：start() happens-before 该线程内任何动作；线程内动作 happens-before 其它线程从 join() 返回；
 - 传递性：A hb B、B hb C ⇒ A hb C。

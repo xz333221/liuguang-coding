@@ -1,6 +1,6 @@
 ---
 title: fetch、响应流与上传下载
-summary: 'fetch 只在网络层失败时 reject,404 与 500 都正常 resolve，判断成功要看 response.ok。响应体是 ReadableStream，可以边下边读；取消靠 AbortSignal；上传用 FormData 不能设 Content-Type，下载用 Blob 加 createObjectURL 后要 revoke。'
+summary: 'fetch 只在网络层失败时 reject，404 与 500 都正常 resolve，判断成功要看 response.ok。响应体是 ReadableStream，可以边下边读；取消靠 AbortSignal；上传用 FormData 不能设 Content-Type，下载用 Blob 加 createObjectURL 后要 revoke。'
 category: frontend
 node: frontend-dom-fetch
 order: 46
@@ -27,7 +27,7 @@ sources:
 
 `fetch` 返回的 Promise 在两种情况下会 reject：请求发不出去(断网、DNS 失败、连接被拒)，或者被 CORS 拦下。这两种都表现为一个 `TypeError`，`message` 是 `Failed to fetch`。
 
-HTTP 状态码不在其中。404、500、401 全都会让 Promise 正常 resolve,`response.status` 如实反映：
+HTTP 状态码不在其中。404、500、401 全都会让 Promise 正常 resolve，`response.status` 如实反映：
 
 ```js
 const res = await fetch('/api/user/1');
@@ -35,9 +35,9 @@ console.log(res.status);  // 404
 console.log(res.ok);      // false
 ```
 
-`response.ok` 在 `status` 落在 200-299 时为 `true`。业务代码里 `await fetch(...)` 之后直接 `res.json()`，在 500 时拿到的是错误页的 HTML,`JSON.parse` 抛 `SyntaxError: Unexpected token '<'`。这是最常被误判成「接口挂了」的一种情况，实际是代码没检查状态码。
+`response.ok` 在 `status` 落在 200-299 时为 `true`。业务代码里 `await fetch(...)` 之后直接 `res.json()`，在 500 时拿到的是错误页的 HTML，`JSON.parse` 抛 `SyntaxError: Unexpected token '<'`。这是最常被误判成「接口挂了」的一种情况，实际是代码没检查状态码。
 
-正确写法是先看 `ok`，再读 body:
+正确写法是先看 `ok`，再读 body：
 
 ```js
 async function getJSON(url) {
@@ -49,7 +49,7 @@ async function getJSON(url) {
 }
 ```
 
-还有一类 `status: 0` 的响应，出现在 `mode: 'no-cors'` 的请求里。这种响应是 opaque 的，`ok` 恒为 `false`，`status` 恒为 `0`,body 读不出来。跨域要拿数据就得让对方配 CORS,`no-cors` 只能用来发一些不关心结果的请求。
+还有一类 `status: 0` 的响应，出现在 `mode: 'no-cors'` 的请求里。这种响应是 opaque 的，`ok` 恒为 `false`，`status` 恒为 `0`，body 读不出来。跨域要拿数据就得让对方配 CORS，`no-cors` 只能用来发一些不关心结果的请求。
 
 ## 请求配置
 
@@ -92,7 +92,7 @@ console.log(await res.text());       // 另一份留作日志
 
 `clone()` 会把整个 body 缓冲在内存里，大文件不要这么做。
 
-要边下边处理，直接拿 reader:
+要边下边处理，直接拿 reader：
 
 ```js
 const res = await fetch('/big-file.bin');
@@ -187,7 +187,7 @@ async function download(url, filename) {
 
 ## 小结
 
-- `fetch` 只在网络层失败与 CORS 失败时 reject,4xx / 5xx 正常 resolve，判断成功必须看 `response.ok`；
+- `fetch` 只在网络层失败与 CORS 失败时 reject，4xx / 5xx 正常 resolve，判断成功必须看 `response.ok`；
 - 响应体是 `ReadableStream`，转换方法读一次就消费掉，`bodyUsed` 为真后再读会报错；
 - 流式读取可以边下边算进度，但 `Content-Length` 在压缩与分块场景下不可靠；
 - 取消靠 `AbortSignal`，抛出的 `AbortError` 要和真实失败分开处理；

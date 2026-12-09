@@ -76,7 +76,7 @@ A 依赖 B、B 依赖 A。构造器注入循环依赖**无法解决**(创建 A �
 - IoC 容器管 Bean 创建/装配/生命周期，DI 是实现；
 - 注册：组件扫描 / @Bean / 自动配置；
 - 构造器注入推荐(不可变/易测/暴露职责)，字段注入不推荐；
-- 作用域 singleton/prototype/request；单例注 prototype 需 provider;
+- 作用域 singleton/prototype/request；单例注 prototype 需 provider；
 - 构造器循环依赖无解，优先重构，而非 @Lazy 掩盖。
 
 下一篇讲自动配置与 starter:Boot 怎么"猜"出你要的 Bean。

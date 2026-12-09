@@ -36,7 +36,7 @@ Vitest 的 API 照着 Jest 长，迁移时大多数代码不用改。差别集�
 | `jest.requireActual()` | `await vi.importActual()` | 取真实实现 |
 | `describe` / `it` / `expect` | 同名 | 语义一致 |
 
-真正省事的地方在模块加载。Vitest 直接复用 Vite 的转换管线，`.ts`、`.tsx`、路径别名、CSS 导入这些东西开箱可用；Jest 要配 `ts-jest` 或 babel，要写 `moduleNameMapper`,ESM 还得开实验开关。所以新项目基本不用犹豫，老项目如果 Jest 已经跑得稳，也没有非换不可的理由。
+真正省事的地方在模块加载。Vitest 直接复用 Vite 的转换管线，`.ts`、`.tsx`、路径别名、CSS 导入这些东西开箱可用；Jest 要配 `ts-jest` 或 babel，要写 `moduleNameMapper`，ESM 还得开实验开关。所以新项目基本不用犹豫，老项目如果 Jest 已经跑得稳，也没有非换不可的理由。
 
 ```bash
 npm install -D vitest @vitest/coverage-v8

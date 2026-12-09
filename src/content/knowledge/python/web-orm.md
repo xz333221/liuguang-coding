@@ -1,6 +1,6 @@
 ---
 title: SQLAlchemy 与数据库访问
-summary: 'Engine 与连接池；2.0 风格的 Declarative 模型；Session 的生命周期与事务边界；select 查询与结果；关系与 N+1;selectinload 预加载；Alembic 迁移的定位。'
+summary: 'Engine 与连接池；2.0 风格的 Declarative 模型；Session 的生命周期与事务边界；select 查询与结果；关系与 N+1；selectinload 预加载；Alembic 迁移的定位。'
 category: python
 node: python-web-orm
 order: 58
@@ -173,7 +173,7 @@ alembic upgrade head
 - **忘记 commit/rollback**：修改没有落库或连接一直占用事务；
 - **在循环里访问懒加载关系**：N+1 查询，接口响应变慢数倍；
 - **模型改了不写迁移**：线上库结构与代码不一致；
-- **用 ORM 做大批量更新**：逐对象生成 SQL，应使用 `update()` 或 Core;
+- **用 ORM 做大批量更新**：逐对象生成 SQL，应使用 `update()` 或 Core；
 - **字符串拼接 SQL**：注入风险，一律用参数绑定。
 
 ## 小结

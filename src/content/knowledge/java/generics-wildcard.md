@@ -100,9 +100,9 @@ src 是提供方用 extends,dest 是消费方用 super。照这个模式设计�
 ## 小结
 
 - `List<?>` 未知类型，只读；
-- `? extends T` 上界：读安全写不安全，作 producer;
-- `? super T` 下界：写安全读不安全，作 consumer;
-- PECS：读用 extends、写用 super、既读又写用精确 T;
+- `? extends T` 上界：读安全写不安全，作 producer；
+- `? super T` 下界：写安全读不安全，作 consumer；
+- PECS：读用 extends、写用 super、既读又写用精确 T；
 - T 用于声明处，？ 用于使用处。
 
 下一篇讲类型擦除：泛型信息在编译后去了哪里，以及由此带来的限制。

@@ -22,10 +22,10 @@ sources:
 
 ## 擦除规则
 
-编译器把类型参数替换为它的**左边界**(第一个约束)；无界则替换为 Object:
+编译器把类型参数替换为它的**左边界**(第一个约束)；无界则替换为 Object：
 
-- `class Box<T>` → 字节码里 T 变成 Object;
-- `class Box<T extends Number>` → T 变成 Number;
+- `class Box<T>` → 字节码里 T 变成 Object；
+- `class Box<T extends Number>` → T 变成 Number；
 - `List<String>` 与 `List<Integer>` → 运行时都是 `java.util.List` 同一个 Class。
 
 验证：
@@ -93,10 +93,10 @@ Java 5 引入泛型时，必须让泛型代码与既有非泛型代码、既有 
 
 ## 小结
 
-- 泛型是编译期机制，编译后类型参数擦除到左边界或 Object;
+- 泛型是编译期机制，编译后类型参数擦除到左边界或 Object；
 - List<String> 与 List<Integer> 运行时同一个 Class；取值处编译器自动插强转；
 - 桥方法在字节码层维持擦除后的覆写/多态；
-- 限制：不能 new T()/T[]、instanceof 不带实参、不能 catch 泛型异常、静态成员不用类 T;
+- 限制：不能 new T()/T[]、instanceof 不带实参、不能 catch 泛型异常、静态成员不用类 T；
 - 声明处泛型签名保留，反射可读，是 TypeReference 类技巧的基础；
 - 擦除是为迁移兼容做的权衡。
 

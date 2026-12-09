@@ -151,6 +151,6 @@ element.animate(
 - 动效只负责反馈与空间关系，缺了不丢信息，是增强不是必需；
 - 时长按距离定，常见 80-320ms，超过 400ms 会被感知为卡；
 - 只动 `transform` 与 `opacity`，其余属性每帧都会触发布局或重绘；
-- 减少动态偏好下把时长压到 0.01ms,`transitionend` 仍会派发，收尾逻辑不会卡住；
+- 减少动态偏好下把时长压到 0.01ms，`transitionend` 仍会派发，收尾逻辑不会卡住；
 - `transition-duration: 0s` 与 `animation: none` 会让依赖事件收尾的逻辑永远等下去；
 - 无限循环的加载指示器要单独放行，`scroll-behavior`、自动播放与 JS 动画都要各自处理。

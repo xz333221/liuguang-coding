@@ -18,7 +18,7 @@ sources:
     note: 复制、移动、删除目录等高层文件操作。
 ---
 
-路径处理有两套 API:`os.path` 的字符串函数与 `pathlib` 的 Path 对象。新代码优先用 Path：拼接用 `/`、方法挂在对象上、跨平台分隔符由库处理。
+路径处理有两套 API：`os.path` 的字符串函数与 `pathlib` 的 Path 对象。新代码优先用 Path：拼接用 `/`、方法挂在对象上、跨平台分隔符由库处理。
 
 ## 构造与拼接
 
@@ -79,7 +79,7 @@ list(Path("src").glob("**/*.py"))          # 递归匹配
 list(Path("src").rglob("*.py"))            # 同上,递归专用
 ```
 
-- `iterdir()`：只列一层，返回 Path;
+- `iterdir()`：只列一层，返回 Path；
 - `glob(pattern)`：`*` 匹配单层，`**` 递归，返回生成器；
 - `rglob(pattern)`：等价于 `glob("**/" + pattern)`；
 - 匹配结果只反映路径，不保证是文件，需要时再 `is_file()`。
@@ -125,8 +125,8 @@ with tempfile.TemporaryDirectory() as tmp:
 ## 什么时候仍用 os / shutil
 
 - 需要底层文件描述符、`os.stat` 的跨平台字段差异；
-- 递归删除、复制、磁盘用量(`shutil.disk_usage`);
-- 需要操作环境变量、进程(`os.environ`、`os.getpid`);
+- 递归删除、复制、磁盘用量(`shutil.disk_usage`)；
+- 需要操作环境变量、进程(`os.environ`、`os.getpid`)；
 - 与 C 扩展或只接受字符串路径的接口交互，可以 `str(p)` 转换。
 
 Path 对象可以直接传给大部分标准库与第三方库，不必转字符串。遇到只认 `str` 的 API 再转。
@@ -136,7 +136,7 @@ Path 对象可以直接传给大部分标准库与第三方库，不必转字符
 - **省略 encoding**：跨平台乱码的第一原因；
 - **用字符串拼路径**：`"a" + "\\" + "b"` 在 Windows 与 POSIX 上行为不同；
 - **相对路径依赖当前工作目录**：服务与定时任务的 cwd 往往不是项目根，配置与资源路径应基于 `__file__` 或显式配置；
-- **对不存在的路径调用 resolve 之外的严格方法**：`read_text` 会抛 FileNotFoundError，先判断或用 try;
+- **对不存在的路径调用 resolve 之外的严格方法**：`read_text` 会抛 FileNotFoundError，先判断或用 try；
 - **rmtree 传错变量**：空字符串或根路径会删掉整个目录，删除前加断言与日志。
 
 ## 小结

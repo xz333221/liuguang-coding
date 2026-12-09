@@ -51,7 +51,7 @@ Hello.java  ──javac 编译──▶  Hello.class  ──java 执行──▶
  (源码)                      (字节码)
 ```
 
-「一次编写，到处运行」就是这么来的：同一份 `Hello.class`,Windows、Linux、macOS 上都能跑。但要注意，跨平台的是字节码，不是 JVM。JVM 本身是每个平台各有一份的，Windows 版的 JVM 是 Windows 程序，Linux 版的 JVM 是 Linux 程序，这些脏活累活由写虚拟机的人干了，你只管编译一次。
+「一次编写，到处运行」就是这么来的：同一份 `Hello.class`，Windows、Linux、macOS 上都能跑。但要注意，跨平台的是字节码，不是 JVM。JVM 本身是每个平台各有一份的，Windows 版的 JVM 是 Windows 程序，Linux 版的 JVM 是 Linux 程序，这些脏活累活由写虚拟机的人干了，你只管编译一次。
 
 ## JDK、JRE、JVM 是什么关系
 

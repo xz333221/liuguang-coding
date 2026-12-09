@@ -178,6 +178,6 @@ if __name__ == "__main__":
 
 - logging 用级别、logger 层级与 handler 三条维度控制输出；
 - 库代码只 `getLogger(__name__)`，应用在入口统一配置；
-- handler 决定去向，formatter 决定格式，文件 handler 显式 utf-8;
+- handler 决定去向，formatter 决定格式，文件 handler 显式 utf-8；
 - argparse 用 `type`/`choices`/`action` 表达参数约束，子命令承载多套操作；
 - 命令行参数负责选择配置，入口函数负责应用配置。

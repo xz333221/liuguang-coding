@@ -110,7 +110,7 @@ t.interrupt();   // 置标志,线程下轮检查后退出
 
 - 创建：Thread / Runnable / Callable+FutureTask；推荐 Runnable 或线程池；
 - start 开新线程，run 只是当前线程调用；start 仅一次；
-- 六态：NEW/RUNNABLE/BLOCKED/WAITING/TIMED_WAITING/TERMINATED;
+- 六态：NEW/RUNNABLE/BLOCKED/WAITING/TIMED_WAITING/TERMINATED；
 - sleep 不释放锁，wait 释放；join 等待结束；
 - interrupt 是协作信号，阻塞中抛 InterruptedException 并清标志，需恢复或退出。
 

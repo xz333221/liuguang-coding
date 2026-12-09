@@ -90,7 +90,7 @@ double = multiplier(2)
 double(10)                     # 20
 ```
 
-`factor` 是自由变量：既不是 `times` 的参数，也不是它的局部名字。`multiplier(2)` 返回时，`factor=2` 被放进 cell,`times` 的函数对象持有这个 cell。再次调用 `multiplier(3)` 会创建另一个 cell，两份闭包互不影响。
+`factor` 是自由变量：既不是 `times` 的参数，也不是它的局部名字。`multiplier(2)` 返回时，`factor=2` 被放进 cell，`times` 的函数对象持有这个 cell。再次调用 `multiplier(3)` 会创建另一个 cell，两份闭包互不影响。
 
 要查看被捕获的变量，可以读 `times.__closure__`；修改则必须用 `nonlocal`，因为赋值会重新绑定名字，而 cell 需要显式指向。
 
@@ -118,7 +118,7 @@ funcs = [lambda i=i: i for i in range(3)]
 
 ## 小结
 
-- Python 按定义位置查找名字，顺序 L → E → G → B;
+- Python 按定义位置查找名字，顺序 L → E → G → B；
 - 函数内赋值会让名字成为局部，除非 `global` / `nonlocal`；
 - 闭包捕获外层变量本身，存进 cell，外层返回后仍可用；
 - 循环里的闭包共享终值，需要固定时用默认参数；

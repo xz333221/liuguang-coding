@@ -131,7 +131,7 @@ flowchart LR
   G["Permission.READ | WRITE"] --> H["Flag 按位组合"]
 ```
 
-- `Enum`：成员唯一，按身份比较，`Status.PENDING == "pending"` 为 False;
+- `Enum`：成员唯一，按身份比较，`Status.PENDING == "pending"` 为 False；
 - `IntEnum`：成员同时是 int 子类，能和整数比较、能参与算术，适合需要与 C 接口或旧代码互通；
 - `Flag`：成员可组合，`Permission.READ | Permission.WRITE` 得到组合值；
 - `auto()`：自动给值，默认从 1 递增。
@@ -141,8 +141,8 @@ flowchart LR
 ## 选择建议
 
 - 内部数据结构优先 dataclass，字段多、需要校验或方法时尤其合适；
-- 不可变的小记录(坐标、区间)可以用 frozen dataclass 或 NamedTuple;
-- 只在类型标注里描述外部 JSON 时用 TypedDict，不要为了"有个类"而建 dataclass;
+- 不可变的小记录(坐标、区间)可以用 frozen dataclass 或 NamedTuple；
+- 只在类型标注里描述外部 JSON 时用 TypedDict，不要为了"有个类"而建 dataclass；
 - 状态、级别、权限这类有限集合用 Enum，不要用字符串常量。
 
 ## 小结

@@ -163,7 +163,7 @@ public class LegacyStockAdapter implements StockPort {
 
 ## 常见误区
 
-- **表现层直接调仓储**。Controller → Repository 跳过了应用层，事务边界和事件发布都没了。小项目偶尔图快，代价是后面加一个「下单后发消息」要改所有 Controller;
+- **表现层直接调仓储**。Controller → Repository 跳过了应用层，事务边界和事件发布都没了。小项目偶尔图快，代价是后面加一个「下单后发消息」要改所有 Controller；
 - **领域层引入 Spring 注解**。`@Service` 一出现在实体上，单测就要起容器，依赖倒置也就破了；
 - **DTO 与领域对象混用**。`@RequestBody` 直接绑到 `Order` 上，前端就能改 `status`、`total`。入参用 DTO，转换在应用层做；
 - **按技术分包**。`controller/` 下放所有 Controller、`service/` 下放所有 Service，业务一复杂就找不到东西。按上下文分包，包内再分层，是更耐长的结构。

@@ -40,7 +40,7 @@ interface Runnable {
 
 接口里的方法默认就是 `public abstract`，写不写这两个修饰符效果一样。接口不能定义实例字段——它描述能力，不描述状态。能放的字段只有 `public static final` 常量，一般也不放。
 
-类实现接口用 implements:
+类实现接口用 implements：
 
 ```java
 class Student implements Runnable {

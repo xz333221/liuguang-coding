@@ -25,7 +25,7 @@ sources:
 
 ## 文案与代码分离
 
-所有面向用户的文字放进资源文件，组件里只引用 key:
+所有面向用户的文字放进资源文件，组件里只引用 key：
 
 ```json
 {
@@ -88,9 +88,9 @@ const message = `已删除 ${count} 个文件`
 | 语言 | 复数类别 | 例子 |
 |---|---|---|
 | 中文、日文、韩文 | other | 1 个、2 个、5 个同形 |
-| 英文 | one、other | 1 file,2 files |
+| 英文 | one、other | 1 file，2 files |
 | 俄文 | one、few、many、other | 1 файл,2 файла,5 файлов |
-| 波兰文 | one、few、many、other | 1 plik,2 pliki,5 plików |
+| 波兰文 | one、few、many、other | 1 plik，2 pliki，5 plików |
 | 阿拉伯文 | zero、one、two、few、many、other | 0、1、2、3 到 10、11 到 99、100 以上 |
 
 判断落在哪一类不要自己写条件。用 `Intl.PluralRules`：
@@ -145,7 +145,7 @@ new Intl.RelativeTimeFormat('zh-CN', { numeric: 'auto' }).format(-1, 'day')  // 
 
 不要把 `+08:00` 这类固定偏移当成时区保存。偏移只描述某一刻，时区描述规则，包含夏令时的起止日期。存了偏移，半年后显示的时间就会差一小时。
 
-服务端渲染时尤其要注意：服务器时区通常是 UTC,`toLocaleString()` 不传 `timeZone` 会按服务器时区格式化，同一份数据在不同机房渲染出不同结果。
+服务端渲染时尤其要注意：服务器时区通常是 UTC，`toLocaleString()` 不传 `timeZone` 会按服务器时区格式化，同一份数据在不同机房渲染出不同结果。
 
 ## lang 与语言回退
 
@@ -165,9 +165,9 @@ new Intl.RelativeTimeFormat('zh-CN', { numeric: 'auto' }).format(-1, 'day')  // 
 
 ## 小结
 
-- 文案按 key 存进资源文件，key 用语义化英文，不放 HTML;
+- 文案按 key 存进资源文件，key 用语义化英文，不放 HTML；
 - 整句作为一个 key 加占位符，不要拼接语法片段，语序归翻译；
 - 复数用 ICU `plural`，必须提供 `other`，类别判断交给 `Intl.PluralRules`；
-- 数字、货币、日期、相对时间都走 `Intl`，显式传 locale;
+- 数字、货币、日期、相对时间都走 `Intl`，显式传 locale；
 - 时间以 UTC 存储，展示时用 IANA 时区名转换，不保存固定偏移；
 - `lang` 标在 `html` 上，混排的外语片段局部再标。

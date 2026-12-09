@@ -100,8 +100,8 @@ except asyncio.CancelledError:
     raise                        # 通常应继续向上传播
 ```
 
-- `cancel()` 只是请求取消，任务在下一次 `await` 处收到 CancelledError;
-- `CancelledError` 继承 BaseException,`except Exception` 接不住；
+- `cancel()` 只是请求取消，任务在下一次 `await` 处收到 CancelledError；
+- `CancelledError` 继承 BaseException，`except Exception` 接不住；
 - 协程可以捕获它做清理，但**原则上要重新抛出**，否则取消失效；
 - 用 `asyncio.shield` 保护"不可取消"的关键段，例如提交订单的最后一步。
 
@@ -140,7 +140,7 @@ cpu = await loop.run_in_executor(process_pool, heavy, data)
 ```
 
 - `to_thread` 把同步函数放到默认线程池，适合短小的阻塞调用；
-- `run_in_executor(ProcessPoolExecutor, ...)` 把 CPU 任务放到进程池，绕开 GIL;
+- `run_in_executor(ProcessPoolExecutor, ...)` 把 CPU 任务放到进程池，绕开 GIL；
 - 线程池大小有限，长时间阻塞会耗尽线程，优先换异步库而不是无脑桥接。
 
 ## 常见错误

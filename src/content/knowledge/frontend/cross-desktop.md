@@ -36,7 +36,7 @@ Electron 的进程模型只有两种角色。主进程(main)是一个 Node.js �
 
 渲染进程里有 DOM，但没有 `require`、没有 `fs`。这是设计上的隔离：页面一旦能直接调 Node，一个 XSS 就等于把整台机器交出去。所有系统能力必须由主进程提供，渲染进程通过 IPC 请求。
 
-两边的通信有两种形态：`ipcRenderer.invoke` 配 `ipcMain.handle` 是请求-响应，返回 Promise;`ipcRenderer.send` 配 `ipcMain.on` 是单向投递，发完不管结果。
+两边的通信有两种形态：`ipcRenderer.invoke` 配 `ipcMain.handle` 是请求-响应，返回 Promise；`ipcRenderer.send` 配 `ipcMain.on` 是单向投递，发完不管结果。
 
 ## 安全默认值：三个开关加一个 preload
 
@@ -163,7 +163,7 @@ import { invoke } from '@tauri-apps/api/core';
 const raw = await invoke('read_config');   // 对应 Rust 的 Result::Ok
 ```
 
-`Result::Err` 在 JS 侧表现为 rejected Promise,`catch` 拿到的是字符串，不是 Error 实例。
+`Result::Err` 在 JS 侧表现为 rejected Promise，`catch` 拿到的是字符串，不是 Error 实例。
 
 代价在兼容性上。同一个页面要过三个引擎：Safari 的 WKWebView 对某些 CSS 支持滞后，Linux 上 WebKitGTK 的版本取决于发行版，老版本可能没有 `:has()`、容器查询，`backdrop-filter` 的表现也不同。开发机是 macOS、用户是 Ubuntu 20.04 时，「我这儿是好的」会反复出现。测试矩阵实际是「三个浏览器引擎」，不是「一个桌面应用」。
 

@@ -159,9 +159,9 @@ body {
 
 ## 小结
 
-- 图标用内联 SVG 或 sprite,`stroke="currentColor"` 加 `width: 1em`，自动跟随文字颜色与字号；
+- 图标用内联 SVG 或 sprite，`stroke="currentColor"` 加 `width: 1em`，自动跟随文字颜色与字号；
 - sprite 的 `symbol` id 必须全页唯一，跨文档 `<use>` 有同源与样式继承限制；
 - 正文 `font-display: swap`，标题可用 `optional`，`size-adjust` 减小替换时的抖动；
-- 中文靠 `unicode-range` 切片按需下载，切片后不要整份 preload;
+- 中文靠 `unicode-range` 切片按需下载，切片后不要整份 preload；
 - 字体 preload 必须带 `as="font"`、`type` 与 `crossorigin`，只给首屏真正用的那一份；
 - 图片给宽高比、给 `srcset` 与 `sizes`，首屏图不要 `lazy`。

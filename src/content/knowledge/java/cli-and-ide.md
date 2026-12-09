@@ -60,7 +60,7 @@ JVM 加载一个类的时候，得知道去哪个目录找对应的 `.class` 文
 
 不传 `-cp` 时，classpath 默认是 `.`，即当前目录。所以上一篇里 `java Hello` 能跑，是因为 `Hello.class` 就在当前目录。这次产物在 `out` 里，所以要 `-cp out`。
 
-多个目录用分隔符连起来：Windows 用 `;`,Linux 和 macOS 用 `:`。JVM 按顺序逐个找，找到就停，全找不到才报错。
+多个目录用分隔符连起来：Windows 用 `;`，Linux 和 macOS 用 `:`。JVM 按顺序逐个找，找到就停，全找不到才报错。
 
 注意两点，都是老教程留下的易错点：
 
@@ -108,7 +108,7 @@ flowchart TD
 错误: 找不到或无法加载主类 Hello.java
 ```
 
-原因：`java` 命令的参数是类名。写 `java Hello.class` 或 `java out/demo/Hello.class`,JVM 会把整个字符串当成类名去找，当然找不到。对照一下：
+原因：`java` 命令的参数是类名。写 `java Hello.class` 或 `java out/demo/Hello.class`，JVM 会把整个字符串当成类名去找，当然找不到。对照一下：
 
 | 你敲的 | JVM 的理解 | 结果 |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ flowchart TD
 
 `.class` 文件多了，散在各层目录里不好管理，打成一个 jar 包就是一个文件。jar 就是 zip 压缩包，把整个目录结构装了进去。
 
-把 `out` 里的产物打成一个可执行 jar:
+把 `out` 里的产物打成一个可执行 jar：
 
 ```bash
 jar --create --file app.jar --main-class demo.Hello -C out .
@@ -172,7 +172,7 @@ IDE 是集成开发环境(Integrated Development Environment)，把写代码、�
 
 Java 的 IDE 现在主要三个选择：
 
-- IntelliJ IDEA:2025.3 起社区版和旗舰版合并成一个发行版，Java / Kotlin 核心开发功能免费(含商用),Spring 深度支持、数据库工具等高级功能走 Ultimate 订阅。学 Java 装它就够；
+- IntelliJ IDEA：2025.3 起社区版和旗舰版合并成一个发行版，Java / Kotlin 核心开发功能免费(含商用),Spring 深度支持、数据库工具等高级功能走 Ultimate 订阅。学 Java 装它就够；
 - VS Code + Extension Pack for Java：轻量，适合本来就用 VS Code 的人；
 - Eclipse：老牌免费，公司里存量不少。
 
@@ -190,16 +190,16 @@ IDE 没有发明新步骤，它做的还是 `javac` 和 `java` 那两件事，�
 
 最后列几个命令行阶段常见的问题，遇到了对号入座：
 
-- 中文乱码：Windows 默认编码是 GBK，源码存成 UTF-8 而编译时没指定编码，中文就花了。编译统一加 `-encoding UTF-8`，编辑器也设成 UTF-8;
+- 中文乱码：Windows 默认编码是 GBK，源码存成 UTF-8 而编译时没指定编码，中文就花了。编译统一加 `-encoding UTF-8`，编辑器也设成 UTF-8；
 - 改了代码，运行结果没变：命令行模式下 `.class` 不会自己更新，改完源码要重新 `javac`。IDE 里则是检查自动构建有没有开；
 - IDE 能跑，命令行不能：多半是 classpath 不一致，IDE 替你加了依赖或模块路径，回到命令行把 `-cp` 写全。
 
 ## 小结
 
 - `javac` 编译，`java` 运行，`java` 的参数是类名不是文件名；
-- classpath 是 JVM 找类的目录清单，默认当前目录，用 `-cp` 指定，不要设全局 CLASSPATH;
+- classpath 是 JVM 找类的目录清单，默认当前目录，用 `-cp` 指定，不要设全局 CLASSPATH；
 - 包名对应目录层级，`demo.Hello` 必须在 classpath 下的 `demo/Hello.class`；
-- jar 就是 zip,`java -jar` 会忽略 `-cp`，依赖要么进 manifest 要么改用 `-cp` 启动；
+- jar 就是 zip，`java -jar` 会忽略 `-cp`，依赖要么进 manifest 要么改用 `-cp` 启动；
 - IDE 只是把编译运行自动化了，项目 SDK 和语言级别要与命令行对齐。
 
 下一篇是本章最后一篇，讲讲这 17 章的目录怎么用、按你的目标从哪进入。

@@ -64,7 +64,7 @@ export default [
 与 .eslintrc 的差别集中在结构：
 
 - extends 变成把配置对象直接放进数组，来源清楚，也能按文件类型拆开；
-- parserOptions 与 env 合并进 languageOptions，包括 globals、ecmaVersion 与 parser;
+- parserOptions 与 env 合并进 languageOptions，包括 globals、ecmaVersion 与 parser；
 - 忽略文件写在配置里，不再依赖 .eslintignore。flat config 下该文件不生效，只在配置里写。
 
 只忽略某些文件时，用单独的 `{ ignores: [...] }` 对象，并且必须排在最前，否则只对后面的配置生效。只在某个目录生效的规则，放进带 files 的对象。
@@ -151,13 +151,13 @@ npx prettier --check .
 - 忽略没生效： 从 .eslintrc 迁到 flat config 后继续留着 .eslintignore,dist 里的产物被当源码检查，报出大量 no-undef。忽略规则要搬进配置数组。
 - 被忽略的文件传给 ESLint: 暂存区里有被 ignores 排除的文件时，ESLint 会提示该文件被忽略，并可能以非零码退出。在 lint-staged 的命令里加 `--no-warn-ignored`，或把匹配范围收窄。
 - 钩子静默失效： 有人用 GUI 客户端提交，或习惯性加 --no-verify，钩子根本不执行。强制点只能放在 CI。
-- 规则与格式化打架： 忘了放 eslint-config-prettier,`eslint --fix` 与 `prettier --write` 来回改同一行，暂存区反复变动，提交历史里全是无意义的格式 diff。
+- 规则与格式化打架： 忘了放 eslint-config-prettier，`eslint --fix` 与 `prettier --write` 来回改同一行，暂存区反复变动，提交历史里全是无意义的格式 diff。
 
 ## 小结
 
 - ESLint 查可疑代码，Prettier 只管排版，两者不要互相代劳；
 - ESLint 9 默认 flat config，配置是数组，按 files 与 ignores 分层叠加；
 - eslint-config-prettier 放在最后，关闭与格式冲突的规则；
-- lint-staged 只处理暂存文件，配 simple-git-hooks 或 husky 做 pre-commit;
+- lint-staged 只处理暂存文件，配 simple-git-hooks 或 husky 做 pre-commit；
 - CI 用 `eslint . --max-warnings=0` 与 `prettier --check` 兜底，钩子只是辅助；
 - 忽略规则、被忽略文件与 --no-verify，是钩子体系最常见的三个漏洞。

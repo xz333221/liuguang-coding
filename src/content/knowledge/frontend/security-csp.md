@@ -166,7 +166,7 @@ el.innerHTML = userHtml;                     // TypeError
 
 - CSP 是白名单响应头，没列出的来源一律拒绝，多个策略取交集；
 - `default-src` 不覆盖 `base-uri`、`form-action`、`frame-ancestors`，这几个必须单写；
-- nonce 每请求重新生成且不能被缓存复用，静态站改用 hash;
+- nonce 每请求重新生成且不能被缓存复用，静态站改用 hash；
 - `'strict-dynamic'` 让 nonce 脚本动态插入的脚本自动受信，同时忽略域名白名单；
 - `'unsafe-inline'` 与 nonce 同时写时会被忽略，这是线上事故的常见来源；
 - 先用 `Report-Only` 收集再上强制，报告要脱敏；

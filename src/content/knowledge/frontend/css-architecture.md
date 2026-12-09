@@ -49,7 +49,7 @@ BEM 把类名拆成 Block、Element、Modifier 三段：
 约定三条：
 
 - Element 只挂一层，`card__title` 不再派生 `card__title__icon`，图标另起一个 Block 或在父级加类；
-- Modifier 只改外观，不改变结构，`card--featured` 仍是一个 card;
+- Modifier 只改外观，不改变结构，`card--featured` 仍是一个 card；
 - 所有类名带 Block 前缀，天然减少全局冲突。
 
 BEM 不需要构建工具，缺点是类名长，且完全依赖团队执行约定。

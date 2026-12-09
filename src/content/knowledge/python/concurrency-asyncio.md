@@ -76,7 +76,7 @@ async def main():
     results = await asyncio.gather(fetch("c"), fetch("d"))
 ```
 
-`create_task` 立即把协程排进事件循环，返回 Task;`await` 只是等待结果。所以先创建多个任务，再逐个等待，它们就在并行等待 IO。直接 `await fetch("a"); await fetch("b")` 总耗时是两者之和。
+`create_task` 立即把协程排进事件循环，返回 Task；`await` 只是等待结果。所以先创建多个任务，再逐个等待，它们就在并行等待 IO。直接 `await fetch("a"); await fetch("b")` 总耗时是两者之和。
 
 `gather` 接受多个可等待对象，并发运行并收集结果，顺序与传入顺序一致。
 

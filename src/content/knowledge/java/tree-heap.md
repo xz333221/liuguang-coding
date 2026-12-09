@@ -28,7 +28,7 @@ sources:
 - **根**：最上面那个节点，没有父节点；
 - **叶**：没有子节点的节点；
 - **深度**：从根往下数，根是 0(或 1，看约定)；
-- **高度**：从叶往上数，叶是 0;
+- **高度**：从叶往上数，叶是 0；
 - **满二叉树**：每个节点都有两个孩子；**完全二叉树**：除最后一层外都填满，最后一层靠左连续。
 
 「完全二叉树」这个词要记牢，堆就靠它才能用数组存。
@@ -208,6 +208,6 @@ PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Comparator.reverseOrder());
 - 递归深度等于树高，链状树会栈溢出，大数据改迭代；
 - BST 查找 O(h)，有序插入会退化成链表；AVL 与红黑树把高度锁在 O(log n)，`TreeMap` 就是红黑树；
 - 堆只保证堆顶是最值，完全二叉树可以用数组存，上浮下沉 O(log n)，建堆 O(n)；
-- `PriorityQueue` 是小顶堆，`poll` O(log n),`toString` 无序；求 Top-K 用大小为 k 的小顶堆，O(n log k)。
+- `PriorityQueue` 是小顶堆，`poll` O(log n)，`toString` 无序；求 Top-K 用大小为 k 的小顶堆，O(n log k)。
 
 下一篇讲哈希表与排序：为什么 `HashMap` 查找是 O(1)，以及 `Arrays.sort` 内部到底用了什么。

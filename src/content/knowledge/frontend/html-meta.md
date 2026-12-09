@@ -84,7 +84,7 @@ HTTP 响应头的 `Content-Type` 也带 charset，且优先级更高；`meta` �
 <script type="module" src="/js/main.js"></script>
 ```
 
-预期：`app.js` 在 DOM 解析完成后执行，能访问完整 DOM;`analytics.js` 可能在 `app.js` 之前或之后执行；`main.js` 按模块加载，默认延后执行。
+预期：`app.js` 在 DOM 解析完成后执行，能访问完整 DOM；`analytics.js` 可能在 `app.js` 之前或之后执行；`main.js` 按模块加载，默认延后执行。
 
 ## link:stylesheet、preload 与 preconnect
 

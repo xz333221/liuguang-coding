@@ -88,7 +88,7 @@ cpdef long total(list xs):
 
 计算量极大、且能划出清晰边界时，把内核写成原生扩展：
 
-- Rust:`pyo3` + `maturin`，内存安全，工具链现代；
+- Rust：`pyo3` + `maturin`，内存安全，工具链现代；
 - C/C++:CPython C API 或 `pybind11`，生态成熟，但手工引用计数容易出错；
 - 边界设计：一次调用处理一批数据，避免在 Python 与原生之间频繁来回；
 - 释放 GIL：长时间计算中释放 GIL，才能真正并行。

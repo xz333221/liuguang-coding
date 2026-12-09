@@ -93,7 +93,7 @@ static 字段属于类不属于对象，也不序列化。
 - Buffered 流以内存缓冲减少系统调用，文件 IO 默认套缓冲；
 - 序列化：Serializable + writeObject/readObject，递归对象图；
 - transient 排除字段，serialVersionUID 固定版本保兼容；
-- 原生序列化有安全/兼容/体积局限，跨系统优先 JSON/Protobuf;
+- 原生序列化有安全/兼容/体积局限，跨系统优先 JSON/Protobuf；
 - 不反序列化不可信输入，必要时用 ObjectInputFilter。
 
 下一篇讲 NIO:Buffer / Channel / Selector 的非阻塞模型。

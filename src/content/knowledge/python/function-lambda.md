@@ -59,7 +59,7 @@ scores = {"a": 3, "b": 9, "c": 5}
 sorted(scores, key=scores.get)     # ['a', 'c', 'b']
 ```
 
-能直接写成 `dict.get` 的地方就不必包 lambda;`operator.itemgetter(1)` 也比 `lambda r: r[1]` 快一点，因为它在 C 层执行。
+能直接写成 `dict.get` 的地方就不必包 lambda；`operator.itemgetter(1)` 也比 `lambda r: r[1]` 快一点，因为它在 C 层执行。
 
 ## map / filter / reduce
 
@@ -121,7 +121,7 @@ flowchart LR
 ## 小结
 
 - lambda 是单表达式匿名函数，不能含语句，`__name__` 固定为 `<lambda>`；
-- `sorted`/`min`/`max` 的 key 是最常见用法，能用 `itemgetter`/`attrgetter` 就不写 lambda;
+- `sorted`/`min`/`max` 的 key 是最常见用法，能用 `itemgetter`/`attrgetter` 就不写 lambda；
 - `map`/`filter` 返回迭代器，推导式通常更清晰；
 - `reduce` 用内置聚合或显式循环替代更好读；
 - 高阶函数通过参数或返回值组合行为，`partial` 是固定参数的轻量工具。

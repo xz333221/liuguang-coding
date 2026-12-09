@@ -95,7 +95,7 @@ function total(price, count) {
 
 ## 从 JS 项目迁过来
 
-老项目不可能一夜改成 `.ts`,TypeScript 允许 JS 与 TS 共存。
+老项目不可能一夜改成 `.ts`，TypeScript 允许 JS 与 TS 共存。
 
 ```json
 {

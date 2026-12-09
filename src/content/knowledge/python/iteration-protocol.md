@@ -105,7 +105,7 @@ class CountdownIterator:
 
 ## __getitem__ 的旧式迭代
 
-没有 `__iter__`、但有 `__getitem__` 的对象，`for` 会退回到下标迭代：从 0 开始，直到 IndexError:
+没有 `__iter__`、但有 `__getitem__` 的对象，`for` 会退回到下标迭代：从 0 开始，直到 IndexError：
 
 ```python
 class Seq:
@@ -132,6 +132,6 @@ list(Seq())      # [0, 10, 20]
 
 - `for` 依赖 `iter()` + `next()` + StopIteration 这套协议；
 - 可迭代对象每次 `iter()` 返回新迭代器，迭代器记录位置且只能走一次；
-- 迭代器的 `__iter__` 必须返回自身，耗尽后持续抛 StopIteration;
+- 迭代器的 `__iter__` 必须返回自身，耗尽后持续抛 StopIteration；
 - 生成器函数让 `__iter__` 的实现最简；
 - 只有 `__getitem__` 的对象会走旧式下标迭代，新代码应显式实现 `__iter__`。

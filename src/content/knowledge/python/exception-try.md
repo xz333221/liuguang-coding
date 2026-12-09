@@ -150,8 +150,8 @@ finally:
 
 ## 小结
 
-- try 只放打算捕获异常的语句，成功路径用 else;
-- finally 无条件执行，只做清理，不要在其中 return;
+- try 只放打算捕获异常的语句，成功路径用 else；
+- finally 无条件执行，只做清理，不要在其中 return；
 - except 具体在前宽泛在后，重新抛出用裸 `raise`；
 - 内层未处理的异常经 finally 后继续向外传播；
 - 资源释放优先用 `with`，手写 finally 用于无法用 with 的场景。

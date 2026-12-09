@@ -173,7 +173,7 @@ int lowerBound(int[] a, int target) {     // 第一个 >= target 的下标
 ## 小结
 
 - 哈希表用哈希函数算桶下标，平均 O(1)；冲突用链地址法或开放寻址；
-- JDK 8 的 `HashMap`：链表超过 8 且容量 ≥ 64 转红黑树；负载因子 0.75，超阈值翻倍 rehash;
+- JDK 8 的 `HashMap`：链表超过 8 且容量 ≥ 64 转红黑树；负载因子 0.75，超阈值翻倍 rehash；
 - 已知规模就预分配容量，`HashMap` 非线程安全，并发用 `ConcurrentHashMap`；
 - 冒泡、选择、插入是 O(n²)，插入在接近有序时是 O(n)，所以快排小区间会切它；
 - 快排平均 O(n log n) 最坏 O(n²)、原地、不稳定；归并稳定 O(n log n)、需 O(n) 空间；

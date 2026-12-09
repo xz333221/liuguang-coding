@@ -53,7 +53,7 @@ testpaths = ["tests"]
 - `[project]`：名称、版本、描述、Python 版本约束与运行时依赖；
 - `optional-dependencies`：开发、文档、数据库驱动等按需安装的组；
 - `[project.scripts]`：安装后生成命令行入口，指向"模块：函数"；
-- `[build-system]`：声明用什么后端构建 wheel 与 sdist;
+- `[build-system]`：声明用什么后端构建 wheel 与 sdist；
 - `[tool.*]`:ruff、mypy、pytest 等工具的统一配置位置。
 
 依赖写范围(`>=`、`<`)，不写精确版本。精确版本由锁文件负责，声明文件只表达"兼容哪些版本"。

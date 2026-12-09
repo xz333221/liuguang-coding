@@ -50,7 +50,7 @@ int x = n.intValue();               // 拆箱 = 调 xxxValue
 
 ## 易错点一：null 拆箱，NPE
 
-包装类型可以是 null，基本类型不行。null 拆箱时，编译器插的 intValue() 对着 null 调，当场 NullPointerException:
+包装类型可以是 null，基本类型不行。null 拆箱时，编译器插的 intValue() 对着 null 调，当场 NullPointerException：
 
 ```java
 Integer n = null;
@@ -64,7 +64,7 @@ Map<String, Integer> map = new HashMap<>();
 int v = map.get("不存在的key") + 1;   // get 返回 null,拆箱 NPE
 ```
 
-get 返回 Integer，可能是 null;`+ 1` 触发拆箱，炸。这类 NPE 堆栈指向一行看起来人畜无害的算式，排查时先想「这里有没有包装类型参与了运算」。防御写法：先判空，或者用 getOrDefault:
+get 返回 Integer，可能是 null；`+ 1` 触发拆箱，炸。这类 NPE 堆栈指向一行看起来人畜无害的算式，排查时先想「这里有没有包装类型参与了运算」。防御写法：先判空，或者用 getOrDefault：
 
 ```java
 int v = map.getOrDefault("不存在的key", 0) + 1;
@@ -79,7 +79,7 @@ for (long i = 0; i < 1_000_000; i++) {
 }
 ```
 
-sum 是 Long,`sum += i` 每轮都要拆箱、相加、再装箱成新对象。一百万轮就是一百万个临时对象，GC 压力白给。改成基本类型：
+sum 是 Long，`sum += i` 每轮都要拆箱、相加、再装箱成新对象。一百万轮就是一百万个临时对象，GC 压力白给。改成基本类型：
 
 ```java
 long sum = 0L;
@@ -121,5 +121,5 @@ int x = true ? n : 0;   // NPE!
 - 装箱 = 编译器插 valueOf，拆箱 = 插 xxxValue，只在编译期；
 - null 拆箱抛 NPE，算式、三元、map.get 里最隐蔽；getOrDefault 防御；
 - 循环累加用基本类型，包装类型留给集合与 null 语义；
-- == 的缓存巧合不是承诺，比内容用 equals;
+- == 的缓存巧合不是承诺，比内容用 equals；
 - 装箱参与重载挑选，排在拓宽之后。

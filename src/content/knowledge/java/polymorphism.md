@@ -91,7 +91,7 @@ class Income {
 }
 ```
 
-工资收入有 5000 的免征额，覆写 getTax:
+工资收入有 5000 的免征额，覆写 getTax：
 
 ```java
 class Salary extends Income {

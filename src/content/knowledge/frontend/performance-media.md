@@ -118,7 +118,7 @@ AVIF 压缩率最好，但编码慢，解码也比 WebP 费一点 CPU。图片�
 
 ## 视频与动图
 
-`<video>` 默认会预加载元数据甚至一部分内容，一个自动播放的背景视频能轻松吃掉几 MB:
+`<video>` 默认会预加载元数据甚至一部分内容，一个自动播放的背景视频能轻松吃掉几 MB：
 
 ```html
 <video src="/loop.mp4" poster="/loop-poster.avif" preload="none"
@@ -134,8 +134,8 @@ AVIF 压缩率最好，但编码慢，解码也比 WebP 费一点 CPU。图片�
 ## 小结
 
 - 照片优先 WebP，追求体积用 AVIF，图标用 SVG,PNG 只留给需要精确像素的场景；
-- `srcset` 配 `sizes` 才能让浏览器选对尺寸，`width`/`height` 用来占位防 CLS;
-- `loading="lazy"` 只给折叠线以下的资源，首屏图用了会直接拖慢 LCP;
+- `srcset` 配 `sizes` 才能让浏览器选对尺寸，`width`/`height` 用来占位防 CLS；
+- `loading="lazy"` 只给折叠线以下的资源，首屏图用了会直接拖慢 LCP；
 - `<picture>` 负责格式回退，兜底的 `<img>` 必须写全属性；
 - 字体用 `font-display: swap` 或 `optional`，配合子集化与 `preload` 减少等待；
 - 视频设 `preload="none"` 加 `poster`，自动播放需要 `muted` 与 `playsinline`。

@@ -43,7 +43,7 @@ del d["b"]
 可哈希 = 有 __hash__ 且生命周期内哈希值不变，且与 __eq__ 一致：**相等的对象必须哈希相等**(与 Java 的 hashCode/equals 契约同构)。
 
 - 可作键：int、str、tuple(元素也可哈希)、frozenset、自定义不可变值对象；
-- 不可作键：list、dict、set —— 可变，哈希无法稳定，直接 TypeError: unhashable;
+- 不可作键：list、dict、set —— 可变，哈希无法稳定，直接 TypeError: unhashable；
 - 自定义类默认按身份哈希/相等；若覆写 __eq__ 而不覆写 __hash__，实例变为不可哈希(第 5 章)。
 
 注意：tuple 含列表则不可哈希；元组"不可变"只保证引用不变，哈希要求的是**内容语义稳定**。
@@ -85,7 +85,7 @@ flowchart LR
 - dict 哈希映射，O(1);get/setdefault/defaultdict 兜底；视图随动；
 - 3.7+ 保插入序，不等于排序；
 - 键必须可哈希且 eq/hash 一致；可变对象不可作键；
-- set 去重与并交差对称差；空集合 set()；保序去重 dict.fromkeys;
+- set 去重与并交差对称差；空集合 set()；保序去重 dict.fromkeys；
 - 冲突最坏 O(n),hash 质量决定；hash() 带随机盐不可持久化。
 
 下一篇讲切片与解包：序列操作里最易错的两块。

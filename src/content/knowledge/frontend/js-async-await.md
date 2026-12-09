@@ -42,7 +42,7 @@ p.then((v) => console.log('返回：', v)); // p 一定是 Promise
 // 返回： 1
 ```
 
-`return` 的值被包进 fulfilled 的 Promise,`throw` 的异常被包进 rejected 的 Promise。所以调用方拿到的一定是 Promise，不会同步抛出——这也是为什么 `async` 函数里的错误必须靠 `.catch` 或 `await` 接。
+`return` 的值被包进 fulfilled 的 Promise，`throw` 的异常被包进 rejected 的 Promise。所以调用方拿到的一定是 Promise，不会同步抛出——这也是为什么 `async` 函数里的错误必须靠 `.catch` 或 `await` 接。
 
 函数体不是「异步执行」，它开始跑的时候是同步的，只在遇到 `await` 时让出。`await null` 看着没等待任何东西，依然会让出一次：`null` 被包成 resolved 的 Promise，后续代码进入微任务队列，等同步代码跑完才继续。
 
@@ -137,7 +137,7 @@ runPool(tasks, 3).then((r) => {
 
 `cursor++` 在 `await` 之前执行，取值与自增之间没有让出，这是不会重复取号的原因。结果按下标写入，`results` 的顺序与 `tasks` 一致，和完成先后无关。
 
-默认行为是快速失败：任何一个任务 reject,`Promise.all` 立刻 reject，但其余 worker 还在跑。要让池子跑完所有任务，把每个任务的等待改写成 `tasks[index]().then(ok, err)` 两个分支，各自返回一个带 `status` 的对象，池子就不会整体失败。
+默认行为是快速失败：任何一个任务 reject，`Promise.all` 立刻 reject，但其余 worker 还在跑。要让池子跑完所有任务，把每个任务的等待改写成 `tasks[index]().then(ok, err)` 两个分支，各自返回一个带 `status` 的对象，池子就不会整体失败。
 
 ## 循环里的 await 不生效
 

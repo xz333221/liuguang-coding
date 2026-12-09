@@ -59,7 +59,7 @@ Cookie 有两个来源：服务端 `Set-Cookie` 响应头，和前端 `document.
 | `Path` | 路径前缀匹配，默认是当前目录 |
 | `Max-Age` | 存活秒数；`0` 或负数即删除，优先于 `Expires` |
 
-`SameSite=None` 必须同时带 `Secure`，否则浏览器直接拒收。这条规则的背景是 CSRF:`Lax` 只允许顶层 GET 导航携带 Cookie，跨站的 `POST` 表单、`fetch`、`iframe` 都不带。把会话 Cookie 设成 `SameSite=None` 等于放弃这层保护，通常只在需要跨站嵌入的场景才这么做。
+`SameSite=None` 必须同时带 `Secure`，否则浏览器直接拒收。这条规则的背景是 CSRF：`Lax` 只允许顶层 GET 导航携带 Cookie，跨站的 `POST` 表单、`fetch`、`iframe` 都不带。把会话 Cookie 设成 `SameSite=None` 等于放弃这层保护，通常只在需要跨站嵌入的场景才这么做。
 
 `HttpOnly` 挡的是脚本读取，挡不住 CSRF，也挡不住 XSS 直接以用户身份发请求。它只是让攻击者拿不到 Cookie 原文。
 
@@ -164,7 +164,7 @@ req.onerror = () => console.error(req.error);
 
 版本号只增不减。已有用户的数据库版本是 1，你把代码改成 `open('shop', 2)`，浏览器就会为这些用户再跑一次 `onupgradeneeded`，`event.oldVersion` 是 1。在升级回调里用 `if (oldVersion < 1)` 分段建表，才能兼容从任意旧版本升上来的情况。
 
-读写走事务，结果是 `IDBRequest`，靠 `onsuccess` 回调，不是 Promise:
+读写走事务，结果是 `IDBRequest`，靠 `onsuccess` 回调，不是 Promise：
 
 ```js
 function addOrder(db, order) {

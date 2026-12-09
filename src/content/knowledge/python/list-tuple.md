@@ -35,7 +35,7 @@ xs.reverse()        # 就地反转
 
 注意 sort/reverse/append 等就地方法**返回 None**。`ys = xs.sort()` 会让 ys 为 None，这是高频错误。要新列表用内置 `sorted(xs)` / `reversed(xs)`(后者返回迭代器)。
 
-排序键：`xs.sort(key=lambda p: p.age, reverse=True)`;key 函数每元素调用一次，比 cmp 旧模式高效。稳定排序：相等键保持原相对顺序。
+排序键：`xs.sort(key=lambda p: p.age, reverse=True)`；key 函数每元素调用一次，比 cmp 旧模式高效。稳定排序：相等键保持原相对顺序。
 
 栈与队列：列表作栈 append/pop 天然合适；作队列头部 pop(0) 是 O(n)，应改用 collections.deque(第 9 章)。
 
@@ -83,7 +83,7 @@ flowchart TD
 
 ## 小结
 
-- list 可变：append/extend/pop/sort 就地，返回 None；要新列表用 sorted;
+- list 可变：append/extend/pop/sort 就地，返回 None；要新列表用 sorted；
 - sort 稳定，key 每元素一次；队列用 deque 而非 list.pop(0)；
 - tuple 不可变：单元素带逗号；内部引用的可变对象仍可改；
 - tuple 用于多值返回、字典键、固定记录；

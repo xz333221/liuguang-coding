@@ -74,14 +74,14 @@ z-index 只在参与层叠的元素上生效：定位元素(position 不为 stat
 
 层叠上下文(stacking context)是一个独立的层叠单位，内部元素的 z-index 只在上下文内部比较，整个上下文作为一个整体参与父级上下文的排序。以下情况会创建层叠上下文：
 
-- 根元素 html;
-- position 为 relative 或 absolute，且 z-index 不为 auto;
-- position 为 fixed 或 sticky;
-- opacity 小于 1;
-- transform、filter、perspective、backdrop-filter 不为 none;
+- 根元素 html；
+- position 为 relative 或 absolute，且 z-index 不为 auto；
+- position 为 fixed 或 sticky；
+- opacity 小于 1；
+- transform、filter、perspective、backdrop-filter 不为 none；
 - isolation: isolate;
 - will-change 指定了上述任一属性；
-- contain 为 layout 或 paint;
+- contain 为 layout 或 paint；
 - mix-blend-mode 不为 normal。
 
 ## 为什么 z-index: 9999 也压不住
@@ -111,7 +111,7 @@ z-index 只在参与层叠的元素上生效：定位元素(position 不为 stat
 }
 ```
 
-modal-wrap 的 z-index 是 1,toast 是 10，两者在根上下文里比较，toast 在上。modal 的 9999 只在 modal-wrap 内部有效，它无法越过父级去和 toast 比较，所以弹窗仍然被提示盖住。
+modal-wrap 的 z-index 是 1，toast 是 10，两者在根上下文里比较，toast 在上。modal 的 9999 只在 modal-wrap 内部有效，它无法越过父级去和 toast 比较，所以弹窗仍然被提示盖住。
 
 修复方式有三种：提高 modal-wrap 的层级，让它高于 toast；把弹层挂到 body 下，脱离原来的上下文；或者使用 dialog 元素的 showModal() 与 popover 属性，它们渲染在顶层(top layer)，不受 z-index 影响。
 

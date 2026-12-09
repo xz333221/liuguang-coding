@@ -47,7 +47,7 @@ def create_user(user: User):
 uvicorn main:app --reload
 ```
 
-`user_id: int` 让 FastAPI 把路径段转成整数，转换失败自动返回 422;`user: User` 让请求体按模型校验。参数来源由位置与类型决定：
+`user_id: int` 让 FastAPI 把路径段转成整数，转换失败自动返回 422；`user: User` 让请求体按模型校验。参数来源由位置与类型决定：
 
 | 位置 | 来源 |
 | --- | --- |

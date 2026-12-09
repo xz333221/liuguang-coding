@@ -44,8 +44,8 @@ java -cp out com.flowdash.Main
 规则逐条看：
 
 - classpath 的每一项是一个**目录**或一个 **jar 文件**；
-- 目录项要从包的根算起。类在 out/com/flowdash/Main.class,classpath 写 out，不是 out/com/flowdash;
-- 多项之间用分隔符：Windows 是 `;`,Linux 和 macOS 是 `:`；
+- 目录项要从包的根算起。类在 out/com/flowdash/Main.class,classpath 写 out，不是 out/com/flowdash；
+- 多项之间用分隔符：Windows 是 `;`，Linux 和 macOS 是 `:`；
 - 不指定 -cp 时，默认是当前目录 `.`。
 
 ```bash
@@ -88,7 +88,7 @@ app.jar
         └── Main.class
 ```
 
-MANIFEST.MF 是清单文件，可以写各种属性。最重要的一条是 Main-Class:
+MANIFEST.MF 是清单文件，可以写各种属性。最重要的一条是 Main-Class：
 
 ```
 Main-Class: com.flowdash.Main
@@ -124,7 +124,7 @@ java -cp lib/a.jar -jar app.jar   // lib/a.jar 不生效!
 java -cp app.jar;lib/a.jar;lib/b.jar com.flowdash.Main
 ```
 
-2. 把依赖写进 app.jar 的 manifest:
+2. 把依赖写进 app.jar 的 manifest：
 
 ```
 Main-Class: com.flowdash.Main
@@ -142,5 +142,5 @@ Class-Path 里的路径相对 jar 所在目录，空格分隔。这样 -jar 也�
 - classpath 是目录与 jar 的搜索清单，目录从包根算起，分隔符 Windows 用 ; 其他用 :；
 - 默认 classpath 是当前目录；标准库不用写进去；
 - jar 是按包结构打包的类容器，manifest 的 Main-Class 让 java -jar 找到主类；
-- -jar 忽略 -cp：依赖走 manifest 的 Class-Path、改用 -cp 列全、或打胖 jar;
+- -jar 忽略 -cp：依赖走 manifest 的 Class-Path、改用 -cp 列全、或打胖 jar；
 - ClassNotFoundException / NoClassDefFoundError 先查类在哪，再查清单有没有包含。

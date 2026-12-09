@@ -64,7 +64,7 @@ javadoc 明确：fail-fast 迭代器**尽力**抛 ConcurrentModificationExceptio
 
 ## 正确删除：iterator.remove 或 removeIf
 
-iterator.remove 在删除元素的同时同步 expectedModCount，因此不会触发 fail-fast:
+iterator.remove 在删除元素的同时同步 expectedModCount，因此不会触发 fail-fast：
 
 ```java
 Iterator<String> it = list.iterator();
@@ -73,7 +73,7 @@ while (it.hasNext()) {
 }
 ```
 
-JDK8 起更简洁的写法是 removeIf:
+JDK8 起更简洁的写法是 removeIf：
 
 ```java
 list.removeIf(s -> s.equals("b"));
@@ -85,7 +85,7 @@ list.removeIf(s -> s.equals("b"));
 
 fail-fast 只检测单迭代器视角的修改，多线程下既不可靠也不安全。多线程共享集合应改用并发实现(第 10 章)：
 
-- ConcurrentHashMap / CopyOnWriteArrayList 等，其迭代器是**弱一致**或 **fail-safe**(遍历快照)，不抛 ConcurrentModificationException;
+- ConcurrentHashMap / CopyOnWriteArrayList 等，其迭代器是**弱一致**或 **fail-safe**(遍历快照)，不抛 ConcurrentModificationException；
 - 或外部加锁保证迭代与修改互斥。
 
 CopyOnWriteArrayList 的迭代器遍历创建时的数组快照，修改发生在副本上，故称 fail-safe；代价是写操作复制整个数组，适合读多写少。
@@ -93,9 +93,9 @@ CopyOnWriteArrayList 的迭代器遍历创建时的数组快照，修改发生�
 ## 小结
 
 - modCount 记录结构修改；迭代器快照为 expectedModCount,next 时比对；
-- 遍历中直接集合.remove 使两者不等，抛 ConcurrentModificationException;
+- 遍历中直接集合.remove 使两者不等，抛 ConcurrentModificationException；
 - fail-fast 是尽力检测，不作逻辑保证；
-- 单线程删除用 iterator.remove / removeIf;
+- 单线程删除用 iterator.remove / removeIf；
 - 多线程用并发集合(弱一致/fail-safe 迭代器)或外部加锁。
 
 下一篇讲不可变集合与 Collections 工具。

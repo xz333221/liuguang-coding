@@ -68,7 +68,7 @@ sources:
 </resultMap>
 ```
 
-对应的 SQL 是一次 join:
+对应的 SQL 是一次 join：
 
 ```xml
 <select id="selectOrder" resultMap="orderMap">
@@ -235,7 +235,7 @@ if (!SORTS.contains(sortColumn)) {
 - `resultType` 够用时别写 `resultMap`；列名不一致、关联对象、需要合并多行时才用；
 - `<id>` 决定多行如何合并成一个对象，一对多映射必须标对；
 - 嵌套结果一条 join，嵌套查询 1 + N 条；列表查询用前者；
-- 动态 SQL:`where` / `set` 自动裁剪，`if` / `choose` 分支，`foreach` 拼 in 与批量插入，`sql` + `include` 复用片段；
+- 动态 SQL：`where` / `set` 自动裁剪，`if` / `choose` 分支，`foreach` 拼 in 与批量插入，`sql` + `include` 复用片段；
 - `#{}` 预编译绑定，`${}` 直接拼接，只能用于表名列名并做白名单；
 - 超长 in 列表要分批，别指望一条 SQL 塞一万个 id。
 

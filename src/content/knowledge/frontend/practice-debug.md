@@ -138,7 +138,7 @@ Main     ▇▇▇▇▇▇▇▇▇▇▇▇▇▇   一条长条 = 一个任�
 Application 面板左边是按存储类型分的树：
 
 - Local Storage / Session Storage：按来源分组，可以直接改值、删键，改完要刷新页面才生效；
-- Cookies：能看到名称、值、`Domain`、`Path`、`Expires`、`HttpOnly`、`SameSite`。标了 `HttpOnly` 的值这里是空的，那是设计如此，不是 bug;
+- Cookies：能看到名称、值、`Domain`、`Path`、`Expires`、`HttpOnly`、`SameSite`。标了 `HttpOnly` 的值这里是空的，那是设计如此，不是 bug；
 - IndexedDB：展开能看到库、表与记录，调试离线数据时用；
 - Cache Storage:Service Worker 缓存了哪些请求，一条条列出来，可以单独删；
 - Service Workers：状态、更新按钮、`Update on reload`、`Bypass for network`。这三个开关决定了你看到的是新代码还是旧缓存。
@@ -160,4 +160,4 @@ Application 面板左边是按存储类型分的树：
 - Network 先看 Status 分类，再看 Timing 拆段：TTFB 归服务端，下载归体积，排队归并发；
 - `$0`、`copy()`、`getEventListeners()`、`monitorEvents()` 只在 Console 里可用，查事件比读源码快；
 - 火焰图只做两件事：找 50ms 以上的长任务，在任务里找自己的函数；
-- Application 管存储与 Service Worker,「清缓存才好」的问题先来这里看。
+- Application 管存储与 Service Worker，「清缓存才好」的问题先来这里看。

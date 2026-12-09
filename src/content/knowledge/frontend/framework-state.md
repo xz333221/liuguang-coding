@@ -119,7 +119,7 @@ React 的 Context 有一个必踩的性能点：provider 的 `value` 每次渲�
 | 样板代码 | 少，无 mutations | 中等，action 与 reducer 分开 |
 | 适合 | 状态多、跨模块访问 | 状态少、更新不频繁、不想加依赖 |
 
-Pinia 的 setup store 就是一个导出的 composable:
+Pinia 的 setup store 就是一个导出的 composable：
 
 ```js
 export const useCart = defineStore('cart', () => {

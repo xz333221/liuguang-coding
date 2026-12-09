@@ -153,8 +153,8 @@ const { latitude, longitude } = await callNative('getLocation');
 
 容器侧的生命周期和浏览器不一样，顺序和覆盖范围都要单独记：
 
-- Android:`onPageStarted` 在开始加载时触发，`onPageFinished` 在资源加载完成时触发，但 `onPageFinished` 里 `document.readyState` 未必是 `complete`,JS 注入太早会失败。
-- iOS:`decidePolicyFor` 决定是否放行一次导航，可以用来拦 `target="_blank"` 和自定义 scheme。
+- Android：`onPageStarted` 在开始加载时触发，`onPageFinished` 在资源加载完成时触发，但 `onPageFinished` 里 `document.readyState` 未必是 `complete`，JS 注入太早会失败。
+- iOS：`decidePolicyFor` 决定是否放行一次导航，可以用来拦 `target="_blank"` 和自定义 scheme。
 - 白屏：通常是 JS 报错导致首屏没渲染，或者 `WKWebView` 进程被系统回收(内存压力下会杀掉 WebContent 进程)，需要监听 `webViewWebContentProcessDidTerminate` 并重新加载。
 
 还有一个绕不开的问题：键盘。Android 上没配 `windowSoftInputMode` 时，系统多半按平移(`adjustPan`)处理，输入框会被键盘挡住；改成 `adjustResize` 才会压缩可视区高度，而这要在 Activity 侧配置，H5 自己改不了。

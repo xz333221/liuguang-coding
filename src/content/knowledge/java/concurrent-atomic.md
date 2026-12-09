@@ -36,7 +36,7 @@ HashMap 非线程安全(并发 put 可能丢数据/死循环，JDK7 头插法扩
 - **JDK7**：Segment 分段锁，默认 16 段，不同段可并发写；
 - **JDK8**：取消 Segment，改为 **CAS + synchronized 锁单个桶头节点**。空桶 CAS 插入，非空桶 synchronized 锁头节点；读全程无锁(volatile + Unsafe 可见性)。并发度 = 桶数量，远高于分段。
 
-注意：复合操作仍需原子 API:`putIfAbsent`、`compute`、`merge`、`replace`，不要"先 get 再 put"。size() 是估算值(分段计数累加)，弱一致。
+注意：复合操作仍需原子 API：`putIfAbsent`、`compute`、`merge`、`replace`，不要"先 get 再 put"。size() 是估算值(分段计数累加)，弱一致。
 
 ```java
 ConcurrentHashMap<String, Integer> m = new ConcurrentHashMap<>();
@@ -60,7 +60,7 @@ n.compareAndSet(0, 1);        // 预期 0 才设 1
 CAS 的三个问题：
 
 - **ABA**：值 A→B→A,CAS 见仍是 A 认为没变。用 AtomicStampedReference(版本号)解决；
-- **自旋开销**：高竞争下反复失败重试浪费 CPU;
+- **自旋开销**：高竞争下反复失败重试浪费 CPU；
 - **单变量**：CAS 只保证一个变量，多变量需锁或 AtomicReference 封装对象。
 
 ## LongAdder：高竞争计数
@@ -69,7 +69,7 @@ AtomicLong 高竞争下所有线程 CAS 同一个值，失败率高。LongAdder 
 
 ## BlockingQueue：生产者消费者
 
-阻塞队列 put/take 在满/空时阻塞线程，天然支撑生产者-消费者模型，免去手写 wait/notify:
+阻塞队列 put/take 在满/空时阻塞线程，天然支撑生产者-消费者模型，免去手写 wait/notify：
 
 - ArrayBlockingQueue：有界数组；
 - LinkedBlockingQueue：可选有界链表；
@@ -92,7 +92,7 @@ AtomicLong 高竞争下所有线程 CAS 同一个值，失败率高。LongAdder 
 
 ## 小结
 
-- ConcurrentHashMap JDK8 CAS+桶级 synchronized，读无锁；复合操作用 merge/compute;
+- ConcurrentHashMap JDK8 CAS+桶级 synchronized，读无锁；复合操作用 merge/compute；
 - CopyOnWrite 写复制读无锁，读多写少；
 - CAS 无锁自增，注意 ABA(版本号)、自旋开销、单变量；
 - LongAdder 分段累加高竞争优，sum 弱一致；

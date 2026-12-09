@@ -27,7 +27,7 @@ sources:
 
 `setTimeout(fn, delay)` 的意思是「至少 delay 毫秒后，把 fn 放进宏任务队列」。它不承诺执行时刻，只承诺不早于。
 
-`setTimeout` 返回一个数字 id,`clearTimeout` 用它撤回还没执行的回调。已执行的回调再 `clearTimeout` 不报错，什么也不做。
+`setTimeout` 返回一个数字 id，`clearTimeout` 用它撤回还没执行的回调。已执行的回调再 `clearTimeout` 不报错，什么也不做。
 
 延迟参数有几个隐含约定：
 
@@ -145,7 +145,7 @@ let timer = setTimeout(poll, 1000);
 
 ## 小结
 
-- `setTimeout` 只保证「不早于」，主线程忙就顺延，0 延迟实际约 1ms;
+- `setTimeout` 只保证「不早于」，主线程忙就顺延，0 延迟实际约 1ms；
 - 浏览器对嵌套超过 5 层的定时器强制 4ms 下限，Node 没有这条规则；
 - 渲染发生在微任务清空之后、下一帧开始时，一帧内多次改 DOM 只算一次；
 - `requestAnimationFrame` 对齐刷新率、后台暂停，动画优先用它，位移用 `transform`；

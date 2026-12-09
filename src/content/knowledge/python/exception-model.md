@@ -72,7 +72,7 @@ except ValueError as e:
 
 ## except 的匹配规则
 
-- 匹配异常类型及其子类：`except OSError` 能接住 FileNotFoundError;
+- 匹配异常类型及其子类：`except OSError` 能接住 FileNotFoundError；
 - 多个类型用元组：`except (ValueError, TypeError) as e`；
 - 子类必须写在父类前面，否则父类分支会先命中，子类分支永远不执行；
 - 裸 `except:` 等价于 `except BaseException:`，还会吞掉 Ctrl+C，禁止使用；
@@ -111,7 +111,7 @@ Python 更倾向 EAFP：容器操作直接尝试通常比"先检查再操作"更
 
 ## 哪些异常不该接
 
-- 编程错误：TypeError、AttributeError、NameError，接住只会掩盖 bug;
+- 编程错误：TypeError、AttributeError、NameError，接住只会掩盖 bug；
 - 自己不会处理的：接住后既不恢复也不记录，等于吞掉；
 - KeyboardInterrupt 与 SystemExit：除非在明确的清理逻辑里，否则放行；
 - 循环里的异常：一次失败不代表整个批次失败，要接就明确"跳过并记录"。
@@ -123,5 +123,5 @@ Python 更倾向 EAFP：容器操作直接尝试通常比"先检查再操作"更
 - 异常树以 BaseException 为根，业务只处理 Exception 分支；
 - 异常类型传递错误性质，选错类型会让调用方修错方向；
 - `raise ... from e` 保留原因链，`from None` 显式切断；
-- `except` 按类型与子类匹配，子类分支在前，禁止裸 except;
+- `except` 按类型与子类匹配，子类分支在前，禁止裸 except；
 - EAFP 是 Python 的惯用风格，但编程错误与中断信号应放行。

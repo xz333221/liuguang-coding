@@ -49,7 +49,7 @@ for x in items:
     counts[x] += 1
 ```
 
-`defaultdict(list)` 在访问缺失键时自动插入 `list()`，省掉 `if key not in d` 的分支。构造参数是"无参可调用对象"，所以 `defaultdict(int)` 得到 0,`defaultdict(set)` 得到空集合。
+`defaultdict(list)` 在访问缺失键时自动插入 `list()`，省掉 `if key not in d` 的分支。构造参数是"无参可调用对象"，所以 `defaultdict(int)` 得到 0，`defaultdict(set)` 得到空集合。
 
 注意：访问即插入。只想查询、不想改字典时，用 `d.get(key)` 或 `key in d`，否则会凭空多出键。
 
@@ -157,7 +157,7 @@ sorted(words, key=cmp_to_key(compare_versions))
 - 统计频率先想 `Counter`，不要手写 dict 累加；
 - 聚合到列表/集合/计数时用 `defaultdict`，但要清楚"访问即插入"；
 - 队列与滑动窗口用 `deque`，别用 list 的 `pop(0)`；
-- 轻量不可变记录用 namedtuple，需要方法或校验用 dataclass;
+- 轻量不可变记录用 namedtuple，需要方法或校验用 dataclass；
 - 纯函数且参数可哈希时才加缓存，缓存键要覆盖所有影响结果的输入。
 
 ## 小结

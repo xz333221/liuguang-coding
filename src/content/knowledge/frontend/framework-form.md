@@ -58,7 +58,7 @@ React 里这两行必须成对，少一半就出问题：
 
 只写 `value` 不写 `onChange`，控制台会提示「提供了 value 却没有 onChange，这个字段将被渲染为只读」，输入框打不了字。很多人第一次遇到这个问题都是因为漏了一半。
 
-非受控写法把值留在 DOM:
+非受控写法把值留在 DOM：
 
 ```jsx
 function Search() {
@@ -107,7 +107,7 @@ function Search() {
 
 组件上的 `v-model` 同理，换成 `modelValue` 与 `update:modelValue` 这一对名字。
 
-`.number` 有一个边界：输入框清空时 `parseFloat('')` 是 `NaN`,Vue 会退回原始字符串 `''`，不会给你 `NaN`。这不是类型安全，校验还得自己做。
+`.number` 有一个边界：输入框清空时 `parseFloat('')` 是 `NaN`，Vue 会退回原始字符串 `''`，不会给你 `NaN`。这不是类型安全，校验还得自己做。
 
 ## 提交与校验
 

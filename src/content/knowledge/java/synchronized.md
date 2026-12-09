@@ -29,7 +29,7 @@ class Counter {
 }
 ```
 
-count++ 实际是三步(读、加、写)，两线程交错会丢失更新。加 synchronized:
+count++ 实际是三步(读、加、写)，两线程交错会丢失更新。加 synchronized：
 
 ```java
 public synchronized void increment() { count++; }

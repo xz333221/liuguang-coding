@@ -35,7 +35,7 @@ flowchart TD
 
 HashMap 内部是一个数组，每个格子叫桶(bucket)。放 key-value 时：
 
-1. 调 key.hashCode() 得到一个 int;
+1. 调 key.hashCode() 得到一个 int；
 2. 用这个 int 算出桶的下标，把 entry 放进去。
 
 取的时候同样两步：算 hashCode 定位桶，再在桶里用 equals 逐个比对，找到真正相等的 key。
@@ -63,7 +63,7 @@ Object 文档对 hashCode 的规定，核心两条：
 
 ## 只覆写 equals 会怎样
 
-看这个 bug:
+看这个 bug：
 
 ```java
 class Person {
@@ -100,7 +100,7 @@ public int hashCode() {
 }
 ```
 
-Objects.hash 把各字段的哈希组合成一个 int，内部处理了 null。手写组合的经典写法是反复 `h = 31 * h + 字段哈希`,31 是个奇素数，乘 31 能让结果分布更均匀，且 JVM 会把它优化成移位加减，没有额外开销。日常直接用 Objects.hash，可读性更好。
+Objects.hash 把各字段的哈希组合成一个 int，内部处理了 null。手写组合的经典写法是反复 `h = 31 * h + 字段哈希`，31 是个奇素数，乘 31 能让结果分布更均匀，且 JVM 会把它优化成移位加减，没有额外开销。日常直接用 Objects.hash，可读性更好。
 
 字段选择的两个反例都违反契约：
 

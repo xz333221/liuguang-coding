@@ -91,7 +91,7 @@ public class HelloServlet extends HttpServlet {
 }
 ```
 
-注册方式两种。原生写法是 `@WebServlet("/hello")` 加 `@ServletComponentScan`;Boot 风格是用 `ServletRegistrationBean`：
+注册方式两种。原生写法是 `@WebServlet("/hello")` 加 `@ServletComponentScan`；Boot 风格是用 `ServletRegistrationBean`：
 
 ```java
 @Bean
@@ -160,6 +160,6 @@ FilterRegistrationBean<TraceFilter> traceFilter() {
 - 内嵌服务器就是把 Tomcat 打成依赖，`main` 里启动，不用外置容器；
 - 请求链路：连接 → 解析 → Filter 链 → DispatcherServlet → HandlerMapping → Interceptor → Controller → 消息转换器；
 - Filter 在容器层(编码、CORS、traceId),Interceptor 在 MVC 层(能拿 handler 与注解)；
-- 注册：Servlet 用 `ServletRegistrationBean`,Filter 用 `@Component` 或 `FilterRegistrationBean` 控路径与顺序。
+- 注册：Servlet 用 `ServletRegistrationBean`，Filter 用 `@Component` 或 `FilterRegistrationBean` 控路径与顺序。
 
 第 13 章到这里。下一篇把视角拉到系统之间：微服务里注册中心、配置中心、网关各自解决什么问题。

@@ -140,7 +140,7 @@ System.out.println(sj);   // [A, B, C]
 
 ## 小结
 
-- String 不可变，「修改」方法都返回新串；比较用 equals;
+- String 不可变，「修改」方法都返回新串；比较用 equals；
 - 常用方法：搜索 contains/indexOf，提取 substring，去空白 strip 优于 trim，分割 split 参数是正则；
 - 字符字节转换显式指定 UTF-8，乱码先查两边字符集；
 - 循环拼接用 StringBuilder(链式 append),StringBuffer 留给真多线程；

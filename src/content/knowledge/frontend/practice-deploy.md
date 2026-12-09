@@ -113,7 +113,7 @@ location /api/ {
 }
 ```
 
-Netlify 用 `_redirects` 文件，一行 `/*  /index.html  200`;GitHub Pages 没有这个能力，靠复制一份 `404.html` 当兜底；nginx 用上面那条 `try_files`。
+Netlify 用 `_redirects` 文件，一行 `/*  /index.html  200`；GitHub Pages 没有这个能力，靠复制一份 `404.html` 当兜底；nginx 用上面那条 `try_files`。
 
 兜底规则要排除两类路径：API 前缀，和真实存在的静态文件。`try_files` 里的 `$uri` 先尝试命中文件，天然处理了第二类；`rewrites` 写在平台配置里，通常要把 `/api` 单独排除。多页站点不需要兜底，每张页面本来就是真实文件，加了反而会把真正的 404 变成首页。
 

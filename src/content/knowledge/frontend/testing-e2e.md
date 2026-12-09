@@ -60,7 +60,7 @@ Playwright 的每个动作执行前都会做一组检查，任何一项不满足
 | enabled | 不是 `disabled` 状态 |
 | editable | 输入类元素可编辑 |
 
-断言也有同样的机制，叫 web-first assertion:
+断言也有同样的机制，叫 web-first assertion：
 
 ```ts
 // 会重试到 5 秒超时

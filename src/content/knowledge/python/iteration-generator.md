@@ -136,5 +136,5 @@ list(chain([1, 2], "ab", (3,)))     # [1, 2, 'a', 'b', 3]
 - `yield` 把函数变成生成器函数，调用得到生成器对象，执行在 `yield` 处暂停；
 - 生成器保留局部状态，本身是迭代器，只能遍历一次；
 - `yield` 是表达式，`send()` 向暂停处传值，`throw`/`close` 控制异常与退出；
-- `return value` 进入 StopIteration.value,`yield from` 转发子迭代器；
+- `return value` 进入 StopIteration.value，`yield from` 转发子迭代器；
 - `finally` 保证生成器被关闭时完成清理。

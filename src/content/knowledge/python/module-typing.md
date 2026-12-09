@@ -131,7 +131,7 @@ class Movie(TypedDict):
 m: Movie = {"title": "Alien", "year": 1979, "rating": 8.5}
 ```
 
-TypedDict 不生成运行时类，字典还是普通 dict，只是告诉检查器"这些键是什么类型"。它适合 JSON、配置、函数返回的固定结构。可选的键用 `NotRequired`,3.11 起在 `typing` 里提供。
+TypedDict 不生成运行时类，字典还是普通 dict，只是告诉检查器"这些键是什么类型"。它适合 JSON、配置、函数返回的固定结构。可选的键用 `NotRequired`，3.11 起在 `typing` 里提供。
 
 需要运行时校验与默认值时用 dataclass 或 Pydantic 模型；只需要标注外部数据形状时用 TypedDict，不要为它建一个真正的类。
 

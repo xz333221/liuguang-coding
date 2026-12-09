@@ -134,7 +134,7 @@ Arrays.equals(a, b);         // 逐元素比内容
 ## 小结
 
 - Math:abs/max/min/pow/sqrt,random 返回 [0,1)；三角函数用弧度；
-- Random 给种子可复现；多线程用 ThreadLocalRandom；安全场景用 SecureRandom;
+- Random 给种子可复现；多线程用 ThreadLocalRandom；安全场景用 SecureRandom；
 - HexFormat(JDK 17)负责 byte[] 与十六进制字符串互转；
 - Objects:equals / hash / requireNonNull,null 安全三件套；
 - Arrays:toString / sort / fill / copyOf / binarySearch，打印数组记得 toString。

@@ -116,7 +116,7 @@ Integer c = 128, d = 128;
 System.out.println(c == d);   // false,区间外每次新建
 ```
 
-127 和 128，一个 true 一个 false——面试经典题，原理就这一句。这个区间是 javadoc 明确要求的(Byte、Short、Long 同样缓存 -128~127,Character 缓存 0~127,Boolean 只有 TRUE/FALSE 两个实例；Float 和 Double 没有缓存，因为浮点数区间内取值太密，缓存不划算)。
+127 和 128，一个 true 一个 false——面试经典题，原理就这一句。这个区间是 javadoc 明确要求的(Byte、Short、Long 同样缓存 -128~127，Character 缓存 0~127，Boolean 只有 TRUE/FALSE 两个实例；Float 和 Double 没有缓存，因为浮点数区间内取值太密，缓存不划算)。
 
 为什么缓存这段？日常程序里小整数出现频率极高，共用实例省内存。和字符串池一个思路。
 
@@ -126,7 +126,7 @@ System.out.println(c == d);   // false,区间外每次新建
 
 所以规矩定死：
 
-- 比内容：String、Integer、一切包装类型，一律 equals;
+- 比内容：String、Integer、一切包装类型，一律 equals；
 - == 只用于：基本类型比值、判断「是不是同一个对象」(比如用一个全局唯一的对象作标记)、枚举(每个常量全局唯一，== 反而推荐)；
 - 创建包装对象用 valueOf 或自动装箱，别 new Integer(JDK 9 起已废弃，总是新建，浪费缓存)。
 
@@ -136,6 +136,6 @@ System.out.println(c == d);   // false,区间外每次新建
 
 - 字面量进常量池共用，new String 与运行期拼接不进池；编译期常量折叠后进池；
 - intern() 把运行期字符串登记进池，日常少用；
-- Integer.valueOf 缓存 -128~127，区间内 == 恰好 true，区间外 false;
+- Integer.valueOf 缓存 -128~127，区间内 == 恰好 true，区间外 false；
 - 这些巧合是优化不是承诺：比内容一律 equals,== 只比身份或基本类型；
 - 包装对象用 valueOf / 自动装箱，别 new。

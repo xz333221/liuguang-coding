@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
 - 没有单位。`fontSize: 15` 是逻辑像素，写成 `'15px'` 直接不生效，也没有 `rem`、`em`、`vw`。
 - 没有 CSS 级联与选择器。样式是普通对象，`StyleSheet.create` 只是注册与复用，不存在 `.row .title` 这种组合选择，也不支持 `display: grid` 与伪元素。
 
-更麻烦的是，同一个 `View` 在两端映射到不同控件，原生的默认行为会漏出来：阴影在 iOS 用 `shadowOffset` 加 `shadowRadius`,Android 只认 `elevation`；`overflow: 'hidden'` 在 Android 上对绝对定位的子元素常常失效。
+更麻烦的是，同一个 `View` 在两端映射到不同控件，原生的默认行为会漏出来：阴影在 iOS 用 `shadowOffset` 加 `shadowRadius`，Android 只认 `elevation`；`overflow: 'hidden'` 在 Android 上对绝对定位的子元素常常失效。
 
 ## 桥、JSI 与新架构
 
