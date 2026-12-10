@@ -69,6 +69,42 @@ git log --oneline -5       # 看最近五次提交
   <figcaption>add、commit、push 分别把改动推进到下一个区域；status 与 diff 是每一步的检查点。</figcaption>
 </figure>
 
+下面把检查动作串起来跑一遍（输出为示例，仓库状态和你的不会完全一样）：
+
+```bash terminal
+$ git status -sb
+## main...origin/main [ahead 1]
+ M src/app.ts
+?? docs/p1-notes.md
+$ git diff --stat
+ src/app.ts | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+```
+
+```commands
+$ git status -sb
+## main...origin/main [ahead 1]
+ M src/app.ts
+?? docs/p1-notes.md
+# note: 第一行是分支与领先/落后，下面两行是已修改与未跟踪文件。
+$ git diff --stat
+ src/app.ts | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+$ git diff --cached --stat
+ src/app.ts | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+# note: --cached 只看已经 add 进暂存区的内容。
+$ git log --oneline -3
+8ae4f41 feat(kb): 代码块支持行内运行（Playground）
+a7feb35 feat(footer): add ICP license link to docs footer
+89a059a fix(kb): 正文裸类型参数炸掉标题闭合导致整段字号偏大
+$ git add src/app.ts
+# note: add 成功时没有输出，Linux 的安静设计。
+$ git commit -m "feat: 增加登录校验"
+[main 1a2b3c4] feat: 增加登录校验
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+```
+
 ## add：控制提交内容
 
 ```bash

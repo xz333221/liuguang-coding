@@ -46,6 +46,50 @@ flowchart LR
 
 副本因子可以按文件设置，但降低副本会削弱可靠性，生产不要为了省空间随意改成 1。
 
+用几条 `hdfs dfs` 命令看看集群状态（输出为示例，主机名与容量已替换）：
+
+```bash terminal
+$ hdfs dfs -ls /data/access
+Found 3 items
+drwxr-xr-x   - hdfs supergroup          0 2026-12-09 10:01 /data/access/dt=2026-12-07
+drwxr-xr-x   - hdfs supergroup          0 2026-12-09 10:02 /data/access/dt=2026-12-08
+drwxr-xr-x   - hdfs supergroup          0 2026-12-09 10:03 /data/access/dt=2026-12-09
+```
+
+```commands
+$ hdfs dfs -ls /data/access
+Found 3 items
+drwxr-xr-x   - hdfs supergroup          0 2026-12-09 10:01 /data/access/dt=2026-12-07
+drwxr-xr-x   - hdfs supergroup          0 2026-12-09 10:02 /data/access/dt=2026-12-08
+drwxr-xr-x   - hdfs supergroup          0 2026-12-09 10:03 /data/access/dt=2026-12-09
+# note: 按 dt= 分目录是 Hive/Spark 分区表的常见布局。
+$ hdfs dfs -cat /data/access/dt=2026-12-09/part-00001 | head -2
+u1001,GET /home,200,12
+u1002,GET /api/order,500,31
+$ hdfs dfs -df -h /
+Filesystem      Size  Used  Available  Use%
+hdfs://ns1     9.1 T  6.2 T  2.9 T     68%
+$ hdfs fsck /data/access -files -blocks
+Connecting to namenode via http://namenode:9870/fsck?ugi=hdfs&files=1&blocks=1&path=%2Fdata%2Faccess
+FSCK started by hdfs (auth:SIMPLE) from /10.0.0.11 for path /data/access
+/data/access/dt=2026-12-07/part-00001 is healthy.
+/data/access/dt=2026-12-08/part-00001 is healthy.
+/data/access/dt=2026-12-09/part-00001 is healthy.
+Status: HEALTHY
+Total size: 405 B
+# truncated
+# note: fsck 用来确认块与副本是否完整，全 HEALTHY 才放心。
+$ hdfs dfsadmin -report
+Configured Capacity: 9982443530240 (9.08 TB)
+Present Capacity: 6692144381952 (6.08 TB)
+DFS Remaining: 3012345678901 (2.74 TB)
+DFS Used%: 32.68%
+Live datanodes (3):
+Name: 10.0.0.21:9866 (datanode-01)
+# truncated
+# note: 三个 Live datanodes 说明副本有地方放；节点掉线会在这里少一个。
+```
+
 ## 写入与读取
 
 写入：

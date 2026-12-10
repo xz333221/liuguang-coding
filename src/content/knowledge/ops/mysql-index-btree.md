@@ -59,6 +59,80 @@ WHERE user_id = 1001;
 
 `EXPLAIN` 的 `Extra` 出现 `Using index`，表示走了覆盖索引。
 
+用 `mysql` 客户端实际看一眼（输出为示例，表结构按文中 `orders` 假设）：
+
+```bash terminal
+$ mysql -uroot shop -e "SELECT COUNT(*) FROM orders"
+COUNT(*)
+100000
+```
+
+```commands
+$ mysql -uroot shop -e "SELECT COUNT(*) FROM orders"
+COUNT(*)
+100000
+$ mysql -uroot shop -e "EXPLAIN SELECT id, user_id, amount FROM orders WHERE user_id = 1001\G"
+*************************** 1. row ***************************
+           id: 1
+  select_type: SIMPLE
+        table: orders
+         type: ref
+possible_keys: idx_user_created
+          key: idx_user_created
+      key_len: 8
+          ref: const
+         rows: 23
+        Extra: NULL
+# note: amount 不在索引里，Extra 是 NULL，说明要回表取整行。
+$ mysql -uroot shop -e "EXPLAIN SELECT user_id, created_at FROM orders WHERE user_id = 1001\G"
+*************************** 1. row ***************************
+           id: 1
+  select_type: SIMPLE
+        table: orders
+         type: ref
+possible_keys: idx_user_created
+          key: idx_user_created
+      key_len: 8
+          ref: const
+         rows: 23
+        Extra: Using index
+# note: 需要的两列都在索引里，Extra 变成 Using index，不用回表。
+$ mysql -uroot shop -e "EXPLAIN SELECT * FROM orders WHERE created_at > '2026-11-01'\G"
+*************************** 1. row ***************************
+           id: 1
+  select_type: SIMPLE
+        table: orders
+         type: ALL
+possible_keys: NULL
+          key: NULL
+      key_len: NULL
+          ref: NULL
+         rows: 100000
+        Extra: Using where
+# note: 跳过 user_id 直接用 created_at，违反最左前缀，type 退化成 ALL 全表扫描。
+$ mysql -uroot shop -e "SHOW INDEX FROM orders\G"
+*************************** 1. row ***************************
+       Table: orders
+  Non_unique: 0
+    Key_name: PRIMARY
+Seq_in_index: 1
+ Column_name: id
+*************************** 2. row ***************************
+       Table: orders
+  Non_unique: 1
+    Key_name: idx_user_created
+Seq_in_index: 1
+ Column_name: user_id
+*************************** 3. row ***************************
+       Table: orders
+  Non_unique: 1
+    Key_name: idx_user_created
+Seq_in_index: 2
+ Column_name: created_at
+# truncated
+# note: idx_user_created 是 (user_id, created_at) 两列联合索引，顺序不能反。
+```
+
 ## 联合索引与最左前缀
 
 联合索引 `(a, b, c)` 按 a、再按 b、再按 c 排序。它可以支持：

@@ -92,6 +92,35 @@ public synchronized void a() { b(); }   // 同线程重入,不死锁
 public synchronized void b() { ... }
 ```
 
+完整跑一遍：
+
+```java result
+public class Main {
+    public synchronized void a() {
+        System.out.println("a");
+        b();
+    }
+    public synchronized void b() {
+        System.out.println("b");
+    }
+    public static void main(String[] args) {
+        new Main().a();
+    }
+}
+```
+
+```steps
+{
+  "output": "a\nb",
+  "note": "示例输出来自 JDK 21（同一线程连续进入 this 锁，不会死锁）",
+  "steps": [
+    { "line": 3, "vars": { "锁": "this", "重入计数": 1 }, "note": "main 线程进入 a()，第一次拿到 this 锁，计数为 1。" },
+    { "line": 4, "vars": { "锁": "this", "重入计数": 2 }, "note": "a() 调用 b()，同一线程再次获取同一把锁，计数加到 2，不阻塞。" },
+    { "line": 7, "vars": { "锁": "this", "重入计数": 2 }, "note": "b() 执行时仍持有 this 锁；返回后计数先减到 1，a() 再返回减到 0，锁才释放。" }
+  ]
+}
+```
+
 ## 可见性保证
 
 synchronized 不仅互斥，还保证可见性：释放锁前把修改刷回主内存，获取锁时从主内存重读。因此临界区内的修改对后续持锁线程可见(呼应下一篇 JMM)。

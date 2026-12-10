@@ -137,6 +137,14 @@ const year = new Date().getFullYear()
   <ModelConfigDialog client:only="vue" />
 
   <script>
+    // 正文与 CodeTabs 里的静态代码块统一加「复制」按钮。
+    // Playground / mermaid 源码块 / 运行结果的输出不在范围内。
+    import { setupCopyButtons } from '../lib/copy-code'
+
+    setupCopyButtons()
+  </script>
+
+  <script>
     // 页头与文章里的按钮只负责派发事件,面板自己决定怎么开
     for (const trigger of document.querySelectorAll('[data-chat-open]')) {
       trigger.addEventListener('click', () => {

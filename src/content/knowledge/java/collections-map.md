@@ -24,13 +24,27 @@ List 按位置找元素，Map 按**键**找值。这一篇讲 Map 的语义，�
 
 Map 存放键值对(key → value)，键唯一、值可重复：
 
-```java
+```java result
 Map<String, Integer> scores = new HashMap<>();
 scores.put("alice", 90);
 scores.put("bob", 85);
 scores.put("alice", 95);          // 同键覆盖
 System.out.println(scores.get("alice"));   // 95
 System.out.println(scores.getOrDefault("carol", 0));   // 0
+```
+
+```steps
+{
+  "output": "95\n0",
+  "note": "示例输出来自 JDK 21（片段，补上 class 与 import 即可运行）",
+  "steps": [
+    { "line": 2, "vars": { "scores": "{alice=90}" }, "note": "alice 第一次放入，值 90。" },
+    { "line": 3, "vars": { "scores": "{alice=90, bob=85}" }, "note": "bob 放入另一个桶。" },
+    { "line": 4, "vars": { "scores": "{alice=95, bob=85}" }, "note": "同键再次 put，覆盖旧值，key 不重复。" },
+    { "line": 5, "vars": { "scores": "{alice=95, bob=85}" }, "note": "get(alice) 拿到覆盖后的 95。" },
+    { "line": 6, "vars": { "scores": "{alice=95, bob=85}", "carol": "不存在" }, "note": "carol 不在 Map 里，getOrDefault 返回给的默认值 0。" }
+  ]
+}
 ```
 
 put 返回旧值(无则 null);get 找不到返回 null，因此"值为 null"与"键不存在"需用 containsKey 区分，或用 getOrDefault。
@@ -122,10 +136,17 @@ System.out.println(m.get(p));   // null:桶已对不上
 
 TreeMap 基于红黑树，按键的自然顺序或传入 Comparator 排序：
 
-```java
+```java result
 Map<String, Integer> tm = new TreeMap<>();
 tm.put("b", 2); tm.put("a", 1); tm.put("c", 3);
 System.out.println(tm.keySet());   // [a, b, c]
+```
+
+```steps
+{
+  "output": "[a, b, c]",
+  "note": "示例输出来自 JDK 21（TreeMap 按键的自然顺序遍历）"
+}
 ```
 
 put/get/remove O(log n)。需要范围查询(firstKey/lastKey/subMap/headMap/tailMap)或有序遍历时用 TreeMap。key 必须可比较(实现 Comparable 或提供 Comparator)，且同样要求 equals 与比较结果一致。

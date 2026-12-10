@@ -125,6 +125,46 @@ server {
 - **`server_name` 未匹配**：请求落到默认站点；
 - **配置改完未测试**：`nginx -t` 必须先执行。
 
+改完配置的标准动作是「先测试、再平滑重载、最后用 curl 复核」（输出为示例）：
+
+```bash terminal
+$ nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+$ nginx -s reload
+```
+
+```commands
+$ nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+# note: 语法或路径写错时这里就会失败，别跳过。
+$ nginx -s reload
+# note: reload 成功没有输出；它平滑加载新配置，不断开已有连接。
+$ curl -I https://example.com/
+HTTP/2 200 
+server: nginx
+content-type: text/html
+cache-control: no-cache
+$ curl -I https://example.com/assets/app.js
+HTTP/2 200 
+server: nginx
+content-type: application/javascript
+cache-control: public
+expires: Wed, 16 Dec 2026 10:00:00 GMT
+# note: 静态目录命中 expires 7d，缓存头生效。
+$ curl -I https://example.com/orders/123
+HTTP/2 200 
+server: nginx
+content-type: text/html
+# note: SPA 子路由刷新也返回 200，说明 try_files 回退到 index.html 了。
+$ systemctl status nginx --no-pager
+● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/lib/systemd/system/nginx.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-09 09:12:03 CST; 3h 2min ago
+# truncated
+```
+
 ## 小结
 
 - 配置按 main/events/http/server/location 分层；

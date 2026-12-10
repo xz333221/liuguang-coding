@@ -68,6 +68,54 @@ HGETALL user:1001
 
 `HGETALL` 会返回全部字段。字段数量达到上千时，应使用 `HSCAN` 分批遍历。
 
+在 `redis-cli` 里把这些命令跑一遍（输出为示例）：
+
+```bash terminal
+$ redis-cli SET page:46:views 0
+OK
+$ redis-cli INCR page:46:views
+1
+```
+
+```commands
+$ redis-cli SET page:46:views 0
+OK
+$ redis-cli INCR page:46:views
+1
+# note: INCR 是原子自增，并发调用也不会丢计数。
+$ redis-cli SET lock:job "1" NX EX 30
+OK
+$ redis-cli TTL lock:job
+30
+# note: NX 只在键不存在时成功，EX 30 让持有者崩溃后锁也能自动释放。
+$ redis-cli HSET user:1001 name "示例用户" city "示例城市" level 3
+3
+# note: HSET 返回新增字段数；字段已存在时返回 0。
+$ redis-cli HGET user:1001 name
+示例用户
+$ redis-cli HINCRBY user:1001 level 1
+4
+$ redis-cli HGETALL user:1001
+1) "name"
+2) "示例用户"
+3) "city"
+4) "示例城市"
+5) "level"
+6) "4"
+$ redis-cli --bigkeys
+# Scanning the entire keyspace to find biggest keys as well as
+# average sizes per key type.
+[00.00%] Biggest string found so far '"page:46:views"' with 1 bytes
+-------- summary -------
+Sampled 3 keys in the keyspace!
+Biggest string found '"page:46:views"' has 1 bytes
+# truncated
+# note: --bigkeys 本身也扫全库，放在低峰期执行。
+$ redis-cli CONFIG GET maxmemory-policy
+1) "maxmemory-policy"
+2) "allkeys-lru"
+```
+
 ## list
 
 list 是按插入顺序排列的字符串序列，支持两端进出：

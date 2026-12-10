@@ -81,6 +81,19 @@ G1 把堆划成等大 Region(Eden/Survivor/Old/Humongous)，按"回收收益/成
 
 Stop-The-World:GC 某些阶段暂停所有应用线程。调优两目标互斥：**吞吐**(应用时间/总时间，Parallel)vs **延迟**(单次停顿短，G1/ZGC)。先定目标再选收集器与参数，不要盲目调。常见参数：-Xms/-Xmx 设相同避免扩缩抖动、-XX:+UseG1GC、-XX:MaxGCPauseMillis=200、-Xlog:gc* 观察日志。
 
+```bash result
+java -Xms512m -Xmx512m -XX:+UseG1GC -Xlog:gc Main
+```
+
+```steps
+{
+  "output": "[0.012s][info][gc] Using G1\n[0.156s][info][gc] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 24M->4M(512M) 3.421ms\n[0.342s][info][gc] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 61M->8M(512M) 5.107ms\n[0.601s][info][gc] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 118M->12M(512M) 6.874ms",
+  "note": "示例输出来自 JDK 21 · G1（日志格式随版本与负载变化，只截取前几行）"
+}
+```
+
+日志里 `Pause Young` 就是一次停掉应用线程的 Minor GC；箭头前后的数字是回收前/后的堆占用，数字越小说明这一轮回收越干净。要盯的是停顿毫秒数与发生频率，而不是单看某一行的堆占用。
+
 ## 小结
 
 - 可达性分析(GC Roots)判死，引用计数不用；软/弱/虚引用强度；

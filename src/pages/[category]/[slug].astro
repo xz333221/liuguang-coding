@@ -226,7 +226,11 @@ const jsonLd = JSON.stringify({
 <script>
   import { setupMermaidBlocks } from '../../lib/mermaid'
   import { setupPlaygrounds } from '../../lib/playground-client'
+  import { setupRunResults } from '../../lib/run-client'
+  import { setupTerminals } from '../../lib/terminal-client'
 
   setupMermaidBlocks()
   setupPlaygrounds()
+  setupRunResults()
+  setupTerminals()
 </script>

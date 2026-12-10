@@ -2422,3 +2422,382 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
 .lg-pg-line[data-kind='muted'] {
   color: var(--muted);
 }
+
+/* ---------- 运行结果 + 逐步推演 ----------
+   不套「圆角 + 单 border」的卡片:代码块沿用正文原来的样式,
+   结果区用工具条与背景分区表达层次;左侧 accent 竖线只提示"这块能看到运行结果"。 */
+.lg-run {
+  margin: 1.25rem 0 1.75rem;
+  background: var(--canvas);
+}
+
+.lg-run-code pre {
+  position: relative;
+}
+
+.lg-run-code code {
+  position: relative;
+  z-index: 1;
+}
+
+/* 当前步骤高亮:绝对定位的一块底色,不依赖 Shiki 给行加属性 */
+.lg-run-hl {
+  position: absolute;
+  left: 0;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+  background: var(--accent-soft);
+  border-left: 2px solid var(--accent);
+}
+
+.lg-run-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.85rem 0.45rem 0.95rem;
+  background: var(--panel);
+  box-shadow: inset 3px 0 0 var(--accent);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.lg-run-tag {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lg-run-hint {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lg-run-body {
+  padding: 0.8rem 1rem 0.9rem;
+}
+
+.lg-run-out-wrap > summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lg-run-out-wrap > summary:hover {
+  color: var(--ink);
+}
+
+.lg-run .lg-run-out {
+  overflow-x: auto;
+  margin: 0.55rem 0 0;
+  padding: 0.8rem 0.95rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.lg-run-steps {
+  background: var(--surface);
+  box-shadow: inset 3px 0 0 var(--line-strong);
+}
+
+.lg-run-steps-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.95rem;
+  background: var(--panel);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.lg-run-progress {
+  letter-spacing: 0.06em;
+}
+
+.lg-run-step-btns {
+  display: flex;
+  gap: 0.3rem;
+  margin-left: auto;
+}
+
+.lg-run-btn {
+  padding: 0.18rem 0.68rem;
+  border: 0;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.lg-run-btn:hover:not([disabled]) {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.lg-run-btn[disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.lg-run-btn--next {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.lg-run-btn--next:hover:not([disabled]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  filter: brightness(1.06);
+}
+
+.lg-run-step {
+  padding: 0.55rem 0.95rem 0.85rem;
+}
+
+.lg-run-note {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.lg-run-note--idle {
+  color: var(--muted);
+}
+
+.lg-run-vars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  margin-top: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.lg-run-var {
+  display: inline-flex;
+  gap: 0.4rem;
+  padding: 0.12rem 0.5rem;
+  background: var(--panel);
+}
+
+.lg-run-var-key {
+  color: var(--muted);
+}
+
+.lg-run-var-val {
+  color: var(--highlight);
+}
+
+.lg-run-empty {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* ---------- 模拟终端 ----------
+   同样用工具条 + 背景分区;顶部那行说明是固定的,避免读者把它当真终端。 */
+.lg-term {
+  margin: 1.5rem 0;
+  background: var(--canvas);
+}
+
+.lg-term-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.85rem 0.45rem 0.95rem;
+  background: var(--panel);
+  box-shadow: inset 3px 0 0 var(--accent);
+  font-size: 0.74rem;
+}
+
+.lg-term-tag {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lg-term-warn {
+  flex: 1;
+  min-width: 0;
+  color: var(--highlight);
+}
+
+.lg-term-clear {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.lg-term-clear:hover {
+  color: var(--ink);
+}
+
+.lg-term-screen {
+  max-height: 22rem;
+  overflow: auto;
+  padding: 0.95rem 1.05rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.75;
+}
+
+.lg-term-seed,
+.lg-term-log {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.lg-term-seed {
+  color: var(--muted);
+}
+
+.lg-term-seed-cmd {
+  color: var(--ink);
+}
+
+.lg-term-line[data-kind='cmd'] {
+  color: var(--ink);
+}
+
+.lg-term-line[data-kind='note'] {
+  color: var(--highlight);
+}
+
+.lg-term-line[data-kind='muted'] {
+  color: var(--muted);
+}
+
+.lg-term-line[data-kind='err'] {
+  color: var(--wrong);
+}
+
+.lg-term-prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+  cursor: text;
+}
+
+.lg-term-ps {
+  color: var(--accent);
+}
+
+.lg-term-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.1rem 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  caret-color: var(--accent);
+}
+
+.lg-term-input::placeholder {
+  color: var(--muted);
+  opacity: 0.55;
+}
+
+.lg-term-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.55rem 0.85rem 0.7rem;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.lg-term-chip-label {
+  width: 100%;
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lg-term-chip {
+  padding: 0.2rem 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--canvas);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.lg-term-chip:hover {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* ---------- 静态代码块的复制按钮 ---------- */
+.lg-code-copy {
+  position: relative;
+}
+
+.lg-code-copy > pre {
+  margin: 0;
+}
+
+.lg-copy-btn {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.6rem;
+  z-index: 2;
+  padding: 0.18rem 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.6;
+  opacity: 0.72;
+  cursor: pointer;
+  transition: opacity 0.2s, color 0.2s, background-color 0.2s;
+}
+
+.lg-code-copy:hover .lg-copy-btn,
+.lg-copy-btn:focus-visible {
+  opacity: 1;
+}
+
+.lg-copy-btn:hover {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.lg-copy-btn[data-copied='true'] {
+  opacity: 1;
+  color: var(--accent);
+}
+
+@media (hover: none) {
+  .lg-copy-btn {
+    opacity: 0.9;
+  }
+}

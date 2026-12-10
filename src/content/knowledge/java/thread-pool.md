@@ -53,6 +53,35 @@ new ThreadPoolExecutor(
 
 注意顺序是**先排队再扩线程**，不是先扩线程再排队。因此无界队列会让 maximumPoolSize 失效(队列永远不满，不扩线程)。
 
+先确认参数确实生效：
+
+```java result
+public class Main {
+    public static void main(String[] args) {
+        ThreadPoolExecutor pool = new ThreadPoolExecutor(
+                2, 4, 60, TimeUnit.SECONDS,
+                new ArrayBlockingQueue<>(2));
+        System.out.println("core=" + pool.getCorePoolSize());
+        System.out.println("max=" + pool.getMaximumPoolSize());
+        System.out.println("queue=" + pool.getQueue().getClass().getSimpleName());
+        pool.shutdown();
+    }
+}
+```
+
+```steps
+{
+  "output": "core=2\nmax=4\nqueue=ArrayBlockingQueue",
+  "note": "示例输出来自 JDK 21（片段，补上 java.util.concurrent 的 import 即可运行）",
+  "steps": [
+    { "line": 3, "vars": { "corePoolSize": 2, "maximumPoolSize": 4, "queue": "ArrayBlockingQueue(2)" }, "note": "构造时显式指定核心 2、最大 4、有界队列容量 2。" },
+    { "line": 6, "vars": { "corePoolSize": 2 }, "note": "getCorePoolSize() 读到的就是构造参数。" },
+    { "line": 7, "vars": { "maximumPoolSize": 4 }, "note": "最大线程数 4，只有队列满了才会用到多出来的 2 个。" },
+    { "line": 8, "vars": { "queue": "ArrayBlockingQueue" }, "note": "队列是有界实现，不会像 LinkedBlockingQueue 默认那样无限堆积。" }
+  ]
+}
+```
+
 ```mermaid
 flowchart TD
   T["submit 提交任务"] --> C{"核心线程是否已满?"}

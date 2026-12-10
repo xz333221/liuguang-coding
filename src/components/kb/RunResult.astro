@@ -1,0 +1,23 @@
+---
+// 带「运行结果 + 逐步推演」的代码块。
+//
+// 用法(一般直接写 markdown 就够了，组件版留给需要 Astro 变量拼代码的场景):
+//   <RunResult lang="java" code={`...`} output={`...`} steps={[...]} />
+// 正文里的 ```java result + ```steps 由 src/lib/markdown-run.ts 改写成同一份骨架，
+// 样式与脚本共用，行为一致。
+//
+// 首屏只有静态高亮与结果；「下一步」由 src/lib/run-client.ts 接管。
+import { runResultHtml, type RunResultOptions } from '../../lib/run-markup'
+
+interface Props extends RunResultOptions {}
+
+const html = await runResultHtml(Astro.props)
+---
+
+<Fragment set:html={html} />
+
+<script>
+  import { setupRunResults } from '../../lib/run-client'
+
+  setupRunResults()
+</script>

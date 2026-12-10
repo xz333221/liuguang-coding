@@ -28,14 +28,28 @@ sources:
 - **不修改源**：操作产生新 Stream 或结果，源集合不变(函数式风格)；
 - **一次性**：终端操作执行后 Stream 即消费完毕，不能再复用。
 
-```java
+```java result
 List<Integer> nums = List.of(1, 2, 3, 4, 5);
 List<Integer> evenSquared = nums.stream()
         .filter(n -> n % 2 == 0)
         .map(n -> n * n)
         .collect(Collectors.toList());
 System.out.println(evenSquared);   // [4, 16]
-System.out.println(nums);          // [1,2,3,4,5] 源不变
+System.out.println(nums);          // [1, 2, 3, 4, 5] 源不变
+```
+
+```steps
+{
+  "output": "[4, 16]\n[1, 2, 3, 4, 5]",
+  "note": "示例输出来自 JDK 21（片段，补上 class 与 import 即可运行）",
+  "steps": [
+    { "line": 3, "vars": { "n": 1, "保留": false }, "note": "1 % 2 != 0，被 filter 丢掉。" },
+    { "line": 3, "vars": { "n": 2, "保留": true }, "note": "2 是偶数，通过过滤，进入 map。" },
+    { "line": 4, "vars": { "n": 2, "结果": "[4]" }, "note": "2 * 2 = 4，收集到结果里。" },
+    { "line": 4, "vars": { "n": 4, "结果": "[4, 16]" }, "note": "4 * 4 = 16，最终结果是 [4, 16]。" },
+    { "line": 7, "vars": { "nums": "[1, 2, 3, 4, 5]" }, "note": "Stream 不改源，nums 还是原来的五个元素。" }
+  ]
+}
 ```
 
 ## 创建

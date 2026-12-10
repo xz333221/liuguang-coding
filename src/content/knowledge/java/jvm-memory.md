@@ -88,6 +88,30 @@ NIO 的 DirectByteBuffer 分配**堆外直接内存**,-XX:MaxDirectMemorySize �
 | OOM: Direct buffer | 直接内存 | NIO 缓冲泄漏 | -XX:MaxDirectMemorySize |
 | OOM: unable to create native thread | 线程 | 线程数超系统限制 | 减小 -Xss/限线程数 |
 
+把栈调小，用一段无限递归就能复现虚拟机栈溢出：
+
+```java result
+public class Main {
+    static int depth;
+    static void dive() {
+        depth++;
+        dive();
+    }
+    public static void main(String[] args) {
+        dive();
+    }
+}
+```
+
+```steps
+{
+  "output": "Exception in thread \"main\" java.lang.StackOverflowError\n\tat Main.dive(Main.java:5)\n\tat Main.dive(Main.java:5)\n\tat Main.dive(Main.java:5)\n\t...",
+  "note": "示例输出来自 JDK 21（java -Xss256k Main.java，中间栈帧已省略）"
+}
+```
+
+每次调用 `dive()` 都压一个栈帧，`-Xss` 限制了单线程栈的大小，压到放不下就抛 `StackOverflowError`。栈溢出不是堆的问题，调 `-Xmx` 没有用。
+
 ## 小结
 
 - 私有：PC(不 OOM)、虚拟机栈(栈帧，SOE)、本地方法栈；

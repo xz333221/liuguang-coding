@@ -30,10 +30,22 @@ sources:
 
 验证：
 
-```java
+```java result
 List<String> a = new ArrayList<>();
 List<Integer> b = new ArrayList<>();
 System.out.println(a.getClass() == b.getClass());   // true
+```
+
+```steps
+{
+  "output": "true",
+  "note": "示例输出来自 JDK 21（片段，补上 class 与 import 即可运行）",
+  "steps": [
+    { "line": 1, "vars": { "a.getClass()": "class java.util.ArrayList" }, "note": "源码写着 List<String>，字节码里只剩裸 ArrayList。" },
+    { "line": 2, "vars": { "b.getClass()": "class java.util.ArrayList" }, "note": "List<Integer> 擦除后也是同一个 ArrayList 类。" },
+    { "line": 3, "vars": { "a.getClass()": "class java.util.ArrayList", "b.getClass()": "class java.util.ArrayList" }, "note": "两个 Class 对象相同，== 为 true；运行时拿不到 String/Integer 这层信息。" }
+  ]
+}
 ```
 
 擦除后，编译器在取值处自动插入强转(把 Object 转回声明的类型)，所以源码里看不到强转，字节码里有。

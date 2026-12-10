@@ -1,0 +1,23 @@
+---
+// 模拟终端。
+//
+// 用法:
+//   <Terminal code={`$ ls`} commands={[{ cmd: 'ls', output: ['a.txt'] }]} />
+// 正文里的 ```bash terminal + ```commands 由 src/lib/markdown-run.ts 改写成同一份骨架。
+//
+// 顶部固定标注「模拟终端 · 输出为示例，真实环境以你自己的为准」；
+// 输入、回放与未知命令清单由 src/lib/terminal-client.ts 接管。
+import { terminalHtml, type TerminalOptions } from '../../lib/terminal-markup'
+
+interface Props extends TerminalOptions {}
+
+const html = terminalHtml(Astro.props)
+---
+
+<Fragment set:html={html} />
+
+<script>
+  import { setupTerminals } from '../../lib/terminal-client'
+
+  setupTerminals()
+</script>

@@ -45,6 +45,60 @@ curl -v https://api.example.com/health
 - `nc -vz` 确认端口；
 - `curl -v` 一次看到 DNS、连接、TLS 与 HTTP 全过程。
 
+逐条跑一遍（输出为示例，域名与 IP 已替换）：
+
+```bash terminal
+$ dig api.example.com +short
+203.0.113.10
+$ nc -vz 203.0.113.10 443
+Connection to 203.0.113.10 443 port [tcp/https] succeeded!
+```
+
+```commands
+$ dig api.example.com +short
+203.0.113.10
+# note: +short 只留解析结果，先确认域名指向对不对。
+$ ping -c 3 203.0.113.10
+PING 203.0.113.10 (203.0.113.10) 56(84) bytes of data.
+64 bytes from 203.0.113.10: icmp_seq=1 ttl=57 time=12.4 ms
+64 bytes from 203.0.113.10: icmp_seq=2 ttl=57 time=12.1 ms
+64 bytes from 203.0.113.10: icmp_seq=3 ttl=57 time=12.6 ms
+
+--- 203.0.113.10 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 12.100/12.367/12.600/0.216 ms
+# note: 有的云主机禁 ICMP，ping 不通不一定代表服务连不上。
+$ nc -vz 203.0.113.10 443
+Connection to 203.0.113.10 443 port [tcp/https] succeeded!
+$ curl -v https://api.example.com/health
+*   Trying 203.0.113.10:443...
+* Connected to api.example.com (203.0.113.10) port 443
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+* SSL certificate verify ok.
+> GET /health HTTP/2
+> Host: api.example.com
+< HTTP/2 200
+< content-type: application/json
+{"status":"ok"}
+# note: 失败时看最后停在哪一段：DNS、TCP、TLS 还是 HTTP。
+$ openssl s_client -connect api.example.com:443 -servername api.example.com
+CONNECTED(00000003)
+depth=2 C = US, O = Let's Encrypt, CN = R3
+depth=1 C = US, O = Let's Encrypt, CN = R3
+depth=0 CN = api.example.com
+Verify return code: 0 (ok)
+# note: 证书链与域名匹配看这里；-servername 不能省。
+$ tcpdump -i eth0 -nn host 10.0.0.12 and port 3306 -c 3
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+10:12:01.123456 IP 10.0.0.12.51234 > 10.0.0.5.3306: Flags [S], seq 3184021, win 64240, length 0
+10:12:01.123789 IP 10.0.0.5.3306 > 10.0.0.12.51234: Flags [S.], seq 9012333, ack 3184022, win 65160, length 0
+10:12:01.124001 IP 10.0.0.12.51234 > 10.0.0.5.3306: Flags [.], ack 1, win 501, length 0
+# truncated
+# note: 三次握手完成说明端口与回程都通；只有 SYN 没有 SYN-ACK 就查后端监听与防火墙。
+```
+
 ## TLS 单独验证
 
 ```bash

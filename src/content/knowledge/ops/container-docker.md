@@ -44,6 +44,50 @@ docker logs -f app
 docker exec -it app sh
 ```
 
+跑完之后通常这样确认状态（输出为示例）：
+
+```bash terminal
+$ docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
+NAMES   IMAGE           STATUS          PORTS
+app     app:20261126    Up 2 minutes    0.0.0.0:3000->3000/tcp
+$ docker logs --tail 3 app
+2026-12-09T10:12:01.001Z info server listening on :3000
+2026-12-09T10:12:03.224Z info GET /health 200 2ms
+2026-12-09T10:12:05.017Z info GET /api/orders 200 18ms
+```
+
+```commands
+$ docker build -t app:20261126 .
+=> [build 1/5] FROM docker.io/library/node:24-bookworm-slim
+=> [build 4/5] RUN npm run build
+=> [stage-1 3/3] COPY --from=build /app/dist ./dist
+=> exporting to image
+=> => naming to docker.io/library/app:20261126
+# truncated
+# note: 多阶段构建最后只把 dist 和运行依赖带进最终镜像。
+$ docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
+NAMES   IMAGE           STATUS          PORTS
+app     app:20261126    Up 2 minutes    0.0.0.0:3000->3000/tcp
+# note: -p 3000:3000 才会出现在 PORTS 里，容器之间访问不需要它。
+$ docker images
+REPOSITORY   TAG          IMAGE ID       CREATED          SIZE
+app          20261126     5e8c1a9f2b11   2 minutes ago    210MB
+node         24-bookworm-slim   1a2b3c4d5e6f   2 weeks ago    198MB
+$ docker logs --tail 3 app
+2026-12-09T10:12:01.001Z info server listening on :3000
+2026-12-09T10:12:03.224Z info GET /health 200 2ms
+2026-12-09T10:12:05.017Z info GET /api/orders 200 18ms
+# note: 日志走 stdout，docker logs 才能看到；写进容器文件的话删容器就没了。
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     mysql-data
+$ docker stats --no-stream app
+CONTAINER ID   NAME   CPU %   MEM USAGE / LIMIT   MEM %   NET I/O
+3f9a1c2b7d10   app    0.42%   118MiB / 1GiB       11.52%  1.2MB / 640kB
+# truncated
+# note: --memory=1g 限制生效时，MEM LIMIT 会显示 1GiB。
+```
+
 ## Dockerfile
 
 ```dockerfile

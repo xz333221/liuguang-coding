@@ -37,7 +37,7 @@ Java 把字符串字面量统一存放在一个池子里，内容相同的字面
 
 换几种写法，巧合立刻消失：
 
-```java
+```java result
 String s1 = "hello";
 String s2 = new String("hello");
 System.out.println(s1 == s2);   // false
@@ -48,6 +48,13 @@ System.out.println(s1 == s3);   // true
 String part = "hel";
 String s4 = part + "lo";
 System.out.println(s1 == s4);   // false
+```
+
+```steps
+{
+  "output": "false\ntrue\nfalse",
+  "note": "示例输出来自 JDK 21（片段，补上 class 与 import 即可运行）"
+}
 ```
 
 逐个解释：
@@ -108,12 +115,25 @@ intern 返回池里内容相同的那个对象；池里没有就先放进去再�
 
 包装类型也有类似机制。自动装箱 `Integer n = 100` 实际调的是 Integer.valueOf(100)，而 valueOf 对 -128~127 的数返回缓存的同一个实例：
 
-```java
+```java result
 Integer a = 127, b = 127;
 System.out.println(a == b);   // true,缓存里同一个对象
 
 Integer c = 128, d = 128;
 System.out.println(c == d);   // false,区间外每次新建
+```
+
+```steps
+{
+  "output": "true\nfalse",
+  "note": "示例输出来自 JDK 21（Integer.valueOf 的缓存区间是 -128~127）",
+  "steps": [
+    { "line": 1, "vars": { "a": 127, "b": 127 }, "note": "自动装箱调 Integer.valueOf(127)，两次拿到缓存里的同一个实例。" },
+    { "line": 2, "vars": { "a": "同一个对象", "b": "同一个对象" }, "note": "引用相同，== 为 true。" },
+    { "line": 4, "vars": { "c": 128, "d": 128 }, "note": "128 在缓存区间外，valueOf 每次 new 一个对象。" },
+    { "line": 5, "vars": { "c": "新对象 1", "d": "新对象 2" }, "note": "引用不同，== 为 false；内容用 equals 仍然是 true。" }
+  ]
+}
 ```
 
 127 和 128，一个 true 一个 false——面试经典题，原理就这一句。这个区间是 javadoc 明确要求的(Byte、Short、Long 同样缓存 -128~127，Character 缓存 0~127，Boolean 只有 TRUE/FALSE 两个实例；Float 和 Double 没有缓存，因为浮点数区间内取值太密，缓存不划算)。

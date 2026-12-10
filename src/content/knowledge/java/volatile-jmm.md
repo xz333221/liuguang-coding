@@ -45,6 +45,43 @@ volatile boolean running = true;   // 一个线程写,其它线程读,合适
 
 典型适用：状态标志、一次性发布的安全引用。
 
+```java result
+public class Main {
+    static volatile boolean running = true;
+    static final java.util.concurrent.CountDownLatch started =
+            new java.util.concurrent.CountDownLatch(1);
+
+    public static void main(String[] args) throws Exception {
+        Thread worker = new Thread(() -> {
+            System.out.println("worker started");
+            started.countDown();
+            while (running) {
+                Thread.onSpinWait();
+            }
+            System.out.println("worker exited");
+        });
+        worker.start();
+        started.await();
+        running = false;
+        System.out.println("main sets running=false");
+        worker.join();
+    }
+}
+```
+
+```steps
+{
+  "output": "worker started\nmain sets running=false\nworker exited",
+  "note": "示例输出来自 JDK 21（CountDownLatch 保证先打印 started，再改 running）",
+  "steps": [
+    { "line": 8, "vars": { "running": true }, "note": "worker 打印 started，countDown 放行 main，进入循环。" },
+    { "line": 10, "vars": { "running": true }, "note": "循环条件对 volatile 变量做读，每次都从主内存取。" },
+    { "line": 17, "vars": { "running": false }, "note": "main 写 false，volatile 写立即刷回主内存。" },
+    { "line": 10, "vars": { "running": false }, "note": "worker 下一轮读到 false，退出循环并打印 exited。" }
+  ]
+}
+```
+
 <figure class="lg-figure">
   <svg class="lg-diagram" viewBox="0 0 760 300" role="img" aria-label="每个线程有自己的工作内存副本，volatile 强制读写都落到主内存">
     <defs>

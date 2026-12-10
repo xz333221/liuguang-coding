@@ -51,6 +51,39 @@ awk '{print $1}' access.log \
 
 这条链路的每一步都只做一件事，组合起来就是一次完整的日志分析。
 
+用一份 6 行的示例 `access.log` 跑一遍（输出为示例）：
+
+```bash terminal
+$ wc -l access.log
+6 access.log
+$ grep -c ' 500 ' access.log
+2
+```
+
+```commands
+$ wc -l access.log
+6 access.log
+$ grep -c ' 500 ' access.log
+2
+# note: grep -c 只数匹配行数，比 cat | grep | wc -l 少两个进程。
+$ awk '{print $1}' access.log | sort | uniq -c | sort -nr | head -3
+      3 10.0.0.12
+      2 10.0.0.31
+      1 10.0.0.7
+# note: 取第一列 IP → 排序 → 计数 → 按次数倒序 → 取前三。
+$ grep ' 500 ' access.log | head -2
+10.0.0.12 - - [09/Dec/2026:10:12:01 +0800] "GET /api/order HTTP/1.1" 500 512
+10.0.0.31 - - [09/Dec/2026:10:12:07 +0800] "POST /api/pay HTTP/1.1" 500 731
+$ grep -q ' 500 ' access.log && echo 'found'
+found
+# note: -q 不输出内容，只用退出码决定 && 后面是否执行。
+$ tail -f /var/log/nginx/access.log
+10.0.0.12 - - [09/Dec/2026:10:13:22 +0800] "GET /health HTTP/1.1" 200 2
+10.0.0.7 - - [09/Dec/2026:10:13:23 +0800] "GET /assets/app.js HTTP/1.1" 304 0
+# truncated
+# note: tail -f 会一直跟下去，这里只回放两行。
+```
+
 ## 重定向
 
 | 写法 | 作用 |

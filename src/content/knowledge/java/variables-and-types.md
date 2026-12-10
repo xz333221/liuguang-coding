@@ -50,7 +50,7 @@ int age = 18;
 
 变量可以重新赋值。注意第一次定义要写类型，后面赋值不能再写：
 
-```java
+```java result
 public class Main {
     public static void main(String[] args) {
         int n = 100;
@@ -62,6 +62,20 @@ public class Main {
         System.out.println(x);   // 300
         System.out.println(n);   // 200,n 不受影响
     }
+}
+```
+
+```steps
+{
+  "output": "100\n200\n300\n200",
+  "steps": [
+    { "line": 3, "vars": { "n": 100 }, "note": "定义 n，初值 100。" },
+    { "line": 4, "vars": { "n": 100 }, "note": "输出 n，屏幕上是 100。" },
+    { "line": 5, "vars": { "n": 200 }, "note": "重新赋值，不写类型；n 现在装 200。" },
+    { "line": 7, "vars": { "n": 200, "x": 200 }, "note": "把 n 当时的值复制一份给 x。" },
+    { "line": 8, "vars": { "n": 200, "x": 300 }, "note": "先算 x + 100，再把 300 写回 x。" },
+    { "line": 10, "vars": { "n": 200, "x": 300 }, "note": "n 始终没被 x 影响。" }
+  ]
 }
 ```
 

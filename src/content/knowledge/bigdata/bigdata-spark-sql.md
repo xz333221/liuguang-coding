@@ -68,6 +68,51 @@ WHERE dt = '2026-11-25'
 WHERE date_format(dt, 'yyyy-MM-dd') = '2026-11-25'
 ```
 
+用 `spark-sql` 验证下推是否生效（输出为示例，Spark 3.5）：
+
+```bash terminal
+$ spark-sql -e "SELECT COUNT(*) FROM orders WHERE dt='2026-11-25'"
+1048576
+```
+
+```commands
+$ spark-sql -e "SELECT COUNT(*) FROM orders WHERE dt='2026-11-25'"
+1048576
+$ spark-sql -e "EXPLAIN SELECT user_id, SUM(amount) FROM orders WHERE dt='2026-11-25' GROUP BY user_id"
+== Physical Plan ==
+*(2) HashAggregate(keys=[user_id#12], functions=[sum(amount#15)])
++- Exchange hashpartitioning(user_id#12, 200), ENSURE_REQUIREMENTS
+   +- *(1) HashAggregate(keys=[user_id#12], functions=[partial_sum(amount#15)])
+      +- *(1) Project [user_id#12, amount#15]
+         +- *(1) Filter (isnotnull(dt#10) AND (dt#10 = 2026-11-25))
+            +- *(1) ColumnarToRow
+               +- FileScan parquet spark_catalog.default.orders[user_id#12,amount#15,dt#10]
+                     PartitionFilters: [isnotnull(dt#10), (dt#10 = 2026-11-25)]
+                     PushedFilters: [IsNotNull(dt), EqualTo(dt,2026-11-25)]
+# truncated
+# note: 分区字段直接比较时，PartitionFilters 能把不匹配的目录整个跳过。
+$ spark-sql -e "EXPLAIN SELECT COUNT(*) FROM orders WHERE date_format(dt,'yyyy-MM-dd')='2026-11-25'"
+== Physical Plan ==
+*(2) HashAggregate(keys=[], functions=[count(1)])
++- Exchange SinglePartition, ENSURE_REQUIREMENTS
+   +- *(1) HashAggregate(keys=[], functions=[partial_count(1)])
+      +- *(1) Project
+         +- *(1) Filter (date_format(dt#10, yyyy-MM-dd) = 2026-11-25)
+            +- *(1) ColumnarToRow
+               +- FileScan parquet spark_catalog.default.orders[user_id#12,amount#15,dt#10]
+                     PartitionFilters: []
+                     PushedFilters: []
+# truncated
+# note: 函数包住分区字段后两个 Filters 都是空，只能全表扫。
+$ spark-sql -e "SET spark.sql.autoBroadcastJoinThreshold"
+spark.sql.autoBroadcastJoinThreshold	10485760
+# note: 默认 10 MB；小表超过这个阈值就不会广播。
+$ spark-sql -e "SELECT dt, COUNT(*) FROM orders GROUP BY dt ORDER BY dt LIMIT 3"
+2026-11-23	402133
+2026-11-24	398771
+2026-11-25	1048576
+```
+
 ## Join 策略
 
 | 策略 | 适用 | 注意 |
