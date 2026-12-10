@@ -1,0 +1,28 @@
+---
+// 一篇文章「能不能动手」的四个标记。列表行与文章头部共用。
+// 只渲染为真的项;一项都没有就不占位。
+import type { TopicFeatures } from '../../lib/content'
+
+interface Props {
+  features: TopicFeatures
+}
+
+const { features } = Astro.props
+const items: { key: string; label: string }[] = []
+if (features.runnable) items.push({ key: 'run', label: '可运行' })
+if (features.traceable) items.push({ key: 'result', label: '可推演' })
+if (features.replayable) items.push({ key: 'terminal', label: '可回放' })
+if (features.quiz) items.push({ key: 'quiz', label: '有小测' })
+---
+
+{
+  items.length > 0 ? (
+    <span class="lg-feats" role="list" aria-label="可动手能力">
+      {items.map((item) => (
+        <span class="lg-feat" role="listitem" data-kind={item.key}>
+          {item.label}
+        </span>
+      ))}
+    </span>
+  ) : null
+}

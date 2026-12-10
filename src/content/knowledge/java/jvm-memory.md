@@ -6,6 +6,7 @@ node: java-jvm-memory
 order: 61
 level: 深入
 tags: [JVM, 堆, 栈, 方法区, 元空间, OOM]
+quiz: [j-jvm-1]
 updated: 2026-11-18
 mindmap: java-jvm-memory.mindmap.json
 terms: ["stack-and-heap", "reference-type", "garbage-collection"]

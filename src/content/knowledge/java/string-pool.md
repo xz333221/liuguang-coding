@@ -6,6 +6,7 @@ node: java-oop-string-pool
 order: 25
 level: 入门
 tags: [常量池, intern, Integer缓存, 字面量]
+quiz: [j-eq-3, j-eq-4]
 updated: 2026-11-18
 mindmap: java-oop-string-pool.mindmap.json
 terms: ["string-pool", "intern", "literal", "constant-folding"]

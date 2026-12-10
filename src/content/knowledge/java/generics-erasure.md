@@ -6,6 +6,7 @@ node: java-generics-erasure
 order: 39
 level: 深入
 tags: [类型擦除, 桥方法, 泛型限制, 反射]
+quiz: [j-gen-1, j-gen-2]
 updated: 2026-11-18
 mindmap: java-generics-erasure.mindmap.json
 terms: ["compile-time", "runtime", "bytecode", "reference-type"]

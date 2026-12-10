@@ -1,6 +1,7 @@
 import { getCollection, render } from 'astro:content'
 import type { CollectionEntry } from 'astro:content'
 import { findCategory, isLeaf, outlineRank, subtreeIds } from '../data/catalog'
+import { findQuestion } from '../data/game'
 import { withBase } from './paths'
 
 export type Topic = CollectionEntry<'knowledge'>
@@ -56,6 +57,12 @@ async function loadTopics(): Promise<Topic[]> {
     // 写错的 node 会让这篇文章从目录里静默消失,所以在构建期就炸掉
     if (topic.data.node && !findCategory(topic.data.node)) {
       throw new Error(`「${topic.id}」的 node 指向了不存在的章节:${topic.data.node}(见 src/data/*Outline.ts)`)
+    }
+    // quiz 指向题库里不存在的题目时,文章底部会静默少一道题,构建期直接报错
+    for (const questionId of topic.data.quiz) {
+      if (!findQuestion(questionId)) {
+        throw new Error(`「${topic.id}」的 quiz 指向了不存在的题目:${questionId}(见 src/data/game/)`)
+      }
     }
   }
 
@@ -119,6 +126,78 @@ export function neighboursOf(current: Topic, topics: Topic[]): TopicNeighbours {
   const siblings = topics.filter((topic) => topic.data.category === current.data.category)
   const index = siblings.findIndex((topic) => topic.id === current.id)
   return { prev: siblings[index - 1], next: siblings[index + 1] }
+}
+
+/** 一篇文章"能不 能动手"的四个标记,列表徽章与筛选都按它来 */
+export interface TopicFeatures {
+  /** 正文里有 ```<lang> run 的代码块,可直接运行 */
+  runnable: boolean
+  /** 正文里有 ```<lang> result,能看到运行结果与逐步推演 */
+  traceable: boolean
+  /** 正文里有 ```<lang> terminal,能回放模拟终端 */
+  replayable: boolean
+  /** frontmatter 的 quiz 挂了题 */
+  quiz: boolean
+  /** 以上任意一项为真 */
+  handsOn: boolean
+}
+
+// 每篇文章的能力只跟正文与 frontmatter 有关,构建期算一次缓存起来:
+// 分类页动辄几百篇,每次渲染都扫一遍正文没必要。
+const featureCache = new Map<string, TopicFeatures>()
+// 只匹配围栏开头的整行(```js run / ```java result),正文里的行内代码不参与
+const FENCE_RE = /^```[^\n]*$/gm
+
+export function featuresOf(topic: Topic): TopicFeatures {
+  const cached = featureCache.get(topic.id)
+  if (cached) return cached
+
+  const flags = new Set<string>()
+  for (const match of (topic.body ?? '').matchAll(FENCE_RE)) {
+    // 围栏信息串形如 "js run":第一段是语言,后面的都是标记
+    const parts = match[0]
+      .replace(/^```+/, '')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+    for (const flag of parts.slice(1)) flags.add(flag.toLowerCase())
+  }
+
+  const runnable = flags.has('run')
+  const traceable = flags.has('result')
+  const replayable = flags.has('terminal')
+  const quiz = topic.data.quiz.length > 0
+  const features: TopicFeatures = {
+    runnable,
+    traceable,
+    replayable,
+    quiz,
+    handsOn: runnable || traceable || replayable || quiz,
+  }
+  featureCache.set(topic.id, features)
+  return features
+}
+
+/** 一组文章里各能力的篇数,首页与分类页的统计文案直接用 */
+export interface FeatureTotals {
+  runnable: number
+  traceable: number
+  replayable: number
+  quiz: number
+  handsOn: number
+}
+
+export function featureTotals(topics: Topic[]): FeatureTotals {
+  const totals: FeatureTotals = { runnable: 0, traceable: 0, replayable: 0, quiz: 0, handsOn: 0 }
+  for (const topic of topics) {
+    const features = featuresOf(topic)
+    if (features.runnable) totals.runnable += 1
+    if (features.traceable) totals.traceable += 1
+    if (features.replayable) totals.replayable += 1
+    if (features.quiz) totals.quiz += 1
+    if (features.handsOn) totals.handsOn += 1
+  }
+  return totals
 }
 
 export { render }

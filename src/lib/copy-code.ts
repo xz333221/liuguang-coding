@@ -6,7 +6,10 @@
 //
 // pre 外面包一层 div 用来放绝对定位的按钮；不动 Shiki 生成的 DOM。
 
-const SKIP = '[data-pg], .lg-mermaid, .lg-run-out'
+// Playground 有自己的编辑器,mermaid 的源码块会被渲染逻辑隐藏,
+// 运行结果的预期输出也不是代码,练一练/闯关里的代码块由 React 管(SSR 后加 wrapper 会让水合错位),
+// 这几种都跳过。
+const SKIP = '[data-pg], .lg-mermaid, .lg-run-out, .lg-game-code'
 
 async function copyText(text: string): Promise<boolean> {
   try {

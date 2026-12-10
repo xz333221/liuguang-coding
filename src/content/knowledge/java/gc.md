@@ -6,6 +6,7 @@ node: java-jvm-gc
 order: 63
 level: 深入
 tags: [GC, 可达性, 分代, G1, ZGC, STW]
+quiz: [j-jvm-2]
 updated: 2026-11-18
 mindmap: java-jvm-gc.mindmap.json
 terms: ["garbage-collection", "stack-and-heap"]

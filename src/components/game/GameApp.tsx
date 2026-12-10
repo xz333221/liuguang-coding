@@ -18,6 +18,12 @@ import {
   verdictOf,
 } from '../../data/game'
 import { getUser, onAuthChange, openAuthDialog, type AuthUser } from '../../lib/auth'
+import {
+  applyAnswer,
+  emptyProgress,
+  loadGameProgress,
+  saveGameProgressLocal,
+} from '../../lib/game-progress'
 import { fetchGameProgress, mergeProgress, saveGameProgress } from '../../lib/game-sync'
 import { glossaryPath, topicHref } from '../../lib/paths'
 
@@ -49,10 +55,8 @@ function deckNameOf(questionId: string): string {
  * 变化防抖 800ms 推上去。游客玩法和从前完全一样,换设备不同步是已知边界。
  */
 
-const STORAGE_KEY = 'lg-game:ai:v1'
 /** 错题复习不是一个真关卡,借这个 id 走同一条答题流程 */
 const REVIEW_ID = '__review'
-
 const KIND_LABEL: Record<Question['kind'], string> = {
   term2def: '名词',
   def2term: '名词',
@@ -80,54 +84,6 @@ interface Session {
   /** 当前题的判定结果,null 表示还没交卷 */
   verdict: boolean | null
   results: boolean[]
-}
-
-const emptyProgress: GameProgress = {
-  levels: {},
-  wrong: [],
-  stats: { answered: 0, correct: 0, streak: 0, bestStreak: 0 },
-}
-
-function loadProgress(): GameProgress {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (!raw) return emptyProgress
-    const parsed = JSON.parse(raw) as Partial<GameProgress>
-    return {
-      levels: parsed.levels ?? {},
-      wrong: Array.isArray(parsed.wrong) ? parsed.wrong : [],
-      stats: { ...emptyProgress.stats, ...(parsed.stats ?? {}) },
-    }
-  } catch {
-    return emptyProgress
-  }
-}
-
-function saveProgress(progress: GameProgress): void {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress))
-  } catch {
-    // 隐私模式下写不进去,游戏照常能玩,只是刷新后进度丢了
-  }
-}
-
-/** 答一题之后的进度变化:记账 + 维护错题本 + 连对 */
-function applyAnswer(prev: GameProgress, questionId: string, ok: boolean): GameProgress {
-  const wrong = new Set(prev.wrong)
-  if (ok) wrong.delete(questionId)
-  else wrong.add(questionId)
-
-  const streak = ok ? prev.stats.streak + 1 : 0
-  return {
-    levels: prev.levels,
-    wrong: [...wrong],
-    stats: {
-      answered: prev.stats.answered + 1,
-      correct: prev.stats.correct + (ok ? 1 : 0),
-      streak,
-      bestStreak: Math.max(prev.stats.bestStreak, streak),
-    },
-  }
 }
 
 function Stars({ count, size = 'sm' }: { count: number; size?: 'sm' | 'lg' }) {
@@ -202,7 +158,7 @@ function AnswerKey({ question }: { question: Question }) {
 }
 
 export function GameApp() {
-  const [progress, setProgress] = useState<GameProgress>(loadProgress)
+  const [progress, setProgress] = useState<GameProgress>(loadGameProgress)
   const [session, setSession] = useState<Session | null>(null)
   /** 地图 / 错题本 / 答题 / 结算,四者只出现一个 */
   const [tab, setTab] = useState<'map' | 'wrong'>('map')
@@ -242,7 +198,7 @@ export function GameApp() {
   // 防抖这 800ms 里徽标还显示"已同步",推的过程中不额外闪"同步中"——
   // 那个状态留给手动重拉,避免答题时徽标一直跳。
   useEffect(() => {
-    saveProgress(progress)
+    saveGameProgressLocal(progress)
     if (!user) return
     const timer = setTimeout(() => {
       saveGameProgress(progress)

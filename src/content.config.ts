@@ -51,6 +51,11 @@ const knowledge = defineCollection({
         }),
       )
       .default([]),
+    /**
+     * 文章底部「练一练」挂的题目 id,取 src/data/game/ 里的题库。
+     * 每篇挂 1~3 道;写错的 id 会让构建失败。
+     */
+    quiz: z.array(z.string()).default([]),
     /** true 则不出现在列表里,但页面仍可访问 */
     draft: z.boolean().default(false),
   }),

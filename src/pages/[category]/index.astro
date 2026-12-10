@@ -9,6 +9,8 @@ import {
   categoryPath,
   countByCategory,
   countFor,
+  featureTotals,
+  featuresOf,
   formatDate,
   getTopics,
   topicPath,
@@ -29,6 +31,7 @@ const counts = countByCategory(topics)
 // 章节页要把子孙节里的文章一起收上来(3 面向对象 → 3.2.1 那篇)
 const list = topicsUnder(meta.id, topics)
 const count = countFor(meta.id, counts)
+const capabilities = featureTotals(list)
 const children = (meta.children ?? [])
   .filter((child) => child.status !== 'hidden')
   .map((child) => {
@@ -88,8 +91,22 @@ const description = meta.intro ?? `${meta.name} —— 流光 coding 知识库`
 
   {
     list.length > 0 ? (
-      <section class="mt-10">
-        <h2 class="text-sm text-muted">知识点</h2>
+      <section class="mt-10" data-topic-filter>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-sm text-muted">知识点</h2>
+          <label class="lg-filter">
+            <input type="checkbox" data-hands-on-filter />
+            <span>只看能动手的</span>
+          </label>
+        </div>
+        <p class="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[0.78rem] text-muted">
+          <span>共 <span class="font-mono text-ink">{list.length}</span> 篇</span>
+          <span><span class="font-mono text-ink">{capabilities.handsOn}</span> 篇能动手</span>
+          <span><span class="font-mono text-ink">{capabilities.runnable}</span> 篇可运行</span>
+          <span><span class="font-mono text-ink">{capabilities.traceable}</span> 篇可推演</span>
+          <span><span class="font-mono text-ink">{capabilities.replayable}</span> 篇可回放</span>
+          <span><span class="font-mono text-ink">{capabilities.quiz}</span> 篇有小测</span>
+        </p>
         <div class="lg-divide mt-2">
           {list.map((topic) => (
             <TopicRow
@@ -98,6 +115,7 @@ const description = meta.intro ?? `${meta.name} —— 流光 coding 知识库`
               summary={topic.data.summary}
               level={topic.data.level}
               updated={formatDate(topic.data.updated)}
+              features={featuresOf(topic)}
             />
           ))}
         </div>

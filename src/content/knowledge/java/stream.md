@@ -6,6 +6,7 @@ node: java-functional-stream
 order: 47
 level: 进阶
 tags: [Stream, map, filter, collect, Collectors]
+quiz: [j-mod-2]
 updated: 2026-11-18
 mindmap: java-functional-stream.mindmap.json
 terms: ["reference-type", "in-place", "runtime"]

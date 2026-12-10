@@ -9,6 +9,8 @@ import {
   categoryPath,
   countByCategory,
   countFor,
+  featureTotals,
+  featuresOf,
   formatDate,
   getTopics,
   glossaryPath,
@@ -20,6 +22,7 @@ import DocsLayout from '../layouts/DocsLayout.astro'
 
 const topics = await getTopics()
 const counts = countByCategory(topics)
+const capabilities = featureTotals(topics)
 const roots = catalog.filter((item) => item.status !== 'hidden')
 // 有内容的做卡片,没内容的收成一行胶囊,免得网格末尾留空格子
 const featured = roots.filter((item) => countFor(item.id, counts) > 0)
@@ -36,6 +39,12 @@ const recent = [...topics].sort((a, b) => b.data.updated.getTime() - a.data.upda
     <p class="mt-4 max-w-[34em] text-[0.95rem] leading-relaxed text-muted">
       每个知识点都由三部分组成:一张知识地图、一段可以动手的讲解、以及完整的正文。
       先把 Python、Java、AI 与算法做扎实,其余方向陆续补上。
+    </p>
+    <p class="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-[0.8rem] text-muted">
+      <span><span class="font-mono text-ink">{capabilities.runnable}</span> 篇可运行</span>
+      <span><span class="font-mono text-ink">{capabilities.traceable}</span> 篇可推演</span>
+      <span><span class="font-mono text-ink">{capabilities.replayable}</span> 篇可回放</span>
+      <span><span class="font-mono text-ink">{capabilities.quiz}</span> 篇有小测</span>
     </p>
   </section>
 
@@ -137,6 +146,7 @@ const recent = [...topics].sort((a, b) => b.data.updated.getTime() - a.data.upda
               summary={topic.data.summary}
               level={topic.data.level}
               updated={formatDate(topic.data.updated)}
+              features={featuresOf(topic)}
             />
           ))}
         </div>

@@ -1,18 +1,23 @@
 ---
+import FeatureBadges from './FeatureBadges.astro'
+import type { TopicFeatures } from '../../lib/content'
+
 interface Props {
   href: string
   title: string
   summary: string
   level: string
   updated: string
+  features: TopicFeatures
 }
 
-const { href, title, summary, level, updated } = Astro.props
+const { href, title, summary, level, updated, features } = Astro.props
 ---
 
-<a class="lg-topic-row group" href={href}>
-  <div class="flex items-baseline gap-3">
+<a class="lg-topic-row group" href={href} data-hands-on={features.handsOn ? 'true' : 'false'}>
+  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
     <h3 class="text-[0.98rem] font-medium transition-colors group-hover:text-highlight">{title}</h3>
+    <FeatureBadges features={features} />
     <span class="lg-meta ml-auto shrink-0">{level}</span>
   </div>
   <p class="mt-1.5 text-[0.85rem] leading-relaxed text-muted">{summary}</p>

@@ -6,6 +6,7 @@ node: frontend-js-eventloop
 order: 36
 level: 深入
 tags: [JavaScript, 事件循环, 微任务, 调用栈]
+quiz: [eng-1]
 updated: 2026-12-09
 mindmap: js-eventloop.mindmap.json
 terms: [runtime]
