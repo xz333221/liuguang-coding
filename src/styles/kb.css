@@ -2206,3 +2206,219 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
     display: none !important;
   }
 }
+
+/* ---------- 代码块行内运行(Playground) ----------
+   刻意不做「圆角 + 单 border」的卡片:顶部工具条 + 背景分区来分层次,
+   左侧一条 accent 竖线只用来提示「这块能跑」。 */
+.lg-pg {
+  margin: 1.5rem 0;
+  background: var(--canvas);
+  overflow: hidden;
+}
+
+.lg-pg-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.7rem 0.5rem 0.9rem;
+  background: var(--panel);
+  box-shadow: inset 3px 0 0 var(--accent);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.lg-pg-tag {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lg-pg-hint {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lg-pg-actions {
+  display: flex;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.lg-pg-btn {
+  padding: 0.22rem 0.72rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.lg-pg-btn:hover {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.lg-pg-btn[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.lg-pg-btn--run {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.lg-pg-btn--run:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+  filter: brightness(1.06);
+}
+
+.lg-pg-btn[disabled] {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+/* 静态高亮:沿用站内 Shiki 双主题,只把 pre 自带的卡片边距抹平 */
+.lg-pg-view pre {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  font-size: 0.81rem;
+  line-height: 1.7;
+}
+
+.lg-pg-view pre code {
+  font-family: var(--font-mono);
+}
+
+.lg-pg-edit {
+  border-top: 1px solid var(--line);
+}
+
+.lg-pg-tabs {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.45rem 0.65rem 0;
+}
+
+.lg-pg-tab {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.lg-pg-tab:hover {
+  color: var(--ink);
+}
+
+.lg-pg-tab[data-active='true'] {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.lg-pg-code {
+  display: block;
+  width: 100%;
+  min-height: 8.5rem;
+  padding: 0.9rem 1.15rem;
+  border: 0;
+  outline: none;
+  resize: vertical;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.81rem;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.lg-pg-code:focus {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.lg-pg-code[hidden] {
+  display: none;
+}
+
+.lg-pg-out {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.lg-pg-out-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.9rem;
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lg-pg-clear {
+  color: var(--muted);
+  font-size: 0.7rem;
+  cursor: pointer;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.lg-pg-clear:hover {
+  color: var(--ink);
+}
+
+.lg-pg-frame[hidden] {
+  display: none;
+}
+
+.lg-pg-frame {
+  border-bottom: 1px solid var(--line);
+}
+
+.lg-pg-iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: var(--canvas);
+}
+
+.lg-pg-log {
+  max-height: 15rem;
+  overflow: auto;
+  padding: 0.15rem 0.95rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.lg-pg-line {
+  padding: 1px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.lg-pg-line[data-kind='warn'] {
+  color: var(--highlight);
+}
+
+.lg-pg-line[data-kind='error'] {
+  color: var(--wrong);
+}
+
+.lg-pg-line[data-kind='muted'] {
+  color: var(--muted);
+}

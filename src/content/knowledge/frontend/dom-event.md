@@ -89,13 +89,27 @@ link.addEventListener('click', (event) => {
 
 假设列表有一千项，给每项单独注册监听器要一千个函数，新增项还得补注册。事件委托把监听器挂在共同祖先上，利用冒泡统一处理：
 
-```html
+```html run
+<style>
+  #menu { padding-left: 0; list-style: none; }
+  #menu li { padding: 6px 10px; border-bottom: 1px dashed currentColor; cursor: pointer; }
+</style>
 <ul id="menu">
   <li data-id="1">首页</li>
   <li data-id="2">文档</li>
   <li data-id="3">关于</li>
 </ul>
+<script>
+  const menu = document.getElementById('menu');
+  menu.addEventListener('click', (event) => {
+    const li = event.target.closest('li');
+    if (!li || !menu.contains(li)) return;
+    console.log(li.dataset.id, li.textContent);
+  });
+</script>
 ```
+
+这段可以直接运行：点哪一项，`li.dataset.id` 与文字就打在下方面板里。下面把委托逻辑单独拎出来看：
 
 ```js
 const menu = document.getElementById('menu');

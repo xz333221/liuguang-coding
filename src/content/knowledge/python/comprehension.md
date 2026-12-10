@@ -22,11 +22,17 @@ sources:
 
 ## 列表推导式
 
-```python
+```python run
 squares = [x * x for x in range(10)]
 evens   = [x for x in range(20) if x % 2 == 0]
 pairs   = [(x, y) for x in range(3) for y in range(3) if x != y]
+
+print(squares)
+print(evens)
+print(pairs)
 ```
+
+原例只赋值不打印，这里补了三行 `print`，点「运行」能直接看到三个容器的内容。
 
 结构：`[表达式 for 变量 in 可迭代对象 if 条件]`，可多层 for(顺序与嵌套循环一致：外层在前)。等价于循环 append，但更快(字节码层面专用指令，省去 append 调用)。
 

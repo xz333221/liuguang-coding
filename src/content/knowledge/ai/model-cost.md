@@ -34,6 +34,26 @@ AI 功能的成本曲线和传统接口不同：传统接口按请求数计费�
 
 先按功能拆账：哪个功能花了多少钱、每次请求平均多少 token、哪些请求可以避免。没有分账，优化就无从下手。
 
+```python run
+# 先按功能拆账：输入与输出分开计价，单价按「每百万 token」记
+PRICES = {  # (输入单价, 输出单价)，元 / 1M token
+    'light':    (0.8, 2.0),
+    'flagship': (15.0, 60.0),
+}
+
+def cost(tier, in_tokens, out_tokens, cached=0):
+    pin, pout = PRICES[tier]
+    billed_in = in_tokens - cached + cached * 0.1   # 前缀缓存命中按一折计
+    return billed_in / 1e6 * pin + out_tokens / 1e6 * pout
+
+req = dict(tier='flagship', in_tokens=12_000, out_tokens=800, cached=8_000)
+print('单次请求：%.3f 元' % cost(**req))
+print('一天一万次：%.1f 元' % (cost(**req) * 10_000))
+print('同样的量走轻量模型：%.1f 元' % (cost(**{**req, 'tier': 'light'}) * 10_000))
+```
+
+这一小段把三条省钱路子放在一起看：把固定前缀塞进缓存、同一请求走轻量模型、按天估算总量。单价随服务商变化，改 `PRICES` 就行。
+
 ## 三层缓存
 
 1. **精确缓存**：对「模型 + 提示 + 参数」做哈希，命中直接返回上次结果。适合同一问题反复问的场景，实现简单，注意设置 TTL 与版本号。

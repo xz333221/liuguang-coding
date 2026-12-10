@@ -162,7 +162,7 @@ DevTools 的 Elements 面板选中元素后，Computed 标签页底部有一张�
 
 把前面的规则拼成一张卡片：
 
-```html
+```html run
 <style>
   .card {
     box-sizing: border-box;
@@ -182,6 +182,8 @@ DevTools 的 Elements 面板选中元素后，Computed 标签页底部有一张�
 ```
 
 预期结果：卡片含边框总宽 320px，在容器中水平居中；标题与正文间距 8px，标题与段落自身的默认 margin 已经清除，不会出现额外的折叠间距。`min(320px, 100%)` 保证窄屏时不超过容器。
+
+点「运行」在沙箱里渲染一遍，再点「编辑」改改 `width` 或 `padding` 的数值，能直接看到盒子怎么被撑开。
 
 ## 小结
 

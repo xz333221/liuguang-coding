@@ -1,0 +1,26 @@
+---
+// 可编辑运行的代码块(Playground)。
+//
+// 用法:
+//   <Playground mode="html" lang="html" code={`<p>hi</p>`} />
+//
+// 正文里的 ```js run / ```html run / ```python run 由 markdown 插件
+// (src/lib/markdown-playground.ts)在构建期改写成同一份骨架,样式与脚本共用,
+// 所以这里的组件版本和正文版本行为完全一样。
+//
+// 首屏只输出高亮后的静态代码,不加载任何运行时;点「运行」才由
+// src/lib/playground-client.ts 接管。
+import { playgroundHtml, type PlaygroundOptions } from '../../lib/playground-markup'
+
+interface Props extends PlaygroundOptions {}
+
+const html = await playgroundHtml(Astro.props)
+---
+
+<Fragment set:html={html} />
+
+<script>
+  import { setupPlaygrounds } from '../../lib/playground-client'
+
+  setupPlaygrounds()
+</script>

@@ -1,0 +1,327 @@
+// 代码块行内运行(Playground)的客户端逻辑。
+//
+// 设计取舍:
+// - 首屏零成本:模块本身不 import 任何运行时,JS 用 new Function、HTML 用沙箱
+//   iframe、Python 的 Pyodide(约 10MB)只有点「运行」才去 CDN 拉。
+// - 骨架由构建期(playground-markup.ts)直接输出,这里只做「接管」:
+//   给 [data-pg] 挂事件、按 data-* 找子节点,和 CodeTabs 的写法保持一致。
+// - 每个块独立状态,页面上可以有任意多个。
+
+type Mode = 'js' | 'html' | 'python'
+type LogKind = 'log' | 'warn' | 'error' | 'muted'
+
+const PYODIDE_VERSION = '0.27.7'
+const PYODIDE_BASE = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`
+
+interface Pyodide {
+  runPythonAsync(code: string): Promise<unknown>
+  setStdout(options: { batched?: (text: string) => void }): void
+  setStderr(options: { batched?: (text: string) => void }): void
+}
+
+let pyodidePromise: Promise<Pyodide> | null = null
+
+/** 主题切换后要重建 srcdoc 的块(iframe 里的底色是运行那一刻取的值) */
+const themeWatchers = new Set<() => void>()
+
+function watchTheme(rebuild: () => void) {
+  themeWatchers.add(rebuild)
+  if (themeWatchers.size !== 1) return
+
+  new MutationObserver(() => {
+    for (const item of themeWatchers) item()
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+}
+
+function loadPyodide(): Promise<Pyodide> {
+  if (pyodidePromise) return pyodidePromise
+
+  pyodidePromise = new Promise<Pyodide>((resolve, reject) => {
+    const script = document.createElement('script')
+    script.src = `${PYODIDE_BASE}pyodide.js`
+    script.async = true
+    script.onload = () => {
+      const loader = (window as unknown as { loadPyodide?: (opts: { indexURL: string }) => Promise<Pyodide> })
+        .loadPyodide
+      if (typeof loader !== 'function') {
+        reject(new Error('Python 运行时没有就绪'))
+        return
+      }
+      loader({ indexURL: PYODIDE_BASE }).then(resolve, reject)
+    }
+    script.onerror = () => reject(new Error('Python 运行时下载失败,检查网络后重试'))
+    document.head.appendChild(script)
+  })
+
+  // 失败后允许下次重试
+  pyodidePromise.catch(() => {
+    pyodidePromise = null
+  })
+
+  return pyodidePromise
+}
+
+function format(value: unknown): string {
+  if (typeof value === 'string') return value
+  if (value instanceof Error) return value.stack ?? `${value.name}: ${value.message}`
+  if (value instanceof Element) return `<${value.tagName.toLowerCase()}>`
+  try {
+    const text = JSON.stringify(value)
+    return text === undefined ? String(value) : text
+  } catch {
+    return String(value)
+  }
+}
+
+/** iframe 里跑的桥:把 console 与未捕获错误转成 postMessage 发给父页面 */
+function bridgeScript(): string {
+  const close = `</${'script'}>`
+  return `<script>
+(function () {
+  function fmt(value) {
+    if (typeof value === 'string') return value
+    try { var t = JSON.stringify(value); return t === undefined ? String(value) : t }
+    catch (e) { return String(value) }
+  }
+  ['log', 'info', 'debug', 'warn', 'error'].forEach(function (kind) {
+    var original = console[kind]
+    console[kind] = function () {
+      var text = Array.prototype.map.call(arguments, fmt).join(' ')
+      try { parent.postMessage({ lgPg: 1, kind: kind, text: text }, '*') } catch (e) {}
+      if (original) original.apply(console, arguments)
+    }
+  })
+  window.addEventListener('error', function (event) {
+    try { parent.postMessage({ lgPg: 1, kind: 'error', text: event.message + ' @' + (event.lineno || 0) }, '*') } catch (e) {}
+  })
+  window.addEventListener('unhandledrejection', function (event) {
+    try { parent.postMessage({ lgPg: 1, kind: 'error', text: '未处理的 Promise 拒绝: ' + fmt(event.reason) }, '*') } catch (e) {}
+  })
+  function reportHeight() {
+    try { parent.postMessage({ lgPg: 1, kind: 'height', text: String(document.documentElement.scrollHeight) }, '*') } catch (e) {}
+  }
+  window.addEventListener('load', reportHeight)
+  setTimeout(reportHeight, 120)
+  setTimeout(reportHeight, 400)
+})()
+${close}`
+}
+
+function themeVars() {
+  const root = document.documentElement
+  const style = getComputedStyle(root)
+  const read = (name: string, fallback: string) => style.getPropertyValue(name).trim() || fallback
+  return {
+    theme: root.dataset.theme === 'light' ? 'light' : 'dark',
+    canvas: read('--canvas', '#0b0a09'),
+    ink: read('--ink', '#f5f2ee'),
+    accent: read('--accent', '#e9a23b'),
+    mono: read('--font-mono', 'monospace'),
+  }
+}
+
+function buildDocument(sources: Record<string, string>): string {
+  const vars = themeVars()
+  const base = [
+    `html{color-scheme:${vars.theme}}`,
+    `body{margin:0;padding:18px;background:${vars.canvas};color:${vars.ink};font-family:system-ui,-apple-system,'PingFang SC',sans-serif;font-size:15px;line-height:1.7}`,
+    '*{box-sizing:border-box}',
+    `a{color:${vars.accent}}`,
+    `code,pre{font-family:${vars.mono}}`,
+  ].join('')
+
+  const userScript = sources.js ? `<script>${sources.js}</script>` : ''
+
+  return `<!doctype html><html lang="zh-CN" data-theme="${vars.theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${base}</style><style>${sources.css ?? ''}</style></head><body>${sources.html ?? ''}${bridgeScript()}${userScript}</body></html>`
+}
+
+function bind(root: HTMLElement) {
+  const mode = (root.dataset.mode ?? 'js') as Mode
+  const view = root.querySelector<HTMLElement>('[data-pg-view]')
+  const editor = root.querySelector<HTMLElement>('[data-pg-editor]')
+  const output = root.querySelector<HTMLElement>('[data-pg-out]')
+  const logBox = root.querySelector<HTMLElement>('[data-pg-log]')
+  const frameBox = root.querySelector<HTMLElement>('[data-pg-frame]')
+  const runBtn = root.querySelector<HTMLButtonElement>('[data-pg-run]')
+  const editBtn = root.querySelector<HTMLButtonElement>('[data-pg-edit]')
+  const resetBtn = root.querySelector<HTMLButtonElement>('[data-pg-reset]')
+  const clearBtn = root.querySelector<HTMLButtonElement>('[data-pg-clear]')
+  const sourceNode = root.querySelector<HTMLScriptElement>('[data-pg-source]')
+
+  if (!view || !editor || !output || !logBox || !runBtn) return
+
+  const panes = Array.from(root.querySelectorAll<HTMLTextAreaElement>('[data-pg-part]'))
+  const original: Record<string, string> = (() => {
+    try {
+      return JSON.parse(sourceNode?.textContent ?? '{}') as Record<string, string>
+    } catch {
+      return {}
+    }
+  })()
+
+  const values = () => {
+    const next: Record<string, string> = {}
+    for (const pane of panes) next[pane.dataset.pgPart ?? 'code'] = pane.value
+    return next
+  }
+
+  const log = (kind: LogKind, text: string) => {
+    output.hidden = false
+    const line = document.createElement('div')
+    line.className = 'lg-pg-line'
+    line.dataset.kind = kind
+    line.textContent = text
+    logBox.appendChild(line)
+    logBox.scrollTop = logBox.scrollHeight
+  }
+
+  const clearLog = () => {
+    logBox.replaceChildren()
+  }
+
+  // 编辑 ⇄ 预览
+  editBtn?.addEventListener('click', () => {
+    const editing = editBtn.getAttribute('aria-pressed') === 'true'
+    editBtn.setAttribute('aria-pressed', String(!editing))
+    editor.hidden = editing
+    view.hidden = !editing
+    if (resetBtn) resetBtn.hidden = editing
+    if (!editing) panes[0]?.focus()
+  })
+
+  resetBtn?.addEventListener('click', () => {
+    for (const pane of panes) {
+      const key = pane.dataset.pgPart ?? 'code'
+      pane.value = original[key] ?? ''
+    }
+  })
+
+  clearBtn?.addEventListener('click', clearLog)
+
+  // html 模式的三栏页签
+  for (const tab of Array.from(root.querySelectorAll<HTMLElement>('[data-pg-tab]'))) {
+    tab.addEventListener('click', () => {
+      const key = tab.dataset.pgTab
+      for (const item of Array.from(root.querySelectorAll<HTMLElement>('[data-pg-tab]'))) {
+        item.dataset.active = String(item.dataset.pgTab === key)
+        item.setAttribute('aria-selected', String(item.dataset.pgTab === key))
+      }
+      for (const pane of panes) pane.hidden = pane.dataset.pgPart !== key
+    })
+  }
+
+  // Tab 键插入缩进,不要跳焦点
+  for (const pane of panes) {
+    pane.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab' || event.shiftKey || event.altKey || event.ctrlKey) return
+      event.preventDefault()
+      const indent = mode === 'python' ? '    ' : '  '
+      const start = pane.selectionStart
+      const end = pane.selectionEnd
+      pane.value = `${pane.value.slice(0, start)}${indent}${pane.value.slice(end)}`
+      pane.selectionStart = pane.selectionEnd = start + indent.length
+    })
+  }
+
+  // html 模式:iframe 的 console/错误转发
+  let iframe: HTMLIFrameElement | null = null
+  let lastSources: Record<string, string> | null = null
+  const onMessage = (event: MessageEvent) => {
+    if (!iframe || event.source !== iframe.contentWindow) return
+    const data = event.data as { lgPg?: number; kind?: string; text?: string } | null
+    if (!data || data.lgPg !== 1) return
+    if (data.kind === 'height') {
+      const height = Number(data.text)
+      if (Number.isFinite(height)) {
+        iframe.style.height = `${Math.min(420, Math.max(120, height + 2))}px`
+      }
+      return
+    }
+    const kind: LogKind = data.kind === 'error' ? 'error' : data.kind === 'warn' ? 'warn' : 'log'
+    if (data.text) log(kind, data.text)
+  }
+  window.addEventListener('message', onMessage)
+
+  const runHtml = (sources: Record<string, string>) => {
+    if (!frameBox) return
+    if (!iframe) {
+      iframe = document.createElement('iframe')
+      iframe.className = 'lg-pg-iframe'
+      iframe.setAttribute('sandbox', 'allow-scripts')
+      iframe.setAttribute('title', '运行结果')
+      iframe.style.height = '160px'
+      frameBox.appendChild(iframe)
+      frameBox.hidden = false
+      // 主题切换时用同一份代码重建,预览里的底色/文字色跟着变
+      watchTheme(() => {
+        if (lastSources) iframe!.srcdoc = buildDocument(lastSources)
+      })
+    }
+    lastSources = sources
+    iframe.srcdoc = buildDocument(sources)
+  }
+
+  const runJs = (code: string) => {
+    const scoped = {
+      log: (...args: unknown[]) => log('log', args.map(format).join(' ')),
+      info: (...args: unknown[]) => log('log', args.map(format).join(' ')),
+      debug: (...args: unknown[]) => log('log', args.map(format).join(' ')),
+      warn: (...args: unknown[]) => log('warn', args.map(format).join(' ')),
+      error: (...args: unknown[]) => log('error', args.map(format).join(' ')),
+      table: (...args: unknown[]) => log('log', args.map(format).join(' ')),
+    }
+
+    try {
+      // 局部 console:同步与异步回调里都指向这块面板,不污染页面全局
+      const fn = new Function('console', code) as (console: typeof scoped) => unknown
+      const result = fn(scoped)
+      if (result !== undefined) log('log', format(result))
+    } catch (error) {
+      log('error', format(error))
+    }
+  }
+
+  const runPython = async (code: string) => {
+    const firstLoad = !pyodidePromise
+    if (firstLoad) log('muted', '正在下载 Python 运行时(约 10 MB),之后会被浏览器缓存…')
+
+    runBtn.disabled = true
+    runBtn.textContent = firstLoad ? '加载中…' : '运行中…'
+    try {
+      const py = await loadPyodide()
+      if (firstLoad) log('muted', 'Python 运行时已就绪。')
+      py.setStdout({ batched: (text) => log('log', text.replace(/\n$/, '')) })
+      py.setStderr({ batched: (text) => log('error', text.replace(/\n$/, '')) })
+      const result = await py.runPythonAsync(code)
+      if (result !== undefined && result !== null) log('log', format(result))
+    } catch (error) {
+      log('error', format(error))
+    } finally {
+      runBtn.disabled = false
+      runBtn.textContent = '运行'
+    }
+  }
+
+  runBtn.addEventListener('click', () => {
+    clearLog()
+    output.hidden = false
+    const sources = values()
+    if (mode === 'html') {
+      runHtml(sources)
+      return
+    }
+    if (mode === 'python') {
+      void runPython(sources.code ?? '')
+      return
+    }
+    runJs(sources.code ?? '')
+  })
+}
+
+/** 幂等:页面上可以有来自 markdown 的骨架,也可以有组件渲染的骨架 */
+export function setupPlaygrounds(root: ParentNode = document) {
+  for (const node of Array.from(root.querySelectorAll<HTMLElement>('[data-pg]:not([data-pg-ready])'))) {
+    node.dataset.pgReady = 'true'
+    bind(node)
+  }
+}
