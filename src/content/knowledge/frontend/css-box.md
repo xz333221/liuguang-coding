@@ -62,6 +62,15 @@ margin → border → padding → content  (由外到内)
   </svg>
   <figcaption>盒模型四层从外到内；border-box 让 width 包含 padding 与 border，写布局时更好算。</figcaption>
 </figure>
+
+拖一下 padding 和 border：content-box 下盒子会被撑大，border-box 下 width 不变、内容区反而缩小。右下角的数字能直接对上下面两段公式。
+
+```sim box-model
+{ "sizing": "content-box", "width": 200, "padding": 16, "border": 1, "margin": 16 }
+```
+
+切到 border-box，再看同一个 width 下内容区还剩多少。
+
 ## box-sizing:content-box 与 border-box
 
 `width` 和 `height` 到底指哪一层，由 `box-sizing` 决定。

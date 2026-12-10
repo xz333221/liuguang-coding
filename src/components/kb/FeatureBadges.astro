@@ -1,5 +1,5 @@
 ---
-// 一篇文章「能不能动手」的四个标记。列表行与文章头部共用。
+// 一篇文章「能不能动手」的五个标记。列表行与文章头部共用。
 // 只渲染为真的项;一项都没有就不占位。
 import type { TopicFeatures } from '../../lib/content'
 
@@ -12,6 +12,7 @@ const items: { key: string; label: string }[] = []
 if (features.runnable) items.push({ key: 'run', label: '可运行' })
 if (features.traceable) items.push({ key: 'result', label: '可推演' })
 if (features.replayable) items.push({ key: 'terminal', label: '可回放' })
+if (features.tunable) items.push({ key: 'sim', label: '可调' })
 if (features.quiz) items.push({ key: 'quiz', label: '有小测' })
 ---
 

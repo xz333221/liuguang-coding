@@ -7,6 +7,7 @@ import { defineConfig } from 'astro/config'
 import { escapeStrayTagsPlugin } from './src/lib/markdown-escape-tags'
 import { playgroundPlugin } from './src/lib/markdown-playground'
 import { runPlugin } from './src/lib/markdown-run'
+import { simPlugin } from './src/lib/markdown-sim'
 import { glossaryTermsPlugin } from './src/lib/markdown-terms'
 
 // 站内地址前缀:前端从 import.meta.env.BASE_URL 读,markdown 插件跑在 Node 侧读不到,
@@ -49,8 +50,9 @@ export default defineConfig({
     // escapeStrayTags:裸写的类型参数(如 List<Foo>)当行内代码,别让 <Object> 炸掉 h2 的闭合
     // playground:```js run 之类的代码块改写成可运行骨架(必须在 mdast 阶段:run 标记在 meta 上,Shiki 跑完就丢了)
     // run:```java result / ```bash terminal 改写成运行结果与模拟终端(同样吃 meta)
+    // sim:```sim <name> 改写成可调参数模拟器骨架
     processor: satteri({
-      mdastPlugins: [playgroundPlugin(), runPlugin()],
+      mdastPlugins: [playgroundPlugin(), runPlugin(), simPlugin()],
       hastPlugins: [escapeStrayTagsPlugin(), glossaryTermsPlugin({ base })],
     }),
     // 双主题代码高亮:token 颜色只走 CSS 变量,由 html[data-theme] 决定用哪一套

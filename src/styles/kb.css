@@ -2910,3 +2910,697 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
     opacity: 0.9;
   }
 }
+
+/* ---------- 可调参数模拟器 ----------
+   和 Playground 同一套语言:工具条用 panel 背景 + 左侧 accent 竖线,
+   主体用 canvas / surface 分区,不套「圆角 + 单 border」的卡片。 */
+.lg-sim {
+  margin: 1.5rem 0 1.75rem;
+  background: var(--canvas);
+  overflow: hidden;
+}
+
+.lg-sim-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.5rem 0.9rem 0.5rem 0.95rem;
+  background: var(--panel);
+  box-shadow: inset 3px 0 0 var(--accent);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.lg-sim-head-tag {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lg-sim-head-title {
+  color: var(--ink);
+  font-size: 0.8rem;
+}
+
+.lg-sim-head-hint {
+  flex: 1;
+  min-width: 12rem;
+  font-size: 0.72rem;
+}
+
+.lg-sim-body {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0.95rem 1rem 1.05rem;
+}
+
+.lg-sim-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.65;
+}
+
+.lg-sim-note--warn {
+  color: var(--wrong);
+}
+
+.lg-sim-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.55rem 0.9rem;
+}
+
+.lg-sim-field {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.lg-sim-field--wide {
+  grid-column: 1 / -1;
+}
+
+.lg-sim-field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.lg-sim-field-out {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.lg-sim-range {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.lg-sim-select,
+.lg-sim-text {
+  width: 100%;
+  border: 0;
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+}
+
+.lg-sim-select {
+  padding: 0.32rem 0.45rem;
+  cursor: pointer;
+}
+
+.lg-sim-text {
+  padding: 0.5rem 0.6rem;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.lg-sim-select:focus-visible,
+.lg-sim-text:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.lg-sim-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.lg-sim-actions--split {
+  justify-content: space-between;
+}
+
+.lg-sim-progress {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.lg-sim-btn {
+  padding: 0.26rem 0.8rem;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.lg-sim-btn:hover {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.lg-sim-btn--primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.lg-sim-btn--primary:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+  filter: brightness(1.06);
+}
+
+.lg-sim-btn[disabled] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.lg-sim-readouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  padding-top: 0.15rem;
+}
+
+.lg-sim-readout {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+}
+
+.lg-sim-readout-label {
+  color: var(--muted);
+}
+
+.lg-sim-readout-value {
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+
+.lg-sim-code {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.lg-sim-advice {
+  display: grid;
+  gap: 0.2rem;
+}
+
+/* 采样:概率条 */
+.lg-sim-probs {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.7rem 0.8rem;
+  background: var(--surface);
+}
+
+.lg-sim-prob {
+  display: grid;
+  grid-template-columns: 4.2rem minmax(0, 1fr) 3.6rem;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.12rem 0.3rem;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.lg-sim-prob--picked {
+  background: var(--accent-soft);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.lg-sim-prob-name {
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lg-sim-prob-track {
+  height: 0.7rem;
+  overflow: hidden;
+  background: var(--panel);
+  border-radius: 2px;
+}
+
+.lg-sim-prob-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.18s ease;
+}
+
+.lg-sim-prob-value {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+/* 上下文预算:一条总预算 + 窗口上限刻度 */
+.lg-sim-budget {
+  position: relative;
+  margin: 1.4rem 0 0.1rem;
+}
+
+.lg-sim-budget-track {
+  display: flex;
+  height: 1.7rem;
+  overflow: hidden;
+  background: var(--panel);
+  border-radius: 4px;
+}
+
+.lg-sim-budget-seg {
+  min-width: 0;
+  height: 100%;
+  transition: width 0.2s ease;
+}
+
+.lg-sim-budget-seg[data-kind='system'] {
+  background: var(--accent);
+}
+
+.lg-sim-budget-seg[data-kind='history'] {
+  background: var(--line-strong);
+}
+
+.lg-sim-budget-seg[data-kind='doc'] {
+  background: var(--accent);
+  opacity: 0.42;
+}
+
+.lg-sim-budget-seg[data-kind='question'] {
+  background: var(--accent);
+  opacity: 0.66;
+}
+
+.lg-sim-budget-seg[data-kind='output'] {
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.lg-sim-budget-mark {
+  position: absolute;
+  top: -0.35rem;
+  bottom: -0.35rem;
+  width: 0;
+  border-left: 1px dashed var(--ink);
+  opacity: 0.6;
+}
+
+.lg-sim-budget-mark-label {
+  position: absolute;
+  top: -1.05rem;
+  left: 0.2rem;
+  color: var(--muted);
+  font-size: 0.64rem;
+  white-space: nowrap;
+}
+
+.lg-sim-budget-mark.is-right .lg-sim-budget-mark-label {
+  right: 0.2rem;
+  left: auto;
+}
+
+.lg-sim-budget-overflow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent 0 4px,
+    var(--wrong) 4px 6px
+  );
+  opacity: 0.5;
+}
+
+.lg-sim-budget-overflow[hidden] {
+  display: none;
+}
+
+.lg-sim-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+}
+
+.lg-sim-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.lg-sim-legend-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 1px;
+  background: var(--line-strong);
+}
+
+.lg-sim-legend-dot[data-kind='system'] {
+  background: var(--accent);
+}
+
+.lg-sim-legend-dot[data-kind='history'] {
+  background: var(--line-strong);
+}
+
+.lg-sim-legend-dot[data-kind='doc'] {
+  background: var(--accent);
+  opacity: 0.42;
+}
+
+.lg-sim-legend-dot[data-kind='question'] {
+  background: var(--accent);
+  opacity: 0.66;
+}
+
+.lg-sim-legend-dot[data-kind='output'] {
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* 事件循环:三条队列 + 输出顺序 */
+.lg-sim-loop {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.lg-sim-loop-col {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  min-height: 6rem;
+  padding: 0.55rem 0.6rem;
+  background: var(--surface);
+}
+
+.lg-sim-loop-title {
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+}
+
+.lg-sim-loop-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.3rem;
+}
+
+.lg-sim-loop-item {
+  padding: 0.12rem 0.5rem;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.lg-sim-loop-items > .lg-sim-loop-item:first-child {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.lg-sim-loop-empty {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.lg-sim-loop-log {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.4rem;
+  padding: 0.5rem 0.6rem;
+  background: var(--surface);
+  font-family: var(--font-mono);
+}
+
+.lg-sim-loop-out {
+  padding: 0.1rem 0.45rem;
+  border-radius: 3px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 0.74rem;
+}
+
+.lg-sim-loop-out--latest {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* 线程池:四段占用 */
+.lg-sim-flow {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.lg-sim-pool {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.55rem;
+}
+
+.lg-sim-pool-lane {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 0.55rem 0.6rem;
+  background: var(--surface);
+}
+
+.lg-sim-pool-label {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.lg-sim-pool-count {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.lg-sim-pool-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.lg-sim-pool-chip {
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 1px;
+  background: var(--line);
+}
+
+.lg-sim-pool-chip.is-on {
+  background: var(--accent);
+}
+
+.lg-sim-pool-lane[data-kind='queue'] .lg-sim-pool-chip.is-on {
+  background: var(--muted);
+}
+
+.lg-sim-pool-lane[data-kind='extra'] .lg-sim-pool-chip.is-on {
+  background: var(--highlight);
+}
+
+.lg-sim-pool-lane[data-kind='reject'] .lg-sim-pool-chip.is-on {
+  background: var(--wrong);
+}
+
+.lg-sim-pool-more {
+  align-self: center;
+  color: var(--muted);
+  font-size: 0.64rem;
+}
+
+/* GC:三块区域 + 对象点 */
+.lg-sim-gc {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.lg-sim-gc-region {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  min-height: 6.5rem;
+  padding: 0.55rem 0.6rem;
+  background: var(--surface);
+}
+
+.lg-sim-gc-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.lg-sim-gc-label {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.lg-sim-gc-count {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.lg-sim-gc-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.lg-sim-gc-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.lg-sim-gc-region[data-kind='survivor'] .lg-sim-gc-dot {
+  background: var(--highlight);
+}
+
+.lg-sim-gc-region[data-kind='old'] .lg-sim-gc-dot {
+  background: var(--muted);
+}
+
+.lg-sim-gc-more {
+  align-self: center;
+  color: var(--muted);
+  font-size: 0.64rem;
+}
+
+.lg-sim-gc-detail {
+  color: var(--muted);
+  font-size: 0.66rem;
+}
+
+/* 盒模型:按真实比例缩放的四层盒子 */
+.lg-sim-box-stage {
+  display: flex;
+  justify-content: center;
+  padding: 0.85rem 0.6rem;
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+.lg-sim-box-margin {
+  outline: 1px dashed var(--muted);
+  outline-offset: -1px;
+}
+
+.lg-sim-box-border {
+  background: var(--line-strong);
+}
+
+.lg-sim-box-border.is-empty {
+  background: transparent;
+}
+
+.lg-sim-box-padding {
+  background: var(--accent-soft);
+}
+
+.lg-sim-box-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  white-space: nowrap;
+  transition: width 0.18s ease;
+}
+
+/* Flex:一块真实布局 */
+.lg-sim-flex-stage {
+  display: flex;
+  gap: 0.5rem;
+  height: 13rem;
+  padding: 0.75rem;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.lg-sim-flex-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-width: 0;
+  padding: 0.3rem;
+  background: var(--accent-soft);
+  border-radius: 6px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.lg-sim-flex-name {
+  font-size: 1rem;
+}
+
+.lg-sim-flex-grow {
+  color: var(--muted);
+  font-size: 0.64rem;
+  white-space: nowrap;
+}
+
+.lg-sim-flex-item:hover {
+  background: var(--accent-soft);
+}
+
+@media (max-width: 640px) {
+  .lg-sim-loop,
+  .lg-sim-gc {
+    grid-template-columns: 1fr;
+  }
+
+  .lg-sim-head-hint {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-sim-prob-fill,
+  .lg-sim-budget-seg,
+  .lg-sim-box-content,
+  .lg-sim-flex-item,
+  .lg-sim-prob,
+  .lg-sim-btn {
+    transition: none;
+  }
+}
+

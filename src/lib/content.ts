@@ -128,7 +128,7 @@ export function neighboursOf(current: Topic, topics: Topic[]): TopicNeighbours {
   return { prev: siblings[index - 1], next: siblings[index + 1] }
 }
 
-/** 一篇文章"能不 能动手"的四个标记,列表徽章与筛选都按它来 */
+/** 一篇文章"能不 能动手"的五个标记,列表徽章与筛选都按它来 */
 export interface TopicFeatures {
   /** 正文里有 ```<lang> run 的代码块,可直接运行 */
   runnable: boolean
@@ -136,6 +136,8 @@ export interface TopicFeatures {
   traceable: boolean
   /** 正文里有 ```<lang> terminal,能回放模拟终端 */
   replayable: boolean
+  /** 正文里有 ```sim <name>,能调参数看结果 */
+  tunable: boolean
   /** frontmatter 的 quiz 挂了题 */
   quiz: boolean
   /** 以上任意一项为真 */
@@ -160,19 +162,23 @@ export function featuresOf(topic: Topic): TopicFeatures {
       .trim()
       .split(/\s+/)
       .filter(Boolean)
+    // ```sim <name> 的语言就是 sim,名字在 meta 上
+    if ((parts[0] ?? '').toLowerCase() === 'sim') flags.add('sim')
     for (const flag of parts.slice(1)) flags.add(flag.toLowerCase())
   }
 
   const runnable = flags.has('run')
   const traceable = flags.has('result')
   const replayable = flags.has('terminal')
+  const tunable = flags.has('sim')
   const quiz = topic.data.quiz.length > 0
   const features: TopicFeatures = {
     runnable,
     traceable,
     replayable,
+    tunable,
     quiz,
-    handsOn: runnable || traceable || replayable || quiz,
+    handsOn: runnable || traceable || replayable || tunable || quiz,
   }
   featureCache.set(topic.id, features)
   return features
@@ -183,17 +189,26 @@ export interface FeatureTotals {
   runnable: number
   traceable: number
   replayable: number
+  tunable: number
   quiz: number
   handsOn: number
 }
 
 export function featureTotals(topics: Topic[]): FeatureTotals {
-  const totals: FeatureTotals = { runnable: 0, traceable: 0, replayable: 0, quiz: 0, handsOn: 0 }
+  const totals: FeatureTotals = {
+    runnable: 0,
+    traceable: 0,
+    replayable: 0,
+    tunable: 0,
+    quiz: 0,
+    handsOn: 0,
+  }
   for (const topic of topics) {
     const features = featuresOf(topic)
     if (features.runnable) totals.runnable += 1
     if (features.traceable) totals.traceable += 1
     if (features.replayable) totals.replayable += 1
+    if (features.tunable) totals.tunable += 1
     if (features.quiz) totals.quiz += 1
     if (features.handsOn) totals.handsOn += 1
   }

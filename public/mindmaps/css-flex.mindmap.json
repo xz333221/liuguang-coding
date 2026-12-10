@@ -8,15 +8,18 @@
       "children": [
         {
           "id": "axis-main",
-          "text": "主轴由 flex-direction 决定"
+          "text": "主轴由 flex-direction 决定",
+          "children": []
         },
         {
           "id": "axis-cross",
-          "text": "交叉轴与主轴垂直"
+          "text": "交叉轴与主轴垂直",
+          "children": []
         },
         {
           "id": "axis-start",
-          "text": "main-start / cross-start 起点终点"
+          "text": "main-start / cross-start 起点终点",
+          "children": []
         }
       ]
     },
@@ -26,27 +29,33 @@
       "children": [
         {
           "id": "container-direction",
-          "text": "flex-direction 定主轴方向"
+          "text": "flex-direction 定主轴方向",
+          "children": []
         },
         {
           "id": "container-wrap",
-          "text": "flex-wrap 控制换行"
+          "text": "flex-wrap 控制换行",
+          "children": []
         },
         {
           "id": "container-flow",
-          "text": "flex-flow 是 direction 与 wrap 简写"
+          "text": "flex-flow 是 direction 与 wrap 简写",
+          "children": []
         },
         {
           "id": "container-justify",
-          "text": "justify-content 分配主轴空间"
+          "text": "justify-content 分配主轴空间",
+          "children": []
         },
         {
           "id": "container-align",
-          "text": "align-items 对齐单行交叉轴"
+          "text": "align-items 对齐单行交叉轴",
+          "children": []
         },
         {
           "id": "container-content",
-          "text": "align-content 处理多行分布"
+          "text": "align-content 处理多行分布",
+          "children": []
         }
       ]
     },
@@ -56,27 +65,33 @@
       "children": [
         {
           "id": "item-order",
-          "text": "order 调整视觉顺序"
+          "text": "order 调整视觉顺序",
+          "children": []
         },
         {
           "id": "item-grow",
-          "text": "flex-grow 分配剩余空间"
+          "text": "flex-grow 分配剩余空间",
+          "children": []
         },
         {
           "id": "item-shrink",
-          "text": "flex-shrink 控制收缩比例"
+          "text": "flex-shrink 控制收缩比例",
+          "children": []
         },
         {
           "id": "item-basis",
-          "text": "flex-basis 优先于 width"
+          "text": "flex-basis 优先于 width",
+          "children": []
         },
         {
           "id": "item-shorthand",
-          "text": "flex: 1 等于 1 1 0%"
+          "text": "flex: 1 等于 1 1 0%",
+          "children": []
         },
         {
           "id": "item-self",
-          "text": "align-self 单独覆盖对齐"
+          "text": "align-self 单独覆盖对齐",
+          "children": []
         }
       ]
     },
@@ -86,19 +101,23 @@
       "children": [
         {
           "id": "practice-one",
-          "text": "一点居中"
+          "text": "一点居中",
+          "children": []
         },
         {
           "id": "practice-two",
-          "text": "两点对角"
+          "text": "两点对角",
+          "children": []
         },
         {
           "id": "practice-three",
-          "text": "三点对角线用 align-self"
+          "text": "三点对角线用 align-self",
+          "children": []
         },
         {
           "id": "practice-many",
-          "text": "四点九点靠 wrap 与 align-content"
+          "text": "四点九点靠 wrap 与 align-content",
+          "children": []
         }
       ]
     },
@@ -108,31 +127,38 @@
       "children": [
         {
           "id": "layouts-center",
-          "text": "居中"
+          "text": "居中",
+          "children": []
         },
         {
           "id": "layouts-nav",
-          "text": "导航栏与自动推右"
+          "text": "导航栏与自动推右",
+          "children": []
         },
         {
           "id": "layouts-equal",
-          "text": "等高分栏"
+          "text": "等高分栏",
+          "children": []
         },
         {
           "id": "layouts-input",
-          "text": "输入框行"
+          "text": "输入框行",
+          "children": []
         },
         {
           "id": "layouts-footer",
-          "text": "固定底栏"
+          "text": "固定底栏",
+          "children": []
         },
         {
           "id": "layouts-card",
-          "text": "卡片流式布局"
+          "text": "卡片流式布局",
+          "children": []
         },
         {
           "id": "layouts-holy",
-          "text": "圣杯三栏"
+          "text": "圣杯三栏",
+          "children": []
         }
       ]
     },
@@ -142,15 +168,18 @@
       "children": [
         {
           "id": "pitfall-min",
-          "text": "min-width: auto 阻止收缩"
+          "text": "min-width: auto 阻止收缩",
+          "children": []
         },
         {
           "id": "pitfall-fix",
-          "text": "min-width: 0 配合省略号"
+          "text": "min-width: 0 配合省略号",
+          "children": []
         },
         {
           "id": "pitfall-height",
-          "text": "竖直方向用 min-height: 0"
+          "text": "竖直方向用 min-height: 0",
+          "children": []
         }
       ]
     }

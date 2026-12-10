@@ -152,6 +152,14 @@ flex-direction 的四个取值决定主轴朝哪、起点在哪：
 
 space-between 与 space-evenly 的区别最容易混：前者两端没有空隙，后者两端也有空隙。需要「登录按钮推到最右」时，用 space-between 不如给按钮单独 `margin-left: auto` 灵活。
 
+把方向、对齐和 flex-grow 一起调：尺寸是从真实布局里量出来的，能直接看到 grow 怎么把剩余空间分掉。
+
+```sim flex
+{ "direction": "row", "justify": "flex-start", "align": "stretch", "grow1": 1, "grow2": 2, "grow3": 0 }
+```
+
+项目 grow 都为 0 时 justify-content 的自由度最大；一旦有项目 grow，剩余空间先被按比例分走。
+
 ### align-items
 
 沿交叉轴对齐单行项目，默认 `stretch`：
