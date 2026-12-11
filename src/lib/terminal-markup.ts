@@ -77,11 +77,11 @@ export function terminalHtml(options: TerminalOptions): string {
   const seed = code.replace(/\r\n?/g, '\n').trim()
 
   const seedHtml = seed
-    ? `<div class="lg-term-seed" data-term-seed>${seed
+    ? `<div class="lg-terminal-seed" data-term-seed>${seed
         .split('\n')
         .map((line) =>
           line.startsWith('$ ')
-            ? `<span class="lg-term-seed-cmd">${escapeText(line)}</span>`
+            ? `<span class="lg-terminal-seed-cmd">${escapeText(line)}</span>`
             : escapeText(line),
         )
         .join('\n')}</div>`
@@ -90,17 +90,17 @@ export function terminalHtml(options: TerminalOptions): string {
   const chips = commands
     .map(
       (command) =>
-        `<button type="button" class="lg-term-chip" data-term-fill="${escapeAttr(command.cmd)}">${escapeText(command.cmd)}</button>`,
+        `<button type="button" class="lg-terminal-chip" data-term-fill="${escapeAttr(command.cmd)}">${escapeText(command.cmd)}</button>`,
     )
     .join('')
 
-  return `<div class="lg-term" data-term>
-<div class="lg-term-bar"><span class="lg-term-tag">Terminal</span><span class="lg-term-warn">模拟终端 · 输出为示例，真实环境以你自己的为准</span><button type="button" class="lg-term-clear" data-term-clear>清屏</button></div>
-<div class="lg-term-screen" data-term-screen>
-${seedHtml}<div class="lg-term-log" data-term-log aria-live="polite"></div>
-<div class="lg-term-prompt" data-term-prompt><span class="lg-term-ps" aria-hidden="true">$</span><input class="lg-term-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="输入命令" placeholder="输入下方列出的命令，回车回放"></div>
+  return `<div class="lg-terminal" data-term>
+<div class="lg-terminal-bar"><span class="lg-terminal-tag">Terminal</span><span class="lg-terminal-warn">模拟终端 · 输出为示例，真实环境以你自己的为准</span><button type="button" class="lg-terminal-clear" data-term-clear>清屏</button></div>
+<div class="lg-terminal-screen" data-term-screen>
+${seedHtml}<div class="lg-terminal-log" data-term-log aria-live="polite"></div>
+<div class="lg-terminal-prompt" data-term-prompt><span class="lg-terminal-ps" aria-hidden="true">$</span><input class="lg-terminal-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="输入命令" placeholder="输入下方列出的命令，回车回放"></div>
 </div>
-<div class="lg-term-chips"><span class="lg-term-chip-label">可回放的命令（点击填入）</span>${chips}</div>
+<div class="lg-terminal-chips"><span class="lg-terminal-chip-label">可回放的命令（点击填入）</span>${chips}</div>
 <script type="application/json" data-term-data>${embedJson(commands)}</script>
 </div>`
 }

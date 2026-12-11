@@ -2756,12 +2756,12 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
 
 /* ---------- 模拟终端 ----------
    同样用工具条 + 背景分区;顶部那行说明是固定的,避免读者把它当真终端。 */
-.lg-term {
+.lg-terminal {
   margin: 1.5rem 0;
   background: var(--canvas);
 }
 
-.lg-term-bar {
+.lg-terminal-bar {
   display: flex;
   align-items: center;
   gap: 0.55rem;
@@ -2771,7 +2771,7 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
   font-size: 0.74rem;
 }
 
-.lg-term-tag {
+.lg-terminal-tag {
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -2779,24 +2779,24 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
   text-transform: uppercase;
 }
 
-.lg-term-warn {
+.lg-terminal-warn {
   flex: 1;
   min-width: 0;
   color: var(--highlight);
 }
 
-.lg-term-clear {
+.lg-terminal-clear {
   flex-shrink: 0;
   color: var(--muted);
   font-size: 0.7rem;
   cursor: pointer;
 }
 
-.lg-term-clear:hover {
+.lg-terminal-clear:hover {
   color: var(--ink);
 }
 
-.lg-term-screen {
+.lg-terminal-screen {
   max-height: 22rem;
   overflow: auto;
   padding: 0.95rem 1.05rem 0.85rem;
@@ -2805,37 +2805,37 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
   line-height: 1.75;
 }
 
-.lg-term-seed,
-.lg-term-log {
+.lg-terminal-seed,
+.lg-terminal-log {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-.lg-term-seed {
+.lg-terminal-seed {
   color: var(--muted);
 }
 
-.lg-term-seed-cmd {
+.lg-terminal-seed-cmd {
   color: var(--ink);
 }
 
-.lg-term-line[data-kind='cmd'] {
+.lg-terminal-line[data-kind='cmd'] {
   color: var(--ink);
 }
 
-.lg-term-line[data-kind='note'] {
+.lg-terminal-line[data-kind='note'] {
   color: var(--highlight);
 }
 
-.lg-term-line[data-kind='muted'] {
+.lg-terminal-line[data-kind='muted'] {
   color: var(--muted);
 }
 
-.lg-term-line[data-kind='err'] {
+.lg-terminal-line[data-kind='err'] {
   color: var(--wrong);
 }
 
-.lg-term-prompt {
+.lg-terminal-prompt {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -2843,11 +2843,11 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
   cursor: text;
 }
 
-.lg-term-ps {
+.lg-terminal-ps {
   color: var(--accent);
 }
 
-.lg-term-input {
+.lg-terminal-input {
   flex: 1;
   min-width: 0;
   padding: 0.1rem 0;
@@ -2861,12 +2861,12 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
   caret-color: var(--accent);
 }
 
-.lg-term-input::placeholder {
+.lg-terminal-input::placeholder {
   color: var(--muted);
   opacity: 0.55;
 }
 
-.lg-term-chips {
+.lg-terminal-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
@@ -2875,7 +2875,7 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
   background: var(--panel);
 }
 
-.lg-term-chip-label {
+.lg-terminal-chip-label {
   width: 100%;
   color: var(--muted);
   font-size: 0.66rem;
@@ -2883,7 +2883,7 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
   text-transform: uppercase;
 }
 
-.lg-term-chip {
+.lg-terminal-chip {
   padding: 0.2rem 0.6rem;
   border: 0;
   border-radius: 999px;
@@ -2895,7 +2895,7 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
   transition: color 0.2s, background-color 0.2s;
 }
 
-.lg-term-chip:hover {
+.lg-terminal-chip:hover {
   background: var(--accent-soft);
   color: var(--ink);
 }

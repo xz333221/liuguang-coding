@@ -36,7 +36,7 @@ function bind(root: HTMLElement) {
 
   const append = (kind: LogKind, text: string) => {
     const line = document.createElement('div')
-    line.className = 'lg-term-line'
+    line.className = 'lg-terminal-line'
     line.dataset.kind = kind
     line.textContent = text
     logBox.appendChild(line)
