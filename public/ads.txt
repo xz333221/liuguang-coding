@@ -1,9 +1,5 @@
 # ads.txt - who is authorized to sell ad inventory on this site (Google AdSense)
 #
-# After AdSense approves coding.flowdash.cn:
-#   1. replace the X's below with your publisher ID
-#      (AdSense > Account > Account information, the "pub-xxxxxxxxxxxxxxxx" string)
-#   2. remove the leading "#" of the last line
-#   3. rebuild + deploy (scripts/deploy-on-windows.ps1)
+# Activated 2026-12-09, publisher ID ca-pub-2317839164956588
 #
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-2317839164956588, DIRECT, f08c47fec0942fa0
