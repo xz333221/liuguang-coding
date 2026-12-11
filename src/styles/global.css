@@ -53,6 +53,17 @@
   /* 闯关游戏里"答错"用的一次性颜色,和强调色分开,免得对错看着一样重 */
   --wrong: #d9684d;
   --scrim: rgb(11 10 9 / 0.72);
+  /* 编辑器 token 色:对齐 Shiki 的 github-dark-default,由 data-theme 切换 */
+  --code-keyword: #ff7b72;
+  --code-string: #a5d6ff;
+  --code-function: #d2a8ff;
+  --code-variable: #ffa657;
+  --code-comment: #8b949e;
+  --code-number: #79c0ff;
+  --code-type: #ffa657;
+  --code-property: #79c0ff;
+  --code-tag: #7ee787;
+  --code-attr: #79c0ff;
 }
 
 [data-theme='light'] {
@@ -70,6 +81,17 @@
   --accent-soft: rgb(233 162 59 / 0.16);
   --wrong: #b8412c;
   --scrim: rgb(26 24 21 / 0.55);
+  /* 编辑器 token 色:对齐 Shiki 的 github-light-default */
+  --code-keyword: #cf222e;
+  --code-string: #0a3069;
+  --code-function: #8250df;
+  --code-variable: #953800;
+  --code-comment: #6e7781;
+  --code-number: #0550ae;
+  --code-type: #953800;
+  --code-property: #0550ae;
+  --code-tag: #116329;
+  --code-attr: #0550ae;
 }
 
 @layer base {

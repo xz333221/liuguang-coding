@@ -2462,6 +2462,20 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
   display: none;
 }
 
+/* 编辑态换成 CodeMirror 后,原 textarea 只当 values() 的数据源,留在 DOM 里但藏起来;
+   不删它是为了保持 markup 与 data-* 契约不变,也方便降级回原生编辑。 */
+.lg-pg-source {
+  display: none;
+}
+
+.lg-pg-cm {
+  background: var(--canvas);
+}
+
+.lg-pg-cm[hidden] {
+  display: none;
+}
+
 .lg-pg-out {
   border-top: 1px solid var(--line);
   background: var(--surface);

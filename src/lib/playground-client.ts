@@ -6,6 +6,9 @@
 // - 骨架由构建期(playground-markup.ts)直接输出,这里只做「接管」:
 //   给 [data-pg] 挂事件、按 data-* 找子节点,和 CodeTabs 的写法保持一致。
 // - 每个块独立状态,页面上可以有任意多个。
+// - 编辑态才是 CodeMirror:动态 import,构建后是独立 chunk,首屏不发请求。
+
+import type { EditorView } from '@codemirror/view'
 
 type Mode = 'js' | 'html' | 'python'
 type LogKind = 'log' | 'warn' | 'error' | 'muted'
@@ -59,6 +62,121 @@ function loadPyodide(): Promise<Pyodide> {
   })
 
   return pyodidePromise
+}
+
+/** 编辑器主题:颜色全部走站点 CSS 变量,所以深浅主题切换不用重建 EditorView */
+const editorThemeSpec = {
+  '&': {
+    backgroundColor: 'var(--canvas)',
+    color: 'var(--ink)',
+    fontSize: '0.81rem',
+    minHeight: '8.5rem',
+    maxHeight: '60vh',
+  },
+  '&.cm-focused': {
+    outline: 'none',
+    boxShadow: 'inset 3px 0 0 var(--accent)',
+  },
+  '.cm-scroller': {
+    overflow: 'auto',
+    fontFamily: 'var(--font-mono)',
+    lineHeight: '1.7',
+  },
+  '.cm-content': {
+    padding: '0.9rem 0',
+    caretColor: 'var(--accent)',
+  },
+  '.cm-line': {
+    padding: '0 1.15rem 0 0.55rem',
+  },
+  '.cm-gutters': {
+    border: '0',
+    backgroundColor: 'var(--canvas)',
+    color: 'var(--muted)',
+  },
+  '.cm-activeLine': {
+    backgroundColor: 'var(--accent-soft)',
+  },
+  '.cm-activeLineGutter': {
+    backgroundColor: 'var(--accent-soft)',
+    color: 'var(--ink)',
+  },
+  '.cm-cursor, .cm-dropCursor': {
+    borderLeftColor: 'var(--accent)',
+  },
+  '.cm-selectionBackground, &.cm-focused .cm-selectionBackground, .cm-content ::selection': {
+    backgroundColor: 'color-mix(in srgb, var(--accent) 24%, transparent)',
+  },
+  '.cm-matchingBracket, &.cm-focused .cm-matchingBracket': {
+    backgroundColor: 'var(--accent-soft)',
+    outline: '1px solid var(--line-strong)',
+  },
+}
+
+/**
+ * 第一次点「编辑」时才拉 CodeMirror。返回的扩展对象在页面上复用,
+ * 每个 playground 只是 new 一个 EditorView。
+ */
+async function loadEditorKit() {
+  const [{ EditorView: CoreView, basicSetup }, view, commands, language, hl] = await Promise.all([
+    import('codemirror'),
+    import('@codemirror/view'),
+    import('@codemirror/commands'),
+    import('@codemirror/language'),
+    import('@lezer/highlight'),
+  ])
+
+  const { tags } = hl
+  const highlightStyle = language.HighlightStyle.define([
+    { tag: [tags.comment, tags.lineComment, tags.blockComment, tags.docComment], color: 'var(--code-comment)' },
+    { tag: [tags.meta, tags.annotation], color: 'var(--code-comment)' },
+    {
+      tag: [tags.keyword, tags.controlKeyword, tags.operatorKeyword, tags.modifier, tags.self, tags.operator],
+      color: 'var(--code-keyword)',
+    },
+    { tag: [tags.string, tags.special(tags.string), tags.regexp], color: 'var(--code-string)' },
+    { tag: [tags.number, tags.bool, tags.null, tags.atom], color: 'var(--code-number)' },
+    {
+      tag: [tags.function(tags.variableName), tags.function(tags.propertyName), tags.macroName],
+      color: 'var(--code-function)',
+    },
+    {
+      tag: [tags.typeName, tags.className, tags.namespace, tags.standard(tags.typeName)],
+      color: 'var(--code-type)',
+    },
+    { tag: tags.tagName, color: 'var(--code-tag)' },
+    { tag: tags.attributeName, color: 'var(--code-attr)' },
+    { tag: [tags.propertyName, tags.definition(tags.propertyName)], color: 'var(--code-property)' },
+    {
+      tag: [tags.variableName, tags.definition(tags.variableName), tags.local(tags.variableName)],
+      color: 'var(--code-variable)',
+    },
+  ])
+
+  return {
+    EditorView: CoreView,
+    basicSetup,
+    keymap: view.keymap,
+    indentWithTab: commands.indentWithTab,
+    lineWrapping: CoreView.lineWrapping,
+    updateListener: CoreView.updateListener,
+    contentAttributes: CoreView.contentAttributes,
+    theme: CoreView.theme(editorThemeSpec),
+    highlight: language.syntaxHighlighting(highlightStyle),
+  }
+}
+
+let editorKitPromise: ReturnType<typeof loadEditorKit> | null = null
+
+const getEditorKit = () => (editorKitPromise ??= loadEditorKit())
+
+/** html 模式按页签挂不同语言;其它模式只有一块 code */
+async function loadLanguage(mode: Mode, part: string) {
+  if (mode === 'python') return (await import('@codemirror/lang-python')).python()
+  if (mode === 'js') return (await import('@codemirror/lang-javascript')).javascript()
+  if (part === 'css') return (await import('@codemirror/lang-css')).css()
+  if (part === 'js') return (await import('@codemirror/lang-javascript')).javascript()
+  return (await import('@codemirror/lang-html')).html()
 }
 
 function format(value: unknown): string {
@@ -179,20 +297,110 @@ function bind(root: HTMLElement) {
     logBox.replaceChildren()
   }
 
-  // 编辑 ⇄ 预览
+  // 编辑态:原 textarea 藏起来当数据源,位置交给 CodeMirror
+  const cmViews = new Map<HTMLTextAreaElement, EditorView>()
+  const cmHosts: HTMLElement[] = []
+  let cmMounted = false
+  let cmMounting = false
+
+  const activeView = () => {
+    const pane = panes.find((item) => !item.hidden) ?? panes[0]
+    return pane ? cmViews.get(pane) : undefined
+  }
+
+  const mountEditors = async () => {
+    const kit = await getEditorKit()
+    const langs = await Promise.all(
+      panes.map((pane) => loadLanguage(mode, pane.dataset.pgPart ?? 'code')),
+    )
+
+    panes.forEach((pane, index) => {
+      const part = pane.dataset.pgPart ?? 'code'
+      const host = document.createElement('div')
+      host.className = 'lg-pg-cm'
+      host.dataset.pgCm = part
+      host.hidden = pane.hidden
+      pane.after(host)
+      pane.classList.add('lg-pg-source')
+
+      const cmView = new kit.EditorView({
+        doc: pane.value,
+        extensions: [
+          // Tab 缩进放在 basicSetup 前面,优先级更高
+          kit.keymap.of([kit.indentWithTab]),
+          kit.basicSetup,
+          kit.lineWrapping,
+          langs[index],
+          kit.highlight,
+          kit.updateListener.of((update) => {
+            if (update.docChanged) pane.value = update.state.doc.toString()
+          }),
+          kit.contentAttributes.of({ 'aria-label': pane.getAttribute('aria-label') ?? '代码' }),
+          kit.theme,
+        ],
+        parent: host,
+      })
+
+      cmViews.set(pane, cmView)
+      cmHosts.push(host)
+    })
+  }
+
+  const setEditing = (on: boolean) => {
+    editBtn?.setAttribute('aria-pressed', String(on))
+    if (editBtn) editBtn.textContent = on ? '完成' : '编辑'
+    editor.hidden = !on
+    view.hidden = on
+    if (resetBtn) resetBtn.hidden = !on
+  }
+
   editBtn?.addEventListener('click', () => {
-    const editing = editBtn.getAttribute('aria-pressed') === 'true'
-    editBtn.setAttribute('aria-pressed', String(!editing))
-    editor.hidden = editing
-    view.hidden = !editing
-    if (resetBtn) resetBtn.hidden = editing
-    if (!editing) panes[0]?.focus()
+    void toggleEditing()
   })
+
+  async function toggleEditing() {
+    if (cmMounting) return
+    const next = editBtn?.getAttribute('aria-pressed') !== 'true'
+
+    if (next && !cmMounted) {
+      cmMounting = true
+      if (editBtn) {
+        editBtn.disabled = true
+        editBtn.textContent = '载入…'
+      }
+      try {
+        await mountEditors()
+      } catch (error) {
+        // 加载失败就退回原生 textarea,编辑功能不丢
+        console.warn('[playground] CodeMirror 加载失败,使用原生编辑框', error)
+      } finally {
+        cmMounted = true
+        cmMounting = false
+        if (editBtn) editBtn.disabled = false
+      }
+    }
+
+    setEditing(next)
+    if (!next) return
+
+    // 编辑器是在 hidden 容器里创建的,显示出来要重新量一次高度
+    requestAnimationFrame(() => {
+      const current = activeView()
+      if (!current) return
+      current.requestMeasure()
+      current.focus()
+    })
+  }
 
   resetBtn?.addEventListener('click', () => {
     for (const pane of panes) {
       const key = pane.dataset.pgPart ?? 'code'
-      pane.value = original[key] ?? ''
+      const value = original[key] ?? ''
+      pane.value = value
+      const cmView = cmViews.get(pane)
+      if (cmView && cmView.state.doc.toString() !== value) {
+        cmView.dispatch({ changes: { from: 0, to: cmView.state.doc.length, insert: value } })
+      }
     }
   })
 
@@ -207,6 +415,11 @@ function bind(root: HTMLElement) {
         item.setAttribute('aria-selected', String(item.dataset.pgTab === key))
       }
       for (const pane of panes) pane.hidden = pane.dataset.pgPart !== key
+      for (const host of cmHosts) host.hidden = host.dataset.pgCm !== key
+      const pane = panes.find((item) => item.dataset.pgPart === key)
+      const cmView = pane ? cmViews.get(pane) : undefined
+      // 从 display:none 里出来要重新测量,否则行高与滚动区是旧的
+      if (cmView) requestAnimationFrame(() => cmView.requestMeasure())
     })
   }
 
