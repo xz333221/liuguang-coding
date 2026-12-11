@@ -68,6 +68,21 @@ function onKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape') fullscreen.value = false
 }
 
+/**
+ * flow-mindmap 在 window 冒泡阶段监听 Ctrl/Cmd+F 打开「画布大纲」，
+ * 而且是全局监听：正文页只要挂着知识地图，浏览器自带的查找就会被它吞掉。
+ * 阅读场景更需要浏览器搜索，所以在捕获阶段把组合键截住 ——
+ * 只 stopPropagation、不 preventDefault，浏览器默认动作照常执行；
+ * 焦点真的在画布内时才放行，库的快捷键仍然可用。
+ */
+function keepBrowserFind(event: KeyboardEvent) {
+  if (!(event.metaKey || event.ctrlKey)) return
+  if (event.key !== 'f' && event.key !== 'F') return
+  const target = event.target
+  if (target instanceof HTMLElement && target.closest('.lg-mindmap')) return
+  event.stopPropagation()
+}
+
 watch(fullscreen, (open) => {
   document.body.style.overflow = open ? 'hidden' : ''
   fit(() => (open ? stageRef.value : mapRef.value))
@@ -78,6 +93,7 @@ onMounted(async () => {
   observer = new MutationObserver(applyTheme)
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
   window.addEventListener('keydown', onKeydown)
+  window.addEventListener('keydown', keepBrowserFind, true)
 
   try {
     const response = await fetch(props.src)
@@ -94,6 +110,7 @@ onMounted(async () => {
 onBeforeUnmount(() => {
   observer?.disconnect()
   window.removeEventListener('keydown', onKeydown)
+  window.removeEventListener('keydown', keepBrowserFind, true)
   document.body.style.overflow = ''
 })
 </script>
