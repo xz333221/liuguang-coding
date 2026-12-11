@@ -8,7 +8,7 @@ level: 进阶
 tags: [HTTPS, TLS, 证书, 握手, HSTS]
 updated: 2026-12-08
 mindmap: https-tls.mindmap.json
-terms: []
+terms: ['tls']
 sources:
   - title: MDN · TLS
     url: https://developer.mozilla.org/zh-CN/docs/Web/Security/Transport_Layer_Security

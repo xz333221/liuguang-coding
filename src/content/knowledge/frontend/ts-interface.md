@@ -8,7 +8,7 @@ level: 入门
 tags: [TypeScript, interface, 结构类型, 索引签名]
 updated: 2026-11-19
 mindmap: ts-interface.mindmap.json
-terms: []
+terms: ['typescript']
 sources:
   - title: TypeScript · Object Types
     url: https://www.typescriptlang.org/docs/handbook/2/objects.html

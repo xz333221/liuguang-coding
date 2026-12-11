@@ -7,7 +7,7 @@ order: 1
 level: 进阶
 tags: [容量规划, QPS, 水位, 扩容, 延迟]
 updated: 2026-11-26
-terms: []
+terms: ['qps']
 sources:
   - title: Google SRE Book · Handling Overload
     url: https://sre.google/sre-book/handling-overload/

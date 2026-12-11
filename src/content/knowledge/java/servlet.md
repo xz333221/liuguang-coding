@@ -8,7 +8,7 @@ level: 深入
 tags: [Servlet, Filter, DispatcherServlet, Tomcat]
 updated: 2026-11-20
 mindmap: servlet.mindmap.json
-terms: ["protocol", "embedded-server", "spring-boot"]
+terms: ['protocol', 'embedded-server', 'spring-boot', 'jwt']
 sources:
   - title: Jakarta Servlet Specification
     url: https://jakarta.ee/specifications/servlet/

@@ -8,7 +8,7 @@ level: 入门
 tags: [datetime, timezone, zoneinfo, ISO 8601, 时间戳]
 updated: 2026-11-23
 mindmap: python-stdlib-datetime.mindmap.json
-terms: ["timezone", "value", "mutable-immutable"]
+terms: ['timezone', 'value', 'mutable-immutable', 'utc']
 sources:
   - title: Python 官方文档 · datetime
     url: https://docs.python.org/zh-cn/3/library/datetime.html

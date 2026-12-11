@@ -11,6 +11,7 @@
     "start": "node server/index.mjs",
     "check": "astro check",
     "lint": "oxlint",
+    "audit:glossary": "node scripts/glossary-audit.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

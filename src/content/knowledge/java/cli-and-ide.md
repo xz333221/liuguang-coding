@@ -8,7 +8,7 @@ level: 入门
 tags: [javac, classpath, jar, jshell, IDE]
 updated: 2026-11-17
 mindmap: java-intro-cli-ide.mindmap.json
-terms: ["classpath", "bytecode", "compile-time", "jdk"]
+terms: ['classpath', 'bytecode', 'compile-time', 'jdk', 'ide']
 sources:
   - title: 廖雪峰 Java 教程 · classpath和jar
     url: https://liaoxuefeng.com/books/java/oop/basic/classpath-jar/index.html

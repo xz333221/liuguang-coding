@@ -8,7 +8,7 @@ level: 进阶
 tags: [OAuth 2.0, JWT, access token, 授权码, 刷新令牌]
 updated: 2026-12-08
 mindmap: oauth-jwt.mindmap.json
-terms: []
+terms: ['jwt']
 sources:
   - title: OAuth 2.0 · RFC 6749
     url: https://www.rfc-editor.org/rfc/rfc6749

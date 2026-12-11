@@ -8,7 +8,7 @@ level: 进阶
 tags: [CSS Modules, Tailwind, CSS-in-JS, 组件库]
 updated: 2026-11-19
 mindmap: style-solution.mindmap.json
-terms: []
+terms: ['css']
 sources:
   - title: CSS Modules 规范
     url: https://github.com/css-modules/css-modules

@@ -663,4 +663,40 @@ export const javaTerms: Term[] = [
       '上下文或系统边界的适配层:负责双向模型映射、单位与状态对齐,隔离外部模型的变更对领域模型的影响。',
     related: ['bounded-context'],
   },
+  {
+    id: 'jdbc',
+    term: 'JDBC',
+    en: 'Java Database Connectivity',
+    aliases: ['Java 数据库连接'],
+    group: 'java',
+    plain:
+      'Java 访问数据库的标准接口:一套 Connection / Statement / ResultSet 的约定，换数据库只要换驱动和连接串。',
+    formal:
+      'Java SE 定义的数据库访问 API:由各数据库厂商提供驱动实现，通过 DriverManager 或 DataSource 获取连接，以 SQL 与结果集为核心;连接池通常在其上封装。',
+    misread:
+      '以为 JDBC 是某种数据库。它只是 Java 侧的接口规范;事务、隔离级别与方言等具体行为仍由底层数据库决定。',
+    related: ['sql', 'orm'],
+    source: {
+      title: 'Oracle · JDBC Basics',
+      url: 'https://docs.oracle.com/javase/tutorial/jdbc/overview/index.html',
+    },
+  },
+  {
+    id: 'oom',
+    term: 'OOM',
+    en: 'OutOfMemoryError',
+    aliases: ['OutOfMemoryError', '内存溢出'],
+    group: 'java',
+    plain:
+      '程序要内存，堆或元空间已经给不出来，JVM 直接抛错。它不是"内存泄漏"的同义词，但泄漏是最常见的导火索。',
+    formal:
+      'java.lang.Error 的子类:JVM 在堆、元空间、直接内存等区域无法再分配时抛出;常见变体有 Java heap space、Metaspace、Direct buffer memory，需要结合堆转储定位。',
+    misread:
+      '以为加大 -Xmx 就解决了。若对象确实被长期持有，调大只是把爆炸时间推后;要看是谁在持有、为什么回收不掉。',
+    related: ['garbage-collection', 'stack-and-heap'],
+    source: {
+      title: 'Java SE 25 API · OutOfMemoryError',
+      url: 'https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/OutOfMemoryError.html',
+    },
+  },
 ]

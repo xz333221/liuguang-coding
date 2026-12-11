@@ -8,7 +8,7 @@ level: 入门
 tags: [MDN, 文档, 搜索, 版本, 社区]
 updated: 2026-11-19
 mindmap: practice-docs.mindmap.json
-terms: []
+terms: ['api']
 sources:
   - title: MDN · 关于 MDN
     url: https://developer.mozilla.org/zh-CN/docs/MDN/About

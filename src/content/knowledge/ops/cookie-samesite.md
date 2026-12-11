@@ -8,7 +8,7 @@ level: 进阶
 tags: [Cookie, SameSite, CORS, CSRF, 跨域]
 updated: 2026-12-08
 mindmap: cookie-samesite.mindmap.json
-terms: []
+terms: ['cors', 'xss', 'csrf']
 sources:
   - title: MDN · Set-Cookie
     url: https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Headers/Set-Cookie

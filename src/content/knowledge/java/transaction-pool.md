@@ -8,7 +8,7 @@ level: 进阶
 tags: [事务, "@Transactional", 传播行为, 隔离级别, HikariCP]
 updated: 2026-11-20
 mindmap: transaction-pool.mindmap.json
-terms: ["spring-boot", "bean", "runtime"]
+terms: ['spring-boot', 'bean', 'runtime', 'acid', 'jdbc']
 sources:
   - title: Spring Framework Reference · Transaction Management
     url: https://docs.spring.io/spring-framework/reference/data-access/transaction.html

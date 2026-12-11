@@ -7,7 +7,7 @@ order: 1
 level: 进阶
 tags: [Nginx, server, location, proxy_pass, try_files]
 updated: 2026-11-26
-terms: []
+terms: ['spa']
 sources:
   - title: Nginx Documentation · Beginner's Guide
     url: https://nginx.org/en/docs/beginners_guide.html

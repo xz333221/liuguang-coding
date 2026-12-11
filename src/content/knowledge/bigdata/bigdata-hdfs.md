@@ -7,7 +7,7 @@ order: 1
 level: 入门
 tags: [HDFS, NameNode, DataNode, 副本, 机架感知]
 updated: 2026-11-26
-terms: []
+terms: ['hdfs']
 sources:
   - title: HDFS Architecture
     url: https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html

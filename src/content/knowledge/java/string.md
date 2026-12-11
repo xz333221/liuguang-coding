@@ -8,7 +8,7 @@ level: 入门
 tags: [String, StringBuilder, 编码, UTF-8, 不可变]
 updated: 2026-11-18
 mindmap: java-core-string.mindmap.json
-terms: ["string-pool", "reference-type"]
+terms: ['string-pool', 'reference-type', 'utf-8']
 sources:
   - title: 廖雪峰 Java 教程 · 字符串和编码
     url: https://liaoxuefeng.com/books/java/oop/core/string-encoding/index.html

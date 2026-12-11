@@ -7,7 +7,7 @@ order: 2
 level: 进阶
 tags: [MongoDB, 索引, 聚合, 事务, explain]
 updated: 2026-11-27
-terms: []
+terms: ['ttl']
 sources:
   - title: MongoDB Manual · Indexes
     url: https://www.mongodb.com/docs/manual/indexes/

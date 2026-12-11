@@ -8,7 +8,7 @@ level: 入门
 tags: [VS Code, DevTools, 本地服务器, UTF-8]
 updated: 2026-11-19
 mindmap: intro-env.mindmap.json
-terms: []
+terms: ['utf-8']
 sources:
   - title: MDN 学习区 · Web 开发入门
     url: https://developer.mozilla.org/zh-CN/docs/Learn_web_development

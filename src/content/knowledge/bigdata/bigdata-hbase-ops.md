@@ -7,7 +7,7 @@ order: 6
 level: 深入
 tags: [HBase, 运维, RegionServer, ZooKeeper, 快照]
 updated: 2026-11-27
-terms: []
+terms: ['hdfs']
 sources:
   - title: HBase Reference Guide · HBase Operations
     url: https://hbase.apache.org/book.html#operational

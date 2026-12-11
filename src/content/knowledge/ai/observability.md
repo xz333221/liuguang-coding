@@ -8,7 +8,7 @@ level: 进阶
 tags: [可观测性, 日志, 追踪, 灰度, Token 成本]
 updated: 2026-12-08
 mindmap: observability.mindmap.json
-terms: []
+terms: ['qps']
 sources:
   - title: OpenTelemetry · GenAI semantic conventions
     url: https://opentelemetry.io/docs/specs/semconv/gen-ai/

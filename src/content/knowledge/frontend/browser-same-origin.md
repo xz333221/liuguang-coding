@@ -8,7 +8,7 @@ level: 深入
 tags: [浏览器, 同源策略, CORS, iframe]
 updated: 2026-11-19
 mindmap: browser-same-origin.mindmap.json
-terms: []
+terms: ['cors']
 sources:
   - title: MDN · 同源策略
     url: https://developer.mozilla.org/zh-CN/docs/Web/Security/Same-origin_policy

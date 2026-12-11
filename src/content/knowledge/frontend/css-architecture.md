@@ -8,7 +8,7 @@ level: 进阶
 tags: [CSS, BEM, CSS Modules, Tailwind]
 updated: 2026-11-19
 mindmap: css-architecture.mindmap.json
-terms: [namespace]
+terms: ['namespace', 'css']
 sources:
   - title: MDN · CSS 参考
     url: https://developer.mozilla.org/zh-CN/docs/Web/CSS

@@ -7,7 +7,7 @@ order: 1
 level: 深入
 tags: [Iceberg, 表格式, 快照, 隐藏分区, Catalog]
 updated: 2026-11-26
-terms: []
+terms: ['rest']
 sources:
   - title: Apache Iceberg Documentation
     url: https://iceberg.apache.org/docs/latest/

@@ -9,7 +9,7 @@ tags: [Few-shot, 结构化输出, JSON Schema, 输出校验, 提示工程]
 quiz: [pe-1, pe-6]
 updated: 2026-12-08
 mindmap: prompt-few-shot.mindmap.json
-terms: []
+terms: ['json']
 sources:
   - title: OpenAI · Structured outputs
     url: https://platform.openai.com/docs/guides/structured-outputs

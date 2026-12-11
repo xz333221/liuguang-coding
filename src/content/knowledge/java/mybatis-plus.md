@@ -8,7 +8,7 @@ level: 进阶
 tags: [MyBatis, MyBatis-Plus, Mapper, CRUD]
 updated: 2026-11-20
 mindmap: mybatis-plus.mindmap.json
-terms: ["mybatis", "mybatis-plus", "mapper", "spring-boot"]
+terms: ['mybatis', 'mybatis-plus', 'mapper', 'spring-boot', 'sql']
 sources:
   - title: MyBatis 3 官方文档
     url: https://mybatis.org/mybatis-3/

@@ -8,7 +8,7 @@ level: 深入
 tags: [JPA, Hibernate, EntityManager, N+1, ORM]
 updated: 2026-11-20
 mindmap: jpa-hibernate.mindmap.json
-terms: ["jdk", "record", "identity"]
+terms: ['jdk', 'record', 'identity', 'sql', 'orm']
 sources:
   - title: Jakarta Persistence 规范
     url: https://jakarta.ee/specifications/persistence/

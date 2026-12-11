@@ -7,7 +7,7 @@ order: 7
 level: 入门
 tags: [Linux, 进程, 端口, 内存, load average]
 updated: 2026-11-22
-terms: []
+terms: ['oom']
 sources:
   - title: Linux man-pages · procps ps(1)
     url: https://man7.org/linux/man-pages/man1/ps.1.html

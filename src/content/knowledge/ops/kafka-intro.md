@@ -7,7 +7,7 @@ order: 1
 level: 入门
 tags: [Kafka, KRaft, 消息队列, 分区, 副本]
 updated: 2026-11-26
-terms: []
+terms: ['rpc']
 sources:
   - title: Apache Kafka Documentation
     url: https://kafka.apache.org/documentation/

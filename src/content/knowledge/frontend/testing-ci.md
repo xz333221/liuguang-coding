@@ -8,7 +8,7 @@ level: 进阶
 tags: [覆盖率, CI, GitHub Actions, flaky, 门禁]
 updated: 2026-11-19
 mindmap: testing-ci.mindmap.json
-terms: []
+terms: ['ci']
 sources:
   - title: Vitest · Coverage
     url: https://vitest.dev/guide/coverage

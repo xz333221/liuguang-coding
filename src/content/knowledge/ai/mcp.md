@@ -8,7 +8,7 @@ level: 进阶
 tags: [MCP, Model Context Protocol, 工具接入, Host, Server]
 updated: 2026-12-08
 mindmap: mcp.mindmap.json
-terms: []
+terms: ['rpc']
 sources:
   - title: Model Context Protocol · Specification
     url: https://modelcontextprotocol.io/specification

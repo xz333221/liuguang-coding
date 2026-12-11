@@ -8,7 +8,7 @@ level: 深入
 tags: [安全, XSS, 注入, 富文本]
 updated: 2026-11-19
 mindmap: security-xss.mindmap.json
-terms: []
+terms: ['url', 'xss']
 sources:
   - title: OWASP · Cross Site Scripting Prevention Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html

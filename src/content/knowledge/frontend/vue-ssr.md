@@ -8,7 +8,7 @@ level: 深入
 tags: [Vue 3, SSR, hydration, renderToString, Nuxt]
 updated: 2026-11-26
 mindmap: vue-ssr.mindmap.json
-terms: []
+terms: ['ssr']
 sources:
   - title: Vue 3 源码 · server-renderer
     url: https://github.com/vuejs/core/tree/main/packages/server-renderer/src

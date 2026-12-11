@@ -8,7 +8,7 @@ level: 深入
 tags: [SSR, SSG, hydration, islands, 渲染模式]
 updated: 2026-11-19
 mindmap: framework-render-mode.mindmap.json
-terms: []
+terms: ['html', 'ssr']
 sources:
   - title: React 官方文档 · 服务端渲染
     url: https://zh-hans.react.dev/reference/react-dom/server

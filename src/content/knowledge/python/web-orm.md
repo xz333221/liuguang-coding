@@ -8,7 +8,7 @@ level: 进阶
 tags: [SQLAlchemy, ORM, Session, 事务, N+1, Alembic]
 updated: 2026-11-23
 mindmap: python-web-orm.mindmap.json
-terms: ["serialization", "exception", "context-manager", "value"]
+terms: ['serialization', 'exception', 'context-manager', 'value', 'orm']
 sources:
   - title: SQLAlchemy 官方文档 · 统一教程
     url: https://docs.sqlalchemy.org/en/20/tutorial/

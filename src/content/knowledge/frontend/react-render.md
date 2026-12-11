@@ -8,7 +8,7 @@ level: 深入
 tags: [React, Fiber, beginWork, completeWork, commit, 源码]
 updated: 2026-11-26
 mindmap: react-render.mindmap.json
-terms: []
+terms: ['dom']
 sources:
   - title: React 源码 · ReactFiberWorkLoop.js
     url: https://github.com/facebook/react/blob/main/packages/react-reconciler/src/ReactFiberWorkLoop.js

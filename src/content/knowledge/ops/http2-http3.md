@@ -8,7 +8,7 @@ level: 进阶
 tags: [HTTP/2, HTTP/3, QUIC, 多路复用, HPACK]
 updated: 2026-12-08
 mindmap: http2-http3.mindmap.json
-terms: []
+terms: ['tcp', 'http-2']
 sources:
   - title: MDN · HTTP/2
     url: https://developer.mozilla.org/zh-CN/docs/Web/HTTP/HTTP2

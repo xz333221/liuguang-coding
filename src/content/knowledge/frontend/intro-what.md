@@ -8,7 +8,7 @@ level: 入门
 tags: [前端, URL, DNS, HTTP, 渲染]
 updated: 2026-11-19
 mindmap: intro-what.mindmap.json
-terms: ["protocol", "runtime"]
+terms: ['protocol', 'runtime', 'html']
 sources:
   - title: MDN 学习区 · Web 开发入门
     url: https://developer.mozilla.org/zh-CN/docs/Learn_web_development

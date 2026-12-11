@@ -7,7 +7,7 @@ order: 2
 level: 进阶
 tags: [MySQL, 数据类型, 约束, 范式, 表设计]
 updated: 2026-11-24
-terms: []
+terms: ['json', 'utc']
 sources:
   - title: MySQL 8.4 Reference Manual · Data Types
     url: https://dev.mysql.com/doc/refman/8.4/en/data-types.html

@@ -8,7 +8,7 @@ level: 深入
 tags: [浏览器, DNS, TLS, HTTP 缓存]
 updated: 2026-11-19
 mindmap: browser-navigation.mindmap.json
-terms: ["protocol"]
+terms: ['protocol', 'tcp', 'dns', 'http-2']
 sources:
   - title: MDN · Web Performance
     url: https://developer.mozilla.org/zh-CN/docs/Web/Performance

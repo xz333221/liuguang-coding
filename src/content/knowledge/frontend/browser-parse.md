@@ -8,7 +8,7 @@ level: 深入
 tags: [浏览器, DOM, CSSOM, 渲染阻塞]
 updated: 2026-11-19
 mindmap: browser-parse.mindmap.json
-terms: []
+terms: ['dom']
 sources:
   - title: WHATWG · HTML Standard
     url: https://html.spec.whatwg.org/

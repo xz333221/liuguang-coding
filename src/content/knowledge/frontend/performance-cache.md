@@ -8,7 +8,7 @@ level: 进阶
 tags: [性能, 缓存, Cache-Control, CDN, ETag]
 updated: 2026-11-19
 mindmap: performance-cache.mindmap.json
-terms: []
+terms: ['cdn']
 sources:
   - title: MDN · Cache-Control
     url: https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Reference/Headers/Cache-Control

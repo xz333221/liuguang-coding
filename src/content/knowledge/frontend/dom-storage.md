@@ -8,7 +8,7 @@ level: 进阶
 tags: [DOM, Cookie, localStorage, IndexedDB]
 updated: 2026-11-19
 mindmap: dom-storage.mindmap.json
-terms: []
+terms: ['api']
 sources:
   - title: MDN · HTTP Cookie
     url: https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/Cookies

@@ -7,7 +7,7 @@ order: 1
 level: 入门
 tags: [DNS, dig, CNAME, TTL, 域名解析]
 updated: 2026-11-26
-terms: []
+terms: ['dns', 'ttl']
 sources:
   - title: RFC 1034 · Domain Names
     url: https://www.rfc-editor.org/rfc/rfc1034

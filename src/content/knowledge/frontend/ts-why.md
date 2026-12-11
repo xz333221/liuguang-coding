@@ -8,7 +8,7 @@ level: 入门
 tags: [TypeScript, 类型检查, tsc, strict]
 updated: 2026-11-19
 mindmap: ts-why.mindmap.json
-terms: []
+terms: ['typescript']
 sources:
   - title: TypeScript · The Basics
     url: https://www.typescriptlang.org/docs/handbook/2/basics.html

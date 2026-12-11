@@ -8,7 +8,7 @@ level: 进阶
 tags: [HTTP 缓存, Cache-Control, ETag, CDN, 代理]
 updated: 2026-12-08
 mindmap: http-cache.mindmap.json
-terms: []
+terms: ['cdn']
 sources:
   - title: MDN · HTTP caching
     url: https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Caching

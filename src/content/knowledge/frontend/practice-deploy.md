@@ -8,7 +8,7 @@ level: 进阶
 tags: [部署, CDN, 缓存, CI, 回滚]
 updated: 2026-11-19
 mindmap: practice-deploy.mindmap.json
-terms: []
+terms: ['spa']
 sources:
   - title: Vite 中文文档 · 构建生产版本
     url: https://cn.vite.dev/guide/build.html

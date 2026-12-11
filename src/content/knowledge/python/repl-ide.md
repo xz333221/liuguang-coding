@@ -8,7 +8,7 @@ level: 入门
 tags: [REPL, 脚本, IDE, Jupyter, 调试]
 updated: 2026-11-23
 mindmap: python-intro-repl-ide.mindmap.json
-terms: ["runtime"]
+terms: ['runtime', 'ide']
 sources:
   - title: Python 官方文档 · 交互式解释器
     url: https://docs.python.org/zh-cn/3/tutorial/interpreter.html

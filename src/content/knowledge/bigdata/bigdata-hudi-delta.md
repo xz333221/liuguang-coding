@@ -7,7 +7,7 @@ order: 2
 level: 深入
 tags: [Hudi, Delta Lake, COW, MoR, 时间旅行]
 updated: 2026-11-26
-terms: []
+terms: ['acid']
 sources:
   - title: Apache Hudi Documentation
     url: https://hudi.apache.org/docs/overview/

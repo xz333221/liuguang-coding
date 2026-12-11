@@ -8,7 +8,7 @@ level: 进阶
 tags: [RESTful, API 设计, 状态码, 分页, 幂等]
 updated: 2026-12-08
 mindmap: restful-api.mindmap.json
-terms: []
+terms: ['url', 'rest']
 sources:
   - title: MDN · HTTP 方法
     url: https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Methods

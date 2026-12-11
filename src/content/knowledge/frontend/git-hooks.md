@@ -8,7 +8,7 @@ level: 进阶
 tags: [Git, Hooks, Husky, GitHub Actions, CI]
 updated: 2026-12-08
 mindmap: git-hooks.mindmap.json
-terms: []
+terms: ['ci']
 sources:
   - title: Git · Customizing Git Hooks
     url: https://git-scm.com/book/zh/v2/Git-自定义-Git-Git-钩子

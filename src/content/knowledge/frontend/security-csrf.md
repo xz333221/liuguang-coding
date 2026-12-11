@@ -8,7 +8,7 @@ level: 进阶
 tags: [安全, CSRF, Cookie, SameSite]
 updated: 2026-11-19
 mindmap: security-csrf.mindmap.json
-terms: []
+terms: ['csrf']
 sources:
   - title: OWASP · Cross-Site Request Forgery Prevention Cheat Sheet
     url: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
