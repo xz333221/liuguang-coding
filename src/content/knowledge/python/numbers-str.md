@@ -83,8 +83,8 @@ f"{0.25:.0%}"                     # '25%'
 
 ```mermaid
 flowchart LR
-  S["str<br/>Unicode 码点序列"] -->|encode('utf-8')| B["bytes<br/>UTF-8 字节序列"]
-  B -->|decode('utf-8')| S
+  S["str<br/>Unicode 码点序列"] -->|encode utf-8| B["bytes<br/>UTF-8 字节序列"]
+  B -->|decode utf-8| S
   S -->|写文本文件| F["文件 / 网络"]
   F -->|按字节读入| B
 ```
