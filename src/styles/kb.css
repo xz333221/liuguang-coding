@@ -3618,6 +3618,121 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
   background: var(--accent-soft);
 }
 
+/* Git 分支模型:事件按时序生长,分支线从上一处 HEAD 弯出 */
+.lg-sim-git-stage {
+  padding: 0.3rem 0.4rem 0.45rem;
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+.lg-git-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 420px;
+}
+
+.lg-git-lane-label {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.lg-git-lane-dot {
+  fill: var(--lg-git-c);
+  opacity: 0.9;
+}
+
+.lg-git-edge {
+  fill: none;
+  stroke: var(--lg-git-c);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: stroke-dashoffset 0.5s ease, opacity 0.25s ease;
+}
+
+.lg-git-edge.is-on {
+  stroke-dashoffset: 0;
+  opacity: 0.85;
+}
+
+.lg-git-node {
+  opacity: 0;
+  transform: scale(0.45);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+
+.lg-git-node.is-on {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.lg-git-core {
+  fill: var(--lg-git-c);
+  stroke: var(--surface);
+  stroke-width: 1.4;
+}
+
+.lg-git-ring {
+  fill: var(--surface);
+  stroke: var(--lg-git-c);
+  stroke-width: 2;
+}
+
+.lg-git-halo {
+  fill: none;
+  stroke: var(--lg-git-c);
+  stroke-width: 1.2;
+  opacity: 0;
+}
+
+.lg-git-node.is-current .lg-git-halo {
+  opacity: 0.45;
+}
+
+.lg-git-tag {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+
+.lg-git-tag.is-on {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lg-git-tag-box {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-opacity: 0.5;
+}
+
+.lg-git-tag-text {
+  fill: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.lg-sim-git-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-git-edge,
+  .lg-git-node,
+  .lg-git-tag {
+    transition: none;
+  }
+}
+
 @media (max-width: 640px) {
   .lg-sim-loop,
   .lg-sim-gc {

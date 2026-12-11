@@ -38,7 +38,7 @@ export function simPlugin(warn: (message: string) => void = console.warn) {
       const name = (node.meta ?? '').trim().split(/\s+/).filter(Boolean)[0] ?? ''
       if (!name || !isSimName(name)) {
         warn(
-          `[markdown-sim] 未知模拟器「${name || '(空)'}」${where(ctx)}，按普通代码块渲染。可用：sampling / context-window / event-loop / thread-pool / gc / box-model / flex`,
+          `[markdown-sim] 未知模拟器「${name || '(空)'}」${where(ctx)}，按普通代码块渲染。可用：sampling / context-window / event-loop / thread-pool / gc / box-model / flex / git-flows`,
         )
         return
       }

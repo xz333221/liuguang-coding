@@ -72,6 +72,12 @@ sources:
 
 ## 三种常见模型
 
+切到三种模型，播放一遍看分支怎么长、在哪合并。
+
+```sim git-flows
+{ "model": "git-flow" }
+```
+
 ### Git Flow
 
 分支角色多：
@@ -84,6 +90,31 @@ sources:
 
 适合有明确版本号、需要同时维护多个发布版本的产品。缺点是分支多、合并路径长，持续部署团队会觉得很重。
 
+```mermaid
+gitGraph
+  commit id: "init"
+  branch develop
+  commit id: "D1"
+  branch feature/login
+  commit id: "F1"
+  commit id: "F2"
+  checkout develop
+  merge feature/login id: "M1"
+  branch release/1.0
+  commit id: "R1"
+  checkout main
+  merge release/1.0 id: "M2" tag: "v1.0"
+  checkout develop
+  merge release/1.0 id: "M3"
+  checkout main
+  branch hotfix/1.0.1
+  commit id: "H1"
+  checkout main
+  merge hotfix/1.0.1 id: "M4" tag: "v1.0.1"
+  checkout develop
+  merge hotfix/1.0.1 id: "M5"
+```
+
 ### GitHub Flow
 
 只保留 `main` 与短生命周期的特性分支：
@@ -95,9 +126,34 @@ sources:
 
 流程简单，适合 Web 产品与持续部署。要求主干始终可发布，特性分支尽量在几天内合并。
 
+```mermaid
+gitGraph
+  commit id: "init"
+  branch feature/search
+  commit id: "S1"
+  commit id: "S2"
+  checkout main
+  merge feature/search id: "M1"
+  commit id: "D1"
+  branch feature/cart
+  commit id: "C1"
+  checkout main
+  merge feature/cart id: "M2"
+  commit id: "D2"
+```
+
 ### Trunk-based
 
 所有人直接向 `main`（或极短分支）提交，靠特性开关控制未完成功能是否对外可见。要求自动化测试与 CI 足够强，否则主干容易被破坏。
+
+```mermaid
+gitGraph
+  commit id: "C1"
+  commit id: "C2" tag: "v1.0"
+  commit id: "C3"
+  commit id: "C4" tag: "v1.1"
+  commit id: "C5"
+```
 
 | 模型 | 分支数量 | 发布节奏 | 适用 |
 |---|---|---|---|

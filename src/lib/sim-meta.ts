@@ -40,6 +40,10 @@ export const SIM_META = {
     title: 'Flex 布局',
     hint: '方向、对齐与 flex-grow 实时改一块真实布局，尺寸从渲染结果里读',
   },
+  'git-flows': {
+    title: '分支模型',
+    hint: '三种模型各走一遍：拉分支、提交、合并、打 tag，看路径差在哪',
+  },
 } as const satisfies Record<string, SimMeta>
 
 export type SimName = keyof typeof SIM_META

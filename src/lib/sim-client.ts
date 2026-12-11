@@ -9,6 +9,7 @@ import { mountContextWindow } from './sim/context-window'
 import { mountEventLoop } from './sim/event-loop'
 import { mountFlex } from './sim/flex'
 import { mountGc } from './sim/gc'
+import { mountGitFlows } from './sim/git-flows'
 import { mountSampling } from './sim/sampling'
 import { mountThreadPool } from './sim/thread-pool'
 
@@ -22,6 +23,7 @@ const REGISTRY: Record<SimName, Mount> = {
   gc: mountGc,
   'box-model': mountBoxModel,
   flex: mountFlex,
+  'git-flows': mountGitFlows,
 }
 
 function readConfig(node: HTMLElement): Record<string, unknown> {
