@@ -1,6 +1,6 @@
 ---
 title: 组件测试：Testing Library
-summary: '组件测试在 jsdom 里渲染真实 DOM，验证的是用户能看到和做到的事：输入、点击、出现什么文案。查询按无障碍语义走，getByRole 优先，class 名与 data-testid 是兜底。交互用 userEvent，它按真实顺序派发键盘与指针事件；异步等待交给 findBy 与 waitFor，别把点击放入 waitFor 里，回调会被反复执行。'
+summary: '组件测试在 jsdom 里渲染真实 DOM，验证的是用户能看到和做到的事：输入、点击、出现什么文案。查询按无障碍语义走，getByRole 优先，class 名与 data-testid 是兜底。交互用 userEvent，它按真实顺序派发键盘与指针事件；异步等待交给 findBy 与 waitFor，点击放进 waitFor 里，回调会被反复执行。'
 category: frontend
 node: frontend-testing-component
 order: 93

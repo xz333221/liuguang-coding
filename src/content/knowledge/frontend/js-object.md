@@ -179,7 +179,7 @@ p.greet()      // 'hi, a'
 
 `extends` 把两条链都接上：`Object.getPrototypeOf(Child.prototype)` 是 `Parent.prototype`，`Object.getPrototypeOf(Child)` 是 `Parent`。子类构造函数里必须先 `super()` 再用 `this`，因为 `this` 由父类创建。
 
-## 别改内置原型
+## 内置原型上的修改风险
 
 往 `Object.prototype` 上加方法，所有对象都会继承它。后果有三个：`for...in` 会多遍历一项、和别人的库撞名时很难查、内置对象的属性查找变慢。
 
@@ -194,4 +194,4 @@ p.greet()      // 'hi, a'
 - `new` 四步：建对象、连原型、执行构造函数、按返回值决定结果；
 - `instanceof` 沿原型链查构造函数是否出现过；
 - `class` 是原型的语法，方法不可枚举，`#` 字段是真正的私有；
-- 不要改 `Object.prototype`，纯字典用 `Object.create(null)`。
+- 改 `Object.prototype` 会污染所有对象，纯字典用 `Object.create(null)`。

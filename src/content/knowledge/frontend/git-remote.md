@@ -1,6 +1,6 @@
 ---
 title: 远程协作：fetch、pull、push 与变基
-summary: '远程协作围绕 fetch、pull、push 三个动作：fetch 只更新远程跟踪分支，pull 等于 fetch 加合并，push 把本地提交送到远端。合并与变基各有适用场景，已共享分支不要随意改写历史，强推要用 --force-with-lease。'
+summary: '远程协作围绕 fetch、pull、push 三个动作：fetch 只更新远程跟踪分支，pull 等于 fetch 加合并，push 把本地提交送到远端。合并与变基各有适用场景，已共享分支的历史不能随意改写，强推要用 --force-with-lease。'
 category: collab
 node: collab-git-remote
 order: 205

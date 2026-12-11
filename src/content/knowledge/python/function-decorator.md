@@ -68,7 +68,7 @@ flowchart TD
 
 装饰器在**定义时**执行一次，把函数替换掉；包装逻辑在**每次调用时**执行。这两件事要分清，否则会误以为装饰器里的代码每调一次跑一次。
 
-## functools.wraps：别丢掉元数据
+## functools.wraps：元数据的保留
 
 上面的 `wrapper` 把原函数的 `__name__`、`__doc__`、`__module__`、`__annotations__` 都盖掉了。`work.__name__` 会变成 `wrapper`，日志和 `help()` 都失真。标准做法是加 `functools.wraps`：
 

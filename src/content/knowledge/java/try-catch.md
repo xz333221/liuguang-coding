@@ -52,7 +52,7 @@ try {
 - 从上到下匹配第一个类型兼容的 catch，进入后其余 catch 跳过；
 - 无论是否抛出异常、是否被捕获，finally 都执行(除非 JVM 退出，如 `System.exit`)。
 
-## 多 catch：子类必须在前
+## 多 catch：子类在前
 
 catch 按声明顺序匹配，父类写在前面会把子类全部拦截，导致子类 catch 永远进不去，编译器直接报错：
 
@@ -116,7 +116,7 @@ try (FileReader fr = new FileReader("a.txt");
 
 如果 try 块抛了异常 A,close 时又抛了异常 B,Java 不会让 B 覆盖 A：主异常仍是 A,B 被记为 A 的**抑制异常**(suppressed exception)，可用 `A.getSuppressed()` 取回。这保证了真正的业务异常不被资源关闭异常掩盖。
 
-## 不要吞异常
+## 吞异常丢掉了什么
 
 ```java
 catch (Exception e) {
@@ -129,9 +129,9 @@ catch (Exception e) {
 ## 小结
 
 - try 抛异常后其后语句不执行；catch 按声明顺序匹配，子类在前；
-- finally 总执行，适合释放资源；不要在 finally 里 return 或吞异常；
+- finally 总执行，适合释放资源；在里面 return 或吞异常会覆盖原有结果；
 - try-with-resources 自动 close AutoCloseable 资源，多资源逆序关闭；
 - close 抛出的异常记为主异常的 suppressed，不覆盖主异常；
-- 禁止空 catch。
+- 空 catch 一律视为缺陷。
 
 下一篇讲自定义异常：什么时候该定义自己的异常类型，以及抛出的时机。

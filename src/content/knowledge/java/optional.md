@@ -1,6 +1,6 @@
 ---
 title: Optional 与空值处理
-summary: 'Optional 是"返回值可能为空"的容器：of/ofNullable/empty 创建，map/flatMap/filter 转换，orElse/orElseGet/orElseThrow 取值；不要用作字段/参数/集合元素，避免 isPresent+get 反模式。'
+summary: 'Optional 是"返回值可能为空"的容器：of/ofNullable/empty 创建，map/flatMap/filter 转换，orElse/orElseGet/orElseThrow 取值；不宜用作字段/参数/集合元素，isPresent+get 是反模式。'
 category: java
 node: java-functional-optional
 order: 48
@@ -80,7 +80,7 @@ opt.orElse(expensive());
 opt.orElseGet(() -> expensive());
 ```
 
-## 反模式：不要这样用
+## 反模式：常见误用
 
 - **isPresent + get**：等价于 null 检查还更啰嗦，失去 Optional 意义；用 map/orElse/ifPresent 替代；
 - **用作字段**：Optional 不可序列化，作字段增加负担；字段用可空类型 + 文档说明；

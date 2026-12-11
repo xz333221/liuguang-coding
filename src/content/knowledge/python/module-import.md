@@ -111,7 +111,7 @@ handler = getattr(module, "handle")
 handler(payload)
 ```
 
-`import_module` 接受字符串，返回模块对象，支持包内相对导入(传 `package=` 参数)。不要用 `eval`、`exec` 拼接 import 语句，那既不安全也无法被工具分析。
+`import_module` 接受字符串，返回模块对象，支持包内相对导入(传 `package=` 参数)。用 `eval`、`exec` 拼接 import 语句既不安全，也无法被工具分析。
 
 插件系统里通常配合白名单与接口约定：配置里只允许出现已注册的名字，导入后检查是否实现了预期方法，不要直接执行用户提供的任意模块名。
 

@@ -73,7 +73,7 @@ CSRF 的前提是 Cookie 会被自动带上，所以缩小 Cookie 的作用范�
 | `HttpOnly` | 脚本读不到，`document.cookie` 为空 |
 | `Max-Age` / `Expires` | 不写则是会话 Cookie，关浏览器即失效 |
 
-`Domain` 别乱写。一旦设成父域，任何子域的 XSS 都能读到它，而且子域被接管时攻击者能直接种一个同名 Cookie 覆盖。会话 Cookie 只给当前主机，配 `__Host-` 前缀最稳：
+`Domain` 的范围一旦设成父域，任何子域的 XSS 都能读到它，而且子域被接管时攻击者能直接种一个同名 Cookie 覆盖。会话 Cookie 只给当前主机，配 `__Host-` 前缀最稳：
 
 ```http
 Set-Cookie: __Host-sid=abc; Secure; HttpOnly; Path=/; SameSite=Lax
@@ -81,7 +81,7 @@ Set-Cookie: __Host-sid=abc; Secure; HttpOnly; Path=/; SameSite=Lax
 
 `__Host-` 要求 `Secure` + `Path=/` + 不带 `Domain`，三条缺一条浏览器就丢弃。这意味着没有子域能覆盖它。
 
-`Path` 只限定 Cookie 的发送范围。同源的脚本可以往任意路径写 Cookie，也可以用一个隐藏的 `iframe` 指向 `/admin` 让 Cookie 被带上。不要用 `Path` 当权限隔离。
+`Path` 只限定 Cookie 的发送范围，不构成权限隔离。同源的脚本可以往任意路径写 Cookie，也可以用一个隐藏的 `iframe` 指向 `/admin` 让 Cookie 被带上。
 
 ## 同步器令牌
 

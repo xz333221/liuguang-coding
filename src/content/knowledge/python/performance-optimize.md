@@ -1,6 +1,6 @@
 ---
 title: 优化手段：缓存 / 向量化 / 算法
-summary: '优化按收益排序：算法与数据结构 > 减少解释器开销 > 缓存 > 底层加速；内置函数与推导式为什么快；lru_cache 的边界；字符串拼接与 IO 批处理；别用可读性换微小收益。'
+summary: '优化按收益排序：算法与数据结构 > 减少解释器开销 > 缓存 > 底层加速；内置函数与推导式为什么快；lru_cache 的边界；字符串拼接与 IO 批处理；可读性不该换微小收益。'
 category: python
 node: python-performance-optimize
 order: 61

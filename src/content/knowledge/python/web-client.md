@@ -44,7 +44,7 @@ resp.raise_for_status()            # 4xx/5xx 抛 HTTPError
 
 要点：
 
-- **必须设置 timeout**：默认没有超时，网络无响应会永久挂起；
+- **timeout 是必备项**：默认没有超时，网络无响应会永久挂起；
 - `json=` 参数自动序列化并设置头部，`data=` 发送表单或原始体；
 - `raise_for_status()` 把 4xx/5xx 转成异常，不调用时状态码只是数字；
 - `resp.json()` 解析失败会抛 JSONDecodeError，对不可信响应先检查 content-type。

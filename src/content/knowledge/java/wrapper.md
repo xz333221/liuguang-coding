@@ -46,7 +46,7 @@ flowchart LR
 
 所有包装类都是**不可变类**：内部值 private final，造出来就不变。所以它们能放心当 Map 的 key、放心共享。比较内容用 equals，别用 ==(缓存巧合的原理见 3.2 节常量池那篇)。
 
-## 创建：用 valueOf，别 new
+## 创建：valueOf 静态工厂
 
 ```java
 Integer n1 = Integer.valueOf(100);      // 推荐

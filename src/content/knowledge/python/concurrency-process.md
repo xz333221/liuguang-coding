@@ -111,7 +111,7 @@ shared = manager.dict()          # 由管理进程代理的共享字典
 | `Manager` | 共享 dict/list 等复杂对象，开销较大 |
 | 共享内存 `shared_memory` | 大块数值数据，避免复制 |
 
-数据跨进程要序列化，大对象反复传递会成为瓶颈。能"每个子进程独立处理一份数据"就不要"频繁交换中间结果"；必须交换时，考虑批量传输或共享内存。
+数据跨进程要序列化，大对象反复传递会成为瓶颈。「每个子进程独立处理一份数据」比「频繁交换中间结果」更省；需要交换时，考虑批量传输或共享内存。
 
 ## 任务粒度与开销
 
@@ -136,7 +136,7 @@ with ProcessPoolExecutor() as pool:
 | 爬虫 + 解析(IO + CPU 混合) | 进程内起线程/异步拉取，进程池算 CPU |
 | 共享状态的实时更新 | 线程 + 锁，或用队列解耦 |
 
-混合场景常见做法：用 `asyncio` 负责 IO，把 CPU 段交给 `ProcessPoolExecutor`(通过 `run_in_executor` 或 `asyncio.to_thread` 之外的进程池)。不要让进程池承担本该异步的等待。
+混合场景常见做法：用 `asyncio` 负责 IO，把 CPU 段交给 `ProcessPoolExecutor`(通过 `run_in_executor` 或 `asyncio.to_thread` 之外的进程池)。进程池不该承担本该异步的等待。
 
 ## 常见问题
 

@@ -51,7 +51,7 @@ mysql -h 10.0.0.12 -u app -p app_db
 2. 确认连接是否走 TLS，非 TLS 时首次认证需要 RSA 公钥交换；
 3. 确实无法升级时，才考虑在服务端开启 `--mysql-native-password=ON`，并接受它的安全弱点。
 
-不要为了省事把新账号建在旧插件上，后续大版本会再次受阻。
+把新账号建在旧插件上省一时的事，后续大版本会再次受阻。
 
 ## 最小初始化
 
@@ -74,7 +74,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE
 - host 用网段而不是 `%`，把账号限制在应用所在网络；
 - 业务账号默认只给 DML，DDL 交给迁移账号；
 - 8.0 之后 `GRANT` 会立即生效，`FLUSH PRIVILEGES` 通常不需要；
-- 不要用 root 跑应用，root 只用于本机运维。
+- 应用账号与 root 分开，root 只用于本机运维。
 
 ## 字符集与时区
 

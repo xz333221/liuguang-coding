@@ -166,7 +166,7 @@ withTimeout(slow, 100).catch((e) => console.log(e.message));
 
 超时后原请求还在跑，它的结果被 `race` 丢掉。要连请求一起停，得把 `signal` 传进 `fetch`，或者在 `timeout` 落定时手动 `abort`。
 
-## 不要嵌套 then
+## then 嵌套的代价
 
 ```js
 // 错：外层 then 立刻 fulfilled(undefined)，内层的错误也传不出去

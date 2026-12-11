@@ -66,7 +66,7 @@ async function search(q) {
 
 在组件里， 这个 `latest` 既不能写进函数体 (`let latest = 0` 每次渲染都会重置成 0)， 也不能是模块级变量 (多个组件会互相踩)。React 用 `useRef(0)` 跨渲染保留， Vue 用 `ref` 或者干脆放到 `setup` 外层。
 
-## 取消在途请求
+## 在途请求的取消
 
 第 7 章讲 `AbortController` 那篇拆过 signal 的细节， 这里只看它在竞态里的用法： 新请求发出前， 把上一个取消。
 

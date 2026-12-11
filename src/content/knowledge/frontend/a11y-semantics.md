@@ -91,7 +91,7 @@ el.addEventListener('keydown', (event) => {
 
 `preventDefault` 是为了阻止空格滚动页面。这段代码依然缺 `disabled` 状态、表单提交和焦点样式，所以能用 `button` 时不要写它。
 
-## 焦点必须看得见
+## 焦点可见性
 
 `outline: none` 是最常见的可访问性事故。设计稿上那圈蓝框不好看，一行 CSS 删掉，键盘用户就彻底失去位置感。
 

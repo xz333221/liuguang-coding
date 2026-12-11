@@ -80,7 +80,7 @@ resolve(location.pathname)
 - `popstate` 要监听，浏览器的后退按钮改的是地址栏，不会触发点击；
 - `pushState` 只改地址不刷新，页面内容得自己重新渲染；按 F5 时服务器会收到 `/orders/42`，静态托管上没有这个文件就是 404，得靠部署层的 history fallback 兜底，第 20 章讲部署那篇会展开。
 
-## 请求收口到一个函数
+## 请求收口：单一入口
 
 `fetch` 有个反直觉的地方：404 和 500 都算「请求成功」,Promise 照样 resolve，只有断网、DNS 失败、被中止才 reject。
 

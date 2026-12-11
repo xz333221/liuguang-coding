@@ -85,7 +85,7 @@ BigDecimal y = new BigDecimal("3");
 x.divide(y);   // ArithmeticException!10/3 除不尽
 ```
 
-除不尽时，BigDecimal 拒绝给一个「无限位」的结果，直接抛异常。必须指定保留几位、怎么舍入：
+除不尽时，BigDecimal 拒绝给一个「无限位」的结果，直接抛异常。保留几位与舍入方式都是必填参数：
 
 ```java
 x.divide(y, 2, RoundingMode.HALF_UP);   // 3.33,四舍五入保留 2 位

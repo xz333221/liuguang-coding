@@ -25,7 +25,7 @@ sources:
 
 这一篇的写法都作用在 `head` 或资源加载上，不产生可见内容，看结果只能靠 DevTools 的 Elements 与 Network 面板，所以下面的代码块保持只读，不生成预览。
 
-## charset 必须早
+## charset 的位置为什么重要
 
 `<meta charset="utf-8">` 声明文档的字符编码。解析器读到这条声明才会切换解码方式，因此它必须出现在 `head` 的前 1024 个字节内，放在 `title` 与其他内容之前。
 
@@ -52,7 +52,7 @@ HTTP 响应头的 `Content-Type` 也带 charset，且优先级更高；`meta` �
 
 预期：手机打开页面时，布局宽度与屏幕宽度一致，文字保持设定大小，不会整体缩小。
 
-不要加 `user-scalable=no` 或 `maximum-scale=1`：它们禁止用户放大，降低可访问性。响应式布局还需要 CSS 媒体查询配合，第 3 章会展开。
+`user-scalable=no` 与 `maximum-scale=1` 会禁止用户放大，降低可访问性。响应式布局还需要 CSS 媒体查询配合，第 3 章会展开。
 
 ## description 与 Open Graph
 

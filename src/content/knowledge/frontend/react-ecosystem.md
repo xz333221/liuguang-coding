@@ -61,7 +61,7 @@ const router = createBrowserRouter([
 - TanStack Query/SWR 管理请求、缓存、重试、失效；
 - 组件通过 key 订阅，避免手写 loading/error；
 - 缓存按 staleTime 与 invalidate 控制；
-- 不要把接口数据复制进 Redux，容易出现两份真相。
+- 接口数据复制进 Redux 会出现两份真相。
 
 ## 客户端全局状态
 

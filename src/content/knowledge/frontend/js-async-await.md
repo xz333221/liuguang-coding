@@ -158,7 +158,7 @@ console.log('循环结束');
 
 还有一个隐蔽的变体：在 `for` 循环里 `await` 一个本该并发的请求，代码能跑，只是慢。写完看一遍循环体，问一句「这一轮依赖上一轮的结果吗」。
 
-## 别让 async 吞掉异常
+## async 里的异常去哪了
 
 `button.addEventListener('click', async () => { await submitForm(); })` 这行代码不会报错，也不会提示失败。事件系统不关心回调返回的 Promise，失败的表单提交就这样静默消失。改成 `submitForm().catch(err => showToast(err.message))`，把拒绝显式交给一个能处理的地方。
 

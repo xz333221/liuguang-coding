@@ -126,9 +126,9 @@ groupingBy 是业务里最高频的收集器：按某字段分桶统计。
 
 `stream().parallel()` 或 `parallelStream()` 用 ForkJoinPool 分片并行。适用：数据量大、单元素处理重、无共享可变状态、操作可结合(如 reduce 的 op 满足结合律)。不适用：小数据、有副作用、依赖顺序(findFirst/limit 语义变化)、共享可变累加器。
 
-不要默认开并行；先测量，确认收益再开。线程安全与顺序语义是并行的代价。
+并行不是默认选项：先测量，确认收益再开。线程安全与顺序语义是并行的代价。
 
-## 不要在 Stream 里改源
+## 在 Stream 里改源的结果
 
 流水线中修改源集合或外部可变状态会破坏语义并可能抛 ConcurrentModificationException。需要副作用时用 forEach 明确表达，而非 map/filter 里偷偷改。
 

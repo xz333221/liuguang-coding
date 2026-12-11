@@ -143,7 +143,7 @@ modal-wrap 的 z-index 是 1，toast 是 10，两者在根上下文里比较，t
 
 sticky 容易写了却不生效，检查以下几点：
 
-1. 必须指定阈值，至少写 top、bottom、left、right 中的一个，只写 position: sticky 不会产生任何效果；
+1. 阈值是必要条件：至少写 top、bottom、left、right 中的一个，只写 position: sticky 不会产生任何效果；
 2. 最近的滚动祖先必须是真正滚动的那一层，祖先设置 overflow: hidden 或 overflow: auto 会改变参照，甚至让 sticky 失效；
 3. 父容器必须有足够高度，元素滚到父容器末端就会被带走，父容器与元素等高时没有可固定的区间；
 4. 元素自身不能是 display: inline，行内盒不适合作为 sticky 容器。

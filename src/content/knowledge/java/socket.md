@@ -59,7 +59,7 @@ try (Socket s = new Socket("localhost", 8080);
 }
 ```
 
-accept 与 read 都阻塞，因此一连接一线程；高并发用 NIO/Netty(上一篇)。务必设置超时 `setSoTimeout`，避免永久挂起。
+accept 与 read 都阻塞，因此一连接一线程；高并发用 NIO/Netty(上一篇)。超时 `setSoTimeout` 是必备项，否则连接会永久挂起。
 
 ## UDP:DatagramSocket
 

@@ -92,7 +92,7 @@ sources:
 
 - 服务器渲染的页面，首屏 HTML 里可以直接带 `data-theme`，脚本只负责读本地存储纠正，这样连脚本都不需要等。
 - `localStorage` 在部分浏览器的隐私模式下 `setItem` 抛 `QuotaExceededError`，不包 `try` 会让整段脚本中断，后续逻辑全不执行。
-- 切换时给 `html` 加一个 `transition: background-color 200ms` 会产生「整页渐变」的观感，变慢且闪；不要给根元素加过渡。
+- 切换时给 `html` 加一个 `transition: background-color 200ms` 会产生「整页渐变」的观感，变慢且闪；过渡不该加在根元素上。
 
 切换本身只是改一个属性：
 

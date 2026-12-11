@@ -1,6 +1,6 @@
 ---
 title: 错误处理与调试
-summary: '抛 Error 实例而不是字符串，只有它带调用栈。catch 只处理认识的错误，finally 里不要 return。自定义错误用 cause 保留原始异常，异步边界会切断 try/catch。'
+summary: '抛 Error 实例而不是字符串，只有它带调用栈。catch 只处理认识的错误，finally 里的 return 会覆盖原有结果。自定义错误用 cause 保留原始异常，异步边界会切断 try/catch。'
 category: frontend
 node: frontend-js-error
 order: 35
@@ -85,7 +85,7 @@ function g() {
 g()  // 'swallowed',错误消失了,外面根本不知道出过事
 ```
 
-`finally` 总是执行，里面的 `return` 直接覆盖 `try` 的返回值，连异常也能吞掉。它只用来做清理：关连接、清定时器、复原状态。不要在里面 `return`。
+`finally` 总是执行，里面的 `return` 直接覆盖 `try` 的返回值，连异常也能吞掉。它只用来做清理：关连接、清定时器、复原状态，`return` 不在其中。
 
 ## 自定义错误与 cause
 
@@ -116,7 +116,7 @@ try {
 }
 ```
 
-继承 `Error` 时要把 `name` 改成自己的类名，否则日志里全是 `Error`，一眼看不出是哪类问题。必须 `extends Error`，只造一个带 `message` 的普通对象 `instanceof` 不成立。
+继承 `Error` 时要把 `name` 改成自己的类名，否则日志里全是 `Error`，一眼看不出是哪类问题。`extends Error` 是硬性条件：只造一个带 `message` 的普通对象，`instanceof` 不成立。
 
 `cause` 是 ES2022 的选项，控制台会展开显示，日志系统也能读到。写法上把上下文写进 `message`，把原始错误放进 `cause`，两层信息都不丢。
 

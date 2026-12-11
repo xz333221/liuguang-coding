@@ -64,8 +64,8 @@ JVM 加载一个类的时候，得知道去哪个目录找对应的 `.class` 文
 
 注意两点，都是老教程留下的易错点：
 
-- 不要在系统环境变量里设全局 `CLASSPATH`，那样会影响机器上所有 Java 程序。需要指定就在启动时用 `-cp`，用完即走；
-- 不要把 Java 核心库加进 classpath。`String`、`ArrayList` 这些类 JVM 自己知道去哪找，不用你操心。
+- 系统环境变量里的全局 `CLASSPATH` 会影响机器上所有 Java 程序；需要指定就在启动时用 `-cp`，用完即走；
+- Java 核心库不需要加进 classpath：`String`、`ArrayList` 这些类 JVM 自己知道去哪找。
 
 ## 包名就是目录层级
 

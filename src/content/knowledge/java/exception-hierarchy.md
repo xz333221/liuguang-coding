@@ -74,7 +74,7 @@ Error 表示运行环境本身出了严重问题，例如：
 - `OutOfMemoryError`：堆内存耗尽，无法再分配对象；
 - `StackOverflowError`：方法调用层数过深，栈空间耗尽(常见于无终止条件的递归)。
 
-这类问题不是业务逻辑能修复的，捕获它们通常没有意义。不要写 `catch (Error e)` 或 `catch (Throwable t)` 去兜底，那会把内存耗尽这类致命状态也吞掉，让程序带着损坏的状态继续运行。
+这类问题不是业务逻辑能修复的，捕获它们通常没有意义。用 `catch (Error e)` 或 `catch (Throwable t)` 兜底会把内存耗尽这类致命状态也吞掉，让程序带着损坏的状态继续运行。
 
 ## Exception：程序可以处理的异常
 
@@ -131,7 +131,7 @@ RuntimeException 及其子类是 unchecked 异常，编译器不强制处理。�
 
 一个经验法则：在当前层能给出有意义的处理(重试、降级、提示用户)就捕获；处理不了就用 throws 交给上层，让知道上下文的人决定。最底层工具方法通常 throws，最外层入口( Controller、main)统一兜底记录日志。
 
-不要捕获后什么都不做(空 catch)，那等于把错误信息丢弃，后续排查会非常困难。
+捕获后什么都不做(空 catch)等于把错误信息丢弃，后续排查会非常困难。
 
 ## 小结
 
@@ -139,6 +139,6 @@ RuntimeException 及其子类是 unchecked 异常，编译器不强制处理。�
 - Error 是 JVM 层面严重问题，不捕获；
 - checked 异常编译期强制捕获或 throws 声明，代表可预期的外部失败；
 - unchecked(RuntimeException)不强制，多代表编程错误，应修复而非掩盖；
-- 能处理就捕获，处理不了就向上抛；禁止空 catch。
+- 能处理就捕获，处理不了就向上抛；空 catch 一律视为缺陷。
 
 下一篇讲 try-catch-finally 的执行顺序，以及自动关闭资源的 try-with-resources。

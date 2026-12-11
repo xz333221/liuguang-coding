@@ -1,6 +1,6 @@
 ---
 title: 开发环境：编辑器、浏览器与 DevTools
-summary: '写前端只需要一个编辑器和一款浏览器。本文说明 VS Code 的必要插件、DevTools 五个面板各看什么、如何用 npx serve 或 Live Server 启动本地静态服务器，以及为什么不要用 file:// 打开带模块或 fetch 的页面。'
+summary: '写前端只需要一个编辑器和一款浏览器。本文说明 VS Code 的必要插件、DevTools 五个面板各看什么、如何用 npx serve 或 Live Server 启动本地静态服务器，以及 file:// 打开带模块或 fetch 的页面为什么会失败。'
 category: frontend
 node: frontend-intro-env
 order: 2
@@ -78,7 +78,7 @@ npx serve .
 
 普通刷新可能命中缓存。样式或脚本改了却没有变化时，用硬刷新绕过缓存：Windows 上是 `Ctrl + Shift + R`，macOS 上是 `Cmd + Shift + R`。也可以在 DevTools 的 Network 面板勾选「Disable cache」，保持开发者工具打开时始终重新请求。
 
-## 为什么不要用 file:// 打开
+## file:// 打开页面的限制
 
 普通 HTML 用 `file://` 打开没有明显问题，一旦页面使用 ES 模块或 `fetch`，就会失败。
 

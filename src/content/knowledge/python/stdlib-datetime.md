@@ -111,7 +111,7 @@ datetime.fromtimestamp(ts, timezone.utc)  # 注意必须给 tz
 
 `timestamp()` 对 naive 时间会按本地时区解释，结果依赖运行环境；`fromtimestamp` 不给 tz 会返回本地 naive 时间。两端必须显式指定时区，否则同一秒数在不同机器上转出不同时间。
 
-数据库存储优先用带时区类型(PostgreSQL 的 `timestamptz`)，或统一存 UTC；不要存"本地时间字符串"，除非同时存了时区名。
+数据库存储优先用带时区类型(PostgreSQL 的 `timestamptz`)，或统一存 UTC；本地时间字符串只在同时存了时区名时才可靠。
 
 ## 常见问题
 

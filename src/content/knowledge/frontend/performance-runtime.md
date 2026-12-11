@@ -72,7 +72,7 @@ async function renderInChunks(rows, chunkSize = 200) {
 }
 ```
 
-写兼容分支是必要的，`scheduler` 不是所有浏览器都有。不要用 `requestIdleCallback` 做这类「用户等着看结果」的活：它只在真正空闲时执行，页面忙的时候可能一直拖到 `timeout` 才跑。
+写兼容分支是必要的，`scheduler` 不是所有浏览器都有。`requestIdleCallback` 不适合这类「用户等着看结果」的活：它只在真正空闲时执行，页面忙的时候可能一直拖到 `timeout` 才跑。
 
 | 让路方式 | 恢复速度 | 适用 |
 | --- | --- | --- |

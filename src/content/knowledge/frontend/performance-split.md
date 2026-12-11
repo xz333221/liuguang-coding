@@ -1,6 +1,6 @@
 ---
 title: 代码分割、懒加载与预取
-summary: '首屏只需要入口和当前路由那一小部分代码。用 import() 切出按需块，按路由而不是按文件分，再用 modulepreload 提前拿当前页依赖、prefetch 在空闲时备好下一页，别让预取变成新的带宽竞争。'
+summary: '首屏只需要入口和当前路由那一小部分代码。用 import() 切出按需块，按路由而不是按文件分，再用 modulepreload 提前拿当前页依赖、prefetch 在空闲时备好下一页，预取过度会成为新的带宽竞争。'
 category: frontend
 node: frontend-performance-split
 order: 87

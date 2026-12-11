@@ -125,7 +125,7 @@ JMM 用 happens-before 关系定义"一个操作的结果对另一个操作可�
 
 满足 happens-before 才保证可见；否则即使"时间上先发生"也不保证看见。这是判断并发代码正确性的形式化工具。
 
-## 双重检查单例：为什么必须 volatile
+## 双重检查单例：volatile 防什么
 
 ```java
 class Singleton {

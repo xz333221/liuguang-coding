@@ -121,7 +121,7 @@ export const useCart = defineStore('cart', () => {
 | 跨页面、跨组件共享 | Pinia |
 | 服务端请求缓存 | TanStack Query 等 |
 
-不要把所有状态都放入全局 store。局部状态留在组件里，跨页面共享再抽 store。
+全局 store 只适合跨页面共享的状态，局部状态留在组件里，跨页面共享再抽 store。
 
 ## 常见问题
 

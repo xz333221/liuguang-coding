@@ -60,7 +60,7 @@ s2 = s.replace("Hello", "Hi")   # 新对象,s 不变
 | replace(old, new) | 替换，返回新串 |
 | encode()/bytes.decode() | str ↔ bytes |
 
-join 是连接的正确姿势：`"-".join(["a","b"])` 得 "a-b"；不要用循环 += 拼接大量字符串(每次产生新对象，O(n²))。
+join 是连接的正确姿势：`"-".join(["a","b"])` 得 "a-b"；循环 += 拼接大量字符串会每次产生新对象，复杂度 O(n²)。
 
 ## f-string 格式化
 

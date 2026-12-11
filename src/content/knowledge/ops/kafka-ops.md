@@ -76,7 +76,7 @@ log.segment.bytes=1073741824
 - controller 无法完成选举；
 - 副本全部不可用。
 
-需要恢复 broker 或等待 ISR 重新同步。不要用 unclean 选举“强行恢复”，可能丢数据。
+需要恢复 broker 或等待 ISR 重新同步。用 unclean 选举“强行恢复”可能丢数据。
 
 ### 消费延迟
 
@@ -108,4 +108,4 @@ kafka-configs.sh --bootstrap-server localhost:9092 --describe --entity-type topi
 - 监控重点是未同步/离线分区、消费 lag 与磁盘；
 - 磁盘按副本数放大，保留策略要同时看时间与容量；
 - 故障处置先保数据，再恢复可用性；
-- 不要用 unclean 选举掩盖副本问题。
+- unclean 选举会掩盖副本问题。

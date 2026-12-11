@@ -50,7 +50,7 @@ Computed 标签给出最终计算值，`width`、`margin`、`font-size` 都是�
 
 这里的修改只作用在当前文档的内存副本上，刷新即还原。它用来验证猜测，不用来改代码。
 
-## Network：看请求
+## Network：请求与响应
 
 打开 Network 后刷新页面，列表才有内容。顶部筛选栏点 `Fetch/XHR` 可以滤掉图片字体，表头右键能加 `Priority`、`Protocol`、`Initiator` 这些列。
 

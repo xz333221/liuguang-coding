@@ -66,7 +66,7 @@ return <Page initialProps={{ userId, secretKey: process.env.SECRET }} />;
 
 需要防篡改就交给 HTTPS 加服务端会话。需要在客户端证明「这个请求来自我的 App」，用平台提供的证明机制(Android 的 Play Integrity、iOS 的 App Attest)，不要自己在前端算哈希。
 
-## 鉴权判定必须在服务端
+## 鉴权判定的位置
 
 这一条最常被违反，因为前端的权限代码写起来很自然：
 

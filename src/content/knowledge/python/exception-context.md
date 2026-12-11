@@ -70,7 +70,7 @@ def opened(path, mode="r", encoding=None):
         f.close()                    # 退出时执行,异常路径也覆盖
 ```
 
-`yield` 之前是 `__enter__` 阶段，之后是 `__exit__` 阶段。必须用 try/finally 包住 yield，否则 with 块里抛异常时，`f.close()` 不会执行。
+`yield` 之前是 `__enter__` 阶段，之后是 `__exit__` 阶段。yield 需要用 try/finally 包住，否则 with 块里抛异常时，`f.close()` 不会执行。
 
 如果 with 块里抛异常，异常会在 `yield` 处被重新抛出，生成器里可以捕获：
 

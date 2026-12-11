@@ -129,7 +129,7 @@ with open("out.csv", "w", newline="", encoding="utf-8") as f:
 
 要点：
 
-- **必须 `newline=""`**：否则 Windows 上会多出空行，这是 csv 模块的硬性要求；
+- **`newline=""` 是硬性要求**：否则 Windows 上会多出空行；
 - `DictReader`/`DictWriter` 按表头读写，比下标更稳；
 - 含逗号、引号、换行的字段由 csv 模块自动加引号，不要手工拼接；
 - 中文用 `utf-8`，给 Excel 打开时可能需要 `utf-8-sig`(带 BOM)；

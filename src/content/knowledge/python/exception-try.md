@@ -78,7 +78,7 @@ def g():
         print("清理")   # 打印后仍返回 1
 ```
 
-不要在 finally 里写 return、break、continue：它会吞掉异常，也让返回值难以预测。finally 只做清理与收尾。
+finally 里的 return、break、continue 会吞掉异常，也让返回值难以预测。finally 只做清理与收尾。
 
 ## 顺序与粒度
 

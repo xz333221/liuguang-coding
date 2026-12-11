@@ -90,7 +90,7 @@ btn.addEventListener('keydown', (event) => {
 
 `aria-describedby` 提供的是描述，播报在名称之后，通常用来关联错误提示或格式说明，不能拿它当名称。
 
-## 状态属性必须同步
+## 状态属性与视觉的同步
 
 `aria-expanded`、`aria-pressed`、`aria-selected`、`aria-checked` 都是状态，值要和界面同步，否则读屏说的是旧状态。
 
@@ -151,7 +151,7 @@ notify('已保存')
 
 另一个问题是频繁更新。列表过滤时每个字符都改一次 live 区域，读屏会连续播报，用户什么都听不清。加防抖，或只在结果稳定后播一次「共 12 条结果」。
 
-## 什么时候必须用 ARIA
+## ARIA 的适用条件
 
 原生元素表达不了组合关系时，ARIA 就是唯一选择：标签页的 `role="tablist"` 与 `role="tab"`、组合框的 `role="combobox"`、树的 `role="treeitem"`，还要配套方向键、Home/End、焦点跟随选中这些交互。
 
