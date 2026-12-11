@@ -5,7 +5,7 @@
 // 成同样的标记。两边共用这一份,避免结构与 data-* 约定漂移。
 //
 // 首屏只输出高亮后的静态代码 + 一份 JSON 源码,不加载任何运行时;
-// 交互全部由 playground-client.ts 在点「运行」时接管。
+// 交互全部由 playground-client.ts 接管:html 滚到可见处就自动渲染,js / python 点「运行」才执行。
 
 import { highlight } from './highlight'
 
@@ -29,9 +29,9 @@ const LABELS: Record<PlaygroundMode, string> = {
   python: 'Python',
 }
 
-const HINTS: Record<PlaygroundMode, string> = {
+/** html 的预览是默认行为,不需要任何说明文案,所以没有条目 */
+const HINTS: Partial<Record<PlaygroundMode, string>> = {
   js: '单文件 JS · console 输出在下方',
-  html: '沙箱 iframe 自动渲染 · 不用点运行',
   python: 'Python（Pyodide）· 首次运行才下载运行时',
 }
 
@@ -119,17 +119,18 @@ function editorHtml(mode: PlaygroundMode, sources: Sources): string {
 
 /**
  * 输出区。
- * - html：预览先行,滚到可见处由客户端自动生成 iframe,工具条只留「刷新」;
+ * - html：预览先行,滚到可见处由客户端自动生成 iframe,编辑内容变化会自动重建;
+ *   工具条留「运行」,想立刻用当前代码重跑一次并看这一轮 console 就点它;
  * - js / python：点「运行」才有输出,所以先藏起来。
  */
 function outHtml(mode: PlaygroundMode): string {
   if (mode === 'html') {
-    return `<div class="lg-pg-out" data-pg-out><div class="lg-pg-out-bar"><span>预览</span><span class="lg-pg-out-note">沙箱渲染</span><button type="button" class="lg-pg-clear" data-pg-refresh>刷新</button></div><div class="lg-pg-frame" data-pg-frame></div><div class="lg-pg-log" data-pg-log aria-live="polite" hidden></div></div>`
+    return `<div class="lg-pg-out" data-pg-out><div class="lg-pg-out-bar"><span>预览</span><button type="button" class="lg-pg-out-run" data-pg-run>运行</button></div><div class="lg-pg-frame" data-pg-frame></div><div class="lg-pg-log" data-pg-log aria-live="polite" hidden></div></div>`
   }
   return `<div class="lg-pg-out" data-pg-out hidden><div class="lg-pg-out-bar"><span>输出</span><button type="button" class="lg-pg-clear" data-pg-clear>清空</button></div><div class="lg-pg-frame" data-pg-frame hidden></div><div class="lg-pg-log" data-pg-log aria-live="polite"></div></div>`
 }
 
-/** html 不需要「运行」:预览是默认行为,重复放一个按钮只会让人不知道该点哪个 */
+/** html 的预览已经跟随编辑实时更新,顶部只留「重置 / 编辑」,不再放第二个「运行」 */
 function actionsHtml(mode: PlaygroundMode): string {
   const run =
     mode === 'html'
@@ -146,9 +147,10 @@ export async function playgroundHtml(options: PlaygroundOptions): Promise<string
   const { mode, lang, code } = options
   const sources = sourcesOf(mode, code, options.parts)
   const highlighted = await highlight(code, lang)
+  const hint = HINTS[mode]
 
   return `<div class="lg-pg" data-pg data-mode="${mode}">
-<div class="lg-pg-bar"><span class="lg-pg-tag">${LABELS[mode]}</span><span class="lg-pg-hint">${HINTS[mode]}</span>${actionsHtml(mode)}</div>
+<div class="lg-pg-bar"><span class="lg-pg-tag">${LABELS[mode]}</span>${hint ? `<span class="lg-pg-hint">${hint}</span>` : '<span class="lg-pg-gap"></span>'}${actionsHtml(mode)}</div>
 <div class="lg-pg-view" data-pg-view>${highlighted}</div>
 <div class="lg-pg-edit" data-pg-editor hidden>${editorHtml(mode, sources)}</div>
 ${outHtml(mode)}

@@ -216,7 +216,11 @@ function bridgeScript(): string {
     try { parent.postMessage({ lgPg: 1, kind: 'error', text: '未处理的 Promise 拒绝: ' + fmt(event.reason) }, '*') } catch (e) {}
   })
   function reportHeight() {
-    try { parent.postMessage({ lgPg: 1, kind: 'height', text: String(document.documentElement.scrollHeight) }, '*') } catch (e) {}
+    // 用 body 的高度而不是 documentElement.scrollHeight:后者永远不小于 iframe 视口,
+    // 一旦长高就再也回不去,编辑改成短内容时预览会留一大片空白。
+    var body = document.body
+    var height = Math.max(body.scrollHeight, Math.ceil(body.getBoundingClientRect().height))
+    try { parent.postMessage({ lgPg: 1, kind: 'height', text: String(height) }, '*') } catch (e) {}
   }
   window.addEventListener('load', reportHeight)
   setTimeout(reportHeight, 120)
@@ -250,7 +254,9 @@ function buildDocument(sources: Record<string, string>): string {
 
   const userScript = sources.js ? `<script>${sources.js}</script>` : ''
 
-  return `<!doctype html><html lang="zh-CN" data-theme="${vars.theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${base}</style><style>${sources.css ?? ''}</style></head><body>${sources.html ?? ''}${bridgeScript()}${userScript}</body></html>`
+  // 桥放进 head:HTML 页签里内联的 <script> 在解析 body 时就跑,晚一步挂 console
+  // 钩子就抓不到它的输出;放 head 也不会插进 body,免得打乱用户 CSS 的 :first-child。
+  return `<!doctype html><html lang="zh-CN" data-theme="${vars.theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${base}</style><style>${sources.css ?? ''}</style>${bridgeScript()}</head><body>${sources.html ?? ''}${userScript}</body></html>`
 }
 
 function bind(root: HTMLElement) {
@@ -261,15 +267,14 @@ function bind(root: HTMLElement) {
   const logBox = root.querySelector<HTMLElement>('[data-pg-log]')
   const frameBox = root.querySelector<HTMLElement>('[data-pg-frame]')
   const runBtn = root.querySelector<HTMLButtonElement>('[data-pg-run]')
-  const refreshBtn = root.querySelector<HTMLButtonElement>('[data-pg-refresh]')
   const editBtn = root.querySelector<HTMLButtonElement>('[data-pg-edit]')
   const resetBtn = root.querySelector<HTMLButtonElement>('[data-pg-reset]')
   const clearBtn = root.querySelector<HTMLButtonElement>('[data-pg-clear]')
   const sourceNode = root.querySelector<HTMLScriptElement>('[data-pg-source]')
 
   if (!view || !editor || !output || !logBox) return
-  // html 的预览是自动的,没有「运行」按钮;javascript / python 仍然要它
-  if (mode !== 'html' && !runBtn) return
+  // 三种模式都有「运行」:html 在预览工具条里,js / python 在顶部
+  if (!runBtn) return
 
   const panes = Array.from(root.querySelectorAll<HTMLTextAreaElement>('[data-pg-part]'))
   const original: Record<string, string> = (() => {
@@ -309,6 +314,11 @@ function bind(root: HTMLElement) {
   let cmMounted = false
   let cmMounting = false
 
+  // 编辑内容变化的出口:html 模式接上防抖重渲染,其它模式是空操作
+  let sourceChanged: () => void = () => {}
+  // html 模式的立即重渲染(重置后要马上回到原始代码的效果)
+  let rerenderHtml: ((force?: boolean) => void) | null = null
+
   const activeView = () => {
     const pane = panes.find((item) => !item.hidden) ?? panes[0]
     return pane ? cmViews.get(pane) : undefined
@@ -339,7 +349,9 @@ function bind(root: HTMLElement) {
           langs[index],
           kit.highlight,
           kit.updateListener.of((update) => {
-            if (update.docChanged) pane.value = update.state.doc.toString()
+            if (!update.docChanged) return
+            pane.value = update.state.doc.toString()
+            sourceChanged()
           }),
           kit.contentAttributes.of({ 'aria-label': pane.getAttribute('aria-label') ?? '代码' }),
           kit.theme,
@@ -408,6 +420,8 @@ function bind(root: HTMLElement) {
         cmView.dispatch({ changes: { from: 0, to: cmView.state.doc.length, insert: value } })
       }
     }
+    // 原生 textarea 改值不会触发 input 事件,这里补一次;预览要跟着回原始代码
+    rerenderHtml?.()
   })
 
   clearBtn?.addEventListener('click', clearLog)
@@ -484,21 +498,57 @@ function bind(root: HTMLElement) {
   }
 
   // html:预览是默认行为。滚到可见处才建 iframe,一页多个也不会同时渲染;
-  // 「刷新」用当前编辑内容重建 srcdoc,顺带清掉上一轮的 console 输出。
+  // 编辑内容一变就防抖重建 srcdoc,不用点任何按钮。
   if (mode === 'html') {
     output.hidden = false
     if (frameBox) frameBox.hidden = false
 
+    let lastKey: string | null = null
     let rendered = false
-    const render = () => {
+
+    /** 内容与上次渲染一致就不重建;iframe 复用同一个,只换 srcdoc */
+    const render = (force = false) => {
+      const sources = values()
+      const key = JSON.stringify(sources)
+      if (!force && key === lastKey) return
+      lastKey = key
       rendered = true
-      renderHtml(values())
+      clearLog()
+      renderHtml(sources)
     }
+    rerenderHtml = render
 
     // 主题切换时用同一份代码重建,预览里的底色/文字色跟着变
     watchTheme(() => {
-      if (rendered && lastSources) renderHtml(lastSources)
+      if (!rendered || !lastSources) return
+      clearLog()
+      renderHtml(lastSources)
     })
+
+    // 实时预览:输入停顿 300ms 才重建,不要每键都来一次;
+    // 输入法组合期间先不渲染,compositionend 后再补,避免半截代码闪一下。
+    let composing = false
+    let timer: number | undefined
+    const schedule = () => {
+      if (composing) return
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => {
+        timer = undefined
+        if (composing) return
+        render()
+      }, 300)
+    }
+    sourceChanged = schedule
+
+    editor.addEventListener('compositionstart', () => {
+      composing = true
+    })
+    editor.addEventListener('compositionend', () => {
+      composing = false
+      schedule()
+    })
+    // CodeMirror 的改动走 updateListener;退化成原生 textarea 时靠 input 事件
+    for (const pane of panes) pane.addEventListener('input', schedule)
 
     if (typeof IntersectionObserver === 'function') {
       const observer = new IntersectionObserver(
@@ -513,11 +563,6 @@ function bind(root: HTMLElement) {
     } else {
       render()
     }
-
-    refreshBtn?.addEventListener('click', () => {
-      clearLog()
-      render()
-    })
   }
 
   const runJs = (code: string) => {
@@ -562,8 +607,12 @@ function bind(root: HTMLElement) {
     }
   }
 
-  // html 块没有这个按钮(预览自动跑),这里只剩 js / python
-  runBtn?.addEventListener('click', () => {
+  // html 的「运行」在预览工具条里:立刻用当前代码重跑一次,console 也换成这一轮的
+  runBtn.addEventListener('click', () => {
+    if (mode === 'html') {
+      rerenderHtml?.(true)
+      return
+    }
     clearLog()
     output.hidden = false
     const sources = values()

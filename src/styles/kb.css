@@ -2492,13 +2492,26 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
   text-transform: uppercase;
 }
 
-/* html 预览工具条:左边「预览」,中间弱化的说明靠右,最右是刷新 */
-.lg-pg-out-note {
+/* html 的顶部工具条没有说明文案,留一个弹性空位把操作推到右边 */
+.lg-pg-gap {
   flex: 1;
-  margin-right: 0.9rem;
-  text-align: right;
-  letter-spacing: 0.04em;
+}
+
+/* html 预览工具条:左边「预览」,右边「运行」(用当前代码重跑一次) */
+.lg-pg-out-run {
+  padding: 0.12rem 0.62rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.68rem;
+  letter-spacing: 0;
   text-transform: none;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.lg-pg-out-run:hover {
+  filter: brightness(1.06);
 }
 
 .lg-pg-clear {
