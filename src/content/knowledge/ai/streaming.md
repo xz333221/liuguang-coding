@@ -8,7 +8,7 @@ level: 进阶
 tags: [流式输出, SSE, 中断, AbortController, 增量渲染]
 updated: 2026-12-08
 mindmap: streaming.mindmap.json
-terms: []
+terms: [sse, event-source]
 sources:
   - title: MDN · Server-sent events
     url: https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events
@@ -45,6 +45,8 @@ data: {"id":"cmpl-1","delta":"，有什么可以帮你？"}
 
 data: [DONE]
 ```
+
+EventSource 是浏览器内置的 SSE 客户端，服务端每推一条消息它就触发一次事件。
 
 浏览器端可以用 `EventSource`，但 POST 请求与自定义头支持有限；工程里更常用 `fetch` + `ReadableStream` 读取响应体，再按行解析。
 

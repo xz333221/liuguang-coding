@@ -271,4 +271,56 @@ export const commonTerms: Term[] = [
       '在原对象上直接修改内容的操作，执行完对象还是原来那一个。这类方法通常返回 None / void，以免调用方误以为拿到了新对象。',
     related: ['reference', 'mutable-immutable'],
   },
+  {
+    id: 'sse',
+    term: 'SSE',
+    en: 'Server-Sent Events',
+    aliases: ['服务器发送事件'],
+    group: 'common',
+    plain:
+      '服务器单向把消息推给浏览器，走一条一直不结束的普通 HTTP 连接。浏览器只管收，服务端有新内容就往下写。',
+    formal:
+      'WHATWG HTML 规范里的服务器发送事件:客户端发起 GET 请求，服务端以 text/event-stream 持续返回事件流，浏览器按 data / event / id / retry 字段解析。',
+    misread: '以为它和 WebSocket 一样能双向通信。SSE 只有服务端到客户端这一个方向。',
+    related: ['protocol', 'event-source', 'websocket'],
+    source: {
+      title: 'MDN · 使用服务器发送事件',
+      url: 'https://developer.mozilla.org/zh-CN/docs/Web/API/Server-sent_events/Using_server-sent_events',
+    },
+  },
+  {
+    id: 'event-source',
+    term: 'EventSource',
+    en: 'EventSource',
+    aliases: ['EventSource API'],
+    group: 'common',
+    plain:
+      '浏览器自带的 SSE 客户端对象。new EventSource(url) 连上之后，服务器每推一条消息它就触发一次事件，连接断了会自己重连。',
+    formal:
+      'WHATWG HTML 定义的接口:以 GET 请求建立 text/event-stream 连接，把 data / event / id / retry 字段解析成事件;断线后按 retry 的间隔重连，并带上 Last-Event-ID。',
+    misread:
+      '以为它能发任意请求、也能双向通信。它只支持 GET、不能自定义请求头，而且只能收服务端的推送。',
+    related: ['sse', 'websocket'],
+    source: {
+      title: 'MDN · EventSource',
+      url: 'https://developer.mozilla.org/zh-CN/docs/Web/API/EventSource',
+    },
+  },
+  {
+    id: 'websocket',
+    term: 'WebSocket',
+    en: 'WebSocket',
+    aliases: ['WebSocket 协议'],
+    group: 'common',
+    plain:
+      '一次 HTTP 握手之后，这条连接升级成常开的通道，客户端和服务端随时都能互发消息。',
+    formal:
+      'RFC 6455 定义的协议:客户端用 HTTP Upgrade 请求升级，服务端返回 101 Switching Protocols 后改用帧(frame)格式传输，连接保持全双工。',
+    misread: '以为它和 SSE 一样只是服务端单向推送。WebSocket 是双向的，两个方向都能主动发。',
+    related: ['sse', 'protocol', 'event-source'],
+    source: {
+      title: 'RFC 6455 · WebSocket',
+      url: 'https://www.rfc-editor.org/rfc/rfc6455',
+    },
+  },
 ]

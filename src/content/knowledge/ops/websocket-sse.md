@@ -8,7 +8,7 @@ level: 进阶
 tags: [WebSocket, SSE, 长连接, 推送, 实时]
 updated: 2026-12-08
 mindmap: websocket-sse.mindmap.json
-terms: []
+terms: [sse, event-source, websocket]
 sources:
   - title: MDN · WebSocket
     url: https://developer.mozilla.org/zh-CN/docs/Web/API/WebSockets_API
@@ -62,6 +62,8 @@ event: done
 data: {"url":"/files/1"}
 
 ```
+
+EventSource 是浏览器内置的 SSE 客户端，连上后由服务端逐条推送事件。
 
 浏览器用 `EventSource` 自动重连，也可以像 AI 流式输出那样用 `fetch` 读取流。
 

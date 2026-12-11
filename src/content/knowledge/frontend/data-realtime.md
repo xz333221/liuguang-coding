@@ -8,7 +8,7 @@ level: 进阶
 tags: [WebSocket, SSE, 实时, 重连]
 updated: 2026-11-19
 mindmap: data-realtime.mindmap.json
-terms: [protocol]
+terms: [protocol, sse, event-source, websocket]
 sources:
   - title: MDN · WebSocket
     url: https://developer.mozilla.org/zh-CN/docs/Web/API/WebSocket
@@ -150,6 +150,8 @@ data: 第二行
 ```
 
 规则不多： `data:` 是内容， 多行会拼成一行用 `\n` 连接； `event:` 指定事件名； `id:` 会存下来， 重连时通过 `Last-Event-ID` 请求头发回去； `retry:` 指定重连间隔毫秒数。每条消息之间用一个空行分隔。
+
+浏览器内置的 SSE 客户端就是 EventSource，连上之后服务器每推一条消息它就触发一次事件，断了会自己重连。
 
 ```js
 const es = new EventSource('/api/stream', { withCredentials: true });
