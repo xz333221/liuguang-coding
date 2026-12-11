@@ -67,19 +67,18 @@ input[type="email"] { border-color: #999; }
 
 组合器不改变匹配条件，而是描述两个选择器之间的结构关系。以一段菜单为例：
 
-```html
+```html run
+<style>
+  .menu li { padding: 8px 12px; }               /* 后代:menu 内任意层级的 li */
+  .menu > li { border-bottom: 1px solid #eee; }  /* 子:只匹配 menu 的直接子元素 */
+  li + li { margin-top: 4px; }                   /* 相邻兄弟:紧接在 li 后面的 li */
+  li.active ~ li { color: #999; }                /* 通用兄弟:active 之后的所有 li */
+</style>
 <ul class="menu">
   <li>首页</li>
   <li class="active">文档</li>
   <li>关于</li>
 </ul>
-```
-
-```css
-.menu li { padding: 8px 12px; }               /* 后代:menu 内任意层级的 li */
-.menu > li { border-bottom: 1px solid #eee; }  /* 子:只匹配 menu 的直接子元素 */
-li + li { margin-top: 4px; }                   /* 相邻兄弟:紧接在 li 后面的 li */
-li.active ~ li { color: #999; }                /* 通用兄弟:active 之后的所有 li */
 ```
 
 四者的差别在于匹配范围。后代选择器用空格，能跨越任意层级；子选择器用 `>`，只向下看一层；相邻兄弟用 `+`，要求两个元素同级且紧挨；通用兄弟用 `~`，要求同级但不要求紧挨。运行上面的代码，前两条规则给三个 `li` 加上内边距和分隔线，`li + li` 从第二项开始增加上间距，`.active ~ li` 只把「关于」变成灰色。

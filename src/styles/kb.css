@@ -2492,6 +2492,15 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
   text-transform: uppercase;
 }
 
+/* html 预览工具条:左边「预览」,中间弱化的说明靠右,最右是刷新 */
+.lg-pg-out-note {
+  flex: 1;
+  margin-right: 0.9rem;
+  text-align: right;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
 .lg-pg-clear {
   color: var(--muted);
   font-size: 0.7rem;

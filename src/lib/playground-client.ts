@@ -261,12 +261,15 @@ function bind(root: HTMLElement) {
   const logBox = root.querySelector<HTMLElement>('[data-pg-log]')
   const frameBox = root.querySelector<HTMLElement>('[data-pg-frame]')
   const runBtn = root.querySelector<HTMLButtonElement>('[data-pg-run]')
+  const refreshBtn = root.querySelector<HTMLButtonElement>('[data-pg-refresh]')
   const editBtn = root.querySelector<HTMLButtonElement>('[data-pg-edit]')
   const resetBtn = root.querySelector<HTMLButtonElement>('[data-pg-reset]')
   const clearBtn = root.querySelector<HTMLButtonElement>('[data-pg-clear]')
   const sourceNode = root.querySelector<HTMLScriptElement>('[data-pg-source]')
 
-  if (!view || !editor || !output || !logBox || !runBtn) return
+  if (!view || !editor || !output || !logBox) return
+  // html 的预览是自动的,没有「运行」按钮;javascript / python 仍然要它
+  if (mode !== 'html' && !runBtn) return
 
   const panes = Array.from(root.querySelectorAll<HTMLTextAreaElement>('[data-pg-part]'))
   const original: Record<string, string> = (() => {
@@ -285,6 +288,7 @@ function bind(root: HTMLElement) {
 
   const log = (kind: LogKind, text: string) => {
     output.hidden = false
+    logBox.hidden = false
     const line = document.createElement('div')
     line.className = 'lg-pg-line'
     line.dataset.kind = kind
@@ -295,6 +299,8 @@ function bind(root: HTMLElement) {
 
   const clearLog = () => {
     logBox.replaceChildren()
+    // html 的预览工具条不需要常驻空控制台,清空后收起来
+    if (mode === 'html') logBox.hidden = true
   }
 
   // 编辑态:原 textarea 藏起来当数据源,位置交给 CodeMirror
@@ -446,7 +452,8 @@ function bind(root: HTMLElement) {
     if (data.kind === 'height') {
       const height = Number(data.text)
       if (Number.isFinite(height)) {
-        iframe.style.height = `${Math.min(420, Math.max(120, height + 2))}px`
+        // 上限 480:整页骨架这类偏高的示例也能一次看全,再高就让 iframe 自己滚
+        iframe.style.height = `${Math.min(480, Math.max(120, height + 2))}px`
       }
       return
     }
@@ -455,23 +462,62 @@ function bind(root: HTMLElement) {
   }
   window.addEventListener('message', onMessage)
 
-  const runHtml = (sources: Record<string, string>) => {
-    if (!frameBox) return
-    if (!iframe) {
-      iframe = document.createElement('iframe')
-      iframe.className = 'lg-pg-iframe'
-      iframe.setAttribute('sandbox', 'allow-scripts')
-      iframe.setAttribute('title', '运行结果')
-      iframe.style.height = '160px'
-      frameBox.appendChild(iframe)
-      frameBox.hidden = false
-      // 主题切换时用同一份代码重建,预览里的底色/文字色跟着变
-      watchTheme(() => {
-        if (lastSources) iframe!.srcdoc = buildDocument(lastSources)
-      })
-    }
+  /** 建 iframe 只做一次;之后改 srcdoc 就等于「重新运行」 */
+  const ensureFrame = () => {
+    if (!frameBox) return null
+    if (iframe) return iframe
+    iframe = document.createElement('iframe')
+    iframe.className = 'lg-pg-iframe'
+    iframe.setAttribute('sandbox', 'allow-scripts')
+    iframe.setAttribute('title', '运行结果')
+    iframe.style.height = '160px'
+    frameBox.appendChild(iframe)
+    frameBox.hidden = false
+    return iframe
+  }
+
+  const renderHtml = (sources: Record<string, string>) => {
+    const frame = ensureFrame()
+    if (!frame) return
     lastSources = sources
-    iframe.srcdoc = buildDocument(sources)
+    frame.srcdoc = buildDocument(sources)
+  }
+
+  // html:预览是默认行为。滚到可见处才建 iframe,一页多个也不会同时渲染;
+  // 「刷新」用当前编辑内容重建 srcdoc,顺带清掉上一轮的 console 输出。
+  if (mode === 'html') {
+    output.hidden = false
+    if (frameBox) frameBox.hidden = false
+
+    let rendered = false
+    const render = () => {
+      rendered = true
+      renderHtml(values())
+    }
+
+    // 主题切换时用同一份代码重建,预览里的底色/文字色跟着变
+    watchTheme(() => {
+      if (rendered && lastSources) renderHtml(lastSources)
+    })
+
+    if (typeof IntersectionObserver === 'function') {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return
+          observer.disconnect()
+          if (!rendered) render()
+        },
+        { rootMargin: '200px 0px' },
+      )
+      observer.observe(root)
+    } else {
+      render()
+    }
+
+    refreshBtn?.addEventListener('click', () => {
+      clearLog()
+      render()
+    })
   }
 
   const runJs = (code: string) => {
@@ -495,6 +541,7 @@ function bind(root: HTMLElement) {
   }
 
   const runPython = async (code: string) => {
+    if (!runBtn) return
     const firstLoad = !pyodidePromise
     if (firstLoad) log('muted', '正在下载 Python 运行时(约 10 MB),之后会被浏览器缓存…')
 
@@ -515,14 +562,11 @@ function bind(root: HTMLElement) {
     }
   }
 
-  runBtn.addEventListener('click', () => {
+  // html 块没有这个按钮(预览自动跑),这里只剩 js / python
+  runBtn?.addEventListener('click', () => {
     clearLog()
     output.hidden = false
     const sources = values()
-    if (mode === 'html') {
-      runHtml(sources)
-      return
-    }
     if (mode === 'python') {
       void runPython(sources.code ?? '')
       return

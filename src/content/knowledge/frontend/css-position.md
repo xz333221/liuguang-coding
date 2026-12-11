@@ -150,25 +150,38 @@ sticky 容易写了却不生效，检查以下几点：
 
 ## 吸顶导航示例
 
-```html
+```html run
+<style>
+  body {
+    margin: 0;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 12px 20px;
+    background: #fff;
+    color: #1f2933;
+    border-bottom: 1px solid #ddd;
+  }
+</style>
 <header class="topbar">站点标题</header>
 <main>
-  <p>正文内容</p>
+  <p>正文内容 1</p>
+  <p>正文内容 2</p>
+  <p>正文内容 3</p>
+  <p>正文内容 4</p>
+  <p>正文内容 5</p>
+  <p>正文内容 6</p>
+  <p>正文内容 7</p>
+  <p>正文内容 8</p>
+  <p>正文内容 9</p>
+  <p>正文内容 10</p>
+  <p>正文内容 11</p>
+  <p>正文内容 12</p>
+  <p>正文内容 13</p>
+  <p>正文内容 14</p>
 </main>
-```
-
-```css
-body {
-  margin: 0;
-}
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  padding: 12px 20px;
-  background: #fff;
-  border-bottom: 1px solid #ddd;
-}
 ```
 
 预期结果：页面初始时 topbar 在顶部正常占位；向下滚动到它触碰视口顶部后，它固定在顶部，正文从下方滚过；滚动到 main 结束时，topbar 随父容器一起离开。背景色必须是不透明的，否则正文会透出来。

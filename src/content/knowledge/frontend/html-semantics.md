@@ -47,7 +47,7 @@ sources:
 
 选择依据是内容角色，样式交给 CSS。
 
-```html
+```html run
 <body>
   <header>
     <h1>前端知识库</h1>

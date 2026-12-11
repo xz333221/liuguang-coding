@@ -29,7 +29,11 @@ sources:
 
 `caption` 给表格一个标题；`thead`、`tbody`、`tfoot` 把行分成三组，分别表示表头、主体与汇总；`th` 的 `scope` 声明这个表头作用于列(`col`)还是行(`row`)。
 
-```html
+```html run
+<style>
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #666; padding: 4px 10px; }
+</style>
 <table>
   <caption>2026 年第一季度销量</caption>
   <thead>
@@ -110,7 +114,7 @@ sources:
 
 `select` 是下拉列表，`option` 的 `value` 是提交值，没有 `value` 时提交 `option` 的文本；`multiple` 允许按住 Ctrl 多选，`size` 控制可见行数。`textarea` 是多行文本，`rows` 与 `cols` 只给初始尺寸，实际大小由 CSS 决定。
 
-```html
+```html run
 <label for="city">城市</label>
 <select id="city" name="city">
   <option value="">请选择</option>

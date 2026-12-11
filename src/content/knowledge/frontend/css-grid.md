@@ -163,31 +163,30 @@ dense 会改变阅读顺序与键盘焦点顺序，正文内容不建议使用�
 
 把前面的区域声明组成完整示例：
 
-```html
+```html run
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "header header"
+      "sidebar main"
+      "footer footer";
+    min-height: 360px;
+    gap: 12px;
+  }
+  .page > header { grid-area: header; }
+  .page > aside  { grid-area: sidebar; }
+  .page > main   { grid-area: main; min-width: 0; }
+  .page > footer { grid-area: footer; }
+</style>
 <div class="page">
   <header>页头</header>
   <aside>侧栏</aside>
   <main>主内容</main>
   <footer>页脚</footer>
 </div>
-```
-
-```css
-.page {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto;
-  grid-template-areas:
-    "header header"
-    "sidebar main"
-    "footer footer";
-  min-height: 100vh;
-  gap: 12px;
-}
-.page > header { grid-area: header; }
-.page > aside  { grid-area: sidebar; }
-.page > main   { grid-area: main; min-width: 0; }
-.page > footer { grid-area: footer; }
 ```
 
 预期结果：页头与页脚横跨两列，中间一行左侧 220px 侧栏、右侧主内容占满剩余宽度；容器高度不足一屏时，中间行被 1fr 拉伸，页脚贴底。窗口变窄时，用一条媒体查询把 grid-template-columns 改成 1fr、并把区域图改成单列即可，下一节会系统处理响应式。

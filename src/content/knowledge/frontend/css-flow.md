@@ -32,20 +32,21 @@ sources:
 
 包含块(containing block)是元素计算尺寸与定位的参照矩形。普通块级元素的包含块通常是最近的块级祖先的内容盒。
 
-```html
+```html run
+<style>
+  .block {
+    background: #e8f0fe;
+    color: #1f2933;
+    padding: 8px;
+  }
+  span, em {
+    background: #fde8e8;
+    color: #1f2933;
+  }
+</style>
 <div class="block">块级元素独占一行</div>
 <div class="block">第二个块级元素另起一行</div>
 <p>段落里可以放 <span>行内元素</span>,它们<em>排在同一行</em>。</p>
-```
-
-```css
-.block {
-  background: #e8f0fe;
-  padding: 8px;
-}
-span, em {
-  background: #fde8e8;
-}
 ```
 
 预期结果：两个 div 各占一行且宽度撑满容器；span 与 em 和周围文字在同一行，背景只覆盖文字本身。
@@ -109,24 +110,23 @@ BFC(Block Formatting Context，块级格式化上下文)是一块独立的布局
 
 float 版本的侧栏加主内容：
 
-```html
+```html run
+<style>
+  .layout {
+    display: flow-root;
+  }
+  .sidebar {
+    float: left;
+    width: 200px;
+  }
+  .main {
+    margin-left: 200px;
+  }
+</style>
 <div class="layout">
   <aside class="sidebar">侧栏</aside>
   <main class="main">主内容</main>
 </div>
-```
-
-```css
-.layout {
-  display: flow-root;
-}
-.sidebar {
-  float: left;
-  width: 200px;
-}
-.main {
-  margin-left: 200px;
-}
 ```
 
 侧栏宽度写死，主内容与侧栏的间距要靠 margin 补齐，元素顺序也受浮动方向限制。

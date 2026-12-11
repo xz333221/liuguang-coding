@@ -31,7 +31,7 @@ const LABELS: Record<PlaygroundMode, string> = {
 
 const HINTS: Record<PlaygroundMode, string> = {
   js: '单文件 JS · console 输出在下方',
-  html: '在沙箱 iframe 里渲染 · console 输出在下方',
+  html: '沙箱 iframe 自动渲染 · 不用点运行',
   python: 'Python（Pyodide）· 首次运行才下载运行时',
 }
 
@@ -118,6 +118,27 @@ function editorHtml(mode: PlaygroundMode, sources: Sources): string {
 }
 
 /**
+ * 输出区。
+ * - html：预览先行,滚到可见处由客户端自动生成 iframe,工具条只留「刷新」;
+ * - js / python：点「运行」才有输出,所以先藏起来。
+ */
+function outHtml(mode: PlaygroundMode): string {
+  if (mode === 'html') {
+    return `<div class="lg-pg-out" data-pg-out><div class="lg-pg-out-bar"><span>预览</span><span class="lg-pg-out-note">沙箱渲染</span><button type="button" class="lg-pg-clear" data-pg-refresh>刷新</button></div><div class="lg-pg-frame" data-pg-frame></div><div class="lg-pg-log" data-pg-log aria-live="polite" hidden></div></div>`
+  }
+  return `<div class="lg-pg-out" data-pg-out hidden><div class="lg-pg-out-bar"><span>输出</span><button type="button" class="lg-pg-clear" data-pg-clear>清空</button></div><div class="lg-pg-frame" data-pg-frame hidden></div><div class="lg-pg-log" data-pg-log aria-live="polite"></div></div>`
+}
+
+/** html 不需要「运行」:预览是默认行为,重复放一个按钮只会让人不知道该点哪个 */
+function actionsHtml(mode: PlaygroundMode): string {
+  const run =
+    mode === 'html'
+      ? ''
+      : '<button type="button" class="lg-pg-btn lg-pg-btn--run" data-pg-run>运行</button>'
+  return `<span class="lg-pg-actions"><button type="button" class="lg-pg-btn" data-pg-reset hidden>重置</button><button type="button" class="lg-pg-btn" data-pg-edit aria-pressed="false">编辑</button>${run}</span>`
+}
+
+/**
  * 生成一整块 Playground 骨架。
  * 高亮用站内统一的双主题 Shiki 配置,所以深浅主题切换时不用重渲染。
  */
@@ -127,10 +148,10 @@ export async function playgroundHtml(options: PlaygroundOptions): Promise<string
   const highlighted = await highlight(code, lang)
 
   return `<div class="lg-pg" data-pg data-mode="${mode}">
-<div class="lg-pg-bar"><span class="lg-pg-tag">${LABELS[mode]}</span><span class="lg-pg-hint">${HINTS[mode]}</span><span class="lg-pg-actions"><button type="button" class="lg-pg-btn" data-pg-reset hidden>重置</button><button type="button" class="lg-pg-btn" data-pg-edit aria-pressed="false">编辑</button><button type="button" class="lg-pg-btn lg-pg-btn--run" data-pg-run>运行</button></span></div>
+<div class="lg-pg-bar"><span class="lg-pg-tag">${LABELS[mode]}</span><span class="lg-pg-hint">${HINTS[mode]}</span>${actionsHtml(mode)}</div>
 <div class="lg-pg-view" data-pg-view>${highlighted}</div>
 <div class="lg-pg-edit" data-pg-editor hidden>${editorHtml(mode, sources)}</div>
-<div class="lg-pg-out" data-pg-out hidden><div class="lg-pg-out-bar"><span>输出</span><button type="button" class="lg-pg-clear" data-pg-clear>清空</button></div><div class="lg-pg-frame" data-pg-frame hidden></div><div class="lg-pg-log" data-pg-log aria-live="polite"></div></div>
+${outHtml(mode)}
 <script type="application/json" data-pg-source>${embedJson(sources)}</script>
 </div>`
 }

@@ -96,7 +96,7 @@ HTML 由标签(tag)组成。一个元素(element)通常写成 `<名称 属性="�
 
 有一类属性叫布尔属性(boolean attribute)，只靠「出现」表达真，不需要赋值：
 
-```html
+```html run
 <input type="checkbox" checked>
 <input type="text" required>
 <button disabled>提交</button>
@@ -108,7 +108,7 @@ HTML 由标签(tag)组成。一个元素(element)通常写成 `<名称 属性="�
 
 元素可以嵌套，但开始与结束必须正确配对：
 
-```html
+```html run
 <!-- 正确 -->
 <p>这段<strong>文字</strong>有强调。</p>
 
