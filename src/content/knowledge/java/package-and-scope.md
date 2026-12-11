@@ -45,7 +45,7 @@ package 声明必须是源文件的第一条语句(注释不算)。这个类的�
 
 包名对应目录：com.flowdash.util 就是 com/flowdash/util 三层目录。编译时 `javac -d out` 会自动按包名建目录，运行时 JVM 按全限定名去 classpath 里找对应路径的 .class。包、目录、classpath 三者的关系，下一篇 classpath 和 jar 会串起来。
 
-命名约定：域名倒过来写，全小写。公司域名 flowdash.cn，包就从 cn.flowdash 起头。域名全球唯一，包名跟着唯一。个人项目没有域名，用 io.github.用户名 也行。别用 java、javax 开头，那是标准库保留的。
+命名约定：域名倒过来写，全小写。公司域名 flowdash.cn，包就从 cn.flowdash 起头。域名全球唯一，包名跟着唯一。个人项目没有域名，用 io.github.用户名 也行。java、javax 是标准库保留名，不能做包名开头。
 
 ## import：只是简写
 

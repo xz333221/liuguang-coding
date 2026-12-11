@@ -81,7 +81,7 @@ Set-Cookie: __Host-sid=abc; Secure; HttpOnly; Path=/; SameSite=Lax
 
 `__Host-` 要求 `Secure` + `Path=/` + 不带 `Domain`，三条缺一条浏览器就丢弃。这意味着没有子域能覆盖它。
 
-`Path` 不是安全边界，只是发送范围的提示。同源的脚本可以往任意路径写 Cookie，也可以用一个隐藏的 `iframe` 指向 `/admin` 让 Cookie 被带上。不要用 `Path` 当权限隔离。
+`Path` 只限定 Cookie 的发送范围。同源的脚本可以往任意路径写 Cookie，也可以用一个隐藏的 `iframe` 指向 `/admin` 让 Cookie 被带上。不要用 `Path` 当权限隔离。
 
 ## 同步器令牌
 

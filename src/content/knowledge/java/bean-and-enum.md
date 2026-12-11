@@ -141,7 +141,7 @@ Weekday.values();        // 全部常量的数组
 Weekday.valueOf("MON");  // 按名字取常量,不存在抛 IllegalArgumentException
 ```
 
-**别依赖 ordinal()。** 它是定义顺序，有人在中间插一个常量，所有序号全变，存进数据库的旧序号就错位了。要编号，给枚举加字段：
+**ordinal() 只表示定义顺序。** 有人在中间插一个常量，所有序号全变，存进数据库的旧序号就错位了。要编号，给枚举加字段：
 
 ```java
 enum Weekday {
@@ -171,4 +171,4 @@ String type = switch (day) {
 - JavaBean = private 字段 + getter/setter + 无参构造的约定，框架靠反射按约定映射；
 - 纯数据不可变载体用 record：一行生成构造器、访问器、equals/hashCode/toString；紧凑构造器加校验；
 - 枚举把常量变成类型，编译期查错；比较用 ==(全局唯一实例)；
-- 别依赖 ordinal()，要编号就加字段；枚举是 class，能有字段和方法。
+- 编号用枚举字段，ordinal() 只是定义顺序；枚举是 class，能有字段和方法。

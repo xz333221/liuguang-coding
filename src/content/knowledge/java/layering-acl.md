@@ -175,6 +175,6 @@ public class LegacyStockAdapter implements StockPort {
 - 应用服务只编排用例、控制事务与事件，业务规则留在聚合里；
 - 贫血模型(只有 getter 的实体 + 八百行 service)是最常见的退化形态；
 - 防腐层翻译字段、状态码、单位，只转换不写规则；
-- 别让表现层直连仓储，别把 Spring 注解放进领域层，入参用 DTO。
+- 表现层经应用层访问仓储，Spring 注解放应用层，入参用 DTO。
 
 第 16 章结束。下一章换到算法：先学会估算一个写法贵不贵。

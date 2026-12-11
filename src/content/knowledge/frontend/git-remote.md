@@ -35,7 +35,7 @@ sources:
 
 ## 远程跟踪分支
 
-`origin/main` 是远程跟踪分支，记录上次 fetch 时远端 main 的位置。它不是远端本身，只是本地的一份只读快照。
+`origin/main` 是远程跟踪分支：本地的一份只读快照，记录上次 fetch 时远端 main 的位置。
 
 ```bash
 git remote -v                 # 查看远程地址

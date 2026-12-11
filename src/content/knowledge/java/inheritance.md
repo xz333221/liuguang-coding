@@ -198,7 +198,7 @@ sealed 用于「我知道这个体系只该有哪几个成员」的场景，比�
 
 ## 继承是 is，组合是 has
 
-用继承前先问一句：子类**是**父类的一种吗？Student 是 Person 的一种，继承合理。Student 不是 Book 的一种，虽然两者都有 name 字段——那是 has 关系，应该用组合：
+用继承前先问一句：子类**是**父类的一种吗？Student 是 Person 的一种，继承合理。Student 和 Book 是 has 关系：两者都有 name 字段，但字段相同不构成 is-a，应该用组合：
 
 ```java
 class Student extends Person {

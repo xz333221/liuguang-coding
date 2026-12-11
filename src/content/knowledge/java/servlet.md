@@ -55,7 +55,7 @@ Tomcat、Jetty、Undertow 都是 Servlet 规范的实现。它们干的活比想
 
 `ServletContext` 一个应用一个，和进程同生共死；`HttpSession` 一个会话一个，靠 Cookie 里的 `JSESSIONID` 认人。
 
-Spring Boot 的「内嵌服务器」不是新东西，只是把 Tomcat 当普通依赖打进 jar，启动时在 `main` 里创建，不用再装外置 Tomcat、再丢一个 war 进去。所以 `java -jar app.jar` 就能跑，端口由 `server.port` 决定。
+Spring Boot 的「内嵌服务器」就是把 Tomcat 当普通依赖打进 jar，启动时在 `main` 里创建，不用再装外置 Tomcat、再丢一个 war 进去。所以 `java -jar app.jar` 就能跑，端口由 `server.port` 决定。
 
 ## 一个请求的完整路径
 

@@ -111,7 +111,7 @@ Objects.hash 把各字段的哈希组合成一个 int，内部处理了 null。�
 
 **桶与扩容。** hashCode 范围 ±21 亿，HashMap 初始数组却只有 16 格，靠 `hash & (n-1)` 把下标压进数组范围；元素多了数组翻倍扩容，所有 entry 重新定位。所以能预估容量就 `new HashMap<>(预期容量)`，省得反复扩容。细节第 6 章集合框架再展开。
 
-**别用可变对象当 key。** key 放进 Map 之后改了参与 hashCode 的字段，下次 get 算出的桶就变了，原来的 entry 再也找不到。String、Integer 适合当 key，不只是因为覆写好了两个方法，还因为它们不可变。自定义类当 key，确保字段放进去就不再改。
+**Map 的 key 用不可变对象。** key 放进 Map 之后改了参与 hashCode 的字段，下次 get 算出的桶就变了，原来的 entry 再也找不到。String、Integer 适合当 key，不只是因为覆写好了两个方法，还因为它们不可变。自定义类当 key，确保字段放进去就不再改。
 
 ## 小结
 
