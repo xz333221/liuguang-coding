@@ -124,6 +124,54 @@ export const commonTerms: Term[] = [
     related: ['compile-time', 'garbage-collection'],
   },
   {
+    id: 'source-code',
+    term: '源码',
+    en: 'source code',
+    aliases: ['源代码'],
+    group: 'common',
+    plain:
+      '人写的、还能改的那份文本，比如一个 .java 文件。它更接近写在纸上的菜谱，CPU 拿到手也不会照着做。',
+    formal:
+      '由人编写的程序文本，需经编译或解释后才成为可执行的表示。Java 里指 .java 文件，由 javac 翻译成字节码。',
+    misread: '把源码当成"程序本身"。真正跑起来的是编译或解释之后的产物，源码是给人读、给人改的那一版。',
+    related: ['compiler', 'bytecode', 'compile-time'],
+  },
+  {
+    id: 'machine-code',
+    term: '机器码',
+    en: 'machine code',
+    group: 'common',
+    plain:
+      'CPU 真正认识的一串二进制指令。同一段活儿，换成另一种 CPU，指令的编号可能就全变了。',
+    formal:
+      '可由处理器直接执行的二进制指令序列，编码与具体指令集架构（x86-64、ARM64 等）绑定，因此为一种平台编译的机器码不能在另一种平台直接运行。',
+    misread: '以为 .class 就是机器码。.class 是字节码，JVM 还要解释或即时编译，才变成 CPU 能执行的机器码。',
+    related: ['interpreter', 'compiler', 'bytecode', 'jit'],
+  },
+  {
+    id: 'interpreter',
+    term: '解释器',
+    en: 'interpreter',
+    group: 'common',
+    plain:
+      '一边读程序一边干活的程序。读到一行就执行一行，像有人照着菜谱现做，不提前把成品做出来。',
+    formal:
+      '逐条读取源码或字节码并立即执行的语言实现，不生成独立的目标文件。与编译器相对;JVM 的执行引擎里就包含一个字节码解释器。',
+    misread: '把解释器和编译器当成两种语言的分界。Java 两个都用:先编译成字节码，再解释执行，热点代码还会即时编译。',
+    related: ['compiler', 'bytecode', 'jvm'],
+  },
+  {
+    id: 'compiler',
+    term: '编译器',
+    en: 'compiler',
+    group: 'common',
+    plain:
+      '把一种写法翻译成另一种写法的程序。javac 干的就是把 .java 翻译成 .class 这件事。',
+    formal:
+      '把某种语言写成的程序翻译为另一种表示（目标代码、字节码或另一门语言）的程序。javac 将 Java 源码编译为 JVM 字节码。',
+    related: ['source-code', 'bytecode', 'compile-time'],
+  },
+  {
     id: 'compile-time',
     term: '编译期与运行期',
     en: 'compile time / runtime',

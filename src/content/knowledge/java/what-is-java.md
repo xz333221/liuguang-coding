@@ -8,7 +8,7 @@ level: 入门
 tags: [JDK, JRE, JVM, 字节码, 版本]
 updated: 2026-11-17
 mindmap: java-intro-what.mindmap.json
-terms: ["jdk", "jre", "jvm", "bytecode", "jit", "lts", "compile-time", "runtime"]
+terms: ["jdk", "jre", "jvm", "bytecode", "source-code", "machine-code", "interpreter", "compiler", "jit", "lts", "compile-time", "runtime"]
 sources:
   - title: 廖雪峰 Java 教程 · Java历史
     url: https://liaoxuefeng.com/books/java/quick-start/history/index.html
@@ -42,7 +42,7 @@ Java 是 Sun 公司在 1995 年发布的一门编程语言，作者是 James Gos
 
 ## Java 程序是怎么跑起来的
 
-C、C++ 这类编译型语言，源码直接编译成机器码。机器码和 CPU 指令集绑定，Windows 上编译出来的程序拿到 Linux 上就不能跑，得为每个平台各编译一份。Python 这类解释型语言没这个问题，解释器直接加载源码运行，代价是慢。
+C、C++ 这类编译型语言，源码直接编译成机器码。源码就是人写的那些文本文件，机器码是 CPU 能直接执行的二进制指令。机器码和 CPU 指令集绑定，Windows 上编译出来的程序拿到 Linux 上就不能跑，得为每个平台各编译一份。Python 这类解释型语言没这个问题，解释器(一边读一边执行的那个程序)直接加载源码运行，代价是慢。
 
 Java 走了中间一条路：先把源码编译成字节码(bytecode)，再由虚拟机执行。字节码不是机器码，你可以把它理解成一套抽象的 CPU 指令，操作系统不认识它，只有 JVM 认识。
 

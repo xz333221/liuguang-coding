@@ -8,7 +8,7 @@ level: 入门
 tags: [Python, 解释器, 字节码, 版本, PyPI]
 updated: 2026-11-23
 mindmap: python-intro-what.mindmap.json
-terms: ["runtime", "compile-time"]
+terms: ["runtime", "compile-time", "source-code", "interpreter"]
 sources:
   - title: Python 官方文档 · 教程起点
     url: https://docs.python.org/zh-cn/3/tutorial/index.html
@@ -18,11 +18,11 @@ sources:
     note: 版本发布节奏与支持周期的依据。
 ---
 
-Python 是一门动态类型、解释执行的通用编程语言。它的设计取向是**可读性优先**：用缩进划分代码块、用接近英语的关键词表达逻辑，把"写清楚"放在"写简短"之前。这一篇先弄清它怎么运行、版本怎么选、生态长什么样。
+Python 是一门动态类型、解释执行的通用编程语言：解释器一边读代码一边执行，不先产出可执行文件。它的设计取向是**可读性优先**：用缩进划分代码块、用接近英语的关键词表达逻辑，把"写清楚"放在"写简短"之前。这一篇先弄清它怎么运行、版本怎么选、生态长什么样。
 
 ## 解释执行，但并非没有编译
 
-常有人说"Python 是解释型语言，不编译"。准确的说法是：CPython(官方实现)先把源码编译成**字节码**(.pyc，缓存在 `__pycache__`)，再由虚拟机逐条执行字节码。编译这一步对使用者透明，不需要手动触发，所以观感上是"写完直接跑"。
+常有人说"Python 是解释型语言，不编译"。准确的说法是：CPython(官方实现)先把源码(.py 文本文件)编译成**字节码**(.pyc，缓存在 `__pycache__`)，再由虚拟机逐条执行字节码。编译这一步对使用者透明，不需要手动触发，所以观感上是"写完直接跑"。
 
 与 Java 的对照：Java 源码编译成 .class 字节码交给 JVM;Python 源码编译成字节码交给 CPython 虚拟机。两者都有字节码层，差别在于 Java 把编译暴露为独立步骤(javac),Python 把它藏进运行时。
 
