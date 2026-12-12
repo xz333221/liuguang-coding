@@ -969,7 +969,10 @@ defineExpose({ start, stop, toggle, startFromElement })
 
 <style scoped>
 .read-bar__toggle {
-  /* 「朗读 / 加载中… / 暂停 / 继续」宽度不同,定宽才不会把这一行挤成两行 */
+  /* 「朗读 / 加载中… / 暂停 / 继续」宽度不同,定宽才不会把这一行挤成两行;
+     按钮是 inline-flex,text-align 居中不了 flex 子项,要显式 justify-content,
+     否则「朗读」靠左、右边空一截 */
+  justify-content: center;
   min-width: 6.4em;
   text-align: center;
 }
