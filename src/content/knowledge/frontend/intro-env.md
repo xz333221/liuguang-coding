@@ -48,6 +48,8 @@ sources:
 | Sources | 页面加载的脚本与样式文件，可以打断点逐行调试 |
 | Application | Cookie、localStorage、sessionStorage、Cache Storage 等存储与缓存 |
 
+![DevTools 的面板栏与 Elements 面板](/screens/devtools-panels.png)
+
 分开记它们的用途：结构与样式看 Elements，报错与输出看 Console，请求失败与加载慢看 Network，断点调试看 Sources，数据存到了哪里看 Application。
 
 Elements 面板左上角还有设备切换按钮，可以按手机尺寸预览页面，并模拟触摸与网络速度。改响应式布局时先在这里确认断点，再回到编辑器写媒体查询。
