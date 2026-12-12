@@ -2,14 +2,12 @@
 import Breadcrumbs from '../../components/kb/Breadcrumbs.astro'
 import AdSlot from '../../components/ads/AdSlot.astro'
 import FeatureBadges from '../../components/kb/FeatureBadges.astro'
-import { Practice } from '../../components/kb/Practice.tsx'
 import MindMapPanel from '../../components/kb/MindMapPanel.vue'
 import ReadAloud from '../../components/kb/ReadAloud.vue'
 import SelectionToolbar from '../../components/kb/SelectionToolbar.vue'
 import SourceList from '../../components/kb/SourceList.astro'
 import Toc from '../../components/kb/Toc.astro'
 import { findCategory, pathOf } from '../../data/catalog'
-import { findQuestion, prepareQuestions } from '../../data/game'
 import type { ArticleContext } from '../../lib/chat'
 import {
   categoryPath,
@@ -47,15 +45,7 @@ const Demo = topic.data.demo
   : undefined
 const mindmapSrc = topic.data.mindmap ? withBase(`mindmaps/${topic.data.mindmap}`) : null
 
-// 练一练:只取单选/判断/多选,排序与填空留给闯关游戏
-const QUIZ_KINDS = new Set(['term2def', 'def2term', 'judge', 'scenario', 'multi'])
-const quizQuestions = topic.data.quiz
-  .map((id) => findQuestion(id))
-  .filter((item): item is NonNullable<ReturnType<typeof findQuestion>> => Boolean(item))
-  .filter((item) => QUIZ_KINDS.has(item.kind))
 const features = featuresOf(topic)
-// 在构建期把选项打散一次:服务端与客户端拿到同一份顺序,React 水合不会错位
-const preparedQuiz = prepareQuestions(quizQuestions)
 
 // 问答面板要的上下文:标题、摘要、正文原文
 const article: ArticleContext = {
@@ -166,22 +156,6 @@ const jsonLd = JSON.stringify({
 
       <SourceList sources={topic.data.sources} />
 
-      <section id="practice" class="mt-14 scroll-mt-24">
-        <p class="lg-part">练一练</p>
-        {
-          quizQuestions.length > 0 ? (
-            <Practice client:load questions={preparedQuiz} />
-          ) : (
-            <div class="lg-practice-empty">
-              <span>本题库暂无对应题目。</span>
-              <a href={withBase('game/')} class="lg-game-link">
-                去闯关游戏看看 →
-              </a>
-            </div>
-          )
-        }
-      </section>
-
       <AdSlot />
 
       <nav aria-label="相邻知识点" class="mt-16 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
@@ -238,7 +212,6 @@ const jsonLd = JSON.stringify({
             {topic.data.sources.length > 0 ? (
               <li><a href="#sources" class="text-muted transition-colors hover:text-ink">参考资料</a></li>
             ) : null}
-            <li><a href="#practice" class="text-muted transition-colors hover:text-ink">练一练</a></li>
           </ul>
         </nav>
         <Toc headings={headings} />

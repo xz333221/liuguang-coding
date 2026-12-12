@@ -2,7 +2,7 @@
 //
 // 连接信息走环境变量(系统环境或仓库根 .env,见 index.mjs 顶部的 loadEnvFile):
 //   DB_HOST / DB_PORT / DB_USER / DB_PASSWORD / DB_NAME(默认 liuguang_coding)
-// 库里四张表:users(账号)、sessions(登录态)、game_progress(闯关进度)、
+// 库里三张表:users(账号)、sessions(登录态)、
 // model_configs(按用户存的模型配置,密钥同全局仓库一样只放服务端)。
 //
 // 连不上不拖垮站点:static 部分照发,需要库的接口回 503,后台每 5s 重试一次
@@ -81,12 +81,6 @@ const TABLES = [
      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
      PRIMARY KEY (token),
      KEY idx_sessions_user (user_id)
-   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
-  `CREATE TABLE IF NOT EXISTS game_progress (
-     user_id BIGINT UNSIGNED NOT NULL,
-     progress JSON NOT NULL,
-     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-     PRIMARY KEY (user_id)
    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
   `CREATE TABLE IF NOT EXISTS model_configs (
      id VARCHAR(40) NOT NULL,

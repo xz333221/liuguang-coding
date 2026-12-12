@@ -5,7 +5,6 @@ const targets = [
   ['首页', `${base}/`],
   ['知识点页', `${base}/python/binding/`],
   ['前端知识点页', `${base}/frontend/a11y-aria/`],
-  ['闯关游戏页', `${base}/game/`],
   ['术语表', `${base}/glossary/`],
   ['面试题总览', `${base}/interview/`],
   ['前端面试题', `${base}/interview/frontend/`],
@@ -27,10 +26,6 @@ for (const [label, url] of targets) {
 
     if (label === '知识点页') {
       console.log('   问答岛:', /ChatPanel/.test(text), '| 模型配置岛:', /ModelConfigDialog/.test(text))
-    }
-
-    if (label === '闯关游戏页') {
-      console.log('   闯关岛:', /GameApp/.test(text), '| 侧栏入口:', /href="[^"]*\/game\/"/.test(text))
     }
 
     if (label === '前端面试题') {

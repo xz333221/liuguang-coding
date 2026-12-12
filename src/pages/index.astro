@@ -2,7 +2,6 @@
 import CategoryCard from '../components/kb/CategoryCard.astro'
 import TopicRow from '../components/kb/TopicRow.astro'
 import { catalog } from '../data/catalog'
-import { decks, totalLevels, totalQuestions } from '../data/game'
 import { terms } from '../data/glossary'
 import { interviewCategories, totalInterviewQuestions } from '../data/interview'
 import {
@@ -16,7 +15,6 @@ import {
   glossaryPath,
   interviewPath,
   topicPath,
-  withBase,
 } from '../lib/content'
 import DocsLayout from '../layouts/DocsLayout.astro'
 
@@ -45,7 +43,6 @@ const recent = [...topics].sort((a, b) => b.data.updated.getTime() - a.data.upda
       <span><span class="font-mono text-ink">{capabilities.traceable}</span> 篇可推演</span>
       <span><span class="font-mono text-ink">{capabilities.replayable}</span> 篇可回放</span>
       <span><span class="font-mono text-ink">{capabilities.tunable}</span> 篇可调</span>
-      <span><span class="font-mono text-ink">{capabilities.quiz}</span> 篇有小测</span>
     </p>
   </section>
 
@@ -85,21 +82,6 @@ const recent = [...topics].sort((a, b) => b.data.updated.getTime() - a.data.upda
       <span class="lg-card-intro">
         看正文卡在某个词上时来这里查。每个名词都给两段:先一句人话讲清它大概是什么，再一句准确定义跟一手文档对齐。
         文章页开头也会把本篇要用的词单独列一遍，正文里这些词第一次出现时带下划线，悬停就能看到那句人话。
-      </span>
-    </a>
-  </section>
-
-  <section class="mt-10">
-    <a href={withBase('game/')} class="lg-card">
-      <span class="lg-card-title">
-        闯关游戏
-        <span class="lg-badge">
-          {decks.length} 个题库 · {totalLevels()} 关 · {totalQuestions()} 题
-        </span>
-      </span>
-      <span class="lg-card-intro">
-        把知识点当关卡刷。一关一个主题，选择题推进，答完给一段解析;答错的题收进错题本，刷完一轮再回来清。
-        目前有 AI 应用开发、Python、Java、算法四个题库;登录后进度同步到云端，换设备接着刷。
       </span>
     </a>
   </section>

@@ -6,7 +6,6 @@ node: python-quickstart-binding
 order: 5
 level: 入门
 tags: [名字绑定, 动态类型, 引用, is, isinstance]
-quiz: [py-var-1, py-var-2, py-var-3]
 updated: 2026-11-23
 mindmap: python-quickstart-binding.mindmap.json
 terms: ["binding", "variable", "reference", "object", "type", "identity"]

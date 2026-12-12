@@ -26,7 +26,6 @@
 | 工程协作 | 可用 | 9 篇:Git 基础、分支协作与团队流程 |
 | 产品设计 / UI 设计 | 筹备中 | 目录已留好,正文还没写 |
 | 术语表 | 可用 | 253 个名词,每个一句人话 + 一句准确定义,见下 |
-| 闯关游戏 | 可用 | 5 个题库 43 关 272 题的选择题闯关,见下 |
 | 正文朗读 | 可用 | 服务端 Edge 音色优先、浏览器语音兜底;选中文字可就地复制或从这一段开始读,见下 |
 | 站内搜索 | 可用 | 页头搜索框或 `⌘K` / `Ctrl+K`(输入框外按 `/` 也行):匹配标题、小节标题、标签、章节名、摘要、正文与代码里的类名;`?q=关键词` 可直接带参打开 |
 
@@ -40,8 +39,7 @@
 | 运行结果 + 逐步推演 | Java 10 篇 | 代码块加 `result` 挂预期输出;配 `steps` 可点下一步高亮源码行、显示变量快照 |
 | 模拟终端 | 9 篇 | 代码块加 `terminal`:读者敲命令看回放(git、Shell、Nginx、Docker、MySQL、Redis、HDFS、Spark SQL) |
 | 可调参数模拟器 | 7 篇 | `sim` 块:温度/top-p 采样、上下文窗口、事件循环、线程池、GC 分代、盒模型、Flex |
-| 练一练 | 20 篇 | frontmatter 的 `quiz` 挂 1-3 道闯关题库的题,答错自动进现有错题本 |
-| 徽章与筛选 | 全站 | 可运行 / 可推演 / 可回放 / 可调 / 有小测;分类页可勾「只看能动手的」 |
+| 徽章与筛选 | 全站 | 可运行 / 可推演 / 可回放 / 可调;分类页可勾「只看能动手的」 |
 
 这些目前是样板,覆盖的是各方向最关键的文章;批量铺开是下一步。
 
@@ -68,7 +66,6 @@ level: 入门               # 入门 / 进阶 / 深入
 tags: [内存模型, 引用]
 updated: 2026-10-11
 mindmap: python-variables.mindmap.json   # 可选
-quiz: [py-variables-1, py-variables-2]   # 可选,挂闯关题库的题 id,渲染成「练一练」
 terms: ["variable", "object", "identity"] # 可选,本篇要先交代清楚的名词,见「术语表」一节
 sources:                                 # 可选,正文里说法的出处,会渲染成一节「参考资料」
   - title: Python 语言参考 · 数据模型
@@ -90,7 +87,7 @@ sources:                                 # 可选,正文里说法的出处,会�
 | `bash terminal` + 紧跟一个 `commands` 块 | 模拟终端,命令回放 |
 | `sim sampling` 等 | 可调参数模拟器,实现在 `src/lib/sim/` |
 
-frontmatter 的 `quiz` 决定文章底部的「练一练」;可运行 / 可推演 / 可回放 / 可调 四类标记由正文在构建期统计,不需要手写。
+可运行 / 可推演 / 可回放 / 可调 四类标记由正文在构建期统计,不需要手写。
 
 ## 术语表
 
@@ -140,21 +137,6 @@ frontmatter 写 `terms: ["采样对应的 id", ...]`(id 一律加引号，否则
 > Astro 7 默认的 markdown 引擎是 Sätteri，`markdown.remarkPlugins` 已经废弃(要用得额外装 `@astrojs/markdown-remark`)。所以这里的插件是 Sätteri 的 hast 插件，通过 `markdown.processor: satteri({ hastPlugins: [...] })` 注册，见 `astro.config.mjs`。
 
 **改术语表后必须清构建缓存**：Astro 把渲染好的 markdown 缓存了两处 —— `node_modules/.astro/data-store.json` 和仓库根的 `.astro/data-store.json`。改插件、改 `astro.config.mjs`、增删或改名文章都不会让它失效，页面看着像没生效(旧的文章地址也会一直留着)。改完删掉这两处再构建。
-
-## 闯关游戏
-
-站点有一个 `/game/` 的闯关游戏，把知识点当关卡刷。目前四个题库:**AI 应用开发 / Python / Java / 算法**,各走各的解锁线。
-
-- **一关一个主题**:AI 库从提示词、上下文与记忆,到检索、工具调用、多智能体与微调;Python 库从变量与对象、相等性、迭代协议,到装饰器、类、并发与内存;Java 库从相等性与基本类型这条最容易答错的线,到集合、面向对象、异常、泛型、并发与 JVM;算法库从复杂度分析,到排序、二分、递归回溯、动态规划、贪心、图与双指针。
-- **题型都是选择题**:看术语选解释、看解释选术语、判断题、面试场景题。答完一题给一段解析，接得住追问的那种;能指回站内讲解的地方都挂了「查术语表 / 看讲解」。
-- **答错进错题本**:答错的题自动收进来，答对一次就移出去，可以只刷错题。
-- **逐关解锁 + 星级**:同一题库里上一关过了才开下一关，按历史最好正确率给 1~3 星;两个题库之间不互相锁。
-- **进度双写**:`localStorage`(键 `lg-game:ai:v1`)常驻;登录之后再加一份到服务端 MySQL(按用户存)，换设备接着刷。登录那一刻两边合并、各取更优记录，之后每次进度变化防抖 800ms 推上去。没登录玩法照旧，只是换设备不同步。
-- **键盘能加速**:`1`–`4` 选选项，回车下一题。
-
-题目数据在 `src/data/game/`，一个题库一个文件(`ai.ts` / `python.ts` / `java.ts` / `algorithm.ts`)，类型与取数函数在 `types.ts` / `index.ts`;
-`index.ts` 里的 `decks` 是题库清单，加第五个题库就在这里加一条。
-界面是 React island(`src/components/game/GameApp.tsx`，`client:only` 挂载，进度读写都在浏览器侧)，样式在 `src/styles/game.css`。
 
 ## 内容来源与版权
 
@@ -218,13 +200,12 @@ node scripts/mock-llm.mjs    # 假模型接口:http://localhost:4399
 
 页头右上角是登录入口(所有页共用,弹窗在 `src/components/AuthDialog.tsx`)。邮箱 + 密码注册,密码用 scrypt 哈希(参数编进哈希串),登录态是服务端会话表里的一条 token(`lg_<用户id>_<随机>`),浏览器存 localStorage、请求带 `Authorization: Bearer`。退出登录即删会话,可失效;`GET /api/auth/me` 每次进页面校验一次。
 
-MySQL 里四张表(`server/db.mjs` 启动时 `CREATE TABLE IF NOT EXISTS`,连不上后台每 5s 重试,站点照发):
+MySQL 里三张表(`server/db.mjs` 启动时 `CREATE TABLE IF NOT EXISTS`,连不上后台每 5s 重试,站点照发):
 
 | 表 | 存什么 |
 | --- | --- |
 | `users` | 邮箱(唯一)、scrypt 密码哈希、昵称 |
 | `sessions` | 登录态 token → 用户 |
-| `game_progress` | 闯关进度(JSON 列,一人一行) |
 | `model_configs` | 按用户存的模型配置(含明文密钥,只服务端可见) |
 
 连不上数据库时:静态站点、`/api/chat`、匿名模型配置全都照常;需要登录的接口回 503,`/api/health` 里 `db` 字段显示 `mysql` / `connecting` / `error`。
@@ -234,7 +215,7 @@ MySQL 里四张表(`server/db.mjs` 启动时 `CREATE TABLE IF NOT EXISTS`,连不
 1. **写正文**：在 `src/content/knowledge/<分类>/` 下新建 `<文件名>.md`，填好 frontmatter。文件名就是地址的最后一段(`/python/<文件名>/`)，所以要在全站唯一。
 2. **画导图**：用 [flow-mindmap](https://github.com/xz333221/flow-mindmap) 画完，右键导出 JSON，存成 `public/mindmaps/<名字>.mindmap.json`，然后在 frontmatter 里写 `mindmap:`。
    - 节点文字尽量短(10 字以内)。面板是固定高度的，图越宽，自动缩放后字越小。
-3. **加实践层**:给代码块加 `run` / `result` / `terminal`,或给 frontmatter 加 `quiz`,就能带上可运行、推演、模拟终端或练一练;语法见上文「实践层怎么写」。
+3. **加实践层**:给代码块加 `run` / `result` / `terminal`,就能带上可运行、推演或模拟终端;语法见上文「实践层怎么写」。
    - 组件样式请用站内令牌(`var(--ink)` / `var(--line)` / `var(--accent)` 等)，这样深浅两套主题自动跟着变。
    - 动效记得在 `prefers-reduced-motion: reduce` 下关掉。
    - 参考现成的实现:`src/components/kb/` 下的 Playground / RunResult / Terminal,以及 `src/lib/sim/` 下的七个模拟器。
@@ -248,7 +229,7 @@ MySQL 里四张表(`server/db.mjs` 启动时 `CREATE TABLE IF NOT EXISTS`,连不
 
 ## 加一个面试题方向
 
-面试题不进分类树，单独挂在侧栏末尾(术语表、闯关游戏之后)，按方向分组。
+面试题不进分类树，单独挂在侧栏末尾(术语表之后)，按方向分组。
 
 1. **拆 JD**：在 `src/data/interview/<方向>/` 下建文件，把 JD 原文逐条抄进 `jd` 数组，再按主题拆成若干 `InterviewGroup`，每组的 `jd` 填它覆盖到第几条(从 1 起)。页顶的对照表就靠这个生成，漏了哪条一眼能看出来。
 2. **写题**：每题三段都要写 —— `brief` 一句话答案(背诵用)、`answer` 展开讲解(markdown，理解用)、`followups` 可能的追问(抗压用)。`see` 填 `<分类>/<文件名>`，指向站内最能讲透这题的知识点。
@@ -277,34 +258,29 @@ src/
   content/knowledge/        正文 markdown,按分类分目录
   data/catalog.ts           分类树(顺序 / 状态 / 说明)
   data/resources.ts         各分类的站外权威资料索引
-  data/game/                闯关题库(types / index / ai)
   data/interview/           面试题(types / index / frontend),按方向分目录
   lib/content.ts            取数据与拼地址的公共函数(含 withBase)
   lib/chat.ts               问答面板的配置、提示词与 SSE 流式读取
   lib/chat-models.ts        模型配置的存取 + 没部署中间件时的本地兜底后端
   lib/auth.ts               登录态:token 存取、/api/auth 封装、lg-auth 事件
-  lib/game-sync.ts          闯关进度的云端存取与合并规则
   lib/softmax.ts            温度讲解用的计算,SSR 与浏览器共用
   demos/*.astro             动手讲解
   components/kb/            知识库界面(Sidebar / MindMapPanel / Toc / Breadcrumb …)
   components/chat/          常驻问答面板(React)+ 模型配置弹窗(Vue,内嵌 ai-model-form)
-  components/game/          闯关游戏(React island)
   components/AuthButton.tsx 页头登录入口
   components/AuthDialog.tsx 登录/注册弹窗(全站一份,在 Base.astro)
   components/ui/, data/, lib/motion.ts, App.tsx   落地页那套(只在 /about 用)
   layouts/Base.astro        页面外壳(主题预置、颗粒层、跳转链接、登录弹窗)
   layouts/DocsLayout.astro  知识库外壳(头部、侧栏、页脚、问答面板)
-  pages/                    路由:/、/[category]/、/[category]/[slug]/、/game、/glossary、/interview、/about、/404
+  pages/                    路由:/、/[category]/、/[category]/[slug]/、/glossary、/interview、/about、/404
   styles/global.css         设计令牌 + 全局基础样式
   styles/kb.css             知识库界面、正文排版与问答面板样式
-  styles/game.css           闯关游戏界面
   styles/auth.css           登录/注册弹窗(直角双线框)
 server/
   env.mjs                   入口第一个 import:把仓库根 .env 装进环境变量
-  index.mjs                 Express 服务:静态站点 + /api/auth + /api/game + /api/chat + /api/ai-model
+  index.mjs                 Express 服务:静态站点 + /api/auth + /api/chat + /api/ai-model
   db.mjs                    MySQL 连接池、建库建表、启动重试、DB_UNAVAILABLE
   auth.mjs                  scrypt 哈希、会话 token、requireAuth 中间件
-  game.mjs                  闯关进度的服务端校验与合并
   chat.mjs                  问答接口(SSE 透传、限流、模型解析)
   store.mjs                 模型配置:全局落盘(0600)+ 按用户的 MySQL 表
 deploy/
@@ -343,7 +319,7 @@ node scripts/mock-llm.mjs   # 假模型接口(监听 4399),本地验收用
 前端与服务端分开跑时,在面板「设置」里把代理地址填成 `http://127.0.0.1:8787/api/chat`;
 同源部署时用构建变量写死,读者什么都不用配。假接口会把收到的请求记到 `tmp/mock-llm.log`,方便确认"文章被带上了""用的是哪个模型"。
 
-数据库连接信息放仓库根 `.env`(已 gitignore,见「账号与数据存放」);不配也能起服务,只是登录、云同步、按用户模型配置不可用,`/api/health` 的 `db` 字段会显示 `connecting`。
+数据库连接信息放仓库根 `.env`(已 gitignore,见「账号与数据存放」);不配也能起服务,只是登录、按用户模型配置不可用,`/api/health` 的 `db` 字段会显示 `connecting`。
 
 ## 部署(coding.flowdash.cn)
 
@@ -353,7 +329,6 @@ node scripts/mock-llm.mjs   # 假模型接口(监听 4399),本地验收用
 coding.flowdash.cn ──nginx──> 127.0.0.1:8787  server/index.mjs
                                               ├── /*               站点(dist,带缓存头)
                                               ├── /api/auth/*      注册/登录/登出/me
-                                              ├── /api/game/*      闯关进度(需登录)
                                               ├── POST /api/chat   问答,SSE 透传
                                               └── /api/ai-model/*  模型配置与预设
 ```
@@ -363,7 +338,6 @@ coding.flowdash.cn ──nginx──> 127.0.0.1:8787  server/index.mjs
 | 路由 | 实现 | 说明 |
 | --- | --- | --- |
 | `POST /api/auth/register|login`、`POST /api/auth/logout`、`GET /api/auth/me` | `server/auth.mjs` | 邮箱 + scrypt 密码;会话 token 存 `sessions` 表,退出即删 |
-| `GET/PUT /api/game/progress` | `server/auth.mjs` + `server/game.mjs` | 需登录;PUT 先按 `GameProgress` 形状校验再入库 |
 | `POST /api/chat` | `server/chat.mjs` | 从模型仓库取端点与密钥去调模型,SSE 原样转发。**密钥不出服务端**;带来源白名单、每 IP 每小时限流(默认 60)、`max_tokens` 上限 |
 | `POST/GET/DELETE /api/ai-model/models[/saved]` | `server/store.mjs` | 登录用户存 MySQL `model_configs`(按用户),匿名存全局落盘(`server/data/models.json`,权限 0600,已 gitignore),给浏览器只回掩码 |
 | `GET /providers`、`GET /models?endpoint=`、`POST /test` | `ai-model-form/server` | 供应商预设、实时模型列表、连接测试,直接复用你那个中间件 |
@@ -374,7 +348,7 @@ coding.flowdash.cn ──nginx──> 127.0.0.1:8787  server/index.mjs
 git clone git@github.com:xz333221/liuguang-coding.git C:\workspace\github_workspace\liuguang-coding
 cd C:\workspace\github_workspace\liuguang-coding
 npm ci
-copy .env.example .env      # 填 MySQL 连接;不配也能起,只是登录/云同步/用户模型不可用
+copy .env.example .env      # 填 MySQL 连接;不配也能起,只是登录/用户模型不可用
 npm run build
 pm2 start server/index.mjs --name liuguang-coding   # 或直接 node server/index.mjs
 ```
@@ -419,10 +393,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\deploy-on-windows.ps
 - **问答要服务端在跑**:接口与站点同源,`/api/chat` 由 `server/index.mjs` 提供;纯静态托管(比如 GitHub Pages)只能用浏览器直连那一路,大多数官方接口会被 CORS 拦下。
 - 模型配置存在服务器上(全局 `server/data/models.json` 或登录用户的 MySQL 行)或浏览器里,取决于你从哪条路径添加;**服务端那份含明文密钥,别提交、别备份到公开位置**。
 - **登录态没有"记住我"之外的加固**:token 长期有效直到退出登录或删会话;没有双因素,没有密码找回(忘了密码目前只能重新注册一个邮箱)。会话表不会自动清理,量大之后需要定期删旧行。
-- **搜索只覆盖知识文章**:索引按构建生成,包含标题、小节、标签、章节名、摘要、正文与代码标识符;术语表与闯关题库不在索引里。索引约 1 MB,第一次打开搜索面板时才拉取。
+- **搜索只覆盖知识文章**:索引按构建生成,包含标题、小节、标签、章节名、摘要、正文与代码标识符;术语表不在索引里。索引约 1 MB,第一次打开搜索面板时才拉取。
 - **搜索是关键词匹配**:中文不做分词,多个关键词按「与」处理;同义词、拼音与错别字不会自动扩展。
 - 知识文章目前 418 篇(前端 140、Java 93、Python 62、运维 63、大数据 40、AI 20、工程协作 9);产品设计 / UI 设计还是空的。
-- **实践层目前是样板**:可运行 5 篇、Java 推演 10 篇、模拟终端 9 篇、可调模拟器 7 篇、练一练 20 篇;其余文章还是纯阅读,批量铺开是下一步。
+- **实践层目前是样板**:可运行 5 篇、Java 推演 10 篇、模拟终端 9 篇、可调模拟器 7 篇;其余文章还是纯阅读,批量铺开是下一步。
 - **运行结果、终端输出与推演快照都是示例,不在服务器上执行真实代码**:Java 的变量快照按代码手算;终端按完整命令字符串精确匹配回放,不模拟管道、通配符与真实 shell;顶部已标明「示例输出,以实际环境为准」。
 - **模拟器是教学模型**:线程池不模拟任务完成回池,GC 用存活率近似可达性,事件循环是简化调度(未建模函数栈深度与 Node 阶段差异);用来理解机制,不用于复现线上数据。
 - **Python Playground 依赖 CDN**:Pyodide 首次运行约 10 MB,断网时只有 Python 不可用,JS/HTML 不受影响。iframe 只有 `allow-scripts`,用户代码拿不到 localStorage/cookie(刻意的隔离)。
@@ -430,7 +404,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\deploy-on-windows.ps
 - 站外资料是**人工挑选的索引**,不是自动抓取,也没有做链接存活检查。
 - 手动切换主题/追加问答历史都只存本机浏览器,换设备不同步。
 - `/about` 那版落地页用的课程、价格、学员信息都是演示数据,邮箱表单没有后端。
-- 闯关游戏登录后进度同步到云端,不登录就只存在本机浏览器里;题库目前有 AI 应用开发、Python、Java、算法、工程实战五个。文章底部的「练一练」与游戏共用同一份错题本。
 
 ## 素材说明
 

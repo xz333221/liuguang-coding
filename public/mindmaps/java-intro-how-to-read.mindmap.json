@@ -100,11 +100,6 @@
           "children": []
         },
         {
-          "id": "read-game",
-          "text": "读完去闯关，卡住回小节",
-          "children": []
-        },
-        {
           "id": "read-reread",
           "text": "第一遍不懂正常，两周后再来看",
           "note": {

@@ -6,7 +6,6 @@ node: ai-rag-pipeline
 order: 7
 level: 进阶
 tags: [RAG, 文档切分, 重排, 检索增强, 引用]
-quiz: [rag-2, rag-3, rag-5]
 updated: 2026-12-08
 mindmap: rag-pipeline.mindmap.json
 terms: []

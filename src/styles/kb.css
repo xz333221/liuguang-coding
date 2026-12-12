@@ -320,65 +320,6 @@
     display: none;
   }
 
-  /* ---------- 文章底部练一练 ---------- */
-  .lg-practice {
-    display: grid;
-    gap: 1.75rem;
-  }
-
-  .lg-practice-intro {
-    max-width: 34em;
-    color: var(--muted);
-    font-size: 0.88rem;
-    line-height: 1.75;
-  }
-
-  .lg-practice-q {
-    display: grid;
-    gap: 0.85rem;
-  }
-
-  /* 题与题之间用一道留白 + 一条线分开,不再套卡片 */
-  .lg-practice-q + .lg-practice-q {
-    padding-top: 1.75rem;
-    border-top: 1px solid var(--line);
-  }
-
-  .lg-practice-q-head {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  .lg-practice-no {
-    margin-left: auto;
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-  }
-
-  .lg-practice-summary {
-    display: grid;
-    justify-items: start;
-    gap: 0.6rem;
-    padding: 1rem 1.15rem;
-    border-radius: 4px;
-    background: var(--panel);
-    box-shadow: inset 2px 0 0 var(--accent);
-    color: var(--muted);
-    font-size: 0.9rem;
-    line-height: 1.75;
-  }
-
-  .lg-practice-empty {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-    color: var(--muted);
-    font-size: 0.88rem;
-  }
-
   /* 筹备中的分类:做成一行小胶囊,避免网格里留空格子 */
   .lg-chip {
     display: inline-flex;

@@ -6,7 +6,6 @@ node: python-function-args
 order: 15
 level: 进阶
 tags: [参数, args, kwargs, 默认值, 解包]
-quiz: [py-fn-2, py-fn-3]
 updated: 2026-11-23
 mindmap: python-function-args.mindmap.json
 terms: ["default-argument", "keyword-argument", "binding"]

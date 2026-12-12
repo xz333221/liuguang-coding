@@ -6,7 +6,6 @@ node: python-containers-comprehension
 order: 13
 level: 入门
 tags: [推导式, 生成器表达式, 惰性, 可读性]
-quiz: [py-it-5]
 updated: 2026-11-23
 mindmap: python-containers-comprehension.mindmap.json
 terms: ["list-comprehension", "generator-expression", "lazy-evaluation"]

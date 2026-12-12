@@ -5,8 +5,6 @@
 //   POST /api/auth/login              登录 {email, password}
 //   POST /api/auth/logout             退出(删会话)
 //   GET  /api/auth/me                 当前登录用户
-//   GET  /api/game/progress           闯关进度(需登录)
-//   PUT  /api/game/progress           保存闯关进度(需登录)
 //   POST /api/chat                    问答(SSE 透传,密钥不出服务端)
 //   POST /api/tts                     文章朗读(Edge 在线语音,按内容哈希缓存)
 //   POST /api/suggestion              提建议(校验限流后转发给中枢 flowdash-admin)
@@ -35,8 +33,7 @@ import { createChatHandler } from './chat.mjs'
 import { createTtsHandler } from './tts.mjs'
 import { createUser, findUserByEmail, optionalUser, passwordMatches, publicUser, requireAuth, revokeToken, issueToken } from './auth.mjs'
 import { allowed, clientKeyOf, note, reset } from './rate-limit.mjs'
-import { dbInfo, dbReady, dbStatus, query, startDatabaseWithRetry } from './db.mjs'
-import { normalizeGameProgress } from './game.mjs'
+import { dbInfo, dbReady, dbStatus, startDatabaseWithRetry } from './db.mjs'
 import {
   DATA_DIR,
   addModel,
@@ -261,32 +258,6 @@ app.post('/api/auth/logout', requireAuth, async (req, res, next) => {
 
 app.get('/api/auth/me', requireAuth, (req, res) => {
   res.json({ user: publicUser(req.user) })
-})
-
-// ---------------- 闯关进度(按用户) ----------------
-
-app.get('/api/game/progress', requireAuth, async (req, res, next) => {
-  try {
-    const [rows] = await query('SELECT progress FROM game_progress WHERE user_id = ? LIMIT 1', [req.user.id])
-    res.json({ progress: rows[0]?.progress ?? null })
-  } catch (error) {
-    next(error)
-  }
-})
-
-app.put('/api/game/progress', requireAuth, async (req, res, next) => {
-  const progress = normalizeGameProgress(req.body?.progress)
-  if (!progress) return res.status(400).json({ message: '进度数据不合法' })
-  try {
-    await query(
-      `INSERT INTO game_progress (user_id, progress) VALUES (?, CAST(? AS JSON))
-       ON DUPLICATE KEY UPDATE progress = VALUES(progress)`,
-      [req.user.id, JSON.stringify(progress)],
-    )
-    res.json({ ok: true })
-  } catch (error) {
-    next(error)
-  }
 })
 
 app.post('/api/chat', createChatHandler())

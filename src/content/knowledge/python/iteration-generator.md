@@ -6,7 +6,6 @@ node: python-iteration-generator
 order: 25
 level: 进阶
 tags: [生成器, yield, send, 协程, 惰性]
-quiz: [py-it-3, py-it-4]
 updated: 2026-11-23
 mindmap: python-iteration-generator.mindmap.json
 terms: ["generator", "yield", "iterator", "lazy-evaluation"]

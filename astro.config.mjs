@@ -40,10 +40,7 @@ export default defineConfig({
     react(),
     vue(),
     // 构建时自动生成 sitemap(首页 / 分类页 / 文章页 / glossary / about)。
-    // /game 是纯前端演示的闯关游戏,没有可索引的正文,排除掉。
-    sitemap({
-      filter: (page) => !new URL(page).pathname.startsWith('/game'),
-    }),
+    sitemap(),
   ],
   markdown: {
     // 正文里的名词自动标注:文章 frontmatter 的 terms 指向 src/data/glossary/
@@ -65,7 +62,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
     server: {
       // 开发时 astro dev 跑在 4321,接口在 8787:同源代理过去,
-      // 登录、闯关进度、模型配置这些 /api 请求才发得出去(生产是同域,不需要)
+      // 登录、模型配置这些 /api 请求才发得出去(生产是同域,不需要)
       proxy: {
         ...(ttsProxy
           ? { '/api/tts': { target: ttsProxy, changeOrigin: true, secure: false } }

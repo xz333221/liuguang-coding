@@ -6,7 +6,6 @@ node: java-collections-map
 order: 41
 level: 入门
 tags: [Map, HashMap, TreeMap, 哈希桶, 红黑树]
-quiz: [j-col-2, j-col-3, j-col-6]
 updated: 2026-11-18
 mindmap: java-collections-map.mindmap.json
 terms: ["hashcode", "equals", "hash-table", "hash-collision", "time-complexity"]

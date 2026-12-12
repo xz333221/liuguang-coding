@@ -6,7 +6,6 @@ node: ai-finetune
 order: 12
 level: 深入
 tags: [微调, LoRA, QLoRA, 训练数据, 过拟合]
-quiz: [ft-1, ft-2, ft-3]
 updated: 2026-12-08
 mindmap: finetune.mindmap.json
 terms: []

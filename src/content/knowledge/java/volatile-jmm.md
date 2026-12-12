@@ -6,7 +6,6 @@ node: java-concurrency-volatile
 order: 58
 level: 深入
 tags: [volatile, JMM, happens-before, 重排序, 单例]
-quiz: [j-con-2]
 updated: 2026-11-18
 mindmap: java-concurrency-volatile.mindmap.json
 terms: ["runtime", "reference-type"]

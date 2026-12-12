@@ -6,7 +6,6 @@ node: java-concurrency-synchronized
 order: 57
 level: 进阶
 tags: [synchronized, monitor, 可重入, 锁升级, 死锁]
-quiz: [j-con-1, j-con-6]
 updated: 2026-11-18
 mindmap: java-concurrency-synchronized.mindmap.json
 terms: ["runtime", "reference-type"]

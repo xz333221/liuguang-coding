@@ -162,7 +162,7 @@
   text-underline-offset: 2px;
 }
 
-/* 页头上的登录入口:和闯关/术语那些链接一个气质,只是它要点出弹窗 */
+/* 页头上的登录入口:和术语那些链接一个气质,只是它要点出弹窗 */
 .lg-auth-entry {
   padding: 0.3rem 0.85rem;
   border: 1px solid var(--line-strong);

@@ -6,7 +6,6 @@ node: python-exception-try
 order: 29
 level: 进阶
 tags: [try, except, else, finally, 控制流]
-quiz: [py-exc-1, py-exc-2, eng-3]
 updated: 2026-11-23
 mindmap: python-exception-try.mindmap.json
 terms: ["exception", "exception-chaining", "context-manager"]

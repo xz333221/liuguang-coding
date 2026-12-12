@@ -6,7 +6,6 @@ node: java-concurrency-pool
 order: 59
 level: 进阶
 tags: [线程池, ThreadPoolExecutor, 拒绝策略, Executor]
-quiz: [j-con-4]
 updated: 2026-11-18
 mindmap: java-concurrency-pool.mindmap.json
 terms: ["runtime", "call-stack"]

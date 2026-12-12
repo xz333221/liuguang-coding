@@ -6,7 +6,6 @@ node: ai-function-calling
 order: 9
 level: 进阶
 tags: [Function Calling, 工具调用, JSON Schema, 参数校验, 安全]
-quiz: [tc-1, tc-4, tc-5]
 updated: 2026-12-08
 mindmap: function-calling.mindmap.json
 terms: []

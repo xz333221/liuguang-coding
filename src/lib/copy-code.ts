@@ -7,9 +7,8 @@
 // pre 外面包一层 div 用来放绝对定位的按钮；不动 Shiki 生成的 DOM。
 
 // Playground 有自己的编辑器,mermaid 的源码块会被渲染逻辑隐藏,
-// 运行结果的预期输出也不是代码,练一练/闯关里的代码块由 React 管(SSR 后加 wrapper 会让水合错位),
-// 这几种都跳过。
-const SKIP = '[data-pg], .lg-mermaid, .lg-run-out, .lg-game-code'
+// 运行结果的预期输出也不是代码,这几种都跳过。
+const SKIP = '[data-pg], .lg-mermaid, .lg-run-out'
 
 const ICON_COPY =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3.5" width="8" height="4" rx="1.5"/><path d="M8 5.5H6.5A1.5 1.5 0 0 0 5 7v12a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V7a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>'

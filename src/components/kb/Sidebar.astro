@@ -1,6 +1,5 @@
 ---
 import { catalog, pathOf } from '../../data/catalog'
-import { totalLevels } from '../../data/game'
 import { terms } from '../../data/glossary'
 import { countQuestions, interviewCategories, totalInterviewQuestions } from '../../data/interview'
 import {
@@ -9,7 +8,6 @@ import {
   glossaryPath,
   interviewCategoryPath,
   interviewPath,
-  withBase,
 } from '../../lib/content'
 import SidebarNode from './SidebarNode.astro'
 
@@ -18,7 +16,7 @@ interface Props {
   current?: string
   /** 当前知识点 id,列在所属章节下面 */
   currentTopic?: string
-  /** 不在分类树里的独立页面(glossary / game / interview 及其分类页) */
+  /** 不在分类树里的独立页面(glossary / interview 及其分类页) */
   page?: string
   /** 桌面 aside 与移动 details 各渲染一份,DOM id 用它区分 */
   scope: string
@@ -58,16 +56,6 @@ const interviewPanelId = `lg-nav-${scope}-interview`
   >
     <span class="min-w-0 flex-1 truncate">术语表</span>
     <span class="lg-nav-count">{terms.length}</span>
-  </a>
-
-  <!-- 闯关游戏同样不属于分类树,跟在术语表后面 -->
-  <a
-    href={withBase('game/')}
-    class="lg-nav-item mt-1"
-    data-active={page === 'game'}
-  >
-    <span class="min-w-0 flex-1 truncate">闯关游戏</span>
-    <span class="lg-nav-count">{totalLevels()}</span>
   </a>
 
   <!-- 面试题按方向分组,复用章节树那套折叠结构与记忆 -->

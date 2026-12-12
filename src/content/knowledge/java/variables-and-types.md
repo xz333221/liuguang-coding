@@ -6,7 +6,6 @@ node: java-quickstart-variables
 order: 5
 level: 入门
 tags: [变量, 基本类型, int, double, var]
-quiz: [j-pri-1, j-pri-5, j-pri-6]
 updated: 2026-11-17
 mindmap: java-quickstart-variables.mindmap.json
 terms: ["variable", "primitive-type", "reference-type", "literal"]
