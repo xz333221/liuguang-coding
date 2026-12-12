@@ -2954,19 +2954,28 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
 
 .lg-copy-btn {
   position: absolute;
-  top: 0.55rem;
-  right: 0.6rem;
+  top: 0.5rem;
+  right: 0.55rem;
   z-index: 2;
-  padding: 0.18rem 0.6rem;
-  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  padding: 0;
+  border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface);
   color: var(--muted);
-  font-size: 0.68rem;
-  line-height: 1.6;
   opacity: 0.72;
   cursor: pointer;
-  transition: opacity 0.2s, color 0.2s, background-color 0.2s;
+  transition: opacity 0.2s, color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.lg-copy-btn svg {
+  display: block;
+  width: 0.9rem;
+  height: 0.9rem;
 }
 
 .lg-code-copy:hover .lg-copy-btn,
@@ -2975,6 +2984,7 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
 }
 
 .lg-copy-btn:hover {
+  border-color: var(--line-strong);
   background: var(--accent-soft);
   color: var(--ink);
 }
@@ -2982,6 +2992,11 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
 .lg-copy-btn[data-copied='true'] {
   opacity: 1;
   color: var(--accent);
+}
+
+.lg-copy-btn[data-copied='false'] {
+  opacity: 1;
+  color: var(--wrong);
 }
 
 @media (hover: none) {
