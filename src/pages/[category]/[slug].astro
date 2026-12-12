@@ -162,10 +162,12 @@ const jsonLd = JSON.stringify({
         {
           prev ? (
             <a href={topicPath(prev)} class="lg-pager-link">
-              <span class="lg-meta">上一篇</span>
-              <span class="lg-pager-title">
-                <span class="lg-pager-arrow">←</span>
-                <span>{prev.data.title}</span>
+              <span class="lg-pager-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6" /></svg>
+              </span>
+              <span class="lg-pager-text">
+                <span class="lg-meta">上一篇</span>
+                <span class="lg-pager-title">{prev.data.title}</span>
               </span>
             </a>
           ) : (
@@ -175,10 +177,12 @@ const jsonLd = JSON.stringify({
         {
           next ? (
             <a href={topicPath(next)} class="lg-pager-link lg-pager-next">
-              <span class="lg-meta">下一篇</span>
-              <span class="lg-pager-title">
-                <span>{next.data.title}</span>
-                <span class="lg-pager-arrow">→</span>
+              <span class="lg-pager-text">
+                <span class="lg-meta">下一篇</span>
+                <span class="lg-pager-title">{next.data.title}</span>
+              </span>
+              <span class="lg-pager-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M10 6l6 6-6 6" /></svg>
               </span>
             </a>
           ) : (
