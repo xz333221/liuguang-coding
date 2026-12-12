@@ -81,7 +81,7 @@ list.removeIf(s -> s.equals("b"));
 
 注意：iterator.remove 删除的是**上一次 next 返回**的元素；连续两次 remove 或没 next 就 remove 会抛 IllegalStateException。
 
-## 多线程：用并发集合
+## 多线程
 
 fail-fast 只检测单迭代器视角的修改，多线程下既不可靠也不安全。多线程共享集合应改用并发实现(第 10 章)：
 

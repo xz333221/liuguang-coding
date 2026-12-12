@@ -121,7 +121,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
 派生查询适合两三个条件的简单查询；条件一多，方法名会长到没法读，这时候写 `@Query`。需要用到数据库方言特有语法时，`nativeQuery = true` 直接写原生 SQL。
 
-## N+1：JPA 最经典的性能问题
+## N+1
 
 ```java
 List<Order> orders = repository.findByStatus(PAID);   // 1 条 SQL

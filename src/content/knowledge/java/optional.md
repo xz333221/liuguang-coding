@@ -80,7 +80,7 @@ opt.orElse(expensive());
 opt.orElseGet(() -> expensive());
 ```
 
-## 反模式：常见误用
+## 反模式
 
 - **isPresent + get**：等价于 null 检查还更啰嗦，失去 Optional 意义；用 map/orElse/ifPresent 替代；
 - **用作字段**：Optional 不可序列化，作字段增加负担；字段用可空类型 + 文档说明；

@@ -67,7 +67,7 @@ public void createOrder() { ... }
 - **@Inherited**：类上的注解可被子类继承(仅对类有效，方法/接口无效)；
 - **@Repeatable**(JDK8)：允许同一位置重复贴，需指定容器注解。
 
-## RetentionPolicy：三档保留
+## RetentionPolicy
 
 | 策略 | 保留到 | 典型 |
 | --- | --- | --- |
@@ -89,7 +89,7 @@ if (m.isAnnotationPresent(Audit.class)) {
 
 类、字段、方法、参数、构造器都可 getAnnotation / isAnnotationPresent。框架在启动期扫描类路径，收集带特定注解的成员，注册成 Bean / 路由 / 切面——这就是"约定优于配置"的底层机制。
 
-## 注解处理器：两条路线
+## 注解处理器
 
 - **编译期**(SOURCE/CLASS):Annotation Processing Tool(APT)在编译时生成代码，Lombok、MapStruct 走这条；
 - **运行时**(RUNTIME)：反射读取 + 动态代理/容器注册，Spring 走这条。

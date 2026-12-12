@@ -52,7 +52,7 @@ System.out.println(s1 == s3);      // true,同一个对象
 
 s1 和 s2 内容一模一样，但 new 了两次就是两个对象，== 判 false。这个语义叫引用相等，比的是身份，不是内容。
 
-## equals：默认也是 ==，覆写后才比内容
+## equals
 
 equals 是 Object 定义的方法，所有类都有。但它的默认实现就是：
 
@@ -73,7 +73,7 @@ System.out.println(list.contains(new Person("小红")));   // false!
 
 List.contains 内部是用 equals 逐个比较的。Person 没覆写 equals，比的是身份，新 new 的「小红」和列表里那个不是同一个对象，自然找不到。
 
-## 覆写 equals：三步
+## 覆写 equals
 
 先定义「相等」的逻辑含义：Person 的 name 和 age 都相同，就算相等。然后：
 

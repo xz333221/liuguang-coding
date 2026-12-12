@@ -75,7 +75,7 @@ List<Integer> nums = new ArrayList<>(100);   // 预估容量,减少扩容次数
 
 LinkedList 同时实现了 Deque，可当队列/双端队列用(第 3 篇讲)。
 
-## 选型：默认 ArrayList
+## 选型
 
 | 操作 | ArrayList | LinkedList |
 | --- | --- | --- |

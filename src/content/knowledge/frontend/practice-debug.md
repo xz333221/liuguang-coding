@@ -85,7 +85,7 @@ TTFB 大说明服务端慢，查数据库和接口；Content Download 大说明�
 
 页面跳转后列表会清空，勾上 `Preserve log` 才能留住上一页的请求。排查登录跳转、表单提交这类跨页流程必须勾。
 
-## Console：比 `log` 多得多
+## Console
 
 Console 自带一套命令行 API，只在面板里存在，写进代码会报 `$0 is not defined`：
 
@@ -133,7 +133,7 @@ Main     ▇▇▇▇▇▇▇▇▇▇▇▇▇▇   一条长条 = 一个任�
 
 `Screenshots` 勾上会录下每一帧的画面，配合火焰图能对上「卡的那一下屏幕是什么样」，代价是录制文件变大。
 
-## Application：状态存哪了
+## Application
 
 Application 面板左边是按存储类型分的树：
 

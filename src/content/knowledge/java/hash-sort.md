@@ -152,7 +152,7 @@ void mergeSort(int[] a, int lo, int hi, int[] tmp) {
 
 排序的另一个问题：比较器写错会抛 `IllegalArgumentException: Comparison method violates its general contract!`。原因通常是 `(a, b) -> a.x - b.x` 溢出，或比较器不满足传递性。用 `Comparator.comparingInt(...)` 更安全。
 
-## 二分查找：有序才有用
+## 二分查找
 
 ```java
 int lowerBound(int[] a, int target) {     // 第一个 >= target 的下标

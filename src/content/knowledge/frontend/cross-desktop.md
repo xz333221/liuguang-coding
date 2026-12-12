@@ -38,7 +38,7 @@ Electron 的进程模型只有两种角色。主进程(main)是一个 Node.js �
 
 两边的通信有两种形态：`ipcRenderer.invoke` 配 `ipcMain.handle` 是请求-响应，返回 Promise；`ipcRenderer.send` 配 `ipcMain.on` 是单向投递，发完不管结果。
 
-## 安全默认值：三个开关加一个 preload
+## 安全默认值
 
 窗口的 `webPreferences` 决定渲染进程有多大权限：
 

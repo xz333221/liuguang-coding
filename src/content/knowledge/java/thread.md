@@ -66,7 +66,7 @@ t.start();  //  Thread-0(新线程)
 
 一个 Thread 只能 start 一次，重复 start 抛 IllegalThreadStateException。
 
-## 线程状态：六态
+## 线程状态
 
 Thread.State 枚举：
 

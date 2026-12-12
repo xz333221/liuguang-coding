@@ -101,7 +101,7 @@ String s = new String(bytes, StandardCharsets.UTF_8);
 
 UTF-8 里一个常用汉字占 3 字节，英文占 1 字节。`"流光".getBytes(UTF_8)` 长度是 6，不是 2。涉及字节长度的逻辑(协议、截断)都要按字节算，别按 char 数算。
 
-## StringBuilder：循环拼接的正确工具
+## StringBuilder
 
 `+` 拼接单条表达式没问题，编译器会优化。但循环里用 + 就糟了：
 

@@ -52,7 +52,7 @@ System.out.println(map.get(key2));     // 123,照样取到
 
 key2 和 key1 不是同一个对象，但 String 覆写了 equals 和 hashCode：内容相同 → hashCode 相同 → 定位到同一个桶 → equals 判定相等 → 取出 123。
 
-## 契约：两条
+## 契约
 
 Object 文档对 hashCode 的规定，核心两条：
 

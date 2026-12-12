@@ -109,7 +109,7 @@ public class StringToInteger implements Converter<String, Integer> {
 }
 ```
 
-## 泛型与继承：`List<String>` 不是 `List<Object>` 的子类型
+## 泛型与继承
 
 String 是 Object 的子类，但 `List<String>` **不是** `List<Object>` 的子类型。否则就能通过 `List<Object>` 的引用往 `List<String>` 里 add Integer，破坏类型安全：
 

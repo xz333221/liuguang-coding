@@ -20,7 +20,7 @@ sources:
 
 JDK 自带的异常描述的是通用失败(文件不存在、下标越界)。业务里的失败往往有自己的语义："余额不足""订单已关闭""用户名已存在"。用 IllegalArgumentException 一律概括会丢失这些信息，这一篇讲如何定义自己的异常类型，以及在哪里抛。
 
-## 继承谁：RuntimeException 还是 Exception
+## 继承 RuntimeException 还是 Exception
 
 ```mermaid
 flowchart TD
