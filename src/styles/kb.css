@@ -447,6 +447,63 @@
     font-size: 0.72rem;
   }
 
+  /* ---------- 相邻知识点分页 ---------- */
+  .lg-pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+    transition: border-color 0.25s, transform 0.25s;
+  }
+
+  .lg-pager-link:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+  }
+
+  .lg-pager-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: var(--ink);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    transition: color 0.2s;
+  }
+
+  .lg-pager-link:hover .lg-pager-title {
+    color: var(--highlight);
+  }
+
+  .lg-pager-arrow {
+    flex: none;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    transition: transform 0.25s;
+  }
+
+  .lg-pager-link:hover .lg-pager-arrow {
+    transform: translateX(-3px);
+  }
+
+  .lg-pager-next:hover .lg-pager-arrow {
+    transform: translateX(3px);
+  }
+
+  @media (min-width: 640px) {
+    .lg-pager-next {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .lg-pager-next .lg-pager-title {
+      justify-content: flex-end;
+    }
+  }
+
   /* ---------- 知识点行 ---------- */
   .lg-topic-row {
     display: block;
