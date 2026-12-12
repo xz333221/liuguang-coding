@@ -65,10 +65,7 @@ const year = new Date().getFullYear()
 
   <div class="kb-shell mx-auto flex max-w-[1240px] gap-10 px-5 md:px-8">
     <aside id="kb-side-left" class="hidden md:block">
-      <div
-        class="lg-scroll-slim sticky top-16 max-h-[calc(100dvh-4rem)] overflow-x-hidden overflow-y-auto py-8"
-        data-kb-nav-scroll
-      >
+      <div class="sticky top-16 flex max-h-[calc(100dvh-4rem)] flex-col py-8">
         <div class="kb-side-head">
           <p class="text-[0.72rem] tracking-[0.08em] text-muted">知识分类</p>
           <button
@@ -83,7 +80,9 @@ const year = new Date().getFullYear()
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6" /></svg>
           </button>
         </div>
-        <Sidebar current={category} currentTopic={topic} page={page} scope="d" />
+        <div class="lg-scroll-slim min-h-0 flex-1 overflow-x-hidden overflow-y-auto" data-kb-nav-scroll>
+          <Sidebar current={category} currentTopic={topic} page={page} scope="d" />
+        </div>
       </div>
     </aside>
 
