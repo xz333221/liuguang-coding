@@ -37,10 +37,13 @@ const children = (meta.children ?? [])
   .map((child) => {
     const number = outlineNumber(child.id)
     const childCount = countFor(child.id, counts)
+    const under = topicsUnder(child.id, topics)
     return {
       ...child,
       count: childCount,
       label: number ? `${number} ${child.name}` : child.name,
+      // 只挂了一篇文章的章节,卡片直接指到那篇,省掉一层只放一行的目录页
+      href: under.length === 1 ? topicPath(under[0]) : categoryPath(child.id),
       // 空章节按「筹备中」显示,补上文章后自动恢复
       status: childCount === 0 ? ('soon' as const) : child.status,
     }
@@ -78,7 +81,7 @@ const description = meta.intro ?? `${meta.name} —— 流光 coding 知识库`
             <CategoryCard
               name={child.label}
               intro={child.intro}
-              href={categoryPath(child.id)}
+              href={child.href}
               status={child.status}
               count={child.count}
               note={child.note}
