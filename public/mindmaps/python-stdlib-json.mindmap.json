@@ -6,9 +6,9 @@
       "id": "json",
       "text": "json",
       "children": [
-        { "id": "js-map", "text": "类型映射有限,tuple 变 list", "children": [] },
+        { "id": "js-map", "text": "类型映射有限，tuple 变 list", "children": [] },
         { "id": "js-param", "text": "ensure_ascii / indent / sort_keys", "children": [] },
-        { "id": "js-default", "text": "default 编码,object_hook 解码", "children": [] }
+        { "id": "js-default", "text": "default 编码，object_hook 解码", "children": [] }
       ]
     },
     {
@@ -17,7 +17,7 @@
       "children": [
         { "id": "cs-newline", "text": "必须 newline=''", "children": [] },
         { "id": "cs-dict", "text": "DictReader / DictWriter 按表头", "children": [] },
-        { "id": "cs-type", "text": "读出都是字符串,需显式转换", "children": [] }
+        { "id": "cs-type", "text": "读出都是字符串，需显式转换", "children": [] }
       ]
     },
     {

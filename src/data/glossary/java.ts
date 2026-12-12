@@ -7,10 +7,10 @@ export const javaTerms: Term[] = [
     term: 'JDK',
     en: 'Java Development Kit',
     group: 'java',
-    plain: '写 Java 要装的那一整套:编译器、打包与诊断工具,外加一份能跑程序的运行时。',
+    plain: '写 Java 要装的那一整套:编译器、打包与诊断工具，外加一份能跑程序的运行时。',
     formal:
-      'Java SE 的开发工具集,含 javac、jar、javadoc、jshell、jlink 等工具与一份完整运行时;自 JDK 11 起不再单独发布 JRE。',
-    misread: 'JDK 不是"一个编译器",而是工具加运行时的合集;只跑别人给的 jar 也仍然需要其中那份运行时。',
+      'Java SE 的开发工具集，含 javac、jar、javadoc、jshell、jlink 等工具与一份完整运行时;自 JDK 11 起不再单独发布 JRE。',
+    misread: 'JDK 不是"一个编译器"，而是工具加运行时的合集;只跑别人给的 jar 也仍然需要其中那份运行时。',
     related: ['jre', 'jvm'],
     see: 'java/install-jdk',
     source: {
@@ -23,10 +23,10 @@ export const javaTerms: Term[] = [
     term: 'JRE',
     en: 'Java Runtime Environment',
     group: 'java',
-    plain: '只够"跑"Java 程序的那一层:虚拟机加核心类库,不带编译器。',
+    plain: '只够"跑"Java 程序的那一层:虚拟机加核心类库，不带编译器。',
     formal:
-      'JVM 与 Java SE 核心类库的组合,提供执行已编译字节码所需的最小环境;JDK 11 之后不再作为独立安装包发布,可用 jlink 从 JDK 裁出定制运行时。',
-    misread: '下载页上早已没有单独的 JRE;老教程里"装 JRE"的说法,今天对应装一份 JDK 或 jlink 产物。',
+      'JVM 与 Java SE 核心类库的组合，提供执行已编译字节码所需的最小环境;JDK 11 之后不再作为独立安装包发布，可用 jlink 从 JDK 裁出定制运行时。',
+    misread: '下载页上早已没有单独的 JRE;老教程里"装 JRE"的说法，今天对应装一份 JDK 或 jlink 产物。',
     related: ['jdk', 'jvm'],
     see: 'java/what-is-java',
     source: {
@@ -40,10 +40,10 @@ export const javaTerms: Term[] = [
     en: 'Java Virtual Machine',
     aliases: ['Java 虚拟机'],
     group: 'java',
-    plain: '真正执行字节码的那台"假机器":每个操作系统一份实现,所以同一份 .class 到处能跑。',
+    plain: '真正执行字节码的那台"假机器":每个操作系统一份实现，所以同一份 .class 到处能跑。',
     formal:
-      'Java 虚拟机规范定义的抽象机器:加载并校验 .class 字节码,解释或即时编译执行,并管理内存与垃圾回收;HotSpot、OpenJ9 等是具体实现。',
-    misread: '"一次编写,到处运行"说的是字节码跨平台;JVM 本身恰恰是每个平台各一份,并不跨平台。',
+      'Java 虚拟机规范定义的抽象机器:加载并校验 .class 字节码，解释或即时编译执行，并管理内存与垃圾回收;HotSpot、OpenJ9 等是具体实现。',
+    misread: '"一次编写，到处运行"说的是字节码跨平台;JVM 本身恰恰是每个平台各一份，并不跨平台。',
     related: ['bytecode', 'jit', 'jdk'],
     see: 'java/what-is-java',
     source: {
@@ -57,9 +57,9 @@ export const javaTerms: Term[] = [
     en: 'bytecode',
     aliases: ['class 文件'],
     group: 'java',
-    plain: 'javac 把 .java 翻译成的中间指令,装在 .class 文件里;JVM 只认它,不认源码。',
+    plain: 'javac 把 .java 翻译成的中间指令，装在 .class 文件里;JVM 只认它，不认源码。',
     formal:
-      'Java 虚拟机规范定义的指令与常量池格式,以 .class 文件承载;与平台无关,由 JVM 加载、校验后执行。',
+      'Java 虚拟机规范定义的指令与常量池格式，以 .class 文件承载;与平台无关，由 JVM 加载、校验后执行。',
     related: ['jvm', 'compile-time'],
     see: 'java/cli-and-ide',
     source: {
@@ -75,8 +75,8 @@ export const javaTerms: Term[] = [
     group: 'java',
     plain: '告诉 JVM 去哪儿找 .class 和 jar 的一张清单;"找不到类"多半是这张清单没写对。',
     formal:
-      'java / javac 定位类与资源的搜索路径,由 -cp / -classpath 或 CLASSPATH 环境变量给出;JDK 9 起另有模块路径 --module-path 与之并列。',
-    misread: 'classpath 不是"项目目录"一个值,而是一串目录与 jar;分隔符 Windows 用 ;,Linux 与 macOS 用 :。',
+      'java / javac 定位类与资源的搜索路径，由 -cp / -classpath 或 CLASSPATH 环境变量给出;JDK 9 起另有模块路径 --module-path 与之并列。',
+    misread: 'classpath 不是"项目目录"一个值，而是一串目录与 jar;分隔符 Windows 用 ;，Linux 与 macOS 用 :。',
     related: ['bytecode', 'jdk'],
     see: 'java/cli-and-ide',
     source: {
@@ -90,9 +90,9 @@ export const javaTerms: Term[] = [
     en: 'just-in-time compilation',
     aliases: ['即时编译'],
     group: 'java',
-    plain: 'JVM 边跑边把热点字节码编成机器码:开头解释执行图启动快,跑热了再编译图执行快。',
+    plain: 'JVM 边跑边把热点字节码编成机器码:开头解释执行图启动快，跑热了再编译图执行快。',
     formal:
-      '即时编译:运行时把频繁执行的字节码编译为本地机器码并缓存;HotSpot 以分层编译(C1 / C2)组织,与 AOT 提前编译相对。',
+      '即时编译:运行时把频繁执行的字节码编译为本地机器码并缓存;HotSpot 以分层编译(C1 / C2)组织，与 AOT 提前编译相对。',
     misread: '"Java 是解释执行所以慢"只说对了开头;热点代码最终跑的是编译后的机器码。',
     related: ['jvm', 'bytecode', 'runtime'],
     see: 'java/what-is-java',
@@ -109,8 +109,8 @@ export const javaTerms: Term[] = [
     group: 'java',
     plain: '厂商愿意多修几年的版本:17、21、25 这种;生产上一般只跟 LTS。',
     formal:
-      'Long-Term Support:对特定 Java SE 版本提供延长更新的发布策略;LTS 每两年一个(17 → 21 → 25 → 29),其间每六个月一个非 LTS 特性版。',
-    misread: 'LTS 不等于免费:Oracle JDK 的免费更新窗口由 NFTC 许可单独规定,与是不是 LTS 是两回事。',
+      'Long-Term Support:对特定 Java SE 版本提供延长更新的发布策略;LTS 每两年一个(17 → 21 → 25 → 29)，其间每六个月一个非 LTS 特性版。',
+    misread: 'LTS 不等于免费:Oracle JDK 的免费更新窗口由 NFTC 许可单独规定，与是不是 LTS 是两回事。',
     related: ['jdk'],
     see: 'java/install-jdk',
     source: {
@@ -374,9 +374,9 @@ export const javaTerms: Term[] = [
     term: 'Maven',
     group: 'java',
     plain:
-      'Java 世界里最常见的构建工具:拿一份 pom.xml,按约定找代码、按坐标下依赖、按生命周期跑插件。',
+      'Java 世界里最常见的构建工具:拿一份 pom.xml，按约定找代码、按坐标下依赖、按生命周期跑插件。',
     formal:
-      'Apache Maven 是基于 POM(项目对象模型)的项目管理与构建工具,以约定优于配置的方式描述构建、依赖与发布过程。',
+      'Apache Maven 是基于 POM(项目对象模型)的项目管理与构建工具，以约定优于配置的方式描述构建、依赖与发布过程。',
     related: ['pom', 'project-coordinates', 'build-lifecycle'],
     source: {
       title: 'Maven 文档 · Introduction to the POM',
@@ -389,9 +389,9 @@ export const javaTerms: Term[] = [
     en: 'Project Object Model',
     group: 'java',
     plain:
-      'Maven 的工程描述文件:坐标、依赖、插件、模块都写在这里。它不是配置文件,而是"这个工程是什么、怎么构建"的声明。',
+      'Maven 的工程描述文件:坐标、依赖、插件、模块都写在这里。它不是配置文件，而是"这个工程是什么、怎么构建"的声明。',
     formal:
-      'Project Object Model:以 XML 描述项目坐标、依赖、构建插件、多模块关系与继承关系的模型文件,默认位于工程根目录。',
+      'Project Object Model:以 XML 描述项目坐标、依赖、构建插件、多模块关系与继承关系的模型文件，默认位于工程根目录。',
     related: ['maven', 'project-coordinates'],
   },
   {
@@ -401,9 +401,9 @@ export const javaTerms: Term[] = [
     aliases: ['groupId:artifactId:version'],
     group: 'java',
     plain:
-      'groupId + artifactId + version 这三项,是工程或依赖的唯一身份证;本地仓库的目录路径也是按它拼出来的。',
+      'groupId + artifactId + version 这三项，是工程或依赖的唯一身份证;本地仓库的目录路径也是按它拼出来的。',
     formal:
-      'Maven 用 groupId、artifactId、version 三元组唯一标识一个构件,辅以 packaging 与 classifier 区分同版本的不同产物。',
+      'Maven 用 groupId、artifactId、version 三元组唯一标识一个构件，辅以 packaging 与 classifier 区分同版本的不同产物。',
     related: ['pom', 'local-repository'],
     source: {
       title: 'Maven · POM Reference',
@@ -416,9 +416,9 @@ export const javaTerms: Term[] = [
     en: 'build lifecycle',
     group: 'java',
     plain:
-      '一串有先后顺序的阶段(phase)。跑后面的阶段时,前面的会全部先跑一遍;阶段本身不干活,插件挂在上面干。',
+      '一串有先后顺序的阶段(phase)。跑后面的阶段时，前面的会全部先跑一遍;阶段本身不干活，插件挂在上面干。',
     formal:
-      'Maven 定义了 clean、default、site 三套相互独立的生命周期,每套由有序的阶段组成;执行某阶段时其前的阶段依次执行。',
+      'Maven 定义了 clean、default、site 三套相互独立的生命周期，每套由有序的阶段组成;执行某阶段时其前的阶段依次执行。',
     related: ['plugin', 'maven'],
     source: {
       title: 'Maven 文档 · Introduction to the Build Lifecycle',
@@ -432,9 +432,9 @@ export const javaTerms: Term[] = [
     aliases: ['goal'],
     group: 'java',
     plain:
-      '真正干活的东西。编译、跑测试、打包、发布都是某个插件的某个目标(goal),它被绑在生命周期的某个阶段上。',
+      '真正干活的东西。编译、跑测试、打包、发布都是某个插件的某个目标(goal)，它被绑在生命周期的某个阶段上。',
     formal:
-      'Maven 插件由一组 goal 组成,通过 executions 把 goal 绑定到 phase;packaging 为 jar 时各阶段已有默认绑定。',
+      'Maven 插件由一组 goal 组成，通过 executions 把 goal 绑定到 phase;packaging 为 jar 时各阶段已有默认绑定。',
     related: ['build-lifecycle', 'pom'],
   },
   {
@@ -444,7 +444,7 @@ export const javaTerms: Term[] = [
     aliases: ['scope'],
     group: 'java',
     plain:
-      '一条依赖在哪些阶段可见、要不要传递给下游。选错了会多打包一份,或者编译时能用、运行时找不到。',
+      '一条依赖在哪些阶段可见、要不要传递给下游。选错了会多打包一份，或者编译时能用、运行时找不到。',
     formal:
       'scope 取值 compile(默认)、provided、runtime、test、system;决定该依赖参与哪些 classpath 以及是否传递。',
     related: ['dependency-management'],
@@ -454,9 +454,9 @@ export const javaTerms: Term[] = [
     term: 'dependencyManagement',
     group: 'java',
     plain:
-      '一张版本价目表:子模块写同名依赖时可以不写版本。但它本身不引入依赖 —— 只写在这里,代码里还是 import 不到。',
+      '一张版本价目表:子模块写同名依赖时可以不写版本。但它本身不引入依赖 —— 只写在这里，代码里还是 import 不到。',
     formal:
-      'POM 中声明依赖版本与作用域供子模块继承的区块,不参与实际依赖解析;子模块需在 dependencies 中声明同名依赖才生效。',
+      'POM 中声明依赖版本与作用域供子模块继承的区块，不参与实际依赖解析;子模块需在 dependencies 中声明同名依赖才生效。',
     related: ['dependency-scope', 'pom'],
   },
   {
@@ -465,9 +465,9 @@ export const javaTerms: Term[] = [
     en: 'local repository',
     group: 'java',
     plain:
-      '依赖下载后缓存在本机的地方,默认在 ~/.m2/repository。装进去的包,别的工程才能按坐标引用。',
+      '依赖下载后缓存在本机的地方，默认在 ~/.m2/repository。装进去的包，别的工程才能按坐标引用。',
     formal:
-      '默认位于 ~/.m2/repository 的构件缓存目录,由 install:install 写入,按 groupId/artifactId/version 分层存放。',
+      '默认位于 ~/.m2/repository 的构件缓存目录，由 install:install 写入，按 groupId/artifactId/version 分层存放。',
     related: ['project-coordinates', 'maven'],
   },
   {
@@ -477,9 +477,9 @@ export const javaTerms: Term[] = [
     aliases: ['reactor'],
     group: 'java',
     plain:
-      '父工程用 modules 列出"包含哪些模块",一次构建就把它们按依赖顺序依次构建。和"继承"是两件不同的事。',
+      '父工程用 modules 列出"包含哪些模块"，一次构建就把它们按依赖顺序依次构建。和"继承"是两件不同的事。',
     formal:
-      '在 packaging=pom 的工程中用 modules 声明子模块,构建时由 reactor 按模块间依赖关系排序并依次执行。',
+      '在 packaging=pom 的工程中用 modules 声明子模块，构建时由 reactor 按模块间依赖关系排序并依次执行。',
     related: ['maven', 'pom'],
   },
   {
@@ -487,9 +487,9 @@ export const javaTerms: Term[] = [
     term: 'MyBatis',
     group: 'java',
     plain:
-      '一个"SQL 归你写"的持久层框架:你给 SQL,它负责把参数绑定进去、把结果映射成对象。',
+      '一个"SQL 归你写"的持久层框架:你给 SQL，它负责把参数绑定进去、把结果映射成对象。',
     formal:
-      '基于 Java 的持久层框架,以 Mapper 接口 + 映射文件(或注解)声明 SQL,负责参数绑定、结果映射与事务内的 SqlSession 管理,不做自动表结构映射。',
+      '基于 Java 的持久层框架，以 Mapper 接口 + 映射文件(或注解)声明 SQL，负责参数绑定、结果映射与事务内的 SqlSession 管理，不做自动表结构映射。',
     related: ['mybatis-plus', 'mapper', 'resultmap'],
     source: {
       title: 'MyBatis 3 文档 · XML 映射器',
@@ -501,9 +501,9 @@ export const javaTerms: Term[] = [
     term: 'MyBatis-Plus',
     group: 'java',
     plain:
-      'MyBatis 的增强包,不是另一个框架。单表 CRUD、条件查询、分页这些不用写 SQL 的活它包了,复杂 SQL 还是回 MyBatis。',
+      'MyBatis 的增强包，不是另一个框架。单表 CRUD、条件查询、分页这些不用写 SQL 的活它包了，复杂 SQL 还是回 MyBatis。',
     formal:
-      '在 MyBatis 之上提供 BaseMapper、IService、条件构造器、分页插件、自动填充、逻辑删除与代码生成等能力的增强工具,不替换 MyBatis 的映射机制。',
+      '在 MyBatis 之上提供 BaseMapper、IService、条件构造器、分页插件、自动填充、逻辑删除与代码生成等能力的增强工具，不替换 MyBatis 的映射机制。',
     related: ['mybatis', 'wrapper', 'logic-delete'],
     source: {
       title: 'MyBatis-Plus 文档 · 快速开始',
@@ -515,9 +515,9 @@ export const javaTerms: Term[] = [
     term: 'Mapper',
     group: 'java',
     plain:
-      '接口 + 映射文件这一对。接口里只写方法签名,SQL 写在 XML 里,靠 namespace 和方法名对上。',
+      '接口 + 映射文件这一对。接口里只写方法签名，SQL 写在 XML 里，靠 namespace 和方法名对上。',
     formal:
-      'MyBatis 中与映射文件绑定的 Java 接口:XML 的 namespace 取其全限定名,语句 id 取方法名;MyBatis 为其生成代理实现。',
+      'MyBatis 中与映射文件绑定的 Java 接口:XML 的 namespace 取其全限定名，语句 id 取方法名;MyBatis 为其生成代理实现。',
     related: ['mybatis', 'resultmap', 'dynamic-sql'],
   },
   {
@@ -527,7 +527,7 @@ export const javaTerms: Term[] = [
     plain:
       '手动指定"哪一列填哪个字段"。列名和字段名对不上、或者要拼一对多的时候用它。',
     formal:
-      'MyBatis 的结果映射定义,逐条声明 column → property,并支持 association / collection 表达嵌套对象与集合。',
+      'MyBatis 的结果映射定义，逐条声明 column → property，并支持 association / collection 表达嵌套对象与集合。',
     related: ['mapper', 'mybatis'],
   },
   {
@@ -537,7 +537,7 @@ export const javaTerms: Term[] = [
     plain:
       'SQL 按参数变化:条件成立了才拼这一段。if / where / foreach / choose 就是干这个的。',
     formal:
-      'MyBatis 映射文件中的条件化语句构件(if、choose、where、foreach、trim 等),在运行时按入参拼出最终 SQL。',
+      'MyBatis 映射文件中的条件化语句构件(if、choose、where、foreach、trim 等)，在运行时按入参拼出最终 SQL。',
     related: ['mapper', 'mybatis'],
   },
   {
@@ -548,7 +548,7 @@ export const javaTerms: Term[] = [
     plain:
       '用方法调用而不是字符串来表达查询条件:eq、like、in、orderBy。拼出来的还是一条 SQL。',
     formal:
-      'MyBatis-Plus 中以 QueryWrapper / LambdaQueryWrapper 表达 where、order、group 等条件的构建器,Lambda 形式通过方法引用取得字段名。',
+      'MyBatis-Plus 中以 QueryWrapper / LambdaQueryWrapper 表达 where、order、group 等条件的构建器，Lambda 形式通过方法引用取得字段名。',
     related: ['mybatis-plus', 'mybatis'],
     source: {
       title: 'MyBatis-Plus 文档 · 核心功能',
@@ -560,9 +560,9 @@ export const javaTerms: Term[] = [
     term: '逻辑删除',
     group: 'java',
     plain:
-      '不真删行,只把 deleted 改成 1。查的时候自动带上 deleted = 0 —— 除非这条 SQL 是你自己写的。',
+      '不真删行，只把 deleted 改成 1。查的时候自动带上 deleted = 0 —— 除非这条 SQL 是你自己写的。',
     formal:
-      '以标记字段代替物理删除的方案:MyBatis-Plus 通过 @TableLogic 在 delete 时改写为 update,并在查询中附加未删除条件。',
+      '以标记字段代替物理删除的方案:MyBatis-Plus 通过 @TableLogic 在 delete 时改写为 update，并在查询中附加未删除条件。',
     related: ['mybatis-plus'],
   },
   {
@@ -572,9 +572,9 @@ export const javaTerms: Term[] = [
     aliases: ['DDD'],
     group: 'java',
     plain:
-      '先把业务语言和规则讲清楚,再让代码照着做。目录怎么分是结果,不是起点。',
+      '先把业务语言和规则讲清楚，再让代码照着做。目录怎么分是结果，不是起点。',
     formal:
-      '以领域模型为中心的组织方法:以通用语言界定限界上下文,以聚合维护一致性边界,并让领域层独立于基础设施与框架。',
+      '以领域模型为中心的组织方法:以通用语言界定限界上下文，以聚合维护一致性边界，并让领域层独立于基础设施与框架。',
     related: ['bounded-context', 'aggregate', 'value-object'],
     source: {
       title: 'Domain Language · DDD Reference',
@@ -587,9 +587,9 @@ export const javaTerms: Term[] = [
     en: 'bounded context',
     group: 'java',
     plain:
-      '一套术语、一个模型、一条边界。边界内的"订单"只有一个意思,边界外是另一回事。',
+      '一套术语、一个模型、一条边界。边界内的"订单"只有一个意思，边界外是另一回事。',
     formal:
-      '模型适用的显式边界:同一上下文内术语含义唯一,跨上下文通过领域事件或防腐层交互,不共享领域模型。',
+      '模型适用的显式边界:同一上下文内术语含义唯一，跨上下文通过领域事件或防腐层交互，不共享领域模型。',
     related: ['ddd', 'anti-corruption-layer'],
     source: {
       title: 'Martin Fowler · BoundedContext',
@@ -602,7 +602,7 @@ export const javaTerms: Term[] = [
     en: 'aggregate root',
     group: 'java',
     plain:
-      '一组必须一起改的对象里的那个"主对象"。外部只能通过它修改状态,所以规则只在一处维护。',
+      '一组必须一起改的对象里的那个"主对象"。外部只能通过它修改状态，所以规则只在一处维护。',
     formal:
       '聚合的一致性边界:通过唯一入口方法与不变式维护内部实体与值对象的一致;一次事务只修改一个聚合。',
     related: ['value-object', 'ddd'],
@@ -613,9 +613,9 @@ export const javaTerms: Term[] = [
     en: 'value object',
     group: 'java',
     plain:
-      '没有 id、只靠值区分的东西:金额、坐标、日期区间。不可变,所以能放心传、放心共享。',
+      '没有 id、只靠值区分的东西:金额、坐标、日期区间。不可变，所以能放心传、放心共享。',
     formal:
-      '以属性值定义相等性的不可变对象,自身校验合法性;Java 里常用 record 表达。',
+      '以属性值定义相等性的不可变对象，自身校验合法性;Java 里常用 record 表达。',
     related: ['aggregate'],
   },
   {
@@ -624,9 +624,9 @@ export const javaTerms: Term[] = [
     en: 'repository',
     group: 'java',
     plain:
-      '以聚合为单位的存取口。接口声明在领域层,实现在基础设施层 —— 换数据库只改实现。',
+      '以聚合为单位的存取口。接口声明在领域层，实现在基础设施层 —— 换数据库只改实现。',
     formal:
-      '面向聚合的持久化抽象:save / findById 等按聚合整体存取;接口属于领域层,实现属于基础设施层。',
+      '面向聚合的持久化抽象:save / findById 等按聚合整体存取;接口属于领域层，实现属于基础设施层。',
     related: ['aggregate', 'ddd'],
   },
   {
@@ -635,9 +635,9 @@ export const javaTerms: Term[] = [
     en: 'application service',
     group: 'java',
     plain:
-      '一个方法一个用例:取参数、调领域对象、存、发事件。它不写业务规则,也不知道自己被谁调用。',
+      '一个方法一个用例:取参数、调领域对象、存、发事件。它不写业务规则，也不知道自己被谁调用。',
     formal:
-      '应用层的用例编排者:负责事务边界、权限与流程,委托聚合完成规则判断,返回 DTO 而非聚合。',
+      '应用层的用例编排者:负责事务边界、权限与流程，委托聚合完成规则判断，返回 DTO 而非聚合。',
     related: ['ddd', 'domain-event'],
   },
   {
@@ -646,9 +646,9 @@ export const javaTerms: Term[] = [
     en: 'domain event',
     group: 'java',
     plain:
-      '"某件事已经发生了"的声明,用过去时命名。聚合只负责收集,发布到何处由基础设施层决定。',
+      '"某件事已经发生了"的声明，用过去时命名。聚合只负责收集，发布到何处由基础设施层决定。',
     formal:
-      '表达领域内已发生事实的对象;由聚合产生,经应用层取出并由发布器(内存、日志、消息队列)对外发布。',
+      '表达领域内已发生事实的对象;由聚合产生，经应用层取出并由发布器(内存、日志、消息队列)对外发布。',
     related: ['application-service', 'bounded-context'],
   },
   {
@@ -658,9 +658,9 @@ export const javaTerms: Term[] = [
     aliases: ['ACL'],
     group: 'java',
     plain:
-      '与外部系统之间的防腐转换层。它的职责是隔离外部模型,防止其渗入领域层。',
+      '与外部系统之间的防腐转换层。它的职责是隔离外部模型，防止其渗入领域层。',
     formal:
-      '上下文或系统边界的适配层:负责双向模型映射、单位与状态对齐,隔离外部模型的变更对领域模型的影响。',
+      '上下文或系统边界的适配层:负责双向模型映射、单位与状态对齐，隔离外部模型的变更对领域模型的影响。',
     related: ['bounded-context'],
   },
   {

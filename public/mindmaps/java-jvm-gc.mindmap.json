@@ -32,7 +32,7 @@
       "text": "调优",
       "children": [
         { "id": "tu-stw", "text": "STW;吞吐 vs 延迟取舍", "children": [] },
-        { "id": "tu-log", "text": "先定目标,-Xlog:gc* 观察", "children": [] }
+        { "id": "tu-log", "text": "先定目标，-Xlog:gc* 观察", "children": [] }
       ]
     }
   ]

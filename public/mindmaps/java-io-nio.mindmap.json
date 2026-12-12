@@ -7,7 +7,7 @@
       "text": "Buffer 三指针",
       "children": [
         { "id": "buf-ptr", "text": "capacity / position / limit", "children": [] },
-        { "id": "buf-flip", "text": "flip 切读,clear/compact 复位", "children": [] }
+        { "id": "buf-flip", "text": "flip 切读，clear/compact 复位", "children": [] }
       ]
     },
     {

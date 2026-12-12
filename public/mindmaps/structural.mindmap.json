@@ -15,8 +15,8 @@
       "id": "decorator",
       "text": "装饰器",
       "children": [
-        { "id": "decorator-hold", "text": "实现同一接口,持有同类型引用", "children": [] },
-        { "id": "decorator-layer", "text": "按需嵌套,每层加一种能力", "children": [] },
+        { "id": "decorator-hold", "text": "实现同一接口，持有同类型引用", "children": [] },
+        { "id": "decorator-layer", "text": "按需嵌套，每层加一种能力", "children": [] },
         { "id": "decorator-io", "text": "BufferedInputStream 是典型用法", "children": [] }
       ]
     },
@@ -25,7 +25,7 @@
       "text": "适配器",
       "children": [
         { "id": "adapter-convert", "text": "转换接口、单位与参数顺序", "children": [] },
-        { "id": "adapter-object", "text": "对象适配器组合被适配者,更灵活", "children": [] },
+        { "id": "adapter-object", "text": "对象适配器组合被适配者，更灵活", "children": [] },
         { "id": "adapter-legacy", "text": "兼容遗留 SDK 与第三方服务", "children": [] }
       ]
     },

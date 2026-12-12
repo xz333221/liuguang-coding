@@ -18,7 +18,7 @@
         },
         {
           "id": "tree-children",
-          "text": "childNodes 含文本,children 只含元素",
+          "text": "childNodes 含文本，children 只含元素",
           "children": []
         }
       ]
@@ -71,7 +71,7 @@
       "children": [
         {
           "id": "content-text",
-          "text": "textContent 安全,innerHTML 解析标签",
+          "text": "textContent 安全，innerHTML 解析标签",
           "children": []
         },
         {

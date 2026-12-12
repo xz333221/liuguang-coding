@@ -15,7 +15,7 @@
       "id": "transitive",
       "text": "传递依赖",
       "children": [
-        { "id": "tr-auto", "text": "自动引入,scope 降级", "children": [] }
+        { "id": "tr-auto", "text": "自动引入，scope 降级", "children": [] }
       ]
     },
     {

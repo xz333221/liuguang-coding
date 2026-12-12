@@ -47,7 +47,7 @@
       "children": [
         { "id": "close-shutdown", "text": "shutdown 保留已提交任务", "children": [] },
         { "id": "close-now", "text": "shutdownNow 中断并返回未执行任务", "children": [] },
-        { "id": "close-size", "text": "CPU 密集 N+1,IO 密集按等待比估算", "children": [] }
+        { "id": "close-size", "text": "CPU 密集 N+1，IO 密集按等待比估算", "children": [] }
       ]
     }
   ]

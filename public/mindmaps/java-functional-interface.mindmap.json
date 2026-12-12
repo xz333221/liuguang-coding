@@ -15,7 +15,7 @@
       "id": "anno",
       "text": "@FunctionalInterface",
       "children": [
-        { "id": "anno-check", "text": "编译期检查,非必需", "children": [] }
+        { "id": "anno-check", "text": "编译期检查，非必需", "children": [] }
       ]
     },
     {
@@ -38,7 +38,7 @@
       "id": "custom",
       "text": "自定义",
       "children": [
-        { "id": "custom-sam", "text": "形状不匹配再建,保持 SAM", "children": [] }
+        { "id": "custom-sam", "text": "形状不匹配再建，保持 SAM", "children": [] }
       ]
     }
   ]

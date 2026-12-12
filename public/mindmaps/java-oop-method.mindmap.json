@@ -13,7 +13,7 @@
         },
         {
           "id": "inst-limit",
-          "text": "static 没有 this,访问不了实例字段",
+          "text": "static 没有 this，访问不了实例字段",
           "children": []
         }
       ]
@@ -29,7 +29,7 @@
         },
         {
           "id": "this-ctor",
-          "text": "this(...) 调本类构造方法,放第一行",
+          "text": "this(...) 调本类构造方法，放第一行",
           "children": []
         }
       ]
@@ -40,7 +40,7 @@
       "children": [
         {
           "id": "pass-rule",
-          "text": "只有值传递,引用类型复制引用",
+          "text": "只有值传递，引用类型复制引用",
           "children": []
         }
       ]
@@ -56,7 +56,7 @@
         },
         {
           "id": "varargs-last",
-          "text": "必须放最后,只能有一个",
+          "text": "必须放最后，只能有一个",
           "children": []
         }
       ]
@@ -67,7 +67,7 @@
       "children": [
         {
           "id": "sig-def",
-          "text": "方法名 + 参数列表,不含返回值",
+          "text": "方法名 + 参数列表，不含返回值",
           "children": []
         }
       ]

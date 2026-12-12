@@ -7,7 +7,7 @@
       "text": "ReactElement",
       "children": [
         { "id": "el-type", "text": "type / key / ref / props", "children": [] },
-        { "id": "el-immutable", "text": "不可变,每次 render 新建", "children": [] },
+        { "id": "el-immutable", "text": "不可变，每次 render 新建", "children": [] },
         { "id": "el-symbol", "text": "$$typeof 标识合法元素", "children": [] }
       ]
     },

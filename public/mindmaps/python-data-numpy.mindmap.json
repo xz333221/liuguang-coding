@@ -38,7 +38,7 @@
       "id": "dtype",
       "text": "dtype",
       "children": [
-        { "id": "dt-float", "text": "默认 float64,float32 省内存", "children": [] },
+        { "id": "dt-float", "text": "默认 float64，float32 省内存", "children": [] },
         { "id": "dt-overflow", "text": "整型溢出静默截断", "children": [] }
       ]
     }

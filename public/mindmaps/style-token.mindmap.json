@@ -16,7 +16,7 @@
       "id": "tone",
       "text": "tone 与作用域",
       "children": [
-        { "id": "tone-scope", "text": "容器声明, 子树继承", "children": [] },
+        { "id": "tone-scope", "text": "容器声明，子树继承", "children": [] },
         { "id": "tone-default", "text": ":root 必须有默认值", "children": [] },
         { "id": "tone-portal", "text": "弹层脱离子树拿不到", "children": [] }
       ]

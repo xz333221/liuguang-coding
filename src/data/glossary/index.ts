@@ -32,7 +32,7 @@ export const groups: TermGroupMeta[] = [
   {
     id: 'ai',
     name: 'AI',
-    intro: '从 token、logit、采样、注意力,到提示词、检索、工具调用与 Agent 这条应用链上的名词。',
+    intro: '从 token、logit、采样、注意力，到提示词、检索、工具调用与 Agent 这条应用链上的名词。',
   },
   {
     id: 'algorithm',
@@ -76,7 +76,7 @@ export function relatedTerms(term: Term): Term[] {
 export function resolveTerms(ids: string[]): Term[] {
   return ids.map((id) => {
     const term = byId.get(id)
-    if (!term) throw new Error(`术语表里没有 id 为 "${id}" 的名词,请检查 src/data/glossary/`)
+    if (!term) throw new Error(`术语表里没有 id 为 "${id}" 的名词，请检查 src/data/glossary/`)
     return term
   })
 }

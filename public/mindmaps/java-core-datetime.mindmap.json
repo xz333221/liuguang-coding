@@ -24,12 +24,12 @@
         },
         {
           "id": "local-of",
-          "text": "of 创建,parse 解析,ISO 带 T",
+          "text": "of 创建，parse 解析，ISO 带 T",
           "children": []
         },
         {
           "id": "local-op",
-          "text": "plus / minus / with,月末自动调整",
+          "text": "plus / minus / with，月末自动调整",
           "children": []
         }
       ]
@@ -45,7 +45,7 @@
         },
         {
           "id": "fmt-safe",
-          "text": "不可变线程安全,static final 共用",
+          "text": "不可变线程安全，static final 共用",
           "children": []
         }
       ]
@@ -72,7 +72,7 @@
       "children": [
         {
           "id": "instant-store",
-          "text": "存储传输用 Instant / epoch,展示转时区",
+          "text": "存储传输用 Instant / epoch，展示转时区",
           "children": []
         },
         {

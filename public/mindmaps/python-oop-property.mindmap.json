@@ -31,7 +31,7 @@
       "text": "优先级",
       "children": [
         { "id": "pr-data", "text": "数据描述符高于实例 __dict__", "children": [] },
-        { "id": "pr-func", "text": "函数是非数据描述符,可被实例覆盖", "children": [] }
+        { "id": "pr-func", "text": "函数是非数据描述符，可被实例覆盖", "children": [] }
       ]
     },
     {

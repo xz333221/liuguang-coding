@@ -16,7 +16,7 @@
       "children": [
         { "id": "al-get", "text": "get O(1)", "children": [] },
         { "id": "al-mid", "text": "中间增删 O(n) 搬移", "children": [] },
-        { "id": "al-grow", "text": "扩容约 1.5 倍,可预估容量", "children": [] }
+        { "id": "al-grow", "text": "扩容约 1.5 倍，可预估容量", "children": [] }
       ]
     },
     {

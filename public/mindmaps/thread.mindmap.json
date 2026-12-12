@@ -6,8 +6,8 @@
       "id": "create",
       "text": "创建方式",
       "children": [
-        { "id": "create-thread", "text": "继承 Thread,覆写 run", "children": [] },
-        { "id": "create-runnable", "text": "实现 Runnable,任务与线程分离", "children": [] },
+        { "id": "create-thread", "text": "继承 Thread，覆写 run", "children": [] },
+        { "id": "create-runnable", "text": "实现 Runnable，任务与线程分离", "children": [] },
         { "id": "create-callable", "text": "Callable + FutureTask 取返回值", "children": [] }
       ]
     },

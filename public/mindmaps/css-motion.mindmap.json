@@ -8,7 +8,7 @@
       "children": [
         { "id": "transition-parts", "text": "属性、时长、缓动、延迟", "children": [] },
         { "id": "transition-trigger", "text": "仅在状态变化时触发", "children": [] },
-        { "id": "transition-duration", "text": "默认 0s,不写不动", "children": [] }
+        { "id": "transition-duration", "text": "默认 0s，不写不动", "children": [] }
       ]
     },
     {

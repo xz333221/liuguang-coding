@@ -6,7 +6,7 @@
       "id": "static",
       "text": "静态代理的问题",
       "children": [
-        { "id": "st-bloat", "text": "逐方法转发,代理类膨胀", "children": [] }
+        { "id": "st-bloat", "text": "逐方法转发，代理类膨胀", "children": [] }
       ]
     },
     {

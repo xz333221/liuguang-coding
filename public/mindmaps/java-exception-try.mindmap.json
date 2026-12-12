@@ -15,7 +15,7 @@
       "id": "multi",
       "text": "多 catch 规则",
       "children": [
-        { "id": "multi-sub", "text": "子类在前,父类在后", "children": [] },
+        { "id": "multi-sub", "text": "子类在前，父类在后", "children": [] },
         { "id": "multi-pipe", "text": "互不继承类型可用 | 合并", "children": [] }
       ]
     },

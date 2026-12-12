@@ -23,8 +23,8 @@
       "id": "finally",
       "text": "finally",
       "children": [
-        { "id": "fi-always", "text": "无条件执行,包括 return/break", "children": [] },
-        { "id": "fi-return", "text": "其中 return 会覆盖返回值,禁止", "children": [] }
+        { "id": "fi-always", "text": "无条件执行，包括 return/break", "children": [] },
+        { "id": "fi-return", "text": "其中 return 会覆盖返回值，禁止", "children": [] }
       ]
     },
     {

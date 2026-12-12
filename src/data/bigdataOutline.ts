@@ -17,7 +17,7 @@ const outline: OutlineNode[] = [
   {
     id: 'bigdata-overview',
     name: '全景与选型',
-    intro: '先看清存储、计算、调度与查询各自解决什么问题,再决定批、流与湖仓的组合。',
+    intro: '先看清存储、计算、调度与查询各自解决什么问题，再决定批、流与湖仓的组合。',
     children: [
       { id: 'bigdata-stack', name: '大数据技术栈全景' },
       { id: 'bigdata-batch-stream', name: '批处理与流处理: 有界、无界与 Lambda/Kappa' },
@@ -37,7 +37,7 @@ const outline: OutlineNode[] = [
   {
     id: 'bigdata-batch',
     name: '批处理',
-    intro: '从 MapReduce 到 Spark:把大数据的计算下沉到集群,并控制 Shuffle 的成本。',
+    intro: '从 MapReduce 到 Spark:把大数据的计算下沉到集群，并控制 Shuffle 的成本。',
     children: [
       { id: 'bigdata-mapreduce-yarn', name: 'MapReduce 与 YARN' },
       { id: 'bigdata-spark-arch', name: 'Spark 架构: Driver、Executor 与 Stage' },
@@ -101,7 +101,7 @@ const outline: OutlineNode[] = [
   {
     id: 'bigdata-governance',
     name: '调度与治理',
-    intro: '任务按时跑、数据可信、权限可控,平台才算可用。',
+    intro: '任务按时跑、数据可信、权限可控，平台才算可用。',
     children: [
       { id: 'bigdata-scheduling', name: '调度: Airflow、DolphinScheduler 与 DAG' },
       { id: 'bigdata-quality', name: '数据质量: 规则、校验与告警' },

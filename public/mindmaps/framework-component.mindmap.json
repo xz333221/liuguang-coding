@@ -15,7 +15,7 @@
       "id": "props",
       "text": "props",
       "children": [
-        { "id": "props-readonly", "text": "只读,不直接改", "children": [] },
+        { "id": "props-readonly", "text": "只读，不直接改", "children": [] },
         { "id": "props-derive", "text": "派生值现算", "children": [] },
         { "id": "props-flow", "text": "单向数据流", "children": [] }
       ]

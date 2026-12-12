@@ -63,7 +63,7 @@ export const catalog: Category[] = [
     id: 'collab',
     name: '工程协作',
     intro:
-      '按 3 章走完:Git 基础 → 分支与协作 → 团队流程。版本控制是协作的地基,提交、检查与评审都要能重复。',
+      '按 3 章走完:Git 基础 → 分支与协作 → 团队流程。版本控制是协作的地基，提交、检查与评审都要能重复。',
     status: 'active',
     numbered: true,
     children: collabChapters,
@@ -71,7 +71,7 @@ export const catalog: Category[] = [
   {
     id: 'backend',
     name: '后端',
-    intro: 'Python 与 Java 两套语言教程,以及接口设计、数据库、缓存与一致性。',
+    intro: 'Python 与 Java 两套语言教程，以及接口设计、数据库、缓存与一致性。',
     status: 'active',
     children: [
       {
@@ -114,7 +114,7 @@ export const catalog: Category[] = [
   {
     id: 'algorithm',
     name: '算法',
-    intro: '先学会衡量一段代码有多慢,再看经典结构与方法怎么把规模问题做小。',
+    intro: '先学会衡量一段代码有多慢，再看经典结构与方法怎么把规模问题做小。',
     status: 'hidden',
   },
   {

@@ -20,9 +20,9 @@
       "id": "pass",
       "text": "只有值传递(重点)",
       "children": [
-        { "id": "pass-prim", "text": "基本类型复制值,改副本不影响原件", "children": [] },
+        { "id": "pass-prim", "text": "基本类型复制值，改副本不影响原件", "children": [] },
         { "id": "pass-ref", "text": "引用类型复制引用:改对象内容看得见", "children": [] },
-        { "id": "pass-rebind", "text": "形参重新赋值,外面看不见", "children": [] }
+        { "id": "pass-rebind", "text": "形参重新赋值，外面看不见", "children": [] }
       ]
     },
     {
@@ -36,14 +36,14 @@
       "id": "scope",
       "text": "作用域",
       "children": [
-        { "id": "scope-local", "text": "局部变量活在方法里,花括号也划界", "children": [] }
+        { "id": "scope-local", "text": "局部变量活在方法里，花括号也划界", "children": [] }
       ]
     },
     {
       "id": "rec",
       "text": "递归",
       "children": [
-        { "id": "rec-exit", "text": "要有出口,太深 StackOverflowError", "children": [] }
+        { "id": "rec-exit", "text": "要有出口，太深 StackOverflowError", "children": [] }
       ]
     }
   ]

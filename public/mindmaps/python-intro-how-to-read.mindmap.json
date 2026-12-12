@@ -22,7 +22,7 @@
       "id": "method",
       "text": "读法",
       "children": [
-        { "id": "me-run", "text": "边读边跑,改参数看变化", "children": [] },
+        { "id": "me-run", "text": "边读边跑，改参数看变化", "children": [] },
         { "id": "me-pit", "text": "易错点与误读优先", "children": [] },
         { "id": "me-project", "text": "用项目串章", "children": [] }
       ]

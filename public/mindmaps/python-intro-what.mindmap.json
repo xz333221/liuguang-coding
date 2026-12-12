@@ -14,15 +14,15 @@
       "id": "typing",
       "text": "动态类型",
       "children": [
-        { "id": "ty-object", "text": "类型在对象上,检查在运行时", "children": [] }
+        { "id": "ty-object", "text": "类型在对象上，检查在运行时", "children": [] }
       ]
     },
     {
       "id": "version",
       "text": "版本",
       "children": [
-        { "id": "ve-3x", "text": "只学 3.x,2 已停维护", "children": [] },
-        { "id": "ve-cycle", "text": "每年 minor,约五年支持", "children": [] }
+        { "id": "ve-3x", "text": "只学 3.x，2 已停维护", "children": [] },
+        { "id": "ve-cycle", "text": "每年 minor，约五年支持", "children": [] }
       ]
     },
     {
@@ -38,7 +38,7 @@
       "text": "适用边界",
       "children": [
         { "id": "fit-yes", "text": "脚本 / 数据 / Web / AI", "children": [] },
-        { "id": "fit-no", "text": "CPU 密集单线程是短板,有对策", "children": [] }
+        { "id": "fit-no", "text": "CPU 密集单线程是短板，有对策", "children": [] }
       ]
     }
   ]

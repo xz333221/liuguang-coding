@@ -29,7 +29,7 @@
         },
         {
           "id": "impl-ext",
-          "text": "接口间 extends,可多继承",
+          "text": "接口间 extends，可多继承",
           "children": []
         }
       ]
@@ -67,7 +67,7 @@
       "children": [
         {
           "id": "vs-is",
-          "text": "is-a 用抽象类,can-do 用接口",
+          "text": "is-a 用抽象类，can-do 用接口",
           "children": []
         },
         {
@@ -83,7 +83,7 @@
       "children": [
         {
           "id": "fi-lambda",
-          "text": "单抽象方法接口 → Lambda,第 7 章",
+          "text": "单抽象方法接口 → Lambda，第 7 章",
           "children": []
         }
       ]

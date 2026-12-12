@@ -38,7 +38,7 @@
       "text": "泛型不变",
       "children": [
         { "id": "inherit-list", "text": "List<String> 非 List<Object> 子类型", "children": [] },
-        { "id": "inherit-array", "text": "数组协变,错误推迟到运行时", "children": [] }
+        { "id": "inherit-array", "text": "数组协变，错误推迟到运行时", "children": [] }
       ]
     }
   ]

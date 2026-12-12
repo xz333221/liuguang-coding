@@ -23,7 +23,7 @@
       "id": "multi",
       "text": "多资源",
       "children": [
-        { "id": "mu-comma", "text": "一条 with 逗号分隔,逆序退出", "children": [] },
+        { "id": "mu-comma", "text": "一条 with 逗号分隔，逆序退出", "children": [] },
         { "id": "mu-stack", "text": "ExitStack 动态登记", "children": [] }
       ]
     },

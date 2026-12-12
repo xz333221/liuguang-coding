@@ -14,7 +14,7 @@
       "id": "unix",
       "text": "macOS / Linux",
       "children": [
-        { "id": "un-brew", "text": "brew / apt / dnf,不动系统 python", "children": [] }
+        { "id": "un-brew", "text": "brew / apt / dnf，不动系统 python", "children": [] }
       ]
     },
     {

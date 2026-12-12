@@ -32,7 +32,7 @@
       "text": "参数化",
       "children": [
         { "id": "pa-case", "text": "每组参数独立用例", "children": [] },
-        { "id": "pa-product", "text": "多参化是笛卡尔积,控制数量", "children": [] }
+        { "id": "pa-product", "text": "多参化是笛卡尔积，控制数量", "children": [] }
       ]
     },
     {

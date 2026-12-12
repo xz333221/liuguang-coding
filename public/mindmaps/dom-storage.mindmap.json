@@ -44,7 +44,7 @@
         },
         {
           "id": "cookie-limit",
-          "text": "4KB 上限,超了静默丢弃",
+          "text": "4KB 上限，超了静默丢弃",
           "children": []
         }
       ]
@@ -55,7 +55,7 @@
       "children": [
         {
           "id": "cookie-api-read",
-          "text": "读是一整串,无属性",
+          "text": "读是一整串，无属性",
           "children": []
         },
         {
@@ -81,7 +81,7 @@
         },
         {
           "id": "local-quota",
-          "text": "5MB 量级,写满抛异常",
+          "text": "5MB 量级，写满抛异常",
           "children": []
         },
         {

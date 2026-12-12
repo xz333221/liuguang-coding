@@ -7,7 +7,7 @@
       "text": "可达性分析",
       "children": [
         { "id": "reach-roots", "text": "GC Roots:栈引用/静态字段/常量/JNI/活动线程", "children": [] },
-        { "id": "reach-chain", "text": "沿引用链遍历,不可达即回收", "children": [] },
+        { "id": "reach-chain", "text": "沿引用链遍历，不可达即回收", "children": [] },
         { "id": "reach-loop", "text": "循环引用整组不可达仍可回收", "children": [] }
       ]
     },
@@ -25,8 +25,8 @@
       "text": "三种基本算法",
       "children": [
         { "id": "algo-sweep", "text": "标记-清除:简单但有碎片", "children": [] },
-        { "id": "algo-copy", "text": "复制:无碎片,适合新生代", "children": [] },
-        { "id": "algo-compact", "text": "标记-整理:无碎片,移动成本高", "children": [] }
+        { "id": "algo-copy", "text": "复制:无碎片，适合新生代", "children": [] },
+        { "id": "algo-compact", "text": "标记-整理:无碎片，移动成本高", "children": [] }
       ]
     },
     {

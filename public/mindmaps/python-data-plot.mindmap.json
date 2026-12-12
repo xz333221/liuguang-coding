@@ -6,8 +6,8 @@
       "id": "api",
       "text": "两套 API",
       "children": [
-        { "id": "ap-pyplot", "text": "pyplot 全局状态,快速出图", "children": [] },
-        { "id": "ap-oo", "text": "Figure/Axes 面向对象,生产首选", "children": [] }
+        { "id": "ap-pyplot", "text": "pyplot 全局状态，快速出图", "children": [] },
+        { "id": "ap-oo", "text": "Figure/Axes 面向对象，生产首选", "children": [] }
       ]
     },
     {

@@ -8,7 +8,7 @@
       "children": [
         { "id": "st-find", "text": "按 sys.path 查找", "children": [] },
         { "id": "st-exec", "text": "首次导入执行顶层代码", "children": [] },
-        { "id": "st-cache", "text": "写入 sys.modules,只执行一次", "children": [] }
+        { "id": "st-cache", "text": "写入 sys.modules，只执行一次", "children": [] }
       ]
     },
     {

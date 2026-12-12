@@ -40,7 +40,7 @@
       "children": [
         {
           "id": "bug-null",
-          "text": "Map 存得进取不出,返回 null",
+          "text": "Map 存得进取不出，返回 null",
           "children": []
         }
       ]
@@ -51,7 +51,7 @@
       "children": [
         {
           "id": "write-fields",
-          "text": "与 equals 同一组字段,Objects.hash",
+          "text": "与 equals 同一组字段，Objects.hash",
           "children": []
         }
       ]

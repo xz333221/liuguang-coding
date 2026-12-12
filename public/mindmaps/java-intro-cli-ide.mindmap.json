@@ -54,9 +54,9 @@
         },
         {
           "id": "pkg-name",
-          "text": "java 后跟类名,不是文件名",
+          "text": "java 后跟类名，不是文件名",
           "note": {
-            "text": "源码直跑是唯一例外,且要求 .java 在当前目录。"
+            "text": "源码直跑是唯一例外，且要求 .java 在当前目录。"
           },
           "children": []
         }
@@ -68,7 +68,7 @@
       "children": [
         {
           "id": "direct-330",
-          "text": "JEP 330:JDK 11 单文件,内存编译",
+          "text": "JEP 330:JDK 11 单文件，内存编译",
           "children": []
         },
         {
@@ -78,7 +78,7 @@
         },
         {
           "id": "direct-limit",
-          "text": "练习用直跑,理解用两步,交付打 jar",
+          "text": "练习用直跑，理解用两步，交付打 jar",
           "children": []
         }
       ]
@@ -99,7 +99,7 @@
         },
         {
           "id": "jar-cp",
-          "text": "-jar 忽略命令行 -cp,看 manifest Class-Path",
+          "text": "-jar 忽略命令行 -cp，看 manifest Class-Path",
           "children": []
         },
         {
@@ -141,7 +141,7 @@
       "children": [
         {
           "id": "ide-idea",
-          "text": "IDEA 2025.3 统一发行版,核心免费",
+          "text": "IDEA 2025.3 统一发行版，核心免费",
           "children": []
         },
         {
@@ -151,7 +151,7 @@
         },
         {
           "id": "ide-eclipse",
-          "text": "Eclipse:老牌免费,存量不少",
+          "text": "Eclipse:老牌免费，存量不少",
           "children": []
         },
         {
@@ -177,7 +177,7 @@
         },
         {
           "id": "pit-build",
-          "text": "没重编:命令行要重新 javac,IDE 查自动构建",
+          "text": "没重编:命令行要重新 javac，IDE 查自动构建",
           "children": []
         },
         {

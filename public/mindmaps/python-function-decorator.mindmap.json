@@ -37,7 +37,7 @@
       "id": "stack",
       "text": "叠加顺序",
       "children": [
-        { "id": "st-inner", "text": "由内向外装饰,由外向内调用", "children": [] }
+        { "id": "st-inner", "text": "由内向外装饰，由外向内调用", "children": [] }
       ]
     },
     {

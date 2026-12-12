@@ -15,7 +15,7 @@
       "id": "view",
       "text": "unmodifiable 视图",
       "children": [
-        { "id": "view-wrap", "text": "包装原集合,读转发", "children": [] },
+        { "id": "view-wrap", "text": "包装原集合，读转发", "children": [] },
         { "id": "view-change", "text": "底层变则视图变", "children": [] }
       ]
     },

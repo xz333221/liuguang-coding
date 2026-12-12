@@ -7,14 +7,14 @@
       "text": "线程私有",
       "children": [
         { "id": "pr-pc", "text": "PC 不 OOM", "children": [] },
-        { "id": "pr-stack", "text": "虚拟机栈:栈帧,深递归 SOE", "children": [] }
+        { "id": "pr-stack", "text": "虚拟机栈:栈帧，深递归 SOE", "children": [] }
       ]
     },
     {
       "id": "shared",
       "text": "线程共享",
       "children": [
-        { "id": "sh-heap", "text": "堆:对象分代,heap OOM", "children": [] },
+        { "id": "sh-heap", "text": "堆:对象分代，heap OOM", "children": [] },
         { "id": "sh-meta", "text": "方法区:JDK8 元空间本地内存", "children": [] }
       ]
     },

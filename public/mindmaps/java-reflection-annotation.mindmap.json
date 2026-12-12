@@ -6,7 +6,7 @@
       "id": "meta",
       "text": "注解是元数据",
       "children": [
-        { "id": "meta-handler", "text": "行为来自处理器,本身不执行", "children": [] }
+        { "id": "meta-handler", "text": "行为来自处理器，本身不执行", "children": [] }
       ]
     },
     {

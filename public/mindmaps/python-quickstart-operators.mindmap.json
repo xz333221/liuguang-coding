@@ -7,7 +7,7 @@
       "text": "算术与比较",
       "children": [
         { "id": "ar-div", "text": "/ 真除 // 整除 ** 右结合", "children": [] },
-        { "id": "ar-chain", "text": "链式比较,中间只求值一次", "children": [] }
+        { "id": "ar-chain", "text": "链式比较，中间只求值一次", "children": [] }
       ]
     },
     {
@@ -15,7 +15,7 @@
       "text": "逻辑短路",
       "children": [
         { "id": "lo-operand", "text": "and/or 返回操作数", "children": [] },
-        { "id": "lo-falsy", "text": "0/空/None 为假,兜底注意合法空值", "children": [] }
+        { "id": "lo-falsy", "text": "0/空/None 为假，兜底注意合法空值", "children": [] }
       ]
     },
     {

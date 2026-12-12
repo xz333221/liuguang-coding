@@ -16,7 +16,7 @@
       "id": "layout",
       "text": "src 布局",
       "children": [
-        { "id": "la-src", "text": "包放 src/,强制走安装", "children": [] },
+        { "id": "la-src", "text": "包放 src/，强制走安装", "children": [] },
         { "id": "la-test", "text": "tests/ 独立目录", "children": [] }
       ]
     },

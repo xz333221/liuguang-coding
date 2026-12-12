@@ -24,7 +24,7 @@
       "text": "wait 与 notify",
       "children": [
         { "id": "wait-lock", "text": "必须持有同一把锁", "children": [] },
-        { "id": "wait-release", "text": "wait 释放锁,notify 不释放", "children": [] },
+        { "id": "wait-release", "text": "wait 释放锁，notify 不释放", "children": [] },
         { "id": "wait-while", "text": "条件判断用 while", "children": [] }
       ]
     },

@@ -24,7 +24,7 @@ const outline: OutlineNode[] = [
   {
     id: 'java-intro',
     name: '简介与准备',
-    intro: '先弄清 JDK / JRE / JVM 各是什么,把环境装起来,跑出第一个程序。',
+    intro: '先弄清 JDK / JRE / JVM 各是什么，把环境装起来，跑出第一个程序。',
     children: [
       { id: 'java-intro-what', name: 'Java 是什么：JDK / JRE / JVM 的关系' },
       { id: 'java-intro-install', name: '安装 JDK 与第一个程序' },
@@ -47,12 +47,12 @@ const outline: OutlineNode[] = [
   {
     id: 'java-oop',
     name: '面向对象编程',
-    intro: 'Java 的主干:类与对象怎么组织,引用怎么比较,核心类怎么用。',
+    intro: 'Java 的主干:类与对象怎么组织，引用怎么比较，核心类怎么用。',
     children: [
       {
         id: 'java-oop-basics',
         name: '面向对象基础',
-        intro: '从 class 与 instance 开始,一路到继承、多态、接口与包。',
+        intro: '从 class 与 instance 开始，一路到继承、多态、接口与包。',
         children: [
           { id: 'java-oop-class-instance', name: '类与实例：class 和 instance' },
           { id: 'java-oop-method', name: '方法' },
@@ -99,7 +99,7 @@ const outline: OutlineNode[] = [
   {
     id: 'java-exception',
     name: '异常处理',
-    intro: '异常体系怎么分,什么时候该抛、什么时候该接,资源怎么保证关掉。',
+    intro: '异常体系怎么分，什么时候该抛、什么时候该接，资源怎么保证关掉。',
     children: [
       { id: 'java-exception-hierarchy', name: '异常体系：Error / Exception / Checked' },
       { id: 'java-exception-try', name: 'try-catch-finally 与 try-with-resources' },
@@ -109,7 +109,7 @@ const outline: OutlineNode[] = [
   {
     id: 'java-generics',
     name: '泛型',
-    intro: '泛型类与泛型方法、通配符的上下界,以及类型擦除留下的限制。',
+    intro: '泛型类与泛型方法、通配符的上下界，以及类型擦除留下的限制。',
     children: [
       { id: 'java-generics-class-method', name: '泛型类与泛型方法' },
       { id: 'java-generics-wildcard', name: '通配符与上下界（PECS）' },
@@ -119,7 +119,7 @@ const outline: OutlineNode[] = [
   {
     id: 'java-collections',
     name: '集合框架',
-    intro: 'List / Map / Set 各自适合什么场景,以及遍历时改集合为什么会炸。',
+    intro: 'List / Map / Set 各自适合什么场景，以及遍历时改集合为什么会炸。',
     children: [
       { id: 'java-collections-list', name: 'List：ArrayList / LinkedList' },
       { id: 'java-collections-map', name: 'Map：HashMap / TreeMap' },
@@ -142,7 +142,7 @@ const outline: OutlineNode[] = [
   {
     id: 'java-reflection',
     name: '反射与注解',
-    intro: '框架能在运行时读你的类,靠的就是反射与注解这一套。',
+    intro: '框架能在运行时读你的类，靠的就是反射与注解这一套。',
     children: [
       { id: 'java-reflection-class', name: 'Class 对象与反射三件套' },
       { id: 'java-reflection-proxy', name: '动态代理' },
@@ -152,7 +152,7 @@ const outline: OutlineNode[] = [
   {
     id: 'java-io',
     name: 'IO 与 NIO',
-    intro: '字节流与字符流的分界、缓冲与序列化,再到 NIO 的三件套。',
+    intro: '字节流与字符流的分界、缓冲与序列化，再到 NIO 的三件套。',
     children: [
       { id: 'java-io-stream', name: '字节流与字符流' },
       { id: 'java-io-buffer-serialize', name: '缓冲与序列化' },
@@ -163,7 +163,7 @@ const outline: OutlineNode[] = [
   {
     id: 'java-concurrency',
     name: '多线程与并发',
-    intro: '线程与锁、可见性与有序性,以及为什么业务里该用线程池而不是裸线程。',
+    intro: '线程与锁、可见性与有序性，以及为什么业务里该用线程池而不是裸线程。',
     children: [
       { id: 'java-concurrency-thread', name: '线程的创建与状态' },
       { id: 'java-concurrency-synchronized', name: 'synchronized 与锁' },
@@ -175,7 +175,7 @@ const outline: OutlineNode[] = [
   {
     id: 'java-jvm',
     name: 'JVM 基础',
-    intro: '内存怎么分区、类怎么加载、GC 怎么挑,出问题时用哪些命令看。',
+    intro: '内存怎么分区、类怎么加载、GC 怎么挑，出问题时用哪些命令看。',
     children: [
       { id: 'java-jvm-memory', name: '内存区域：堆 / 栈 / 方法区' },
       { id: 'java-jvm-classload', name: '类加载机制' },
@@ -197,7 +197,7 @@ const outline: OutlineNode[] = [
   {
     id: 'java-spring',
     name: 'Spring 生态',
-    intro: 'Spring Boot 的目录结构、IoC 与自动配置,再到 Web 层与多环境配置。',
+    intro: 'Spring Boot 的目录结构、IoC 与自动配置，再到 Web 层与多环境配置。',
     children: [
       { id: 'java-spring-boot', name: 'Spring Boot 项目结构与启动流程' },
       { id: 'java-spring-ioc', name: 'IoC 与依赖注入' },
@@ -211,7 +211,7 @@ const outline: OutlineNode[] = [
   {
     id: 'java-persistence',
     name: '持久层',
-    intro: 'MyBatis 与 MyBatis-Plus 的分工:谁写 SQL、谁不写,以及事务与连接池。',
+    intro: 'MyBatis 与 MyBatis-Plus 的分工:谁写 SQL、谁不写，以及事务与连接池。',
     children: [
       { id: 'java-persistence-mybatis', name: 'MyBatis 与 MyBatis-Plus 的分工' },
       { id: 'java-persistence-resultmap', name: 'ResultMap 与动态 SQL' },
@@ -224,7 +224,7 @@ const outline: OutlineNode[] = [
   {
     id: 'java-patterns',
     name: '设计模式',
-    intro: '挑业务里真会用到的那几个:创建、结构、行为各一组,配 Java 示例。',
+    intro: '挑业务里真会用到的那几个:创建、结构、行为各一组，配 Java 示例。',
     children: [
       { id: 'java-patterns-creational', name: '创建型：工厂 / 单例 / 建造者' },
       { id: 'java-patterns-structural', name: '结构型：代理 / 装饰器 / 适配器' },
@@ -245,7 +245,7 @@ const outline: OutlineNode[] = [
   {
     id: 'java-algorithm',
     name: '数据结构与算法',
-    intro: '复杂度、常见结构与排序,再到怎么用力扣 / 洛谷 / Exercism 练。',
+    intro: '复杂度、常见结构与排序，再到怎么用力扣 / 洛谷 / Exercism 练。',
     children: [
       { id: 'java-algorithm-complexity', name: '复杂度与 Big-O：怎么估一个写法贵不贵' },
       { id: 'java-algorithm-linear', name: '线性结构：数组 / 链表 / 栈 / 队列' },

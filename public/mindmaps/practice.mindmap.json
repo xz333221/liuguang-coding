@@ -26,14 +26,14 @@
       "children": [
         { "id": "proc-think", "text": "先独立思考 20 到 30 分钟", "children": [] },
         { "id": "proc-rewrite", "text": "看题解后合上重写", "children": [] },
-        { "id": "proc-review", "text": "记录错因,定期二刷", "children": [] }
+        { "id": "proc-review", "text": "记录错因，定期二刷", "children": [] }
       ]
     },
     {
       "id": "method",
       "text": "方法与边界",
       "children": [
-        { "id": "method-model", "text": "记建模过程,不背题解", "children": [] },
+        { "id": "method-model", "text": "记建模过程，不背题解", "children": [] },
         { "id": "method-interview", "text": "面试与工程能力考察不同", "children": [] }
       ]
     }

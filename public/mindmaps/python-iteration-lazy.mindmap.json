@@ -6,15 +6,15 @@
       "id": "syntax",
       "text": "语法对比",
       "children": [
-        { "id": "sy-list", "text": "[] 立即求值,占内存", "children": [] },
-        { "id": "sy-gen", "text": "() 惰性,只记录算法", "children": [] }
+        { "id": "sy-list", "text": "[] 立即求值，占内存", "children": [] },
+        { "id": "sy-gen", "text": "() 惰性，只记录算法", "children": [] }
       ]
     },
     {
       "id": "pipeline",
       "text": "流水线",
       "children": [
-        { "id": "pi-layer", "text": "层层套接,逐个拉取", "children": [] },
+        { "id": "pi-layer", "text": "层层套接，逐个拉取", "children": [] },
         { "id": "pi-file", "text": "大文件逐行处理", "children": [] }
       ]
     },

@@ -24,7 +24,7 @@
       "children": [
         {
           "id": "equals-def",
-          "text": "默认就是 ==,覆写后才比内容",
+          "text": "默认就是 ==，覆写后才比内容",
           "children": []
         },
         {
@@ -55,7 +55,7 @@
         },
         {
           "id": "write-obj",
-          "text": "参数必须 Object,加 @Override",
+          "text": "参数必须 Object，加 @Override",
           "children": []
         }
       ]

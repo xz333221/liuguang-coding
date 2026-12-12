@@ -6,7 +6,7 @@
       "id": "path",
       "text": "Path 对象",
       "children": [
-        { "id": "pa-join", "text": "/ 拼接,name/stem/suffix", "children": [] },
+        { "id": "pa-join", "text": "/ 拼接，name/stem/suffix", "children": [] },
         { "id": "pa-resolve", "text": "resolve 解析绝对路径与链接", "children": [] }
       ]
     },

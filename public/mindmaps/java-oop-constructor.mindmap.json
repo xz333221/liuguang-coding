@@ -8,12 +8,12 @@
       "children": [
         {
           "id": "def-name",
-          "text": "与类同名,无返回值类型",
+          "text": "与类同名，无返回值类型",
           "children": []
         },
         {
           "id": "def-call",
-          "text": "new 时自动执行,出生即可用",
+          "text": "new 时自动执行，出生即可用",
           "children": []
         }
       ]
@@ -40,7 +40,7 @@
         },
         {
           "id": "multi-this",
-          "text": "this(...) 委托,必须第一行",
+          "text": "this(...) 委托，必须第一行",
           "children": []
         }
       ]
@@ -62,7 +62,7 @@
       "children": [
         {
           "id": "priv-use",
-          "text": "工具类 / 单例,禁止外部 new",
+          "text": "工具类 / 单例，禁止外部 new",
           "children": []
         }
       ]

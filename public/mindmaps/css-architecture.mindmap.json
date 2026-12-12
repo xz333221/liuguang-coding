@@ -34,7 +34,7 @@
       "text": "原子化",
       "children": [
         { "id": "utility-fixed", "text": "固定工具类组合", "children": [] },
-        { "id": "utility-markup", "text": "标签变长,复杂处封装组件", "children": [] },
+        { "id": "utility-markup", "text": "标签变长，复杂处封装组件", "children": [] },
         { "id": "utility-dynamic", "text": "动态类名须为完整字符串", "children": [] }
       ]
     },

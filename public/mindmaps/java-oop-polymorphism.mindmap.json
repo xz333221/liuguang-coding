@@ -24,7 +24,7 @@
       "children": [
         {
           "id": "dynamic-rule",
-          "text": "父类引用调方法,执行实际类型的版本",
+          "text": "父类引用调方法，执行实际类型的版本",
           "children": []
         }
       ]

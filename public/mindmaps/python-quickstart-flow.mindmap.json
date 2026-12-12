@@ -14,7 +14,7 @@
       "id": "for",
       "text": "for 遍历",
       "children": [
-        { "id": "fo-iter", "text": "遍历可迭代对象,非计数", "children": [] },
+        { "id": "fo-iter", "text": "遍历可迭代对象，非计数", "children": [] },
         { "id": "fo-helpers", "text": "enumerate / zip(strict) / items", "children": [] }
       ]
     },
@@ -31,7 +31,7 @@
       "text": "match(3.10+)",
       "children": [
         { "id": "ma-destructure", "text": "解构序列/映射/实例", "children": [] },
-        { "id": "ma-capture", "text": "裸名字是捕获,通配 _", "children": [] }
+        { "id": "ma-capture", "text": "裸名字是捕获，通配 _", "children": [] }
       ]
     },
     {

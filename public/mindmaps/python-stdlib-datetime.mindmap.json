@@ -6,8 +6,8 @@
       "id": "types",
       "text": "naive 与 aware",
       "children": [
-        { "id": "ty-naive", "text": "naive 不带时区,含义不确定", "children": [] },
-        { "id": "ty-aware", "text": "aware 带 tzinfo,可安全比较", "children": [] }
+        { "id": "ty-naive", "text": "naive 不带时区，含义不确定", "children": [] },
+        { "id": "ty-aware", "text": "aware 带 tzinfo，可安全比较", "children": [] }
       ]
     },
     {
@@ -15,7 +15,7 @@
       "text": "获取当前时间",
       "children": [
         { "id": "no-utc", "text": "now(timezone.utc) 推荐", "children": [] },
-        { "id": "no-utcnow", "text": "utcnow 返回 naive,不用", "children": [] }
+        { "id": "no-utcnow", "text": "utcnow 返回 naive，不用", "children": [] }
       ]
     },
     {
@@ -31,7 +31,7 @@
       "text": "格式化与解析",
       "children": [
         { "id": "fo-iso", "text": "isoformat / fromisoformat", "children": [] },
-        { "id": "fo-strftime", "text": "strftime 格式固定,避免 locale", "children": [] }
+        { "id": "fo-strftime", "text": "strftime 格式固定，避免 locale", "children": [] }
       ]
     },
     {

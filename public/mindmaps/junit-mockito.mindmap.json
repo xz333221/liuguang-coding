@@ -41,9 +41,9 @@
       "id": "principle",
       "text": "测试原则",
       "children": [
-        { "id": "pri-pyramid", "text": "测试金字塔,单元多集成少", "children": [] },
+        { "id": "pri-pyramid", "text": "测试金字塔，单元多集成少", "children": [] },
         { "id": "pri-private", "text": "不测私有方法", "children": [] },
-        { "id": "pri-value", "text": "不 mock 值对象,只 mock 边界", "children": [] }
+        { "id": "pri-value", "text": "不 mock 值对象，只 mock 边界", "children": [] }
       ]
     },
     {

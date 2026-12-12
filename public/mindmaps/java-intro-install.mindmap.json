@@ -8,20 +8,20 @@
       "children": [
         {
           "id": "pick-tck",
-          "text": "同一规范,多家构建,都过 TCK",
+          "text": "同一规范，多家构建，都过 TCK",
           "children": []
         },
         {
           "id": "pick-temurin",
           "text": "Temurin:本文默认推荐",
           "note": {
-            "text": "Eclipse Adoptium 社区维护,免费,安装包齐全。"
+            "text": "Eclipse Adoptium 社区维护，免费，安装包齐全。"
           },
           "children": []
         },
         {
           "id": "pick-nftc",
-          "text": "Oracle NFTC:免费商用,更新窗口有限",
+          "text": "Oracle NFTC:免费商用，更新窗口有限",
           "note": {
             "text": "21 的免费更新到 2026-09,25 到 2028-09。停在老版本不付费 = 不再修漏洞。"
           },
@@ -29,7 +29,7 @@
         },
         {
           "id": "pick-ver",
-          "text": "学习 25,公司跟公司定的 LTS",
+          "text": "学习 25，公司跟公司定的 LTS",
           "children": []
         },
         {
@@ -54,18 +54,18 @@
           "richContent": {
             "kind": "code",
             "lang": "text",
-            "raw": "JAVA_HOME = C:\\Java\\jdk-25\nPath 追加 %JAVA_HOME%\\bin,移靠前"
+            "raw": "JAVA_HOME = C:\\Java\\jdk-25\nPath 追加 %JAVA_HOME%\\bin，移靠前"
           },
           "children": []
         },
         {
           "id": "win-root",
-          "text": "JAVA_HOME 指根目录,不是 bin",
+          "text": "JAVA_HOME 指根目录，不是 bin",
           "children": []
         },
         {
           "id": "win-user",
-          "text": "用户变量同名条目清掉,避免干扰",
+          "text": "用户变量同名条目清掉，避免干扰",
           "note": {
             "text": "how2j 的提醒:系统变量上面的用户变量里不要有这两个。"
           },
@@ -73,7 +73,7 @@
         },
         {
           "id": "win-classpath",
-          "text": "CLASSPATH 不用配,JDK 1.5 起",
+          "text": "CLASSPATH 不用配，JDK 1.5 起",
           "note": {
             "text": "菜鸟教程:老教程里的 CLASSPATH 步骤直接跳过。"
           },
@@ -87,7 +87,7 @@
       "children": [
         {
           "id": "unix-mac",
-          "text": ".pkg 安装,java_home 管多版本",
+          "text": ".pkg 安装，java_home 管多版本",
           "richContent": {
             "kind": "code",
             "lang": "bash",
@@ -144,7 +144,7 @@
       "children": [
         {
           "id": "first-run",
-          "text": "java Hello.java:内存编译,不落 .class",
+          "text": "java Hello.java:内存编译，不落 .class",
           "richContent": {
             "kind": "code",
             "lang": "bash",
@@ -170,7 +170,7 @@
       "children": [
         {
           "id": "pit-path",
-          "text": "旧安装抢 PATH,javapath 挪后",
+          "text": "旧安装抢 PATH，javapath 挪后",
           "children": []
         },
         {

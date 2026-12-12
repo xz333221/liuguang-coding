@@ -6,7 +6,7 @@
       "id": "gather",
       "text": "gather",
       "children": [
-        { "id": "ga-default", "text": "遇错即抛,其余不取消", "children": [] },
+        { "id": "ga-default", "text": "遇错即抛，其余不取消", "children": [] },
         { "id": "ga-safe", "text": "return_exceptions 收集异常", "children": [] }
       ]
     },
@@ -30,7 +30,7 @@
       "id": "cancel",
       "text": "取消",
       "children": [
-        { "id": "ca-request", "text": "cancel 只是请求,await 处生效", "children": [] },
+        { "id": "ca-request", "text": "cancel 只是请求，await 处生效", "children": [] },
         { "id": "ca-reraise", "text": "CancelledError 要重新抛出", "children": [] },
         { "id": "ca-shield", "text": "shield 保护关键段", "children": [] }
       ]

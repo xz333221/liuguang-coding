@@ -6,7 +6,7 @@
       "id": "race",
       "text": "竞态",
       "children": [
-        { "id": "race-rmw", "text": "读-改-写非原子,丢失更新", "children": [] }
+        { "id": "race-rmw", "text": "读-改-写非原子，丢失更新", "children": [] }
       ]
     },
     {

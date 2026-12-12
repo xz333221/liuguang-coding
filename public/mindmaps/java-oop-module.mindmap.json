@@ -19,12 +19,12 @@
       "children": [
         {
           "id": "info-req",
-          "text": "requires 声明依赖,java.base 自动",
+          "text": "requires 声明依赖，java.base 自动",
           "children": []
         },
         {
           "id": "info-exp",
-          "text": "exports 开放包,public 不再全球可见",
+          "text": "exports 开放包，public 不再全球可见",
           "children": []
         }
       ]
@@ -46,7 +46,7 @@
       "children": [
         {
           "id": "jlink-jmod",
-          "text": ".jmod 不能运行,是打包中间产物",
+          "text": ".jmod 不能运行，是打包中间产物",
           "children": []
         },
         {
@@ -62,7 +62,7 @@
       "children": [
         {
           "id": "use-now",
-          "text": "大多仍跑 classpath,认识即可",
+          "text": "大多仍跑 classpath，认识即可",
           "children": []
         }
       ]

@@ -21,7 +21,7 @@
       "id": "layout",
       "text": "标准目录",
       "children": [
-        { "id": "lay-conv", "text": "main/test java+resources,约定优于配置", "children": [] }
+        { "id": "lay-conv", "text": "main/test java+resources，约定优于配置", "children": [] }
       ]
     },
     {
@@ -36,7 +36,7 @@
       "id": "repo",
       "text": "仓库",
       "children": [
-        { "id": "rp-local", "text": "本地缓存,SNAPSHOT 检查更新", "children": [] }
+        { "id": "rp-local", "text": "本地缓存，SNAPSHOT 检查更新", "children": [] }
       ]
     }
   ]

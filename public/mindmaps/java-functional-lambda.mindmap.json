@@ -39,7 +39,7 @@
       "text": "与匿名类区别",
       "children": [
         { "id": "vs-this", "text": "this 指外层", "children": [] },
-        { "id": "vs-byte", "text": "invokedynamic,无额外 class", "children": [] }
+        { "id": "vs-byte", "text": "invokedynamic，无额外 class", "children": [] }
       ]
     }
   ]

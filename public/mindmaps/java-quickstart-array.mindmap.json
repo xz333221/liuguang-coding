@@ -12,7 +12,7 @@
           "richContent": { "kind": "code", "lang": "java", "raw": "int[] a = new int[5];\nint[] b = {90, 85, 77};" },
           "children": []
         },
-        { "id": "def-fixed", "text": "长度定了不能变,可变用 ArrayList", "children": [] },
+        { "id": "def-fixed", "text": "长度定了不能变，可变用 ArrayList", "children": [] },
         { "id": "def-default", "text": "默认值:0 / 0.0 / false / null", "children": [] }
       ]
     },
@@ -28,7 +28,7 @@
       "id": "loop",
       "text": "遍历与打印",
       "children": [
-        { "id": "loop-each", "text": "只取值用 for-each,不会越界", "children": [] },
+        { "id": "loop-each", "text": "只取值用 for-each，不会越界", "children": [] },
         { "id": "loop-print", "text": "打印内容用 Arrays.toString", "children": [] }
       ]
     },
@@ -36,7 +36,7 @@
       "id": "ref",
       "text": "引用语义(重点)",
       "children": [
-        { "id": "ref-assign", "text": "b = a 复制引用,改 b[0] 则 a[0] 也变", "children": [] },
+        { "id": "ref-assign", "text": "b = a 复制引用，改 b[0] 则 a[0] 也变", "children": [] },
         {
           "id": "ref-copy",
           "text": "独立副本用 Arrays.copyOf",
@@ -49,7 +49,7 @@
       "id": "multi",
       "text": "多维数组",
       "children": [
-        { "id": "multi-grid", "text": "int[][] 存表格,套两层循环", "children": [] }
+        { "id": "multi-grid", "text": "int[][] 存表格，套两层循环", "children": [] }
       ]
     }
   ]

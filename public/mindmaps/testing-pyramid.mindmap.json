@@ -6,8 +6,8 @@
       "id": "layers",
       "text": "三层分工",
       "children": [
-        { "id": "layers-unit", "text": "单元测逻辑,毫秒级", "children": [] },
-        { "id": "layers-comp", "text": "组件测交互,DOM 真", "children": [] },
+        { "id": "layers-unit", "text": "单元测逻辑，毫秒级", "children": [] },
+        { "id": "layers-comp", "text": "组件测交互，DOM 真", "children": [] },
         { "id": "layers-e2e", "text": "端到端测主路径", "children": [] }
       ]
     },

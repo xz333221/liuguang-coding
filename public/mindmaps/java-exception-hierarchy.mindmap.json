@@ -23,7 +23,7 @@
       "text": "checked:编译期强制",
       "children": [
         { "id": "checked-io", "text": "IOException / SQLException", "children": [] },
-        { "id": "checked-rule", "text": "捕获或 throws 声明,否则编译报错", "children": [] }
+        { "id": "checked-rule", "text": "捕获或 throws 声明，否则编译报错", "children": [] }
       ]
     },
     {
@@ -31,7 +31,7 @@
       "text": "unchecked:不强制",
       "children": [
         { "id": "unchecked-npe", "text": "NPE / 越界 / 转型 / 除零", "children": [] },
-        { "id": "unchecked-fix", "text": "多为编程错误,应修复逻辑", "children": [] }
+        { "id": "unchecked-fix", "text": "多为编程错误，应修复逻辑", "children": [] }
       ]
     },
     {

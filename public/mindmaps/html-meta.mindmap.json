@@ -13,7 +13,7 @@
         },
         {
           "id": "charset-http",
-          "text": "HTTP 头优先,meta 补充",
+          "text": "HTTP 头优先，meta 补充",
           "children": []
         },
         {

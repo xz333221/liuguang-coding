@@ -22,8 +22,8 @@
       "id": "principles",
       "text": "测试原则",
       "children": [
-        { "id": "pr-indep", "text": "独立可重复,注入 Clock/Random", "children": [] },
-        { "id": "pr-bound", "text": "覆盖边界异常,测行为不测实现", "children": [] }
+        { "id": "pr-indep", "text": "独立可重复，注入 Clock/Random", "children": [] },
+        { "id": "pr-bound", "text": "覆盖边界异常，测行为不测实现", "children": [] }
       ]
     },
     {

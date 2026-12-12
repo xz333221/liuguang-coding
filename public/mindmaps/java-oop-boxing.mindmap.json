@@ -13,7 +13,7 @@
         },
         {
           "id": "mech-unbox",
-          "text": "拆箱 = 插 xxxValue,只在编译期",
+          "text": "拆箱 = 插 xxxValue，只在编译期",
           "children": []
         }
       ]

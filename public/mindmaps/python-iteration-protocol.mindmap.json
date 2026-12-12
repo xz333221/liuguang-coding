@@ -15,7 +15,7 @@
       "id": "diff",
       "text": "两者的区别",
       "children": [
-        { "id": "di-iterable", "text": "可迭代对象:__iter__,位置不驻留", "children": [] },
+        { "id": "di-iterable", "text": "可迭代对象:__iter__，位置不驻留", "children": [] },
         { "id": "di-iterator", "text": "迭代器:__next__ + __iter__ 返回自身", "children": [] }
       ]
     },

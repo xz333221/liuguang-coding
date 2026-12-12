@@ -33,7 +33,7 @@
       "id": "groupby",
       "text": "groupby",
       "children": [
-        { "id": "gr-sort", "text": "只合并相邻,先排序", "children": [] },
+        { "id": "gr-sort", "text": "只合并相邻，先排序", "children": [] },
         { "id": "gr-consume", "text": "分组迭代器要及时消费", "children": [] }
       ]
     },
@@ -42,7 +42,7 @@
       "text": "其他",
       "children": [
         { "id": "mi-pair", "text": "pairwise 相邻对", "children": [] },
-        { "id": "mi-tee", "text": "tee 分叉会缓存,慎用", "children": [] }
+        { "id": "mi-tee", "text": "tee 分叉会缓存，慎用", "children": [] }
       ]
     }
   ]

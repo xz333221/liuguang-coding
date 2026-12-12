@@ -21,7 +21,7 @@ const outline: OutlineNode[] = [
   {
     id: 'collab-git-basics',
     name: 'Git 基础',
-    intro: '先理解快照、对象与分支指针,再把日常提交、查看与撤销用顺。',
+    intro: '先理解快照、对象与分支指针，再把日常提交、查看与撤销用顺。',
     children: [
       { id: 'collab-git-internals', name: 'Git 原理：快照、对象与分支指针' },
       { id: 'collab-git-commands', name: '常用命令：add、commit、status、log 与 diff' },
@@ -31,7 +31,7 @@ const outline: OutlineNode[] = [
   {
     id: 'collab-git-workflow',
     name: '分支与协作',
-    intro: '分支模型决定发布节奏,远程协作决定冲突成本;合并与变基各有适用边界。',
+    intro: '分支模型决定发布节奏，远程协作决定冲突成本;合并与变基各有适用边界。',
     children: [
       { id: 'collab-git-branch', name: '分支策略：主干开发与特性分支' },
       { id: 'collab-git-remote', name: '远程协作：fetch、pull、push 与变基' },
@@ -41,7 +41,7 @@ const outline: OutlineNode[] = [
   {
     id: 'collab-git-team',
     name: '团队流程',
-    intro: '把提交信息、自动化检查与代码评审固定成流程,协作才能重复且可追溯。',
+    intro: '把提交信息、自动化检查与代码评审固定成流程，协作才能重复且可追溯。',
     children: [
       { id: 'collab-git-message', name: '提交信息与 Change log 规范' },
       { id: 'collab-git-hooks', name: 'Git 钩子与 GitHub Actions 持续集成' },

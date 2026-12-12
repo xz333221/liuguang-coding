@@ -41,7 +41,7 @@
       "text": "渐进增强",
       "children": [
         { "id": "enhance-drop", "text": "旧浏览器丢弃整条规则", "children": [] },
-        { "id": "enhance-order", "text": "基础样式在前,增强在后", "children": [] }
+        { "id": "enhance-order", "text": "基础样式在前，增强在后", "children": [] }
       ]
     }
   ]

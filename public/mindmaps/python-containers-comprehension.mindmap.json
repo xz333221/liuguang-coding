@@ -21,7 +21,7 @@
       "id": "genexp",
       "text": "生成器表达式",
       "children": [
-        { "id": "ge-lazy", "text": "惰性 O(1) 峰值,一次性", "children": [] },
+        { "id": "ge-lazy", "text": "惰性 O(1) 峰值，一次性", "children": [] },
         { "id": "ge-agg", "text": "sum/any/all 首选", "children": [] }
       ]
     },

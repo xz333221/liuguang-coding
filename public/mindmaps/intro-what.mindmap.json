@@ -39,7 +39,7 @@
         },
         {
           "id": "request-conn",
-          "text": "TCP 握手,HTTPS 再加 TLS",
+          "text": "TCP 握手，HTTPS 再加 TLS",
           "children": []
         },
         {

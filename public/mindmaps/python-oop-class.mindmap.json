@@ -6,8 +6,8 @@
       "id": "create",
       "text": "创建与初始化",
       "children": [
-        { "id": "cr-new", "text": "__new__ 创建,__init__ 初始化", "children": [] },
-        { "id": "cr-classattr", "text": "类属性共享,实例属性各自一份", "children": [] }
+        { "id": "cr-new", "text": "__new__ 创建，__init__ 初始化", "children": [] },
+        { "id": "cr-classattr", "text": "类属性共享，实例属性各自一份", "children": [] }
       ]
     },
     {
@@ -23,7 +23,7 @@
       "text": "三种方法",
       "children": [
         { "id": "me-inst", "text": "实例方法收 self", "children": [] },
-        { "id": "me-class", "text": "classmethod 收 cls,常做替代构造", "children": [] },
+        { "id": "me-class", "text": "classmethod 收 cls，常做替代构造", "children": [] },
         { "id": "me-static", "text": "staticmethod 无隐式参数", "children": [] }
       ]
     },

@@ -7,14 +7,14 @@
       "text": "TCP Socket",
       "children": [
         { "id": "tcp-conn", "text": "面向连接可靠有序", "children": [] },
-        { "id": "tcp-block", "text": "accept/read 阻塞,设超时", "children": [] }
+        { "id": "tcp-block", "text": "accept/read 阻塞，设超时", "children": [] }
       ]
     },
     {
       "id": "udp",
       "text": "UDP Datagram",
       "children": [
-        { "id": "udp-less", "text": "无连接数据报,不保证可靠", "children": [] }
+        { "id": "udp-less", "text": "无连接数据报，不保证可靠", "children": [] }
       ]
     },
     {

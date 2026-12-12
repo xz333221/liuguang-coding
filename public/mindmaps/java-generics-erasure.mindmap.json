@@ -6,7 +6,7 @@
       "id": "rule",
       "text": "擦除规则",
       "children": [
-        { "id": "rule-bound", "text": "替换为左边界,无界为 Object", "children": [] },
+        { "id": "rule-bound", "text": "替换为左边界，无界为 Object", "children": [] },
         { "id": "rule-same", "text": "List<String> 与 List<Integer> 同 Class", "children": [] },
         { "id": "rule-cast", "text": "取值处编译器自动插强转", "children": [] }
       ]
@@ -31,7 +31,7 @@
       "id": "signature",
       "text": "声明处签名保留",
       "children": [
-        { "id": "signature-reflect", "text": "反射可读,TypeReference 原理", "children": [] }
+        { "id": "signature-reflect", "text": "反射可读，TypeReference 原理", "children": [] }
       ]
     },
     {

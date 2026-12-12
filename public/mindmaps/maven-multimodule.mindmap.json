@@ -24,7 +24,7 @@
       "id": "build",
       "text": "定向构建",
       "children": [
-        { "id": "build-pl", "text": "-pl 选择模块,-am 连带依赖", "children": [] },
+        { "id": "build-pl", "text": "-pl 选择模块，-am 连带依赖", "children": [] },
         { "id": "build-amd", "text": "-amd 连带使用方", "children": [] },
         { "id": "build-rf", "text": "-rf 从失败模块继续", "children": [] }
       ]

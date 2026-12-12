@@ -4,7 +4,7 @@
   "children": [
     {
       "id": "pkg",
-      "text": "三层包含,不是并列",
+      "text": "三层包含，不是并列",
       "children": [
         {
           "id": "pkg-jdk",
@@ -47,7 +47,7 @@
         },
         {
           "id": "run-bc",
-          "text": "跨平台的是字节码,不是 JVM",
+          "text": "跨平台的是字节码，不是 JVM",
           "children": []
         },
         {
@@ -57,7 +57,7 @@
         },
         {
           "id": "run-exec",
-          "text": "解释执行,热点交给 JIT",
+          "text": "解释执行，热点交给 JIT",
           "richContent": {
             "kind": "code",
             "lang": "bash",
@@ -88,7 +88,7 @@
         },
         {
           "id": "impl-graal",
-          "text": "GraalVM:带 AOT,可编原生可执行文件",
+          "text": "GraalVM:带 AOT，可编原生可执行文件",
           "children": []
         }
       ]
@@ -99,12 +99,12 @@
       "children": [
         {
           "id": "ver-cadence",
-          "text": "6 个月一特性版,2 年一 LTS",
+          "text": "6 个月一特性版，2 年一 LTS",
           "children": []
         },
         {
           "id": "ver-now",
-          "text": "2026-11:特性版 27,LTS 25",
+          "text": "2026-11:特性版 27，LTS 25",
           "children": []
         },
         {
@@ -145,7 +145,7 @@
         },
         {
           "id": "sugar-limit",
-          "text": "隐式类没有名字,工程里仍写 class",
+          "text": "隐式类没有名字，工程里仍写 class",
           "children": []
         }
       ]

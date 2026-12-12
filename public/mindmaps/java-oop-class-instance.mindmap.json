@@ -4,16 +4,16 @@
   "children": [
     {
       "id": "tpl",
-      "text": "class 是模板,instance 是实物",
+      "text": "class 是模板，instance 是实物",
       "children": [
         {
           "id": "tpl-new",
-          "text": "new 一次创建一个,字段各自独立",
+          "text": "new 一次创建一个，字段各自独立",
           "children": []
         },
         {
           "id": "tpl-ref",
-          "text": "变量装的是引用,不是对象本身",
+          "text": "变量装的是引用，不是对象本身",
           "children": []
         }
       ]
@@ -40,7 +40,7 @@
       "children": [
         {
           "id": "method-call",
-          "text": "通过实例调用,用自己的字段",
+          "text": "通过实例调用，用自己的字段",
           "children": []
         },
         {
@@ -56,7 +56,7 @@
       "children": [
         {
           "id": "enc-priv",
-          "text": "字段 private,操作走 public 方法",
+          "text": "字段 private，操作走 public 方法",
           "children": []
         },
         {

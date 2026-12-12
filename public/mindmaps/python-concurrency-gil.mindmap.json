@@ -6,8 +6,8 @@
       "id": "what",
       "text": "GIL 是什么",
       "children": [
-        { "id": "wh-lock", "text": "全局互斥锁,一次一个线程执行字节码", "children": [] },
-        { "id": "wh-impl", "text": "CPython 实现细节,非语言规范", "children": [] }
+        { "id": "wh-lock", "text": "全局互斥锁，一次一个线程执行字节码", "children": [] },
+        { "id": "wh-impl", "text": "CPython 实现细节，非语言规范", "children": [] }
       ]
     },
     {
@@ -15,7 +15,7 @@
       "text": "为什么存在",
       "children": [
         { "id": "wy-refcount", "text": "保护引用计数与解释器状态", "children": [] },
-        { "id": "wy-simple", "text": "单线程性能好,实现简单", "children": [] }
+        { "id": "wy-simple", "text": "单线程性能好，实现简单", "children": [] }
       ]
     },
     {

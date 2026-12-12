@@ -39,7 +39,7 @@
         },
         {
           "id": "display-none",
-          "text": "none 移除盒子,visibility 保留占位",
+          "text": "none 移除盒子，visibility 保留占位",
           "children": []
         },
         {

@@ -35,7 +35,7 @@
       "children": [
         {
           "id": "api-parse",
-          "text": "parseInt 可带进制,失败抛 NumberFormatException",
+          "text": "parseInt 可带进制，失败抛 NumberFormatException",
           "children": []
         },
         {

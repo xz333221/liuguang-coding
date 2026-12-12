@@ -14,7 +14,7 @@
       "id": "start",
       "text": "start vs run",
       "children": [
-        { "id": "st-new", "text": "start 开新线程,run 当前调用", "children": [] },
+        { "id": "st-new", "text": "start 开新线程，run 当前调用", "children": [] },
         { "id": "st-once", "text": "start 仅一次", "children": [] }
       ]
     },
@@ -31,14 +31,14 @@
       "id": "methods",
       "text": "sleep/join/yield",
       "children": [
-        { "id": "m-sleep", "text": "sleep 不释放锁,wait 释放", "children": [] }
+        { "id": "m-sleep", "text": "sleep 不释放锁，wait 释放", "children": [] }
       ]
     },
     {
       "id": "interrupt",
       "text": "协作式中断",
       "children": [
-        { "id": "int-flag", "text": "interrupt 置标志,自行检查退出", "children": [] },
+        { "id": "int-flag", "text": "interrupt 置标志，自行检查退出", "children": [] },
         { "id": "int-restore", "text": "InterruptedException 后恢复标志", "children": [] }
       ]
     }

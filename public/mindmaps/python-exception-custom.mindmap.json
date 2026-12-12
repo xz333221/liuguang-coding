@@ -14,7 +14,7 @@
       "id": "data",
       "text": "结构化字段",
       "children": [
-        { "id": "da-field", "text": "消息给人,字段给程序", "children": [] },
+        { "id": "da-field", "text": "消息给人，字段给程序", "children": [] },
         { "id": "da-super", "text": "记得 super().__init__(msg)", "children": [] }
       ]
     },

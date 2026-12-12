@@ -6,8 +6,8 @@
       "id": "basic",
       "text": "最小应用",
       "children": [
-        { "id": "ba-route", "text": "装饰器路由,<int:id> 转换", "children": [] },
-        { "id": "ba-return", "text": "dict 自动 JSON,元组带状态码", "children": [] }
+        { "id": "ba-route", "text": "装饰器路由，<int:id> 转换", "children": [] },
+        { "id": "ba-return", "text": "dict 自动 JSON，元组带状态码", "children": [] }
       ]
     },
     {

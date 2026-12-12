@@ -6,9 +6,9 @@
       "id": "scope",
       "text": "六种 scope",
       "children": [
-        { "id": "scope-compile", "text": "compile 默认,全程可见并打包", "children": [] },
+        { "id": "scope-compile", "text": "compile 默认，全程可见并打包", "children": [] },
         { "id": "scope-provided", "text": "provided 运行期由容器提供", "children": [] },
-        { "id": "scope-runtime", "text": "runtime 编译不可见,运行可见", "children": [] },
+        { "id": "scope-runtime", "text": "runtime 编译不可见，运行可见", "children": [] },
         { "id": "scope-import", "text": "test 与 import 的特殊用途", "children": [] }
       ]
     },
@@ -17,7 +17,7 @@
       "text": "传递依赖",
       "children": [
         { "id": "trans-intro", "text": "B 的依赖进入 A 的 classpath", "children": [] },
-        { "id": "trans-scope", "text": "scope 收敛,provided 与 test 不传递", "children": [] }
+        { "id": "trans-scope", "text": "scope 收敛，provided 与 test 不传递", "children": [] }
       ]
     },
     {

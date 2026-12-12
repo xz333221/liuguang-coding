@@ -37,8 +37,8 @@
       "id": "config",
       "text": "配置",
       "children": [
-        { "id": "cfg-cpu", "text": "CPU ≈ 核+1,IO ≈ 2×核 压测", "children": [] },
-        { "id": "cfg-noexec", "text": "禁 Executors 工厂,手动构造", "children": [] }
+        { "id": "cfg-cpu", "text": "CPU ≈ 核+1，IO ≈ 2×核 压测", "children": [] },
+        { "id": "cfg-noexec", "text": "禁 Executors 工厂，手动构造", "children": [] }
       ]
     }
   ]

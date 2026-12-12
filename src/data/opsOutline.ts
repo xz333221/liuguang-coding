@@ -21,7 +21,7 @@ const outline: OutlineNode[] = [
   {
     id: 'ops-intro',
     name: '走进运维',
-    intro: '运维的职责范围:主机、服务、数据与变更。先明确职责边界与排查顺序,再引入具体工具。',
+    intro: '运维的职责范围:主机、服务、数据与变更。先明确职责边界与排查顺序，再引入具体工具。',
   },
   {
     id: 'ops-linux',
@@ -36,7 +36,7 @@ const outline: OutlineNode[] = [
   {
     id: 'ops-shell',
     name: 'Shell 与自动化',
-    intro: '将重复操作脚本化,并通过 cron 或 systemd timer 调度。',
+    intro: '将重复操作脚本化，并通过 cron 或 systemd timer 调度。',
     children: [
       { id: 'ops-shell-basics', name: '管道、重定向与常用命令' },
       { id: 'ops-shell-script', name: '编写可维护的运维脚本' },
@@ -46,7 +46,7 @@ const outline: OutlineNode[] = [
   {
     id: 'ops-network',
     name: '网络与排障',
-    intro: '服务不可达时,按域名、端口、链路的顺序逐层排查,先确认边界再定位代码。',
+    intro: '服务不可达时，按域名、端口、链路的顺序逐层排查，先确认边界再定位代码。',
     children: [
       { id: 'ops-network-dns', name: 'DNS 与域名解析' },
       { id: 'ops-network-tcp', name: 'TCP、端口与连接状态' },
@@ -64,7 +64,7 @@ const outline: OutlineNode[] = [
   {
     id: 'ops-service',
     name: '服务运行',
-    intro: '进程常驻、开机自启,以及异常退出后的自动拉起。',
+    intro: '进程常驻、开机自启，以及异常退出后的自动拉起。',
     children: [
       { id: 'ops-service-systemd', name: 'systemd 管理服务' },
       { id: 'ops-service-pm2', name: 'Node 服务的 PM2 与日志' },
@@ -110,17 +110,17 @@ const outline: OutlineNode[] = [
   {
     id: 'ops-database',
     name: '数据库',
-    intro: '关系型与键值数据库的安装、SQL、索引、事务、备份、复制与高可用,以 MySQL 为主线。',
+    intro: '关系型与键值数据库的安装、SQL、索引、事务、备份、复制与高可用，以 MySQL 为主线。',
     children: [
       {
         id: 'ops-mysql',
         name: 'MySQL',
-        intro: '从安装与 SQL,到索引、事务、备份、复制与高可用:按运维视角维护关系型数据库。',
+        intro: '从安装与 SQL，到索引、事务、备份、复制与高可用:按运维视角维护关系型数据库。',
         children: [
           {
             id: 'ops-mysql-basics',
             name: '安装与连接',
-            intro: '选对版本,把实例装起来,连上并完成最小初始化。',
+            intro: '选对版本，把实例装起来，连上并完成最小初始化。',
             children: [
               { id: 'ops-mysql-intro', name: 'MySQL 的定位与版本选择' },
               { id: 'ops-mysql-install', name: '单机安装与 Docker 部署' },
@@ -130,7 +130,7 @@ const outline: OutlineNode[] = [
           {
             id: 'ops-mysql-sql',
             name: 'SQL 与表设计',
-            intro: '会写增删改查,也知道字段类型与约束怎么选。',
+            intro: '会写增删改查，也知道字段类型与约束怎么选。',
             children: [
               { id: 'ops-mysql-sql-basic', name: '库表与增删改查' },
               { id: 'ops-mysql-schema', name: '数据类型、约束与表设计' },
@@ -139,7 +139,7 @@ const outline: OutlineNode[] = [
           {
             id: 'ops-mysql-index',
             name: '索引与执行计划',
-            intro: '理解 B+ 树索引,能用 EXPLAIN 与慢查询把 SQL 定位到具体环节。',
+            intro: '理解 B+ 树索引，能用 EXPLAIN 与慢查询把 SQL 定位到具体环节。',
             children: [
               { id: 'ops-mysql-index-btree', name: 'B+ 树与索引类型' },
               { id: 'ops-mysql-explain', name: 'EXPLAIN 与慢查询定位' },
@@ -149,7 +149,7 @@ const outline: OutlineNode[] = [
           {
             id: 'ops-mysql-tx',
             name: '事务、锁与隔离',
-            intro: 'ACID、MVCC 与锁共同决定并发行为,也是死锁排查的基础。',
+            intro: 'ACID、MVCC 与锁共同决定并发行为，也是死锁排查的基础。',
             children: [
               { id: 'ops-mysql-transaction', name: '事务、隔离级别与 MVCC' },
               { id: 'ops-mysql-lock', name: '锁、死锁与排查' },
@@ -158,7 +158,7 @@ const outline: OutlineNode[] = [
           {
             id: 'ops-mysql-backup',
             name: '备份与恢复',
-            intro: '逻辑与物理两条备份路线,以及可验证的恢复流程。',
+            intro: '逻辑与物理两条备份路线，以及可验证的恢复流程。',
             children: [
               { id: 'ops-mysql-backup-basic', name: '逻辑备份与物理备份' },
               { id: 'ops-mysql-restore', name: '恢复演练与误删处理' },
@@ -167,7 +167,7 @@ const outline: OutlineNode[] = [
           {
             id: 'ops-mysql-replication',
             name: '主从复制',
-            intro: 'binlog 如何驱动复制,以及延迟与不一致的排查。',
+            intro: 'binlog 如何驱动复制，以及延迟与不一致的排查。',
             children: [
               { id: 'ops-mysql-repl-basic', name: '复制原理与主从搭建' },
               { id: 'ops-mysql-repl-lag', name: '复制延迟与故障排查' },
@@ -176,7 +176,7 @@ const outline: OutlineNode[] = [
           {
             id: 'ops-mysql-ha',
             name: '高可用',
-            intro: '从外部编排到 InnoDB Cluster,关注切换与脑裂。',
+            intro: '从外部编排到 InnoDB Cluster，关注切换与脑裂。',
             children: [
               { id: 'ops-mysql-ha-basic', name: '高可用方案与 InnoDB Cluster' },
               { id: 'ops-mysql-failover', name: '故障切换与脑裂防范' },
@@ -194,7 +194,7 @@ const outline: OutlineNode[] = [
           {
             id: 'ops-mysql-security',
             name: '安全与权限',
-            intro: '最小授权、注入防护与加密,覆盖账号、传输与备份。',
+            intro: '最小授权、注入防护与加密，覆盖账号、传输与备份。',
             children: [
               { id: 'ops-mysql-account', name: '账号、权限与最小授权' },
               { id: 'ops-mysql-security-basic', name: '注入防护、审计与加密' },
@@ -205,7 +205,7 @@ const outline: OutlineNode[] = [
       {
         id: 'ops-redis',
         name: 'Redis',
-        intro: '从单机部署与基本操作,到数据类型、持久化、备份与高可用架构。',
+        intro: '从单机部署与基本操作，到数据类型、持久化、备份与高可用架构。',
         children: [
           { id: 'ops-redis-intro', name: '单机部署与基本操作' },
           { id: 'ops-redis-types', name: '数据类型与选型' },
@@ -218,7 +218,7 @@ const outline: OutlineNode[] = [
   {
     id: 'ops-middleware',
     name: '中间件',
-    intro: '消息队列等异步通信组件,先以 Kafka 为主线。',
+    intro: '消息队列等异步通信组件，先以 Kafka 为主线。',
     children: [
       {
         id: 'ops-kafka',

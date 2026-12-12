@@ -8,7 +8,7 @@
       "children": [
         { "id": "proxy-get", "text": "get: Reflect.get + track", "children": [] },
         { "id": "proxy-set", "text": "set: 比较新旧值 + trigger", "children": [] },
-        { "id": "proxy-lazy", "text": "对象结果再 reactive,惰性深层", "children": [] }
+        { "id": "proxy-lazy", "text": "对象结果再 reactive，惰性深层", "children": [] }
       ]
     },
     {

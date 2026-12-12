@@ -19,7 +19,7 @@ const outline: OutlineNode[] = [
   {
     id: 'python-intro',
     name: '简介与准备',
-    intro: '先弄清解释器与版本生态,把环境装起来,跑出第一个程序。',
+    intro: '先弄清解释器与版本生态，把环境装起来，跑出第一个程序。',
     children: [
       { id: 'python-intro-what', name: 'Python 是什么：解释器、版本与生态' },
       { id: 'python-intro-install', name: '安装 Python 与第一个程序' },
@@ -42,7 +42,7 @@ const outline: OutlineNode[] = [
   {
     id: 'python-containers',
     name: '容器与拷贝',
-    intro: '列表/元组/字典/集合的分工,切片与解包,推导式,以及可变性带来的拷贝问题。',
+    intro: '列表/元组/字典/集合的分工，切片与解包，推导式，以及可变性带来的拷贝问题。',
     children: [
       { id: 'python-containers-list-tuple', name: '列表与元组' },
       { id: 'python-containers-dict-set', name: '字典与集合' },
@@ -65,7 +65,7 @@ const outline: OutlineNode[] = [
   {
     id: 'python-oop',
     name: '面向对象与数据模型',
-    intro: '类与实例、继承与 MRO、魔术方法构成的协议,以及 property、dataclass。',
+    intro: '类与实例、继承与 MRO、魔术方法构成的协议，以及 property、dataclass。',
     children: [
       { id: 'python-oop-class', name: '类与实例：属性与方法' },
       { id: 'python-oop-inheritance', name: '继承与 MRO' },
@@ -88,7 +88,7 @@ const outline: OutlineNode[] = [
   {
     id: 'python-exception',
     name: '异常与上下文管理',
-    intro: '异常体系与抛出时机、try 的四个子句、异常链,以及 with 背后的上下文协议。',
+    intro: '异常体系与抛出时机、try 的四个子句、异常链，以及 with 背后的上下文协议。',
     children: [
       { id: 'python-exception-hierarchy', name: '异常体系与抛出时机' },
       { id: 'python-exception-try', name: 'try / except / else / finally' },
@@ -99,7 +99,7 @@ const outline: OutlineNode[] = [
   {
     id: 'python-module',
     name: '模块、包与环境',
-    intro: 'import 怎么找模块、包怎么组织、虚拟环境怎么隔离,以及类型提示。',
+    intro: 'import 怎么找模块、包怎么组织、虚拟环境怎么隔离，以及类型提示。',
     children: [
       { id: 'python-module-import', name: 'import 机制与搜索路径' },
       { id: 'python-module-package', name: '包、__init__ 与相对导入' },
@@ -124,7 +124,7 @@ const outline: OutlineNode[] = [
   {
     id: 'python-concurrency',
     name: '并发与异步',
-    intro: 'GIL 划清多线程的边界,多进程吃满 CPU,asyncio 处理高并发 IO。',
+    intro: 'GIL 划清多线程的边界，多进程吃满 CPU，asyncio 处理高并发 IO。',
     children: [
       { id: 'python-concurrency-gil', name: 'GIL 与多线程的边界' },
       { id: 'python-concurrency-process', name: '多进程与进程池' },
@@ -146,7 +146,7 @@ const outline: OutlineNode[] = [
   {
     id: 'python-data',
     name: '数值与数据处理',
-    intro: 'numpy 向量化、pandas 表格操作,以及视图与副本这类最容易出错的地方。',
+    intro: 'numpy 向量化、pandas 表格操作，以及视图与副本这类最容易出错的地方。',
     children: [
       { id: 'python-data-numpy', name: 'numpy 数组与向量化' },
       { id: 'python-data-pandas', name: 'pandas DataFrame 入门' },
@@ -157,7 +157,7 @@ const outline: OutlineNode[] = [
   {
     id: 'python-web',
     name: 'Web 与接口',
-    intro: 'HTTP 客户端、FastAPI 与 Flask 的分工,以及 SQLAlchemy 数据库访问。',
+    intro: 'HTTP 客户端、FastAPI 与 Flask 的分工，以及 SQLAlchemy 数据库访问。',
     children: [
       { id: 'python-web-client', name: 'HTTP 客户端：requests / httpx' },
       { id: 'python-web-fastapi', name: 'FastAPI 入门' },

@@ -7,7 +7,7 @@
       "text": "基本术语",
       "children": [
         { "id": "terms-root", "text": "根、叶与子树", "children": [] },
-        { "id": "terms-depth", "text": "深度从上往下,高度从下往上", "children": [] }
+        { "id": "terms-depth", "text": "深度从上往下，高度从下往上", "children": [] }
       ]
     },
     {
@@ -15,7 +15,7 @@
       "text": "二叉树遍历",
       "children": [
         { "id": "tr-order", "text": "前中后序是访问根的三个时机", "children": [] },
-        { "id": "tr-recursion", "text": "递归实现,深度占调用栈", "children": [] },
+        { "id": "tr-recursion", "text": "递归实现，深度占调用栈", "children": [] },
         { "id": "tr-level", "text": "层序遍历用队列逐层处理", "children": [] }
       ]
     },
@@ -40,8 +40,8 @@
       "id": "pq",
       "text": "PriorityQueue",
       "children": [
-        { "id": "pq-default", "text": "默认小顶堆,比较器可改顺序", "children": [] },
-        { "id": "pq-topk", "text": "大小为 k 的堆求 Top-K,O(n log k)", "children": [] }
+        { "id": "pq-default", "text": "默认小顶堆，比较器可改顺序", "children": [] },
+        { "id": "pq-topk", "text": "大小为 k 的堆求 Top-K，O(n log k)", "children": [] }
       ]
     }
   ]

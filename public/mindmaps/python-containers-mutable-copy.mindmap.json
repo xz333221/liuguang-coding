@@ -32,7 +32,7 @@
       "text": "按意图选层",
       "children": [
         { "id": "ch-intent", "text": "共享/外层独立/完全快照", "children": [] },
-        { "id": "ch-view", "text": "numpy/pandas 视图更浅,第 12 章", "children": [] }
+        { "id": "ch-view", "text": "numpy/pandas 视图更浅，第 12 章", "children": [] }
       ]
     }
   ]

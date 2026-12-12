@@ -8,7 +8,7 @@
       "children": [
         { "id": "ba-raw", "text": "统一用 r'' 原始字符串", "children": [] },
         { "id": "ba-meta", "text": "字符类 / 量词 / 锚点", "children": [] },
-        { "id": "ba-greedy", "text": "默认贪婪,? 变非贪婪", "children": [] }
+        { "id": "ba-greedy", "text": "默认贪婪，? 变非贪婪", "children": [] }
       ]
     },
     {

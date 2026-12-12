@@ -107,7 +107,7 @@
         },
         {
           "id": "choose-nest",
-          "text": "页面骨架 Grid,组件内部 Flex",
+          "text": "页面骨架 Grid，组件内部 Flex",
           "children": []
         }
       ]

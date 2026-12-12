@@ -30,8 +30,8 @@
       "id": "perf",
       "text": "性能",
       "children": [
-        { "id": "pe-o1", "text": "平均 O(1),冲突最坏 O(n)", "children": [] },
-        { "id": "pe-salt", "text": "hash 随机盐,不可持久化", "children": [] }
+        { "id": "pe-o1", "text": "平均 O(1)，冲突最坏 O(n)", "children": [] },
+        { "id": "pe-salt", "text": "hash 随机盐，不可持久化", "children": [] }
       ]
     }
   ]

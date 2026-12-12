@@ -6,7 +6,7 @@
       "id": "private",
       "text": "线程私有",
       "children": [
-        { "id": "private-pc", "text": "程序计数器,唯一不抛 OOM", "children": [] },
+        { "id": "private-pc", "text": "程序计数器，唯一不抛 OOM", "children": [] },
         { "id": "private-frame", "text": "虚拟机栈:局部变量表/操作数栈/动态链接/返回地址", "children": [] },
         { "id": "private-native", "text": "本地方法栈服务 native 方法", "children": [] }
       ]

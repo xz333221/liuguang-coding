@@ -7,7 +7,7 @@
       "text": "项目坐标",
       "children": [
         { "id": "coord-gav", "text": "groupId/artifactId/version 三段定位", "children": [] },
-        { "id": "coord-packaging", "text": "packaging 决定产物类型,默认 jar", "children": [] }
+        { "id": "coord-packaging", "text": "packaging 决定产物类型，默认 jar", "children": [] }
       ]
     },
     {

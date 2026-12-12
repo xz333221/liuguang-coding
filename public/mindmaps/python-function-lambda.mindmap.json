@@ -6,8 +6,8 @@
       "id": "lambda",
       "text": "lambda 边界",
       "children": [
-        { "id": "la-expr", "text": "只能一个表达式,不能写语句", "children": [] },
-        { "id": "la-noname", "text": "__name__ 是 <lambda>,别起名", "children": [] }
+        { "id": "la-expr", "text": "只能一个表达式，不能写语句", "children": [] },
+        { "id": "la-noname", "text": "__name__ 是 <lambda>，别起名", "children": [] }
       ]
     },
     {
@@ -31,7 +31,7 @@
       "text": "高阶函数",
       "children": [
         { "id": "ho-partial", "text": "partial 固定参数", "children": [] },
-        { "id": "ho-return", "text": "可返回函数,构成闭包", "children": [] }
+        { "id": "ho-return", "text": "可返回函数，构成闭包", "children": [] }
       ]
     },
     {

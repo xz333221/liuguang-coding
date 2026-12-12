@@ -28,7 +28,7 @@
       "text": "取值",
       "children": [
         { "id": "get-or", "text": "orElse / orElseThrow / ifPresent", "children": [] },
-        { "id": "get-lazy", "text": "orElseGet 惰性,昂贵默认值用", "children": [] }
+        { "id": "get-lazy", "text": "orElseGet 惰性，昂贵默认值用", "children": [] }
       ]
     },
     {

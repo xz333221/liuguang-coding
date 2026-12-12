@@ -7,7 +7,7 @@
       "text": "Map 语义",
       "children": [
         { "id": "sem-kv", "text": "键唯一 / 值可重复", "children": [] },
-        { "id": "sem-null", "text": "get null 二义,用 getOrDefault", "children": [] }
+        { "id": "sem-null", "text": "get null 二义，用 getOrDefault", "children": [] }
       ]
     },
     {
@@ -31,7 +31,7 @@
       "id": "treemap",
       "text": "TreeMap 有序",
       "children": [
-        { "id": "tm-rb", "text": "红黑树 O(log n),范围查询", "children": [] }
+        { "id": "tm-rb", "text": "红黑树 O(log n)，范围查询", "children": [] }
       ]
     },
     {

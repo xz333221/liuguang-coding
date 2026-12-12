@@ -22,8 +22,8 @@
       "id": "select",
       "text": "选择",
       "children": [
-        { "id": "se-loc", "text": "loc 按标签,切片含终点", "children": [] },
-        { "id": "se-iloc", "text": "iloc 按位置,切片不含终点", "children": [] }
+        { "id": "se-loc", "text": "loc 按标签，切片含终点", "children": [] },
+        { "id": "se-iloc", "text": "iloc 按位置，切片不含终点", "children": [] }
       ]
     },
     {
@@ -31,7 +31,7 @@
       "text": "派生与修改",
       "children": [
         { "id": "tr-assign", "text": "assign 返回新对象", "children": [] },
-        { "id": "tr-loc", "text": "修改用 loc[条件, 列] = 值", "children": [] }
+        { "id": "tr-loc", "text": "修改用 loc[条件，列] = 值", "children": [] }
       ]
     },
     {

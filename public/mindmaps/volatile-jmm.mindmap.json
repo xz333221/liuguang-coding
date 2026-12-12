@@ -33,7 +33,7 @@
       "id": "semantics",
       "text": "volatile 语义",
       "children": [
-        { "id": "sem-visible", "text": "写刷新主内存,读重新读取", "children": [] },
+        { "id": "sem-visible", "text": "写刷新主内存，读重新读取", "children": [] },
         { "id": "sem-reorder", "text": "内存屏障禁止重排序", "children": [] },
         { "id": "sem-atomic", "text": "不保证复合操作原子", "children": [] }
       ]

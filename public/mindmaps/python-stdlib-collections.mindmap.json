@@ -15,7 +15,7 @@
       "text": "defaultdict",
       "children": [
         { "id": "de-factory", "text": "构造参数是无参可调用对象", "children": [] },
-        { "id": "de-visit", "text": "访问即插入,查询用 get", "children": [] }
+        { "id": "de-visit", "text": "访问即插入，查询用 get", "children": [] }
       ]
     },
     {

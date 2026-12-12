@@ -8,7 +8,7 @@
       "children": [
         { "id": "re-json", "text": "json= 自动序列化", "children": [] },
         { "id": "re-status", "text": "raise_for_status 转异常", "children": [] },
-        { "id": "re-timeout", "text": "timeout 必填,元组分连接/读取", "children": [] }
+        { "id": "re-timeout", "text": "timeout 必填，元组分连接/读取", "children": [] }
       ]
     },
     {

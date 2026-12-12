@@ -8,7 +8,7 @@
       "children": [
         {
           "id": "bi-op",
-          "text": "任意精度整数,运算走方法",
+          "text": "任意精度整数，运算走方法",
           "children": []
         }
       ]
@@ -29,7 +29,7 @@
         },
         {
           "id": "bd-imm",
-          "text": "不可变,运算返回新对象",
+          "text": "不可变，运算返回新对象",
           "children": []
         }
       ]
@@ -56,7 +56,7 @@
       "children": [
         {
           "id": "money-2",
-          "text": "BigDecimal 或 long 存分,别用 double",
+          "text": "BigDecimal 或 long 存分，别用 double",
           "children": []
         }
       ]

@@ -6,8 +6,8 @@
       "id": "if",
       "text": "if 分支",
       "children": [
-        { "id": "if-bool", "text": "条件必须是 boolean,从上往下命中即止", "children": [] },
-        { "id": "if-brace", "text": "一行也写花括号,缩进不决定归属", "children": [] }
+        { "id": "if-bool", "text": "条件必须是 boolean，从上往下命中即止", "children": [] },
+        { "id": "if-brace", "text": "一行也写花括号，缩进不决定归属", "children": [] }
       ]
     },
     {
@@ -17,7 +17,7 @@
         { "id": "switch-old", "text": "老式不写 break 会穿透", "children": [] },
         {
           "id": "switch-new",
-          "text": "JDK 14 箭头写法:不穿透,可当表达式",
+          "text": "JDK 14 箭头写法:不穿透，可当表达式",
           "richContent": { "kind": "code", "lang": "java", "raw": "case 1, 2, 3, 4, 5 -> \"工作日\";" },
           "children": []
         }
@@ -45,7 +45,7 @@
       "id": "offby1",
       "text": "边界差一",
       "children": [
-        { "id": "offby1-rule", "text": "长度 n,下标 0~n-1,条件写 i < n", "children": [] }
+        { "id": "offby1-rule", "text": "长度 n，下标 0~n-1，条件写 i < n", "children": [] }
       ]
     }
   ]

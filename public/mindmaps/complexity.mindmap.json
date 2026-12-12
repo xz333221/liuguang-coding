@@ -15,7 +15,7 @@
       "id": "estimate",
       "text": "估算方法",
       "children": [
-        { "id": "est-order", "text": "只保留最高阶项,忽略常数", "children": [] },
+        { "id": "est-order", "text": "只保留最高阶项，忽略常数", "children": [] },
         { "id": "est-loop", "text": "数循环嵌套与迭代次数", "children": [] },
         { "id": "est-recursion", "text": "递归写递推式或画递归树", "children": [] }
       ]

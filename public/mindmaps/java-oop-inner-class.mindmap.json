@@ -13,7 +13,7 @@
         },
         {
           "id": "inner-this",
-          "text": "Outer.this 访问外部,能访问 private",
+          "text": "Outer.this 访问外部，能访问 private",
           "children": []
         }
       ]
@@ -45,7 +45,7 @@
       "children": [
         {
           "id": "static-free",
-          "text": "独立存在,不依附外部实例",
+          "text": "独立存在，不依附外部实例",
           "children": []
         },
         {

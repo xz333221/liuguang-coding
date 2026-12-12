@@ -7,7 +7,7 @@
       "text": "声明与读取",
       "children": [
         { "id": "declare-def", "text": "--name: value 定义", "children": [] },
-        { "id": "declare-var", "text": "var() 读取,名字区分大小写", "children": [] },
+        { "id": "declare-var", "text": "var() 读取，名字区分大小写", "children": [] },
         { "id": "declare-fallback", "text": "回退值可嵌套", "children": [] }
       ]
     },

@@ -30,7 +30,7 @@
       "id": "cycle",
       "text": "循环依赖",
       "children": [
-        { "id": "cy-ctor", "text": "构造器循环无解,优先重构", "children": [] }
+        { "id": "cy-ctor", "text": "构造器循环无解，优先重构", "children": [] }
       ]
     }
   ]

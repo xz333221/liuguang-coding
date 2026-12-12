@@ -22,7 +22,7 @@ const outline: OutlineNode[] = [
   {
     id: 'frontend-intro',
     name: '起步与环境',
-    intro: '先弄清浏览器拿到一个地址之后做了什么,再把编辑器、DevTools 和本地服务器这三样工具用顺手。',
+    intro: '先弄清浏览器拿到一个地址之后做了什么，再把编辑器、DevTools 和本地服务器这三样工具用顺手。',
     children: [
       { id: 'frontend-intro-what', name: '前端是什么：从输入 URL 到看见页面' },
       { id: 'frontend-intro-env', name: '开发环境：编辑器、浏览器与 DevTools' },
@@ -33,7 +33,7 @@ const outline: OutlineNode[] = [
   {
     id: 'frontend-html',
     name: 'HTML：结构与语义',
-    intro: 'HTML 决定页面上有什么。标签选错,后面的样式、无障碍和 SEO 都要跟着还债。',
+    intro: 'HTML 决定页面上有什么。标签选错，后面的样式、无障碍和 SEO 都要跟着还债。',
     children: [
       { id: 'frontend-html-document', name: '文档结构：doctype、head 与 body' },
       { id: 'frontend-html-text', name: '内容标签：标题、段落、列表、链接与图片' },
@@ -45,7 +45,7 @@ const outline: OutlineNode[] = [
   {
     id: 'frontend-css-basics',
     name: 'CSS 基础',
-    intro: '选择器决定改谁,层叠决定谁赢,盒模型决定占多大地方 —— 大半「样式不生效」都出在这三件事上。',
+    intro: '选择器决定改谁，层叠决定谁赢，盒模型决定占多大地方 —— 大半「样式不生效」都出在这三件事上。',
     children: [
       { id: 'frontend-css-selector', name: '选择器、组合器与伪类' },
       { id: 'frontend-css-cascade', name: '层叠、优先级与继承' },
@@ -71,7 +71,7 @@ const outline: OutlineNode[] = [
   {
     id: 'frontend-css-advanced',
     name: 'CSS 进阶',
-    intro: '自定义属性、@layer 和 :has 是近几年真正改变写法的几件东西,再往后是样式怎么组织才不烂。',
+    intro: '自定义属性、@layer 和 :has 是近几年真正改变写法的几件东西，再往后是样式怎么组织才不烂。',
     children: [
       { id: 'frontend-css-variable', name: '自定义属性与主题切换' },
       { id: 'frontend-css-layer', name: '@layer、@scope 与样式隔离' },
@@ -84,7 +84,7 @@ const outline: OutlineNode[] = [
   {
     id: 'frontend-js-core',
     name: 'JavaScript 语言核心',
-    intro: '类型、作用域、闭包、原型与 this —— 面试爱问,但更重要的是它们决定你读不读得懂别人的代码。',
+    intro: '类型、作用域、闭包、原型与 this —— 面试爱问，但更重要的是它们决定你读不读得懂别人的代码。',
     children: [
       { id: 'frontend-js-type', name: '值与类型：原始类型、对象与类型转换' },
       { id: 'frontend-js-scope', name: '变量、作用域与提升' },
@@ -99,7 +99,7 @@ const outline: OutlineNode[] = [
   {
     id: 'frontend-js-async',
     name: '异步与运行时',
-    intro: '事件循环被讲得很玄,其实只有调用栈、宏任务、微任务三样;Promise 与 async 都建在它上面。',
+    intro: '事件循环被讲得很玄，其实只有调用栈、宏任务、微任务三样;Promise 与 async 都建在它上面。',
     children: [
       { id: 'frontend-js-eventloop', name: '调用栈、任务队列与事件循环' },
       { id: 'frontend-js-promise', name: 'Promise：状态、链式与错误传播' },
@@ -125,7 +125,7 @@ const outline: OutlineNode[] = [
   {
     id: 'frontend-browser',
     name: '浏览器工作原理',
-    intro: '知道一帧是怎么拼出来的,才知道该优化哪一步;知道同源策略在防什么,才知道跨域为什么这么绕。',
+    intro: '知道一帧是怎么拼出来的，才知道该优化哪一步;知道同源策略在防什么，才知道跨域为什么这么绕。',
     children: [
       { id: 'frontend-browser-navigation', name: '导航：DNS、TCP / TLS 与 HTTP 缓存' },
       { id: 'frontend-browser-parse', name: '解析：DOM、CSSOM 与阻塞资源' },
@@ -138,7 +138,7 @@ const outline: OutlineNode[] = [
   {
     id: 'frontend-module',
     name: '模块与工程化',
-    intro: '从一个人写页面到一群人维护项目,靠的是模块、包管理和一条能重复跑通的构建流程。',
+    intro: '从一个人写页面到一群人维护项目，靠的是模块、包管理和一条能重复跑通的构建流程。',
     children: [
       { id: 'frontend-module-history', name: '模块化：IIFE、CommonJS 与 ESM' },
       { id: 'frontend-module-package', name: '包管理与语义化版本' },
@@ -165,7 +165,7 @@ const outline: OutlineNode[] = [
   {
     id: 'frontend-framework',
     name: '框架与组件化',
-    intro: '框架只做三件事:声明式更新、组件复用、状态到视图的同步;理解这三件事,选 Vue 还是 React 只是语法差异。',
+    intro: '框架只做三件事:声明式更新、组件复用、状态到视图的同步;理解这三件事，选 Vue 还是 React 只是语法差异。',
     children: [
       { id: 'frontend-framework-why', name: '框架解决什么问题：声明式与响应式' },
       { id: 'frontend-framework-component', name: '组件、props 与状态（Vue 3 / React）' },
@@ -180,7 +180,7 @@ const outline: OutlineNode[] = [
   {
     id: 'frontend-vue',
     name: 'Vue 3',
-    intro: '从 Proxy 响应式到编译器与渲染器,按源码链路理解 Vue 3 如何把模板变成 DOM。',
+    intro: '从 Proxy 响应式到编译器与渲染器，按源码链路理解 Vue 3 如何把模板变成 DOM。',
     children: [
       { id: 'frontend-vue-reactivity', name: '响应式系统：Proxy、effect 与依赖收集' },
       { id: 'frontend-vue-ref', name: 'ref 与 computed：RefImpl、依赖清理与惰性求值' },
@@ -195,7 +195,7 @@ const outline: OutlineNode[] = [
   {
     id: 'frontend-react',
     name: 'React',
-    intro: '从 createElement 到 Fiber 调度与 Hooks,按源码链路理解 React 19 的渲染模型。',
+    intro: '从 createElement 到 Fiber 调度与 Hooks，按源码链路理解 React 19 的渲染模型。',
     children: [
       { id: 'frontend-react-element', name: '元素与 Fiber：JSX 到可渲染树' },
       { id: 'frontend-react-render', name: '渲染流程：beginWork、completeWork 与 commit' },
@@ -222,7 +222,7 @@ const outline: OutlineNode[] = [
   {
     id: 'frontend-style',
     name: '样式体系与设计系统',
-    intro: '样式写到一定规模就得有规矩:令牌管变量,组件库管复用,主题管深浅色。',
+    intro: '样式写到一定规模就得有规矩:令牌管变量，组件库管复用，主题管深浅色。',
     children: [
       { id: 'frontend-style-token', name: '设计令牌与主题' },
       { id: 'frontend-style-solution', name: '组件库与样式方案：CSS Modules / Tailwind / CSS-in-JS' },
@@ -234,7 +234,7 @@ const outline: OutlineNode[] = [
   {
     id: 'frontend-performance',
     name: '性能优化',
-    intro: '性能不是「感觉快了」,而是 LCP / INP / CLS 三个数;先把指标测出来,再决定优化哪一段。',
+    intro: '性能不是「感觉快了」，而是 LCP / INP / CLS 三个数;先把指标测出来，再决定优化哪一段。',
     children: [
       { id: 'frontend-performance-metrics', name: '指标体系：Core Web Vitals（LCP / INP / CLS）' },
       { id: 'frontend-performance-loading', name: '加载性能：关键渲染路径与资源提示' },
@@ -248,7 +248,7 @@ const outline: OutlineNode[] = [
   {
     id: 'frontend-testing',
     name: '测试与质量',
-    intro: '测试是为了敢改代码:单元测试管逻辑,组件测试管交互,E2E 管那条真正走得通的路径。',
+    intro: '测试是为了敢改代码:单元测试管逻辑，组件测试管交互，E2E 管那条真正走得通的路径。',
     children: [
       { id: 'frontend-testing-pyramid', name: '测试金字塔与取舍' },
       { id: 'frontend-testing-unit', name: '单元测试：Vitest' },
@@ -273,7 +273,7 @@ const outline: OutlineNode[] = [
   {
     id: 'frontend-a11y',
     name: '可访问性与国际化',
-    intro: '可访问性不是给少数人做的补丁:键盘和屏幕阅读器能走通,鼠标用户通常也更好用。',
+    intro: '可访问性不是给少数人做的补丁:键盘和屏幕阅读器能走通，鼠标用户通常也更好用。',
     children: [
       { id: 'frontend-a11y-semantics', name: '语义、焦点与键盘操作' },
       { id: 'frontend-a11y-aria', name: 'ARIA 的正确用法与常见误用' },
@@ -285,7 +285,7 @@ const outline: OutlineNode[] = [
   {
     id: 'frontend-cross-platform',
     name: '跨端与桌面',
-    intro: '同一套前端代码跑在浏览器、桌面壳和小程序里,差别在能力边界与调试方式。',
+    intro: '同一套前端代码跑在浏览器、桌面壳和小程序里，差别在能力边界与调试方式。',
     children: [
       { id: 'frontend-cross-pwa', name: 'PWA：Service Worker 与离线缓存' },
       { id: 'frontend-cross-desktop', name: 'Electron 与 Tauri：桌面端取舍' },
@@ -296,7 +296,7 @@ const outline: OutlineNode[] = [
   {
     id: 'frontend-practice',
     name: '实战与上线',
-    intro: '把前面十九章拼成两个能上线的项目,顺带把调试、部署和查资料的习惯定下来。',
+    intro: '把前面十九章拼成两个能上线的项目，顺带把调试、部署和查资料的习惯定下来。',
     children: [
       { id: 'frontend-practice-static-site', name: '从零做一个静态站点' },
       { id: 'frontend-practice-data-app', name: '做一个带数据的应用：路由、请求与状态' },

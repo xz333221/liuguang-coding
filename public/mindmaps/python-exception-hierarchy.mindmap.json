@@ -32,7 +32,7 @@
       "id": "match",
       "text": "匹配规则",
       "children": [
-        { "id": "ma-sub", "text": "子类在前,父类在后", "children": [] },
+        { "id": "ma-sub", "text": "子类在前，父类在后", "children": [] },
         { "id": "ma-bare", "text": "禁止裸 except", "children": [] }
       ]
     },
@@ -40,7 +40,7 @@
       "id": "style",
       "text": "EAFP 与 LBYL",
       "children": [
-        { "id": "st-eafp", "text": "先做再处理,Python 惯用", "children": [] },
+        { "id": "st-eafp", "text": "先做再处理，Python 惯用", "children": [] },
         { "id": "st-default", "text": "dict.get / getattr 默认值折中", "children": [] }
       ]
     }

@@ -22,7 +22,7 @@
       "id": "closure",
       "text": "闭包",
       "children": [
-        { "id": "cl-cell", "text": "自由变量存进 cell,外层先返回不销毁", "children": [] },
+        { "id": "cl-cell", "text": "自由变量存进 cell，外层先返回不销毁", "children": [] },
         { "id": "cl-nonlocal", "text": "闭包内修改需 nonlocal", "children": [] }
       ]
     },
