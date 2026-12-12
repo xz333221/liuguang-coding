@@ -146,7 +146,7 @@ cpu = await loop.run_in_executor(process_pool, heavy, data)
 ## 常见错误
 
 - **gather 默认失败后不管其余任务**：后台任务泄漏，资源不释放；
-- **`except Exception` 吞掉 CancelledError 之外的东西**：取消失效，任务永远停不下来；
+- **`except Exception` 吞掉 CancelledError 之外的异常**：取消失效，任务永远停不下来；
 - **超时后继续使用旧任务的结果**：任务已被取消，结果不存在；
 - **无限制 `create_task`**：连接与内存被打满，对端限流；
 - **在取消处理里再做长耗时 await**：取消会再次到来，清理逻辑要短且幂等；

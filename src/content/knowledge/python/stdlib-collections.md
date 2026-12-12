@@ -156,7 +156,7 @@ sorted(words, key=cmp_to_key(compare_versions))
 
 - 统计频率先想 `Counter`，不要手写 dict 累加；
 - 聚合到列表/集合/计数时用 `defaultdict`，但要清楚"访问即插入"；
-- 队列与滑动窗口用 `deque`，别用 list 的 `pop(0)`；
+- 队列与滑动窗口用 `deque`，不要用 list 的 `pop(0)`；
 - 轻量不可变记录用 namedtuple，需要方法或校验用 dataclass；
 - 纯函数且参数可哈希时才加缓存，缓存键要覆盖所有影响结果的输入。
 

@@ -105,7 +105,7 @@ export function App() {
 <link rel="modulepreload" href="/assets/entry.js">
 ```
 
-它比 `preload as="script"` 多做一步：不仅下载，还会解析并编译模块，把依赖图准备好。用在当前页面一定会用到的模块上，别用在「可能会用」的模块上。
+它比 `preload as="script"` 多做一步：不仅下载，还会解析并编译模块，把依赖图准备好。用在当前页面一定会用到的模块上，不要用于「可能会用」的模块。
 
 `prefetch` 是另一个语义：优先级最低，浏览器空闲时才下载，结果放进 HTTP 缓存，留给下一次导航：
 
@@ -148,7 +148,7 @@ function prefetchOnIdle(url) {
 三个问题：
 
 - 弱网或计量网络下预取是在抢带宽。可以用 `navigator.connection.saveData` 与 `effectiveType` 判断后跳过；
-- 预取的东西用户没去，流量白花，缓存还可能被挤掉；
+- 预取的资源用户未访问，流量白花，缓存还可能被挤掉；
 - 对带鉴权或会写日志的接口做预取，可能产生意料之外的请求。
 
 ```js

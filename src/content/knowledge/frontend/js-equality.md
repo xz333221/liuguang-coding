@@ -43,7 +43,7 @@ new Set([NaN, NaN]).size      // 1
 
 第三种口径叫 SameValueZero，用在 `includes`、`Map`、`Set` 里：它认为 `NaN` 等于 `NaN`，`+0` 等于 `-0`。
 
-三种口径的取舍：判值相等用 `===`；判 `NaN` 用 `Number.isNaN`；容器里查成员的行为由 SameValueZero 决定，不用自己记，知道 `includes` 认 `NaN` 就够。
+三种口径的取舍：判值相等用 `===`；判 `NaN` 用 `Number.isNaN`；容器里查成员的行为由 SameValueZero 决定，不用自己记，知道 `includes` 认 `NaN` 即可。
 
 ## == 的转换规则
 

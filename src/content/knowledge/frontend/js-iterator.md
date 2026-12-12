@@ -147,7 +147,7 @@ for await (const list of fetchPages('/api/users', 3)) {
 
 ## 常见问题
 
-迭代器用完即废。`const it = arr[Symbol.iterator]()` 之后拿 `it` 传给两个函数，第二个函数从中间接着读，结果少一半。要传「可重复遍历的东西」，传数组或可迭代对象，别传迭代器。
+迭代器用完即废。`const it = arr[Symbol.iterator]()` 之后拿 `it` 传给两个函数，第二个函数从中间接着读，结果少一半。要传「可重复遍历的对象」，传数组或可迭代对象，不要传迭代器。
 
 `for...of` 提前退出会调用 `return()`。生成器里如果有 `finally`，`break`、`throw`、`return` 离开循环时都会执行：
 

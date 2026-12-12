@@ -36,7 +36,7 @@ sources:
 
 Vue 的修饰符就是 `preventDefault` / `stopPropagation` 的语法糖。`.prevent` `.stop` `.once` `.self` `.capture` 这几个覆盖了九成场景。
 
-React 的 `onClick` 拿到的是合成事件(SyntheticEvent)：它把各浏览器的差异抹平，接口按 W3C 标准实现。想拿原生对象用 `e.nativeEvent`。React 17 起事件不再池化，在回调之外异步读取 `e.target` 不会拿到 `null`，但值仍然要在回调当下取走，别把 `e` 存起来再说。
+React 的 `onClick` 拿到的是合成事件(SyntheticEvent)：它把各浏览器的差异抹平，接口按 W3C 标准实现。想拿原生对象用 `e.nativeEvent`。React 17 起事件不再池化，在回调之外异步读取 `e.target` 不会拿到 `null`，但值仍然要在回调当下取走，不要把 `e` 保存后再异步读取。
 
 `return false` 在 React 里不能阻止默认行为，这一点和 jQuery 时代不同，必须显式调用。
 

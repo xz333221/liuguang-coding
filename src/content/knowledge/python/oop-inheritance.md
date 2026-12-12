@@ -105,7 +105,7 @@ Diamond()
 
 `Diamond` 的 MRO 是 Diamond, Left, Right, Base, object。`Left.__init__` 里的 `super()` 沿 MRO 找到 `Right`，而不是直接找 `Base`；`Right` 再往下才到 `Base`。所以 `Base.__init__` 只执行一次。
 
-如果某个类在链条中写死了 `Base.__init__(self)` 而不走 `super()`，链条就断了，其余兄弟类的初始化会被跳过。这是多重继承里最常见的错误。
+如果某个类在链条中硬编码了 `Base.__init__(self)` 而不走 `super()`，链条就断了，其余兄弟类的初始化会被跳过。这是多重继承里最常见的错误。
 
 ## mixin：用多重继承做能力组合
 
@@ -159,7 +159,7 @@ Repository()        # TypeError:不能实例化抽象类
 
 ## 小结
 
-- `super()` 沿 MRO 找下一个类，不是写死父类；
+- `super()` 沿 MRO 找下一个类，不是固定父类；
 - MRO 由 C3 线性化决定，子类在前、基类在后，矛盾在定义时报错；
 - 菱形继承靠协作式 `super()` 保证每个初始化只执行一次；
 - mixin 组合横切能力，is-a 关系才用继承；

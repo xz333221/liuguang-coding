@@ -36,7 +36,7 @@ Vitest 的 API 照着 Jest 长，迁移时大多数代码不用改。差别集�
 | `jest.requireActual()` | `await vi.importActual()` | 取真实实现 |
 | `describe` / `it` / `expect` | 同名 | 语义一致 |
 
-真正省事的地方在模块加载。Vitest 直接复用 Vite 的转换管线，`.ts`、`.tsx`、路径别名、CSS 导入这些东西开箱可用；Jest 要配 `ts-jest` 或 babel，要写 `moduleNameMapper`，ESM 还得开实验开关。所以新项目基本不用犹豫，老项目如果 Jest 已经跑得稳，也没有非换不可的理由。
+真正省事的地方在模块加载。Vitest 直接复用 Vite 的转换管线，`.ts`、`.tsx`、路径别名、CSS 导入这些能力开箱即用；Jest 要配 `ts-jest` 或 babel，要写 `moduleNameMapper`，ESM 还得开实验开关。所以新项目基本不用犹豫，老项目如果 Jest 已经跑得稳，也没有非换不可的理由。
 
 ```bash
 npm install -D vitest @vitest/coverage-v8
@@ -156,7 +156,7 @@ vi.mock('./mailer', () => ({ send }))
 
 `expect(renderReceipt(order)).toMatchSnapshot()` 第一次跑会生成 `__snapshots__/receipt.test.ts.snap`，内容由机器写入。问题在评审： 几十行 HTML 贴在 PR 里，没人逐字看，点个 approving 就过了。之后每次改动样式，快照全部失败，有人一把 `vitest -u` 更新，里面混进去的真实回归也就一起被抹掉。
 
-快照适合结构稳定、体积小、人能扫一眼的东西： 错误对象的形状、配置合并的结果。不适合整页 HTML。要留在组件里用，`toMatchInlineSnapshot` 把期望值写回测试文件，至少 review 时能看见 diff。
+快照适合结构稳定、体积小、人能快速浏览的内容： 错误对象的形状、配置合并的结果。不适合整页 HTML。要留在组件里用，`toMatchInlineSnapshot` 把期望值写回测试文件，至少 review 时能看见 diff。
 
 ## 几个常见问题
 

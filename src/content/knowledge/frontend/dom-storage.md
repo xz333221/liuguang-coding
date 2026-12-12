@@ -80,7 +80,7 @@ document.cookie = 'theme=; Max-Age=0; Path=/';
 
 读到的字符串里没有 `HttpOnly` 的 Cookie，也没有任何属性信息。想知道某条 Cookie 什么时候过期，前端拿不到，只能自己记。
 
-解析要靠 `split`，顺手把值解码：
+解析要靠 `split`，同时解码值：
 
 ```js
 function readCookie(name) {

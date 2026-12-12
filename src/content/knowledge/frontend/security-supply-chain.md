@@ -64,7 +64,7 @@ npm audit signatures         # 校验 registry 签名与来源证明
 - `npm audit fix` 会改 `package.json` 的版本范围，`--force` 更会跨大版本，合并前必须跑一遍测试；
 - 传递依赖的漏洞常常无法通过升级直接依赖解决，要靠 `overrides`。
 
-CI 里把它当门禁时，别用默认阈值，否则一个 `low` 就能让流水线红掉，很快所有人都学会加 `|| true`。
+CI 里把它当门禁时，不要使用默认阈值，否则一个 `low` 就能让流水线红掉，很快所有人都学会加 `|| true`。
 
 ## 验签名
 
@@ -90,7 +90,7 @@ lockfile 的冲突要走「删掉重装再提交」的流程，不要手工编�
 
 ## postinstall 是主要入口
 
-`npm install` 会执行依赖里声明的 `preinstall`、`install`、`postinstall` 脚本。这个机制本来是给需要编译原生模块的包用的(比如 `node-sass`、`sharp` 下载预编译二进制)，但它是供应链攻击最省事的方式：一句 `curl` 就能把 `~/.ssh` 里的东西传走。
+`npm install` 会执行依赖里声明的 `preinstall`、`install`、`postinstall` 脚本。这个机制本来是给需要编译原生模块的包用的(比如 `node-sass`、`sharp` 下载预编译二进制)，但它是供应链攻击最省事的方式：一句 `curl` 就能把 `~/.ssh` 下的内容传出。
 
 2018 年的 `event-stream` 事件就是这条路径：`postinstall` 引入了一个比特币钱包相关的包，目标是窃取私钥。
 
@@ -120,7 +120,7 @@ typosquatting 指注册与热门包拼写相近的名字，等人装错：
 | `chalk` | `chalkk`、`node-chalk` |
 | `lodash` | `lodashs`、`lodash-utils` |
 
-这些包通常只有几十次下载、发布没几天、README 是从真包复制的。装之前看一眼下载量和发布时间，成本只有几秒。
+这些包通常只有几十次下载、发布没几天、README 是从真包复制的。安装前检查下载量与发布时间，成本只有几秒。
 
 依赖膨胀是另一面。为一个 `is-odd` 之类的 5 行函数引入一棵 40 个包的子树，每个包都是潜在的攻击面，也都进 bundle。`npx howfat <pkg>` 能看某个包的体积与子依赖数量，`npx npm-check-updates` 能看哪些依赖落后大版本。
 
@@ -180,7 +180,7 @@ SRI 保护的是「CDN 上的内容被换」，保护不了「你构建时引入
 ## 小结
 
 - 依赖树里绝大多数包你没选过，每个 `postinstall` 都是在你机器上执行任意命令的机会；
-- `npm audit` 只覆盖已登记的漏洞，CI 里要设阈值，别用默认值；
+- `npm audit` 只覆盖已登记的漏洞，CI 里要设阈值，不要使用默认值；
 - `npm audit signatures` 验的是 registry 签名与来源证明，挡不住作者自己发恶意版本；
 - lockfile 必须提交，CI 用 `npm ci`，冲突要重装而不是手改；
 - `ignore-scripts=true` 关掉安装脚本，按包放行需要的；

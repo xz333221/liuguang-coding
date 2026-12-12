@@ -145,7 +145,7 @@ def test_output(capsys):
     assert "hello" in capsys.readouterr().out
 ```
 
-`monkeypatch` 的修改在用例结束时自动撤销，比手写 try/finally 更安全。用 `os.environ` 直接写死全局状态改动，会让测试之间的顺序影响结果。
+`monkeypatch` 的修改在用例结束时自动撤销，比手写 try/finally 更安全。用 `os.environ` 直接修改全局状态，会让测试之间的顺序影响结果。
 
 ## 组织与运行
 

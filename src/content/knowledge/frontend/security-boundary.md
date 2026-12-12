@@ -98,7 +98,7 @@ app.get('/api/orders/:id', async (req, res) => {
 
 注意这里返回 404 而不是 403。403 会告诉攻击者「这个 ID 存在但你没权限」，可以用来枚举。对无权访问的资源统一回 404，信息量最小。
 
-这类漏洞叫 IDOR(Insecure Direct Object Reference，越权访问)，常年排在 OWASP Top 10 里。它不需要任何技巧，把 URL 里的 `id` 从 1001 改成 1002 就够了。
+这类漏洞叫 IDOR(Insecure Direct Object Reference，越权访问)，常年排在 OWASP Top 10 里。它不需要任何技巧，把 URL 里的 `id` 从 1001 改成 1002 即可。
 
 还有一类：`userId` 从请求体里取，写成 `await db.order.create({ data: { ...req.body } })`。身份只能从会话推导，不能从请求体接收。这种展开进数据库是最危险的写法之一，它同时打开了批量赋值(把 `role: 'admin'` 放进来)和越权两个洞。服务端要显式列出允许的字段。
 
@@ -148,7 +148,7 @@ if (!parsed.success) return res.status(422).json({ errors: parsed.error.issues }
 
 同一份 schema 在前后端共享是可取的，能保证规则一致；但执行点必须在服务端。前端跑同一份 schema，只是为了在用户敲键盘时就告诉他邮箱格式不对。
 
-还有一类「看起来是安全校验」的东西，实际只是格式约束：文件扩展名、`Content-Type`、图片尺寸。这些都可以伪造，上传接口要按真实字节判断类型，并且把文件存在独立域名或不带 Cookie 的对象存储上，避免上传的 HTML 在同源下被执行。
+还有一类「看起来是安全校验」的措施，实际只是格式约束：文件扩展名、`Content-Type`、图片尺寸。这些都可以伪造，上传接口要按真实字节判断类型，并且把文件存在独立域名或不带 Cookie 的对象存储上，避免上传的 HTML 在同源下被执行。
 
 ## 一条判断标准
 

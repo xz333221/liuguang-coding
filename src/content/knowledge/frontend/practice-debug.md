@@ -102,7 +102,7 @@ console.table(rows, ['id', 'status', 'amount'])
 
 `$0` 配合 Elements 使用效率最高：选中节点，回 Console 立刻能对它求值，不用写 `document.querySelector`。
 
-事件绑没绑上，`getEventListeners` 一句话就能确认，展开还能看到 handler 的函数体。这比在源码里搜 `addEventListener` 可靠，尤其是事件由框架或第三方库代理时。
+事件绑没绑上，`getEventListeners` 通过一条表达式即可确认，展开还能看到 handler 的函数体。这比在源码里搜 `addEventListener` 可靠，尤其是事件由框架或第三方库代理时。
 
 `monitorEvents` 适合查「这个事件到底有没有触发」。鼠标移动、滚动这类高频事件会刷屏，限定到 `click`、`keydown` 就好。
 

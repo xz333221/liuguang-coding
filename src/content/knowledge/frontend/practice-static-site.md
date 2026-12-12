@@ -46,7 +46,7 @@ my-site/
 
 - 页面就是 `.html` 文件，放在希望它出现的 URL 路径上。`notes/index.html` 对应 `/notes/`，`notes/build.html` 对应 `/notes/build.html`；
 - 样式与脚本收进 `src/`，全站只有一份，每个页面 `<link>` 同一个文件；
-- `public/` 里的东西按原路径拷进产物，适合 favicon、`robots.txt`、PDF 这类不需要处理的资源。
+- `public/` 下的文件按原路径拷进产物，适合 favicon、`robots.txt`、PDF 这类不需要处理的资源。
 
 页面数量少于十个时，不要上静态站点生成器。模板、数据源、路由生成那一层，换来的是构建时间和一堆需要维护的配置，收益要等页面过百才出现。
 

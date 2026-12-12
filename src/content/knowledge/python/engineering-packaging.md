@@ -118,13 +118,13 @@ print(shop.__file__)          # 确认来自 site-packages
 - 企业内部包上传到私有索引(DevPi、Artifactory、Nexus 等)；
 - 安装时用 `--index-url` 指定私有源，或用 `pip config` 写进配置；
 - 公共依赖走镜像加速时，注意私有源与公共源的优先级；
-- 依赖声明里不要写死内部源 URL，应通过环境配置注入，否则外部用户无法安装。
+- 依赖声明里不要硬编码内部源 URL，应通过环境配置注入，否则外部用户无法安装。
 
 ## 发布检查清单
 
 1. 版本号已更新，符合语义化规则；
 2. `pyproject.toml` 的 `name`、`description`、`license`、`requires-python` 完整；
-3. 依赖范围正确，没有写死本地路径；
+3. 依赖范围正确，没有硬编码本地路径；
 4. 在干净虚拟环境里安装 sdist 与 wheel 各一次；
 5. 包数据与 `py.typed` 已包含；
 6. README 能正常渲染(索引页显示的就是它)；

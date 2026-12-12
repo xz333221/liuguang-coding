@@ -80,7 +80,7 @@ self.addEventListener('fetch', (event) => {
 
 默认行为很保守：新 worker 装好后停在 waiting 状态，直到这个作用域下的页面全部关闭，才在下次打开时接管。
 
-嫌这个流程慢，往往会顺手加上 `self.skipWaiting()` 与 `self.clients.claim()`。代价是同一时刻页面跑着旧版 JS，缓存里已经是新文件：旧页面点一个按钮，动态 `import()` 一个已被删掉的 chunk，报 `ChunkLoadError`；新 worker 在 activate 里清掉旧缓存，老页面的图片全部 404。这类问题只在「发布那一刻正好有人开着页面」时出现，日志里很难复现。
+嫌这个流程慢，往往会同时加上 `self.skipWaiting()` 与 `self.clients.claim()`。代价是同一时刻页面跑着旧版 JS，缓存里已经是新文件：旧页面点一个按钮，动态 `import()` 一个已被删掉的 chunk，报 `ChunkLoadError`；新 worker 在 activate 里清掉旧缓存，老页面的图片全部 404。这类问题只在「发布那一刻正好有人开着页面」时出现，日志里很难复现。
 
 更稳的做法是把选择权交给用户：发现 waiting 的 worker 就弹提示，用户点了「刷新」再 `reg.waiting?.postMessage('SKIP_WAITING')`。刷新动作必须去重，`controllerchange` 触发后才 reload：
 

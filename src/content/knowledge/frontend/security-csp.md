@@ -136,7 +136,7 @@ Reporting-Endpoints: csp-endpoint="https://app.example.com/csp-report"
 
 `report-uri` 是旧机制，已被 `report-to`(基于 Reporting API)取代，但两者浏览器支持并不一致，过渡期常常两个都写，报告体格式也不同。
 
-报告里带被拦的 URL、命中的指令和 `document-uri`，这些 URL 可能包含用户数据，收集端要脱敏，别把报告原样写进日志。
+报告里带被拦的 URL、命中的指令和 `document-uri`，这些 URL 可能包含用户数据，收集端要脱敏，不要把报告原样写入日志。
 
 ## Trusted Types
 

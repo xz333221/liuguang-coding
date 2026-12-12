@@ -44,7 +44,7 @@ p.then((v) => console.log('返回：', v)); // p 一定是 Promise
 
 `return` 的值被包进 fulfilled 的 Promise，`throw` 的异常被包进 rejected 的 Promise。所以调用方拿到的一定是 Promise，不会同步抛出——这也是为什么 `async` 函数里的错误必须靠 `.catch` 或 `await` 接。
 
-名字里的 async 容易被读成整段异步，其实函数体开始跑的时候是同步的，只在遇到 `await` 时让出。`await null` 看着没等待任何东西，依然会让出一次：`null` 被包成 resolved 的 Promise，后续代码进入微任务队列，等同步代码跑完才继续。
+名字里的 async 容易被读成整段异步，其实函数体开始跑的时候是同步的，只在遇到 `await` 时让出。`await null` 看似没有等待任何内容，依然会让出一次：`null` 被包成 resolved 的 Promise，后续代码进入微任务队列，等同步代码跑完才继续。
 
 ## await 展开成 then
 

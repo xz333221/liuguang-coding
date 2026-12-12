@@ -75,7 +75,7 @@ expect(await page.getByRole('heading').textContent()).toBe('确认订单')
 
 ## 登录态复用
 
-每条用例都走一遍登录，既慢又容易在登录页上翻车。做法是先跑一个 setup 项目，把 cookie 与 localStorage 存进文件，其余项目直接加载。
+每条用例都走一遍登录，既慢又容易在登录页失败。做法是先跑一个 setup 项目，把 cookie 与 localStorage 存进文件，其余项目直接加载。
 
 ```ts
 // e2e/auth.setup.ts

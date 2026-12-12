@@ -116,7 +116,7 @@ flowchart LR
 - 需要文档字符串、类型注解、默认参数以外的高级参数形式；
 - 需要被 `functools.wraps`、`inspect.signature` 正确处理时(装饰器那篇展开)。
 
-一句话：lambda 适合"就地传进去、用完即弃"的小函数；其余情况写 def。
+结论：lambda 适合"就地传进去、用完即弃"的小函数；其余情况写 def。
 
 ## 小结
 

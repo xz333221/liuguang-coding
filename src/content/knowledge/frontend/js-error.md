@@ -116,7 +116,7 @@ try {
 }
 ```
 
-继承 `Error` 时要把 `name` 改成自己的类名，否则日志里全是 `Error`，一眼看不出是哪类问题。`extends Error` 是硬性条件：只造一个带 `message` 的普通对象，`instanceof` 不成立。
+继承 `Error` 时要把 `name` 改成自己的类名，否则日志里全是 `Error`，无法直接看出是哪类问题。`extends Error` 是硬性条件：只造一个带 `message` 的普通对象，`instanceof` 不成立。
 
 `cause` 是 ES2022 的选项，控制台会展开显示，日志系统也能读到。写法上把上下文写进 `message`，把原始错误放进 `cause`，两层信息都不丢。
 

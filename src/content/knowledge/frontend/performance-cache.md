@@ -134,7 +134,7 @@ curl -sI https://example.com/assets/app.7f3c9a.js | grep -i -E 'cache-control|ag
 
 - `cache-control` 是否就是你配的那串，有没有被中间的代理改写；
 - `age` 表示这份副本在缓存里放了多少秒，持续增长说明命中了；
-- `x-cache` 是多数 CDN 的命中标记，`HIT` 与 `MISS` 一眼能看出来；
+- `x-cache` 是多数 CDN 的命中标记，`HIT` 与 `MISS` 可直接识别；
 - `etag` 存在与否决定协商缓存能不能生效。
 
 再按一次刷新，看 DevTools 的 Network 面板：Size 列显示 `(disk cache)` 或 `(memory cache)` 是强缓存命中；状态码 304 是协商缓存命中；两者都没有就是完整下载。

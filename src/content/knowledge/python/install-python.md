@@ -112,6 +112,6 @@ flowchart TD
 - 新开终端验证 python/pip 版本；
 - 商店别名与多版本是 Windows 两大问题，py 启动器管多版本；
 - hello.py 用 print 输出，input + f-string 做交互；
-- 顺手验证 venv 可创建，为第 8 章铺路。
+- 同时验证 venv 可创建，为第 8 章铺路。
 
 下一篇讲三种写代码的方式：REPL、脚本与 IDE。

@@ -21,7 +21,7 @@ sources:
     note: 并发池的接口形状与语义参照。
 ---
 
-上一篇的缓存解决了「同一个请求发太多次」， 但没解决「发了多个， 回来的顺序不对」。搜索框里输入「react」， 用户删到「rea」再补成「react」， 中间可能有四个请求在飞， 谁先回来完全看网络。
+上一篇的缓存解决了「同一个请求发太多次」， 但没解决「发了多个， 回来的顺序不对」。搜索框里输入「react」， 用户删到「rea」再补成「react」， 中间可能有四个请求同时在途， 返回顺序完全取决于网络。
 
 ## 后发先至
 
@@ -97,7 +97,7 @@ async function search(q) {
 
 ## 防抖与节流
 
-竞态解决的是「回来的顺序」， 防抖解决的是「发的太多」。输入框每敲一个字符发一次请求， 十个字符就是十次。
+竞态解决的是「回来的顺序」， 防抖解决的是「发送次数过多」。输入框每敲一个字符发一次请求， 十个字符就是十次。
 
 ```js
 function debounce(fn, wait = 300) {
@@ -116,7 +116,7 @@ input.addEventListener('input', (e) => onInput(e.target.value));
 
 300 毫秒是常用值： 低于 200 用户会觉得卡， 高于 500 会觉得慢。中文输入法还要注意 `compositionstart` / `compositionend`， 拼音阶段触发的 `input` 事件不该发请求， 否则「zhongguo」会打出去七个请求。
 
-节流是另一个东西： 固定时间内最多执行一次， 不管触发多少次。
+节流是另一种机制： 固定时间内最多执行一次， 不管触发多少次。
 
 | | 防抖 debounce | 节流 throttle |
 | --- | --- | --- |
@@ -184,4 +184,4 @@ const failed = settled.filter((r) => r.status === 'rejected');
 - `AbortController` 真正中止在途请求， 取消产生的 `AbortError` 不该报错；
 - 防抖减少请求数量， 不解决顺序， 两者要一起用；
 - 并发池用固定数量的 worker 抢任务， `Promise.all` 保证结果顺序；
-- 允许部分失败时换 `Promise.allSettled`， 别让一个 reject 掐掉整批。
+- 允许部分失败时换 `Promise.allSettled`， 避免一个 reject 导致整批失败。

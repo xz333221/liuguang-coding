@@ -156,7 +156,7 @@ requests 用 `stream=True` 配合 `iter_content(chunk_size)`。流式读取必�
 - 只对幂等方法重试，带退避；
 - 校验 `raise_for_status`，按状态码区分处理；
 - 日志记录方法、URL、状态码、耗时，不要记录 Authorization 与请求体中的敏感字段；
-- 代理、证书、User-Agent 通过配置注入，不要写死在代码里；
+- 代理、证书、User-Agent 通过配置注入，不要硬编码在代码里；
 - 对端限流时用信号量或队列控制并发，不要靠加大重试硬扛。
 
 ## 常见问题

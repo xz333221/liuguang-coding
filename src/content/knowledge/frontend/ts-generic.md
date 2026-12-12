@@ -63,7 +63,7 @@ const user = { id: 1, name: 'ada', active: true }
 const id = getField(user, 'id')     // number
 ```
 
-`extends` 在泛型里是「必须满足这个形状」，和值的可赋值性用同一套规则。约束放宽一点，调用方就能传更多东西；约束是 `{ name: string }` 时，任何带 `name: string` 的对象都能进，多余的字段不影响。
+`extends` 在泛型里是「必须满足这个形状」，和值的可赋值性用同一套规则。约束放宽一点，调用方就能传入更多类型；约束是 `{ name: string }` 时，任何带 `name: string` 的对象都能进，多余的字段不影响。
 
 ## keyof 与索引访问
 
@@ -117,7 +117,7 @@ function bad<T = string, U>(a: T, b: U) {}
 
 ## 泛型用在接口与类上
 
-接口带类型参数，描述的是「装着某种东西的容器」：
+接口带类型参数，描述的是「承载某种类型的容器」：
 
 ```ts
 interface Box<T> {

@@ -51,9 +51,9 @@ console.log('try 块结束');
 
 ## 任务与微任务
 
-排队等待执行的东西分成两类。区别不在优先级高低，而在「什么时候被检查」。
+排队等待执行的任务分为两类。区别不在优先级高低，而在「什么时候被检查」。
 
-| 队列 | 里面的东西 | 谁来产生 |
+| 队列 | 包含的任务 | 谁来产生 |
 | --- | --- | --- |
 | 宏任务（task） | script 整体、`setTimeout`、`setInterval`、I/O 完成、UI 事件、`MessageChannel`、导航 | 浏览器与宿主环境 |
 | 微任务（microtask） | `Promise.then/catch/finally`、`queueMicrotask`、`MutationObserver`、`await` 之后的代码 | 语言与 DOM 观察器 |
@@ -197,7 +197,7 @@ setTimeout(() => {
 while (Date.now() - start < 200) {}
 ```
 
-输出大约 200ms。回调早就够时间了，只是主线程没有空。
+输出大约 200ms。回调早已到期，只是主线程没有空。
 
 延迟还有下限：传 0 时浏览器实际按 1ms 左右处理；嵌套层级超过 5 层后，规范要求最小 4ms。这两条是为省电和避免定时器风暴定的，第 7 章讲定时器那篇会展开。
 

@@ -48,7 +48,7 @@ ARIA(Accessible Rich Internet Applications，可访问富互联网应用)是一�
 <div role="button" onclick="submit()">提交</div>
 ```
 
-角色只影响辅助技术如何播报，不影响浏览器的行为。要补齐一个按钮，至少需要四件东西：
+角色只影响辅助技术如何播报，不影响浏览器的行为。要补齐一个按钮，至少需要四项属性：
 
 ```js
 const btn = document.querySelector('[data-action="submit"]')

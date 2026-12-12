@@ -48,7 +48,7 @@ sources:
     <rect x="120" y="50" width="520" height="36" rx="8" fill="var(--canvas)" stroke="var(--line)" />
     <text x="140" y="73" font-size="12" fill="var(--ink)">① 角色：限定视角与语气（可选）</text>
     <rect x="120" y="94" width="520" height="36" rx="8" fill="var(--accent)" fill-opacity="0.3" stroke="var(--accent)" />
-    <text x="140" y="117" font-size="12" fill="var(--ink)">② 任务：动词明确，一句话说清要做什么</text>
+    <text x="140" y="117" font-size="12" fill="var(--ink)">② 任务：动词明确，一句话说明要完成的任务</text>
     <rect x="120" y="138" width="520" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55" />
     <text x="140" y="161" font-size="12" fill="var(--ink)">③ 背景：表结构、业务规则、已有代码</text>
     <rect x="120" y="182" width="520" height="36" rx="8" fill="var(--canvas)" stroke="var(--line-strong)" />
