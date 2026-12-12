@@ -102,7 +102,7 @@ float 最初用于文字环绕图片，后来被用来做多栏布局。它的�
 
 clear: both 让元素移动到所有浮动元素的下方。::after 生成一个块级伪元素承担这个动作，父容器就能包住浮动子元素。今天更推荐给父元素加 display: flow-root，一行声明创建 BFC，效果相同，也不需要引入伪元素。
 
-## BFC 一句话
+## BFC 概述
 
 BFC(Block Formatting Context，块级格式化上下文)是一块独立的布局区域：内部元素的排列不影响外部，外部浮动也进不来；它能包住内部浮动，并阻止相邻块级元素的外边距合并。flow-root、float、absolute、overflow 非 visible 都会创建 BFC。日常只需要记住：父容器高度塌陷时，display: flow-root 是最直接的修复方式。
 

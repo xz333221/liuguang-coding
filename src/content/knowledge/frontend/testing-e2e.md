@@ -1,6 +1,6 @@
 ---
 title: 端到端：Playwright
-summary: '端到端在真浏览器里跑打包产物，验证路由、登录、跨页跳转这些 jsdom 看不到的东西。Playwright 的价值在自动等待：动作前检查元素可见、稳定、可交互，断言失败会反复重试到超时，所以代码里不该出现 waitForTimeout。登录态用 storageState 存一次复用，调试看 trace，慢用 --shard 拆到多台机器。'
+summary: '端到端在真浏览器里跑打包产物，验证路由、登录、跨页跳转这些 jsdom 无法覆盖的部分。Playwright 的价值在自动等待：动作前检查元素可见、稳定、可交互，断言失败会反复重试到超时，所以代码里不该出现 waitForTimeout。登录态用 storageState 存一次复用，调试看 trace，慢用 --shard 拆到多台机器。'
 category: frontend
 node: frontend-testing-e2e
 order: 94

@@ -41,7 +41,7 @@ flowchart LR
 
 单体里，A 调 B 就是一次方法调用：编译期就能确定目标，失败了抛异常，配置在一份文件里。切成服务后，每件事都变贵了：
 
-- 目标地址会变。B 扩容成三个实例、IP 变了，调用方不能写死；
+- 目标地址会变。B 扩容成三个实例、IP 变了，调用方不能硬编码；
 - 配置要下发。二十个服务各有一份 yml，改一个超时时间要动二十次；
 - 入口要收敛。鉴权、限流、跨域、日志，不能让每个服务各写一遍；
 - 调用会失败。网络超时、对端挂了，得有超时、重试、熔断；
@@ -124,7 +124,7 @@ public interface InventoryClient {
 
 方法签名就是请求，注解就是路径与方法，序列化交给消息转换器。调用方看起来像本地方法，底下是一次 HTTP 请求——这个「像」要记住，否则容易忘了它会超时、会失败。
 
-超时是必须显式配的：`spring.cloud.openfeign.client.config.default.connectTimeout` 与 `readTimeout`。默认值在分布式环境下往往太长，一个停滞的下游能把上游线程吃光。
+超时是必须显式配的：`spring.cloud.openfeign.client.config.default.connectTimeout` 与 `readTimeout`。默认值在分布式环境下往往太长，一个停滞的下游会耗尽上游线程。
 
 ## 稳定性：熔断、限流、追踪
 

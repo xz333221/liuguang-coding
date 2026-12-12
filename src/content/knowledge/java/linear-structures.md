@@ -148,7 +148,7 @@ while (!queue.isEmpty()) {
 | 先进先出 | `ArrayDeque` |
 | 需要存 `null` 的队列 | `LinkedList` |
 
-一句话：**默认 `ArrayList`，需要两端操作换 `ArrayDeque`，想清楚再选 `LinkedList`**。
+选型结论：**默认 `ArrayList`，需要两端操作换 `ArrayDeque`，想清楚再选 `LinkedList`**。
 
 ## 小结
 
@@ -156,7 +156,7 @@ while (!queue.isEmpty()) {
 - `ArrayList` 默认容量 10，按 1.5 倍扩容，尾部追加均摊 O(1)；已知规模时预分配；
 - `LinkedList` 按下标插入仍是 O(n)，节点多两个引用、缓存不友好，大多数场景不如 `ArrayList`；
 - 链表两个模板：三指针反转、快慢指针判环；
-- 栈与队列是受限线性表，`ArrayDeque` 是两者的首选实现，别用 `Stack`；
+- 栈与队列是受限线性表，`ArrayDeque` 是两者的首选实现，不要使用 `Stack`；
 - 选型口诀：默认 `ArrayList`，两端操作用 `ArrayDeque`。
 
 下一篇往上走一层：树与堆，以及 `PriorityQueue` 怎么用 O(log n) 取出最值。

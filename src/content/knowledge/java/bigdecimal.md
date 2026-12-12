@@ -52,7 +52,7 @@ a.mod(b);        // 取余
 a.pow(10);       // 10 次方
 ```
 
-valueOf 接收 long，更大的数用字符串构造。BigInteger 也是不可变类：每个运算返回新对象，原对象不动。和包装类型一样，别用 == 比，用 equals(或 compareTo)。
+valueOf 接收 long，更大的数用字符串构造。BigInteger 也是不可变类：每个运算返回新对象，原对象不动。和包装类型一样，不要用 == 比较，应使用 equals(或 compareTo)。
 
 ## BigDecimal：精确小数
 
@@ -110,7 +110,7 @@ new BigDecimal("1.0").equals(new BigDecimal("1.00"));   // false!
 new BigDecimal("1.0").compareTo(new BigDecimal("1.00")); // 0,数值相等
 ```
 
-1.0 和 1.00 数值一样，但 scale 不同，equals 判不等。所以**按数值比较用 compareTo(...) == 0**，别用 equals。这也意味着 BigDecimal 当 HashSet 元素、HashMap key 时要小心：1.0 和 1.00 会被当成两个 key。
+1.0 和 1.00 数值一样，但 scale 不同，equals 判不等。所以**按数值比较用 compareTo(...) == 0**，不要使用 equals。这也意味着 BigDecimal 当 HashSet 元素、HashMap key 时要小心：1.0 和 1.00 会被当成两个 key。
 
 输出时，toPlainString 保证不出科学计数法(toString 在 scale 很小时会输出 1E+2 这类形式)：
 
@@ -135,4 +135,4 @@ stripTrailingZeros 去掉多余的尾零，展示金额时常用。
 - BigDecimal 用字符串构造，double 构造会带入二进制误差；valueOf 是折中；
 - 除法必须给 scale + RoundingMode，否则除不尽抛异常；运算返回新对象；
 - equals 连 scale 一起比，数值比较用 compareTo == 0；输出用 toPlainString；
-- 金额用 BigDecimal 或 long 存分，别用 double。
+- 金额用 BigDecimal 或 long 存分，不要使用 double。

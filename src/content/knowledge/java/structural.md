@@ -63,7 +63,7 @@ public class ReportServiceProxy implements ReportService {
 
 ## 装饰器：叠加职责
 
-装饰器同样实现目标接口，但它是「在访问前后加点东西」，并且可以一层层套：
+装饰器同样实现目标接口，但它是「在访问前后增加额外处理」，并且可以一层层套：
 
 ```java
 public interface Notifier {
@@ -225,7 +225,7 @@ public class ThirdPartyPayAdapter implements PayGateway {
 
 - 代理与目标同接口，控制访问：鉴权、计数、懒加载、远程调用、事务；动态代理把转发集中到 `InvocationHandler`；
 - 装饰器与目标同接口，叠加职责，可任意嵌套，顺序影响语义；IO 流是最典型的例子；
-- 适配器实现调用方期望的接口，内部持有不兼容实现，顺手转换单位与状态码；
+- 适配器实现调用方期望的接口，内部持有不兼容实现，同时转换单位与状态码；
 - 区分靠意图：控制访问 / 叠加能力 / 转换接口；
 - 共同前提是「面向接口」，没有接口这三者都无从下手。
 

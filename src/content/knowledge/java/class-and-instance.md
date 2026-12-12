@@ -45,7 +45,7 @@ class Student {
 }
 ```
 
-class 就是模板：它规定了「学生」这种东西有哪些字段(name、age、score)，但本身不是任何一个具体的学生。按模板造出来的具体对象，叫实例(instance)：
+class 就是模板：它规定了「学生」这类对象有哪些字段(name、age、score)，但本身不是任何一个具体的学生。按模板造出来的具体对象，叫实例(instance)：
 
 ```java
 Student s1 = new Student();

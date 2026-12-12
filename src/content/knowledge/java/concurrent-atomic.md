@@ -31,7 +31,7 @@ flowchart TD
 
 ## ConcurrentHashMap
 
-HashMap 非线程安全(并发 put 可能丢数据/无限循环，JDK7 头插法扩容);Hashtable 全表 synchronized 太粗。ConcurrentHashMap 的演进：
+HashMap 非线程安全(并发 put 可能丢数据/无限循环，JDK7 头插法扩容);Hashtable 对全表加 synchronized，锁粒度过粗。ConcurrentHashMap 的演进：
 
 - **JDK7**：Segment 分段锁，默认 16 段，不同段可并发写；
 - **JDK8**：取消 Segment，改为 **CAS + synchronized 锁单个桶头节点**。空桶 CAS 插入，非空桶 synchronized 锁头节点；读全程无锁(volatile + Unsafe 可见性)。并发度 = 桶数量，远高于分段。

@@ -21,7 +21,7 @@ sources:
     note: jar 命令与 manifest 参数对照。
 ---
 
-第 1 章跑程序用过 `java -cp out Hello`，那时类少，一句话带过。现在类多了、包深了、还要引第三方库，classpath 的规则值得完整讲一遍。jar 也在这篇一起说清。
+第 1 章跑程序用过 `java -cp out Hello`，当时类较少，仅简要带过。现在类多了、包深了、还要引第三方库，classpath 的规则值得完整讲一遍。jar 也在这篇一起说清。
 
 ## classpath:JVM 找类的清单
 

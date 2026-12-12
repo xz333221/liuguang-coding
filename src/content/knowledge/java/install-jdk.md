@@ -1,6 +1,6 @@
 ---
 title: 安装 JDK 与第一个程序
-summary: '装 JDK 就三步：下载一份 LTS 构建(推荐 Temurin 25)，配好 JAVA_HOME 和 PATH，用 java --version 验证。然后写一个 Hello.java，直接 java Hello.java 跑起来。'
+summary: '安装 JDK 分三步：下载一份 LTS 构建(推荐 Temurin 25)，配好 JAVA_HOME 和 PATH，用 java --version 验证。然后写一个 Hello.java，直接通过 java Hello.java 运行。'
 category: java
 node: java-intro-install
 order: 2
@@ -70,7 +70,7 @@ sources:
 
 几个注意：
 
-- Win10 以后的 Path 编辑器是一条一行的列表，新增一条就行，别把整串路径粘进一个格子里；
+- Win10 以后的 Path 编辑器是一条一行的列表，新增一条就行，不要把整串路径粘贴到单个单元格；
 - 用户变量里如果也有 `JAVA_HOME` 或 java 相关的 Path 条目，会和系统变量互相干扰，把用户变量里同名的删掉；
 - 老教程会让你再配一个 `CLASSPATH` 变量，不用配，JDK 1.5 起就不需要了，看到这类步骤直接跳过；
 - 改完环境变量要重开一个终端才生效，旧终端不会自己刷新。

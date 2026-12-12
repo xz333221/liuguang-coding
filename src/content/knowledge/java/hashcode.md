@@ -20,7 +20,7 @@ sources:
 
 上一篇结尾提到：覆写了 equals 必须连带 hashCode。为什么？因为 HashMap、HashSet 这些哈希容器，判断 key 是否相等靠的是两个方法配合。
 
-## HashMap 怎么找东西
+## HashMap 的查找过程
 
 ```mermaid
 flowchart TD
@@ -119,4 +119,4 @@ Objects.hash 把各字段的哈希组合成一个 int，内部处理了 null。�
 - 契约：equals 相等 → hashCode 必须相等；不等对象哈希尽量不等，冲突允许；
 - 只覆写 equals 不覆写 hashCode，Map 存得进取不出；
 - hashCode 与 equals 用同一组字段，直接用 Objects.hash 生成；
-- 预估容量减少扩容；可变对象别当 key。
+- 预估容量减少扩容；可变对象不要作为 key。

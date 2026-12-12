@@ -164,7 +164,7 @@ jshell> /exit
 | `-Xmx512m` | java | 限制堆内存上限 |
 | `--enable-preview` | 两者 | 启用预览特性，编译和运行都要加，少一边就报错 |
 
-`--release` 多说一句：它同时锁定语法、类库和字节码版本三个东西。老的 `-source` / `-target` 组合只管语法和字节码，可能让你用上新 API 却编出旧 JVM 跑不了的产物，所以现在统一用 `--release`。
+`--release` 多说一句：它同时锁定语法、类库和字节码版本三项内容。老的 `-source` / `-target` 组合只管语法和字节码，可能让你用上新 API 却编出旧 JVM 跑不了的产物，所以现在统一用 `--release`。
 
 ## IDE 做了什么
 
@@ -172,7 +172,7 @@ IDE 是集成开发环境(Integrated Development Environment)，把写代码、�
 
 Java 的 IDE 现在主要三个选择：
 
-- IntelliJ IDEA：2025.3 起社区版和旗舰版合并成一个发行版，Java / Kotlin 核心开发功能免费(含商用)，Spring 深度支持、数据库工具等高级功能走 Ultimate 订阅。学 Java 装它就够；
+- IntelliJ IDEA：2025.3 起社区版和旗舰版合并成一个发行版，Java / Kotlin 核心开发功能免费(含商用)，Spring 深度支持、数据库工具等高级功能走 Ultimate 订阅。学习 Java 安装它即可；
 - VS Code + Extension Pack for Java：轻量，适合本来就用 VS Code 的人；
 - Eclipse：老牌免费，公司里存量不少。
 

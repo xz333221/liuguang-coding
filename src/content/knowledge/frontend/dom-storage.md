@@ -1,6 +1,6 @@
 ---
 title: 存储：Cookie、localStorage 与 IndexedDB
-summary: 'Cookie 随同源请求发送，约 4KB，HttpOnly 与 SameSite 划安全边界；localStorage 同步读写、每源 5MB 量级，storage 事件只在其他标签页触发；IndexedDB 异步且事务化，能存结构化对象与文件，代价是 API 啰嗦。'
+summary: 'Cookie 随同源请求发送，约 4KB，HttpOnly 与 SameSite 划安全边界；localStorage 同步读写、每源 5MB 量级，storage 事件只在其他标签页触发；IndexedDB 异步且事务化，能存结构化对象与文件，代价是 API 较繁琐。'
 category: frontend
 node: frontend-dom-storage
 order: 45

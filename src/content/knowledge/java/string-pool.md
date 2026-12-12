@@ -137,7 +137,7 @@ System.out.println(c == d);   // false,区间外每次新建
 }
 ```
 
-127 和 128，一个 true 一个 false——面试经典题，原理就这一句。这个区间是 javadoc 明确要求的(Byte、Short、Long 同样缓存 -128~127，Character 缓存 0~127，Boolean 只有 TRUE/FALSE 两个实例；Float 和 Double 没有缓存，因为浮点数区间内取值太密，缓存不划算)。
+127 和 128，一个 true 一个 false——面试经典题，原理只有这一句。这个区间是 javadoc 明确要求的(Byte、Short、Long 同样缓存 -128~127，Character 缓存 0~127，Boolean 只有 TRUE/FALSE 两个实例；Float 和 Double 没有缓存，因为浮点数区间内取值太密，缓存收益不高)。
 
 为什么缓存这段？日常程序里小整数出现频率极高，共用实例省内存。和字符串池一个思路。
 

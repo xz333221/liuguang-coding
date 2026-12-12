@@ -1,6 +1,6 @@
 ---
 title: 函数、参数与闭包
-summary: '函数是划定作用域的东西。参数有默认值、剩余参数与 arguments 三套写法，新代码用前两个。闭包捕获的是绑定不是值，所以外层变量变了，闭包读到的也是新值。'
+summary: '函数是划分作用域的语法结构。参数有默认值、剩余参数与 arguments 三套写法，新代码用前两个。闭包捕获的是绑定不是值，所以外层变量变了，闭包读到的也是新值。'
 category: frontend
 node: frontend-js-function
 order: 30

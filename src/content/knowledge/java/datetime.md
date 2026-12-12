@@ -38,7 +38,7 @@ flowchart TD
 java.util.Date 和 SimpleDateFormat 有几个硬伤：
 
 - Date 是**可变**的，setTime 能改，多线程共享要加锁；
-- 月份从 0 开始： new Date(2026, 10, 18) 其实是 11 月，年份还要减 1900，反人类；
+- 月份从 0 开始： new Date(2026, 10, 18) 其实是 11 月，年份还要减 1900，不符合直觉；
 - SimpleDateFormat **线程不安全**，多线程共用一个实例会解析出乱七八糟的结果，这是线上事故常客。
 
 java.time 把这些问题一次修掉：类型几乎全不可变，月份 1~12，星期 1~7 表示周一到周日，DateTimeFormatter 线程安全。
@@ -114,7 +114,7 @@ ZonedDateTime ld = bj.withZoneSameInstant(ZoneId.of("Europe/London"));
 // 同一时刻,伦敦的钟点
 ```
 
-withZoneSameInstant 是「换时区不换时刻」，钟点跟着变；还有个 withZoneSameLocal 是「换时区不换钟点」，时刻变了，别用混。
+withZoneSameInstant 是「换时区不换时刻」，钟点跟着变；还有个 withZoneSameLocal 是「换时区不换钟点」，时刻变了，不要混用。
 
 LocalDateTime 加上时区就变 ZonedDateTime：
 
@@ -122,7 +122,7 @@ LocalDateTime 加上时区就变 ZonedDateTime：
 ZonedDateTime z = dt.atZone(ZoneId.of("Asia/Shanghai"));
 ```
 
-时区 ID 用「洲/城市」格式，别用 CST 这类缩写，有歧义(CST 能指四个时区)。
+时区 ID 用「洲/城市」格式，不要使用 CST 这类缩写，有歧义(CST 能指四个时区)。
 
 ## Instant：时间线上的一个点
 

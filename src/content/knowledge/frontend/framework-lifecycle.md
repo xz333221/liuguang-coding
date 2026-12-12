@@ -141,7 +141,7 @@ React 里同样用 `AbortController`，清理函数返回 `() => ctrl.abort()`�
 
 另一个问题是 `useEffect` 的回调不能写成 `async`：异步函数的返回值是 Promise，React 拿不到清理函数，卸载时的 abort 与退订全部失效。要写就在里面再包一层 async 函数并立即调用。
 
-## 卸载时漏清的东西
+## 卸载阶段遗漏的清理
 
 事件监听、定时器、`WebSocket`、`ResizeObserver`、第三方图表实例，挂了不清就是泄漏。第 9 章讲过的内存增长，前端项目里最常见的来源就是组件卸载后还在跑的回调。
 

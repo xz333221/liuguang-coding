@@ -135,7 +135,7 @@ await waitFor(() => {
 
 同步就能查到的元素不需要 `waitFor`，直接 `getBy`。
 
-## 不该断言的东西
+## 不应断言的内容
 
 - class 名： `expect(el).toHaveClass('btn-primary')` 改一次样式就红，而且它不表达任何用户可见的行为；
 - 组件内部的 state 或 hook 调用次数： 这是实现，换写法就废；

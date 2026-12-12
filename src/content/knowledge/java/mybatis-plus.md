@@ -39,7 +39,7 @@ flowchart TD
 - **MyBatis** 是 SQL 映射框架。你写 SQL，它负责把参数放进去、把结果集变成对象；
 - **MyBatis-Plus** 是 MyBatis 的增强包。它复用同一个 `SqlSessionFactory`，通过插件与 `BaseMapper` 补上单表 CRUD、条件构造器、分页、逻辑删除、代码生成。
 
-一句话分工：**通用的单表 CRUD 交给 Plus，需要设计 SQL 的地方自己写**。Plus 生成的 SQL 你看不到也改不了，复杂查询硬用条件构造器拼，最后会写出一段比 SQL 更难读的 Java。
+分工原则：**通用的单表 CRUD 交给 Plus，需要设计 SQL 的地方自己写**。Plus 生成的 SQL 无法查看也无法修改，复杂查询硬用条件构造器拼，最后会写出一段比 SQL 更难读的 Java。
 
 ## 一个 Mapper 长什么样
 

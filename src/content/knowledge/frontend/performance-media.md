@@ -1,6 +1,6 @@
 ---
 title: 图片、字体与媒体
-summary: '首屏字节里图片和字体占大头。选对格式、用 srcset 按屏给尺寸、给图片写死宽高比，再用 font-display 与字体子集避免文字闪动，这几步通常比改打包配置收益更直接。'
+summary: '首屏字节里图片和字体占大头。选对格式、用 srcset 按屏给尺寸、为图片指定固定宽高比，再用 font-display 与字体子集避免文字闪动，这几步通常比改打包配置收益更直接。'
 category: frontend
 node: frontend-performance-media
 order: 86

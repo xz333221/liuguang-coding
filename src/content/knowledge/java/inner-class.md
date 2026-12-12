@@ -1,6 +1,6 @@
 ---
 title: 内部类
-summary: '定义在另一个类内部的类分三种：Inner Class 依附外部实例，能访问外部类的 private 成员；匿名类在 new 的同时定义实现；Static Nested Class 独立存在，不依附外部实例。日常用得少，读框架源码必须认识。'
+summary: '定义在另一个类内部的类分为三种：Inner Class 依附外部实例，可访问外部类的 private 成员；匿名类在实例化的同时定义实现；Static Nested Class 独立存在，不依附外部实例。业务代码中使用较少，但阅读框架源码时需要理解。'
 category: java
 node: java-oop-inner-class
 order: 20
@@ -15,9 +15,9 @@ sources:
     note: Inner Class、Anonymous Class、Static Nested Class 三类的讲解参照。
 ---
 
-类通常定义在包里，互相平级。Java 还允许把类定义在另一个类内部，统称内部类(Nested Class)。日常业务代码写得不多，但框架源码里到处都是，不认识就读不下去。内部类分三种，逐个看。
+类通常定义在包中，彼此平级。Java 允许将类定义在另一个类内部，统称为内部类（Nested Class）。业务代码中使用频率不高，但框架源码中较为常见，不理解会影响源码阅读。内部类分为三种，下面分别说明。
 
-## Inner Class：依附于外部实例
+## 内部类（Inner Class）：依附外部实例
 
 ```mermaid
 flowchart TD
@@ -44,7 +44,7 @@ class Outer {
 }
 ```
 
-Inner 定义在 Outer 内部，它和普通类最大的区别：**实例不能单独存在，必须依附一个 Outer 实例**：
+Inner 定义在 Outer 内部。与普通类的主要区别在于：**Inner 实例不能独立存在，必须依附一个 Outer 实例**：
 
 ```java
 Outer outer = new Outer("流光");
@@ -52,15 +52,15 @@ Outer.Inner inner = outer.new Inner();   // 注意写法:outer.new
 inner.hello();   // 你好, 流光
 ```
 
-`outer.new Inner()` 这个特殊的写法正说明了依附关系：先有 outer，才能创建 inner。Inner 实例内部隐含持有一个 Outer 实例的引用，用 `Outer.this` 访问它。
+`outer.new Inner()` 的语法反映了这种依附关系：先有 outer，才能创建 inner。Inner 实例内部隐式持有外部实例的引用，可通过 `Outer.this` 访问。
 
-Inner 还有个特权：能访问 Outer 的 private 字段和方法。它的作用域在 Outer 内部，因此能访问 Outer 的私有成员。上面 hello 里直接读 name 也行，写 Outer.this.name 只是更明确。
+Inner 的另一个特性是能访问 Outer 的 private 字段和方法：它的作用域位于 Outer 内部，因此可以访问外部类的私有成员。上文 `hello()` 中直接读取 name 亦可，显式写出 `Outer.this.name` 更清晰。
 
-编译后，Outer 生成 Outer.class，Inner 生成 Outer$Inner.class——$ 符号是内部类的文件名标记，见到别当成乱码。
+编译后，Outer 生成 Outer.class，Inner 生成 Outer$Inner.class。`$` 是内部类在类文件名中的标记，并非乱码。
 
-## Anonymous Class：连名字都省了
+## 匿名类（Anonymous Class）：在实例化处定义实现
 
-有时只想临时实现一个接口，用一次，专门定义个类太啰嗦。匿名类在 new 的同时把实现写出来：
+如果只需要临时实现一个接口且仅使用一次，单独定义具名类会引入不必要的样板代码。匿名类允许在 `new` 的同时给出实现：
 
 ```java
 Runnable r = new Runnable() {
@@ -72,9 +72,9 @@ Runnable r = new Runnable() {
 new Thread(r).start();
 ```
 
-Runnable 是接口，不能实例化，这段代码实际是「定义了一个实现 Runnable 的无名类，并立刻 new 了它」。类名没有，编译后按出现顺序叫 Outer$1.class、Outer$2.class。
+Runnable 是接口，不能直接实例化。这段代码实际定义了一个实现 Runnable 的匿名类并立即实例化。该类没有名字，编译后按出现顺序命名为 Outer$1.class、Outer$2.class。
 
-匿名类也能继承普通类：
+匿名类也可以继承普通类：
 
 ```java
 HashMap<String, String> map = new HashMap<>() {
@@ -85,19 +85,19 @@ HashMap<String, String> map = new HashMap<>() {
 };
 ```
 
-这是继承 HashMap 的匿名类，里面那层花括号是实例初始化块。这种「双花括号初始化」看着方便，实际创建了一个多余的匿名子类，序列化、equals 都可能出问题，不推荐用，了解即可。
+这是继承 HashMap 的匿名类，内层花括号是实例初始化块。这种双花括号写法看似简洁，但会创建一个多余的匿名子类，序列化与 equals 行为都可能出现问题，不推荐在生产代码中使用。
 
-匿名类和 Inner Class 本质相同：依附外部实例，能访问外部 private。JDK 8 之后，单方法接口的匿名类基本被 Lambda 取代：
+匿名类与 Inner Class 本质相同：依附外部实例，并可访问外部类的 private 成员。JDK 8 之后，单方法接口的匿名类基本由 Lambda 表达式取代：
 
 ```java
 Runnable r = () -> System.out.println("跑起来");
 ```
 
-一行顶十行。第 7 章细讲。现在写新代码，函数式接口一律 Lambda；匿名类留给需要多个方法、或需要继承类的场合。
+代码量显著减少，具体机制在第 7 章讨论。新代码中，函数式接口应优先使用 Lambda；匿名类适用于需要实现多个方法或继承类的场景。
 
-## Static Nested Class：独立的嵌套类
+## 静态嵌套类（Static Nested Class）
 
-加 static 的内部类，性质完全不同：
+用 static 修饰的内部类性质不同：
 
 ```java
 class Outer {
@@ -115,11 +115,11 @@ Outer.StaticNested sn = new Outer.StaticNested();   // 不需要 Outer 实例
 sn.hello();
 ```
 
-它不依附任何 Outer 实例，没有 Outer.this，就是一个定义在 Outer 内部的独立类。能访问 Outer 的 private **静态**成员；实例字段访问不了，因为没有外部实例可依附。
+它不依附任何 Outer 实例，也没有 Outer.this，本质上是一个定义在 Outer 内部的独立类。它可以访问 Outer 的 private **静态**成员；实例字段无法访问，因为不存在可依附的外部实例。
 
-把它挪到 Outer 外面，就失去访问 private 的权限——嵌套定义唯一的收益就是这个。Map.Entry 就是典型的静态内部类：Entry 描述「键值对」，逻辑上属于 Map，但不需要依附某个 Map 实例。
+将其移到 Outer 外部后会失去访问 private 成员的权限，这是嵌套定义的主要收益。Map.Entry 是典型的静态内部类：Entry 表示「键值对」，逻辑上属于 Map，但不需要依附某个 Map 实例。
 
-## 三种怎么选
+## 三种形式的选型
 
 | 种类 | 依附外部实例 | 访问外部 private | 典型场景 |
 |---|---|---|---|
@@ -127,13 +127,13 @@ sn.hello();
 | Anonymous Class | 是 | 实例 + 静态 | 临时实现接口 / 继承类 |
 | Static Nested Class | 否 | 仅静态 | 逻辑上归属外部类的独立类型 |
 
-还有一种定义在方法里的局部类(Local Class)，用得极少，规则与匿名类类似，了解即可。
+此外还有定义在方法内的局部类（Local Class），使用极少，规则与匿名类类似。
 
-实际建议：能用顶层类解决就别用内部类；需要「逻辑归属 + 访问 private」时，优先静态内部类；只有真要依附外部实例状态时，才用 Inner Class。
+实践建议：能用顶层类解决时不要使用内部类；需要逻辑归属并访问 private 成员时，优先使用静态内部类；只有在确实需要依附外部实例状态时，才使用 Inner Class。
 
 ## 小结
 
-- Inner Class 依附外部实例，outer.new Inner() 创建，Outer.this 访问外部，能访问 private 成员；
-- 匿名类在 new 处定义并实例化，编译为 Outer$1.class；单方法接口优先用 Lambda；
-- Static Nested Class 独立存在，只能访问外部静态成员，是最常用的内部类形态；
-- 内部类编译产物带 $ 符号；日常少用，读源码必识。
+- Inner Class 依附外部实例，通过 `outer.new Inner()` 创建，用 `Outer.this` 访问外部实例，可访问 private 成员；
+- 匿名类在 `new` 处定义并实例化，编译为 Outer$1.class；单方法接口优先使用 Lambda；
+- Static Nested Class 独立存在，只能访问外部静态成员，是最常用的内部类形式；
+- 内部类的编译产物包含 $ 符号；业务代码中使用较少，但阅读框架源码需要理解。

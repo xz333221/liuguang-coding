@@ -102,7 +102,7 @@ public record Money(BigDecimal amount, Currency currency) {
 
 ## 领域事件：已经发生的事实
 
-领域事件描述**过去发生的事**，命名用过去式：`OrderPlaced`、`PaymentRefunded`、`StockDeducted`。不用 `PlaceOrder`(那是命令)，不用 `OrderEvent`(太泛)。
+领域事件描述**过去发生的事**，命名用过去式：`OrderPlaced`、`PaymentRefunded`、`StockDeducted`。不用 `PlaceOrder`(那是命令)，不用 `OrderEvent`(语义过泛)。
 
 ```java
 public record OrderPaid(

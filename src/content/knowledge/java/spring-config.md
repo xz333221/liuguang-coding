@@ -140,7 +140,7 @@ public class DevSeedConfig {
 }
 ```
 
-注意：把 `active` 写死在打包进 jar 的 `application.yml` 里，只适合本地开发。部署时用环境变量或命令行覆盖，同一份产物才能分别跑在测试和生产上。
+注意：把 `active` 硬编码在打包进 jar 的 `application.yml` 里，只适合本地开发。部署时用环境变量或命令行覆盖，同一份产物才能分别跑在测试和生产上。
 
 ## 密码不进仓库
 

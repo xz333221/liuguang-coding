@@ -51,7 +51,7 @@ double x = Math.random() * (max - min) + min;
 
 要整数区间，更推荐下面 Random 的 nextInt(bound)，别自己强转，边界容易错。
 
-还有个 StrictMath，方法签名和 Math 一样，区别是它保证所有平台结果逐位一致，Math 允许平台相关的微小误差换速度。除非做跨平台数值一致性验证，用 Math 就够。
+还有个 StrictMath，方法签名和 Math 一样，区别是它保证所有平台结果逐位一致，Math 允许平台相关的微小误差换速度。除非做跨平台数值一致性验证，使用 Math 即可。
 
 ## Random：伪随机数
 
@@ -72,7 +72,7 @@ Random r = new Random(12345);
 // 每次运行,接下来产生的序列都一模一样
 ```
 
-多线程共享一个 Random 会有竞争，JDK 7 起用 ThreadLocalRandom.current().nextInt(10)，每线程一份，无竞争。需要密码学安全的随机数(令牌、密钥)用 SecureRandom，别用 Random——它的序列可预测。
+多线程共享一个 Random 会有竞争，JDK 7 起用 ThreadLocalRandom.current().nextInt(10)，每线程一份，无竞争。需要密码学安全的随机数(令牌、密钥)用 SecureRandom，不要使用 Random——它的序列可预测。
 
 ## HexFormat：字节与十六进制互转(JDK 17)
 

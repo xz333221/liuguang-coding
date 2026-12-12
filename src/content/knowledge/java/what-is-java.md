@@ -1,6 +1,6 @@
 ---
 title: Java 是什么：JDK / JRE / JVM 的关系
-summary: 'Java 程序先编译成字节码，再交给 JVM 执行，所以能一次编写、到处运行。JDK 包含 JRE，JRE 包含 JVM，学 Java 装 JDK 就够了。本文把这三个名字讲清楚，顺便说说版本怎么选。'
+summary: 'Java 程序先编译成字节码，再交给 JVM 执行，所以能一次编写、到处运行。JDK 包含 JRE，JRE 包含 JVM，学习 Java 只需安装 JDK。本文说明这三个名称的含义，并介绍版本选择。'
 category: java
 node: java-intro-what
 order: 1
@@ -40,7 +40,7 @@ Java 是 Sun 公司在 1995 年发布的一门编程语言，作者是 James Gos
 
 注意：Java 和 JavaScript 没有关系。前者跑在 JVM 上，后者跑在浏览器和 Node.js 里，除了名字像，是两门完全不同的语言。
 
-## Java 程序是怎么跑起来的
+## Java 程序的执行过程
 
 C、C++ 这类编译型语言，源码直接编译成机器码。源码就是人写的那些文本文件，机器码是 CPU 能直接执行的二进制指令。机器码和 CPU 指令集绑定，Windows 上编译出来的程序拿到 Linux 上就不能跑，得为每个平台各编译一份。Python 这类解释型语言没这个问题，解释器(一边读一边执行的那个程序)直接加载源码运行，代价是慢。
 
@@ -97,7 +97,7 @@ Hello.java  ──javac 编译──▶  Hello.class  ──java 执行──▶
 
 JVM(Java Virtual Machine，Java 虚拟机)是真正执行字节码的程序。它负责把 `.class` 文件加载进内存，检查字节码是否合法，然后一条一条执行。内存不够用了，垃圾回收器(GC)会自动把没人用的对象清掉，所以写 Java 不用像写 C 那样手动释放内存。
 
-JRE(Java Runtime Environment，Java 运行环境)是 JVM 加上核心类库。光有虚拟机还不够，你写的程序总要用到 `String`、`ArrayList` 这些现成的类，它们在核心类库里。只运行别人编译好的 Java 程序，有 JRE 就够了。
+JRE(Java Runtime Environment，Java 运行环境)是 JVM 加上核心类库。仅有虚拟机并不够，你写的程序总要用到 `String`、`ArrayList` 这些现成的类，它们在核心类库里。只运行别人编译好的 Java 程序，有 JRE 即可。
 
 JDK(Java Development Kit，Java 开发工具包)是 JRE 再加上一套开发工具。装完 JDK，在它的 `bin` 目录下能看到这些可执行文件：
 
@@ -183,7 +183,7 @@ void main() {
 }
 ```
 
-不用写类声明，不用写 `public static`，`IO` 也不用 import，编译器会自动处理。这样第一天就能把程序跑起来，类、方法、修饰符这些概念留到后面再学。
+不用写类声明，不用写 `public static`，`IO` 也不用 import，编译器会自动处理。这样第一天就能运行程序，类、方法、修饰符这些概念留到后面再学。
 
 注意：这是给入门学习行方便的写法。正式项目里仍然写 `class` 和 `public static void main(String[] args)`，因为不写类声明时编译器生成的隐式类没有名字，别的代码没法引用它。
 

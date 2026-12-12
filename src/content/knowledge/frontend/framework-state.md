@@ -1,6 +1,6 @@
 ---
 title: 状态管理：局部、全局与组合式
-summary: '状态该放多高，取决于有几个不相关的组件要读它。多数项目的问题是一开始就把所有东西放入全局。组合式函数负责复用逻辑，不负责共享状态；Pinia 与 Context 加 reducer 的取舍看更新频率与访问范围。'
+summary: '状态该放多高，取决于有几个不相关的组件要读它。多数项目的问题是一开始就把所有状态放入全局。组合式函数负责复用逻辑，不负责共享状态；Pinia 与 Context 加 reducer 的取舍看更新频率与访问范围。'
 category: frontend
 node: frontend-framework-state
 order: 72

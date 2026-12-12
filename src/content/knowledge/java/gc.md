@@ -75,7 +75,7 @@ G1 把堆划成等大 Region(Eden/Survivor/Old/Humongous)，按"回收收益/成
     <text x="32" y="212" font-size="12" fill="var(--muted)">年龄到阈值(默认 15)或 Survivor 装不下，就晋升到 Old;Old 满触发 Full GC，STW 更长。</text>
     <text x="32" y="248" font-size="12" fill="var(--muted)">分代的依据是弱代假说：绝大多数对象朝生夕死，少数活得久的会一直活下去。</text>
   </svg>
-  <figcaption>调优的本质是让多数对象死在 Eden，别让它们熬到老年代。</figcaption>
+  <figcaption>调优的本质是让多数对象死在 Eden，避免晋升到老年代。</figcaption>
 </figure>
 
 点几次「分配一批」，再「触发 Minor GC」：活下来的对象年龄 +1，到达阈值就进 Old。把晋升阈值调高，它们会在 Survivor 里多待几轮。

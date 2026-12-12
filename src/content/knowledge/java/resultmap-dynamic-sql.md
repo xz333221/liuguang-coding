@@ -25,7 +25,7 @@ sources:
 
 ## 为什么需要 resultMap
 
-列名与属性名能靠驼峰映射自动对上时，`resultType` 就够了：
+列名与属性名能靠驼峰映射自动对上时，`resultType` 即可：
 
 ```xml
 <select id="selectById" resultType="User">
@@ -128,7 +128,7 @@ sources:
 
 ## typeAlias
 
-`resultType` 里写全限定名太长，可以注册别名：
+`resultType` 里写全限定名过长，可以注册别名：
 
 ```yaml
 mybatis:

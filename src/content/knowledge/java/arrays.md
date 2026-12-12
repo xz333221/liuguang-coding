@@ -117,7 +117,7 @@ for (int x : b) {
 }
 ```
 
-直接 `System.out.println(b)` 打印的是一串类似 `[I@1b6d3586` 的东西(类型标记加哈希码)。想看内容，用工具方法：
+直接 `System.out.println(b)` 打印的是一段形如 `[I@1b6d3586` 的字符串(类型标记加哈希码)。想看内容，用工具方法：
 
 ```java
 System.out.println(Arrays.toString(b));   // [90, 100, 77]

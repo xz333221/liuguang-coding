@@ -39,7 +39,7 @@ class Student extends Person {
 }
 ```
 
-`extends Person` 一句话，Student 就拥有了 name、age 和 getName、setName，不用重写。Person 叫父类(超类、基类)，Student 叫子类。
+只需一句 `extends Person`，Student 便拥有 name、age 和 getName、setName，不用重写。Person 叫父类(超类、基类)，Student 叫子类。
 
 ```java
 Student s = new Student();
@@ -155,7 +155,7 @@ Person p = s;      // 向上转型,安全
 Object o = s;      // 继续向上,也安全
 ```
 
-Student 拥有 Person 的全部功能，当 Person 用不会缺任何东西，所以向上转型永远安全，不需要强制写法。
+Student 拥有 Person 的全部功能，当 Person 用不会缺少任何能力，所以向上转型永远安全，不需要强制写法。
 
 反过来，父类变量转回子类，叫向下转型，必须强转，而且可能失败：
 

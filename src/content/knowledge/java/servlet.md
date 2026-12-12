@@ -21,7 +21,7 @@ sources:
     note: 内嵌容器与 Servlet、Filter 的注册方式。
 ---
 
-前面几篇里，`@RestController` 一挂就能收请求，可从头到尾没提过 HTTP 连接是谁接受的、报文是谁解析的。这层东西叫 Servlet 容器，Spring Boot 只是把它放入了 jar 里。这一篇往下看一眼，弄清请求从 socket 到方法调用之间发生了什么。
+前面几篇里，`@RestController` 加注解即可接收请求，可从头到尾没提过 HTTP 连接是谁接受的、报文是谁解析的。这一层叫 Servlet 容器，Spring Boot 只是把它放入了 jar 里。这一篇进一步看一下，弄清请求从 socket 到方法调用之间发生了什么。
 
 ## 规范的三个角色
 

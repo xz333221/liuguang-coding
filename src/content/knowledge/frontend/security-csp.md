@@ -1,6 +1,6 @@
 ---
 title: CSP 与 Trusted Types
-summary: 'CSP 用响应头声明允许加载和执行的资源来源，把 XSS 从「随便执行」压成「只能加载白名单里的东西」。nonce 与 hash 是主流做法，strict-dynamic 配合现代打包器；unsafe-inline 与 nonce 同时出现时会被忽略；Trusted Types 从 sink 侧收口，目前只有 Chromium 系支持。'
+summary: 'CSP 用响应头声明允许加载和执行的资源来源，把 XSS 从「随便执行」压成「只能加载白名单内的资源」。nonce 与 hash 是主流做法，strict-dynamic 配合现代打包器；unsafe-inline 与 nonce 同时出现时会被忽略；Trusted Types 从 sink 侧收口，目前只有 Chromium 系支持。'
 category: frontend
 node: frontend-security-csp
 order: 99
