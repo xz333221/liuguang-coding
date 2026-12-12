@@ -1,6 +1,6 @@
 ---
 title: 字符串与编码 / StringBuilder
-summary: 'String 不可变，所有「修改」方法都返回新串；比较用 equals。编码转换必须显式指定 UTF-8。循环拼接用 StringBuilder,StringJoiner 负责带分隔符的拼接。'
+summary: 'String 不可变，所有「修改」方法都返回新串；比较用 equals。编码转换必须显式指定 UTF-8。循环拼接用 StringBuilder，StringJoiner 负责带分隔符的拼接。'
 category: java
 node: java-core-string
 order: 27
@@ -77,7 +77,7 @@ toUpperCase 没有改原对象，而是返回了一个新 String。所有看起�
 "Hello".toUpperCase();        // "HELLO"
 ```
 
-trim 和 strip 的区别：trim 只去 ASCII 空白(空格、\t、\r、\n),strip 按 Unicode 标准去空白，中文全角空格　也认。处理中文文本，用 strip。
+trim 和 strip 的区别：trim 只去 ASCII 空白(空格、\t、\r、\n)，strip 按 Unicode 标准去空白，中文全角空格　也认。处理中文文本，用 strip。
 
 分割与拼接：
 
@@ -97,7 +97,7 @@ byte[] bytes = "流光".getBytes(StandardCharsets.UTF_8);
 String s = new String(bytes, StandardCharsets.UTF_8);
 ```
 
-**永远显式指定字符集。** 不指定的 getBytes() 用平台默认编码，Windows 中文版可能是 GBK,Linux 是 UTF-8，同一份代码换个机器就乱码。乱码的本质是「编码和解码用了不同的字符集」，排查时先问两边各用的什么。
+**永远显式指定字符集。** 不指定的 getBytes() 用平台默认编码，Windows 中文版可能是 GBK，Linux 是 UTF-8，同一份代码换个机器就乱码。乱码的本质是「编码和解码用了不同的字符集」，排查时先问两边各用的什么。
 
 UTF-8 里一个常用汉字占 3 字节，英文占 1 字节。`"流光".getBytes(UTF_8)` 长度是 6，不是 2。涉及字节长度的逻辑(协议、截断)都要按字节算，别按 char 数算。
 
@@ -143,5 +143,5 @@ System.out.println(sj);   // [A, B, C]
 - String 不可变，「修改」方法都返回新串；比较用 equals；
 - 常用方法：搜索 contains/indexOf，提取 substring，去空白 strip 优于 trim，分割 split 参数是正则；
 - 字符字节转换显式指定 UTF-8，乱码先查两边字符集；
-- 循环拼接用 StringBuilder(链式 append),StringBuffer 留给真多线程；
+- 循环拼接用 StringBuilder(链式 append)，StringBuffer 留给真多线程；
 - 带分隔符拼接用 StringJoiner 或 String.join。

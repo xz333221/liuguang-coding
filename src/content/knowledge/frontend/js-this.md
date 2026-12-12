@@ -16,7 +16,7 @@ sources:
   - title: MDN · Function.prototype.bind
     url: https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function/bind
     note: bind 返回新函数、预置参数与不可再改的绑定。
-  - title: javascript.info · 对象方法,"this"
+  - title: javascript.info · 对象方法，"this"
     url: https://zh.javascript.info/object-methods
     note: 隐式绑定丢失的典型场景。
 ---

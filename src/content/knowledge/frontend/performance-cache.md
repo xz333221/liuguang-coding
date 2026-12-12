@@ -1,6 +1,6 @@
 ---
 title: 缓存策略与 CDN
-summary: '带内容哈希的静态资源可以缓存一年并标 immutable,HTML 必须每次验证，接口按可共享性区分 s-maxage 与 private。CDN 的命中率取决于缓存键与 Vary，回源只应该发生在真正失效的时候。'
+summary: '带内容哈希的静态资源可以缓存一年并标 immutable，HTML 必须每次验证，接口按可共享性区分 s-maxage 与 private。CDN 的命中率取决于缓存键与 Vary，回源只应该发生在真正失效的时候。'
 category: frontend
 node: frontend-performance-cache
 order: 89
@@ -15,7 +15,7 @@ sources:
     note: max-age、immutable、stale-while-revalidate 等指令的语义。
   - title: web.dev · HTTP caching
     url: https://web.dev/articles/http-caching
-    note: 强缓存与协商缓存的配合,以及带哈希文件名的策略。
+    note: 强缓存与协商缓存的配合，以及带哈希文件名的策略。
   - title: MDN · Vary
     url: https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Reference/Headers/Vary
     note: 缓存键随请求头变化的机制与命中率影响。

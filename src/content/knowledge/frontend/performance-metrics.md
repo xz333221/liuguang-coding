@@ -15,10 +15,10 @@ sources:
     note: 三个核心指标的阈值、分位数口径与采集方式。
   - title: web.dev · Optimize LCP
     url: https://web.dev/articles/optimize-lcp
-    note: LCP 四个子阶段的拆分,以及每段对应的优化手段。
+    note: LCP 四个子阶段的拆分，以及每段对应的优化手段。
   - title: web.dev · Optimize CLS
     url: https://web.dev/articles/optimize-cls
-    note: 位移分数的计算方式,transform 不计入位移的说明。
+    note: 位移分数的计算方式，transform 不计入位移的说明。
 ---
 
 上一篇《图标、字体与静态资源》讲的是把图标换成 SVG、把字体按字符集切开，让静态资源少占字节。资源瘦下来之后要回答一个更靠前的问题：什么算「快」，这个判断由谁来下。这一篇先把指标立起来，后面六篇都在往这三个数上使劲。

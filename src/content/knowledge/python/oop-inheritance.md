@@ -75,7 +75,7 @@ flowchart TD
   M["D.__mro__ = D, B, C, A, object"] -.-> D
 ```
 
-`D` 的方法查找顺序是 D → B → C → A → object。注意 `C` 排在 `A` 前面：即使 B 和 C 都继承 A,A 也只能出现一次，且必须在所有子类之后。Python 用 C3 算法计算这个序列，声明顺序无法满足时在类定义阶段直接抛 TypeError，不会等到运行时。
+`D` 的方法查找顺序是 D → B → C → A → object。注意 `C` 排在 `A` 前面：即使 B 和 C 都继承 A，A 也只能出现一次，且必须在所有子类之后。Python 用 C3 算法计算这个序列，声明顺序无法满足时在类定义阶段直接抛 TypeError，不会等到运行时。
 
 ## 菱形继承与协作式 super
 

@@ -16,7 +16,7 @@ sources:
   - title: MDN · 类
     url: https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Classes
     note: class 的方法定义位置、私有字段与 extends。
-  - title: javascript.info · 原型,继承
+  - title: javascript.info · 原型，继承
     url: https://zh.javascript.info/prototype-inheritance
     note: '[[Prototype]] 与原型链的图解。'
 ---

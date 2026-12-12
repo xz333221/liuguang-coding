@@ -38,7 +38,7 @@ flowchart TD
 java.util.Date 和 SimpleDateFormat 有几个硬伤：
 
 - Date 是**可变**的，setTime 能改，多线程共享要加锁；
-- 月份从 0 开始： new Date(2026， 10， 18) 其实是 11 月，年份还要减 1900，反人类；
+- 月份从 0 开始： new Date(2026, 10, 18) 其实是 11 月，年份还要减 1900，反人类；
 - SimpleDateFormat **线程不安全**，多线程共用一个实例会解析出乱七八糟的结果，这是线上事故常客。
 
 java.time 把这些问题一次修掉：类型几乎全不可变，月份 1~12，星期 1~7 表示周一到周日，DateTimeFormatter 线程安全。
@@ -96,7 +96,7 @@ String s = fmt.format(LocalDateTime.now());       // "2026-11-18 15:30:45"
 LocalDateTime dt = LocalDateTime.parse("2026-11-18 15:30:45", fmt);
 ```
 
-模式字母认准这几个：yyyy 年，MM 月，dd 日，HH 时(24 小时制),mm 分，ss 秒。两个高频写错：
+模式字母认准这几个：yyyy 年，MM 月，dd 日，HH 时(24 小时制)，mm 分，ss 秒。两个高频写错：
 
 - `hh` 是 12 小时制，下午 3 点显示 03，要 24 小时制用 HH；
 - `YYYY` 是「基于周的年」，跨年那几天会差一年，老老实实写小写 yyyy。
@@ -149,6 +149,6 @@ p.getMonths();
 
 - 新代码用 java.time：不可变、月份 1~12、格式化线程安全；旧 Date/Calendar 别碰；
 - LocalDate / LocalTime / LocalDateTime 按粒度选，of 创建、parse 解析、plus/minus/with 运算；
-- 格式化 ofPattern("yyyy-MM-dd HH:mm:ss"),HH 是 24 小时制，yyyy 别写成 YYYY；
+- 格式化 ofPattern("yyyy-MM-dd HH:mm:ss")，HH 是 24 小时制，yyyy 别写成 YYYY；
 - LocalDateTime 无时区；跨时区用 ZonedDateTime.withZoneSameInstant；
 - 存储传输用 Instant / epoch，展示转用户时区；间隔用 Duration / Period。

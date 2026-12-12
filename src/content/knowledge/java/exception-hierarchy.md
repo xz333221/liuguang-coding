@@ -35,7 +35,7 @@ Throwable
 记住这个分法：Error 与 Exception 平级，RuntimeException 是 Exception 的子类。后面所有的规则都围绕这条继承链展开。
 
 <figure class="lg-figure">
-  <svg class="lg-diagram" viewBox="0 0 760 320" role="img" aria-label="Throwable 分出 Error 与 Exception,Exception 再分受检异常与 RuntimeException">
+  <svg class="lg-diagram" viewBox="0 0 760 320" role="img" aria-label="Throwable 分出 Error 与 Exception，Exception 再分受检异常与 RuntimeException">
     <defs>
       <marker id="exArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)" />

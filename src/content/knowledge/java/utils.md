@@ -1,6 +1,6 @@
 ---
 title: 常用工具类
-summary: 'Math 管数学运算，Random 管伪随机数(给种子可复现),HexFormat 管字节与十六进制互转，Objects 管 null 安全的比较与校验，Arrays 管数组的打印排序填充。都是静态方法，拿来就用。'
+summary: 'Math 管数学运算，Random 管伪随机数(给种子可复现)，HexFormat 管字节与十六进制互转，Objects 管 null 安全的比较与校验，Arrays 管数组的打印排序填充。都是静态方法，拿来就用。'
 category: java
 node: java-core-utils
 order: 31
@@ -133,8 +133,8 @@ Arrays.equals(a, b);         // 逐元素比内容
 
 ## 小结
 
-- Math:abs/max/min/pow/sqrt,random 返回 [0,1)；三角函数用弧度；
+- Math:abs/max/min/pow/sqrt，random 返回 [0,1)；三角函数用弧度；
 - Random 给种子可复现；多线程用 ThreadLocalRandom；安全场景用 SecureRandom；
 - HexFormat(JDK 17)负责 byte[] 与十六进制字符串互转；
-- Objects:equals / hash / requireNonNull,null 安全三件套；
+- Objects:equals / hash / requireNonNull，null 安全三件套；
 - Arrays:toString / sort / fill / copyOf / binarySearch，打印数组记得 toString。

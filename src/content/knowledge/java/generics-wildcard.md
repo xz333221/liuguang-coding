@@ -88,7 +88,7 @@ JDK 的 `Collections.copy` 是标准示例：
 public static <T> void copy(List<? super T> dest, List<? extends T> src)
 ```
 
-src 是提供方用 extends,dest 是消费方用 super。照这个模式设计自己的泛型 API 即可。
+src 是提供方用 extends，dest 是消费方用 super。照这个模式设计自己的泛型 API 即可。
 
 ## ? 与 T 的分工
 

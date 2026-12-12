@@ -12,7 +12,7 @@ terms: []
 sources:
   - title: Chrome DevTools · Overview
     url: https://developer.chrome.com/docs/devtools/overview
-    note: 各面板职责的官方划分,以及面板之间的联动。
+    note: 各面板职责的官方划分，以及面板之间的联动。
   - title: Chrome DevTools · Network features reference
     url: https://developer.chrome.com/docs/devtools/network/reference
     note: Status、Timing、Initiator 各列的含义与筛选方式。
@@ -38,7 +38,7 @@ sources:
 
 ## Elements：改样式
 
-右键页面元素 →「检查」,Elements 面板会定位到对应节点。右侧 Styles 里从上到下是命中的规则，优先级高的在上面：
+右键页面元素 →「检查」，Elements 面板会定位到对应节点。右侧 Styles 里从上到下是命中的规则，优先级高的在上面：
 
 - 带删除线的声明表示被后面的规则覆盖，鼠标移上去能看到赢家在哪一行；
 - 最上面的 `element.style` 是这个节点的行内样式，优先级最高，也是「为什么改了 class 没用」的常见答案；
@@ -150,7 +150,7 @@ Application 面板左边是按存储类型分的树：
 - 开着 DevTools 测性能：面板本身有开销，再加上一堆扩展，数据比真实用户差一截。用无痕窗口，关掉扩展；
 - 在 Elements 改了样式没反应，就怀疑选择器写错：先看 Computed 里那条属性的最终值和来源，多半是行内样式或 `!important` 压着；
 - Network 里找不到某个请求：先看筛选器是不是停在 `Fetch/XHR` 之外，再看有没有勾 `Preserve log`，最后确认请求是不是由 Service Worker 直接返回的；
-- 改了代码刷新没变化：优先怀疑 Service Worker,Application 里勾 `Update on reload`，不行再 `Clear site data`；
+- 改了代码刷新没变化：优先怀疑 Service Worker，Application 里勾 `Update on reload`，不行再 `Clear site data`；
 - 看到 304 就以为请求没发：304 是协商缓存命中，请求发了、服务端也回了，只是响应体没传。要复现真实响应，勾 Disable cache 或加 `Cache-Control: no-cache`。
 
 ## 小结

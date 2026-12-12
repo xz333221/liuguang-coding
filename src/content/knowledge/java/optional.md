@@ -47,7 +47,7 @@ public Optional<User> findById(long id) {
 ## 创建
 
 - `Optional.of(v)`:v 必须非 null，否则抛 NPE；
-- `Optional.ofNullable(v)`:v 可 null,null 则 empty；
+- `Optional.ofNullable(v)`:v 可 null，null 则 empty；
 - `Optional.empty()`：显式空。
 
 ## 转换：map / flatMap / filter

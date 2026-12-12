@@ -18,7 +18,7 @@ sources:
     note: mock/spy/打桩/验证的参照。
 ---
 
-构建的 test 阶段跑的就是单元测试。JUnit 负责"组织与断言",Mockito 负责"隔离依赖"。这一篇讲两者配合写出独立、可重复、覆盖边界的测试。
+构建的 test 阶段跑的就是单元测试。JUnit 负责"组织与断言"，Mockito 负责"隔离依赖"。这一篇讲两者配合写出独立、可重复、覆盖边界的测试。
 
 ```mermaid
 flowchart TD

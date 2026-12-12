@@ -18,7 +18,7 @@ sources:
     note: Class 对象唯一性与反射入口的官方描述。
 ---
 
-Spring 能把你写的类自动装配成 Bean,MyBatis 能把结果集填进你的对象——它们都不在编译期认识你的类，靠的是**反射**：在运行时检查并操作类、字段、方法。这一篇讲反射的入口与三件套。
+Spring 能把你写的类自动装配成 Bean，MyBatis 能把结果集填进你的对象——它们都不在编译期认识你的类，靠的是**反射**：在运行时检查并操作类、字段、方法。这一篇讲反射的入口与三件套。
 
 ## Class 对象：反射的入口
 
@@ -89,7 +89,7 @@ getDeclaredXxx 取本类声明的全部成员(含 private);getXxx 取 public(含
 
 - 每类唯一 Class 对象；类字面量 / getClass / forName 三种获取；
 - Field/Method/Constructor 三件套读写字段、调用方法、创建实例；
-- getDeclaredXxx 含 private,setAccessible 突破访问检查；
+- getDeclaredXxx 含 private，setAccessible 突破访问检查；
 - 反射是框架底层能力，但有性能、安全、编译期检查丢失的代价；
 - 业务优先正常调用，反射用于运行时动态性。
 

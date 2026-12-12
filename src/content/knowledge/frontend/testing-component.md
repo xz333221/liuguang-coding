@@ -15,7 +15,7 @@ sources:
     note: getBy/queryBy/findBy 的区别与查询优先级排序。
   - title: Testing Library · user-event
     url: https://testing-library.com/docs/user-event/intro
-    note: userEvent 与 fireEvent 的差别,以及 v14 的异步 API。
+    note: userEvent 与 fireEvent 的差别，以及 v14 的异步 API。
   - title: Testing Library · Appearance and Disappearance
     url: https://testing-library.com/docs/guide-disappearance
     note: findBy 与 waitFor 的正确用法和常见误用。

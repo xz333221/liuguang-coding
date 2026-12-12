@@ -12,13 +12,13 @@ terms: []
 sources:
   - title: web.dev · Reduce JavaScript payloads with code splitting
     url: https://web.dev/articles/reduce-javascript-payloads-with-code-splitting
-    note: 动态导入如何产生分割点,以及按路由切分的思路。
+    note: 动态导入如何产生分割点，以及按路由切分的思路。
   - title: MDN · modulepreload
     url: https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Attributes/rel/modulepreload
     note: modulepreload 的预加载与预解析语义。
   - title: web.dev · Prefetching and prerendering
     url: https://web.dev/articles/prefetching-and-prerendering
-    note: prefetch 的优先级与空闲时机,预取的适用边界。
+    note: prefetch 的优先级与空闲时机，预取的适用边界。
 ---
 
 图片和字体压完，包里剩下的主要是 JS。一个后台系统打进一个 3MB 的 bundle，首屏却只用到一个登录页，这是很常见的起点。这一篇讲怎么把包切开、切在哪、什么时候把下一块悄悄拿过来。
@@ -98,7 +98,7 @@ export function App() {
 
 ## modulepreload 与 prefetch
 
-分割之后，首屏的依赖链会变长：入口要等 chunk A,chunk A 又要等 chunk B。`modulepreload` 用来把这条链提前：
+分割之后，首屏的依赖链会变长：入口要等 chunk A，chunk A 又要等 chunk B。`modulepreload` 用来把这条链提前：
 
 ```html
 <link rel="modulepreload" href="/assets/vendor.js">

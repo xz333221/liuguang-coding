@@ -114,7 +114,7 @@ try (FileReader fr = new FileReader("a.txt");
 
 ### suppressed 异常
 
-如果 try 块抛了异常 A,close 时又抛了异常 B,Java 不会让 B 覆盖 A：主异常仍是 A,B 被记为 A 的**抑制异常**(suppressed exception)，可用 `A.getSuppressed()` 取回。这保证了真正的业务异常不被资源关闭异常掩盖。
+如果 try 块抛了异常 A，close 时又抛了异常 B，Java 不会让 B 覆盖 A：主异常仍是 A，B 被记为 A 的**抑制异常**(suppressed exception)，可用 `A.getSuppressed()` 取回。这保证了真正的业务异常不被资源关闭异常掩盖。
 
 ## 吞异常丢掉了什么
 

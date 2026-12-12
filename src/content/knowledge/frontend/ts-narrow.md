@@ -18,7 +18,7 @@ sources:
     note: satisfies 运算符的设计动机与和 as 的区别。
   - title: TypeScript · Everyday Types
     url: https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions
-    note: 类型断言的语义,以及它不做运行时检查这一事实。
+    note: 类型断言的语义，以及它不做运行时检查这一事实。
 ---
 
 泛型让函数保住了调用方传入的类型，可一进入函数体，`string | number` 这种联合就只能用两边共有的方法。要真正处理分支，编译器得知道当前走的是哪一支——这就是收窄。

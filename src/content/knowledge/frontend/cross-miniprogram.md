@@ -25,7 +25,7 @@ sources:
 
 ## 逻辑层与视图层是两个线程
 
-小程序没有 DOM。渲染层跑在一个 WebView 里，逻辑层跑在独立的 JS 引擎里：iOS 上是 JavaScriptCore,Android 上是 V8。两层之间隔着 Native，不能共享变量，也不能直接操作节点。
+小程序没有 DOM。渲染层跑在一个 WebView 里，逻辑层跑在独立的 JS 引擎里：iOS 上是 JavaScriptCore，Android 上是 V8。两层之间隔着 Native，不能共享变量，也不能直接操作节点。
 
 ```text
 逻辑层 (JSCore / V8)          视图层 (WebView)

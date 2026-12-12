@@ -1,6 +1,6 @@
 ---
 title: 事件模型：捕获、冒泡与事件委托
-summary: '事件从 window 沿祖先链捕获到目标，再从目标冒泡回 window,addEventListener 的第三个参数决定监听器在哪一阶段执行。事件委托利用冒泡在祖先上统一处理子元素事件，配合 closest 定位来源；stopPropagation 阻止传播，preventDefault 取消默认行为。'
+summary: '事件从 window 沿祖先链捕获到目标，再从目标冒泡回 window，addEventListener 的第三个参数决定监听器在哪一阶段执行。事件委托利用冒泡在祖先上统一处理子元素事件，配合 closest 定位来源；stopPropagation 阻止传播，preventDefault 取消默认行为。'
 category: frontend
 node: frontend-dom-event
 order: 43

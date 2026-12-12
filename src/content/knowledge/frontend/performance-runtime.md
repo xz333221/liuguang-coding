@@ -12,7 +12,7 @@ terms: []
 sources:
   - title: web.dev · Optimize long tasks
     url: https://web.dev/articles/optimize-long-tasks
-    note: 50ms 长任务的判定,以及用 yield 拆分任务的写法。
+    note: 50ms 长任务的判定，以及用 yield 拆分任务的写法。
   - title: web.dev · Optimize INP
     url: https://web.dev/articles/optimize-inp
     note: 输入延迟、处理时间、呈现延迟三段的优化方向。

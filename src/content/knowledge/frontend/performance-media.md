@@ -12,7 +12,7 @@ terms: []
 sources:
   - title: web.dev · Serve responsive images
     url: https://web.dev/articles/serve-responsive-images
-    note: srcset 与 sizes 的写法,以及按视口选图的规则。
+    note: srcset 与 sizes 的写法，以及按视口选图的规则。
   - title: web.dev · Optimize web fonts
     url: https://web.dev/articles/optimize-web-fonts
     note: 字体子集化、preload 与 font-display 的取舍。
@@ -133,7 +133,7 @@ AVIF 压缩率最好，但编码慢，解码也比 WebP 费一点 CPU。图片�
 
 ## 小结
 
-- 照片优先 WebP，追求体积用 AVIF，图标用 SVG,PNG 只留给需要精确像素的场景；
+- 照片优先 WebP，追求体积用 AVIF，图标用 SVG，PNG 只留给需要精确像素的场景；
 - `srcset` 配 `sizes` 才能让浏览器选对尺寸，`width`/`height` 用来占位防 CLS；
 - `loading="lazy"` 只给折叠线以下的资源，首屏图用了会直接拖慢 LCP；
 - `<picture>` 负责格式回退，兜底的 `<img>` 必须写全属性；

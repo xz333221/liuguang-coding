@@ -43,7 +43,7 @@ JVM 用**可达性分析**：从一组 **GC Roots**(栈帧局部变量、静态�
 | Serial | 新生代复制，单线程 | 简单，STW | 客户端/小内存 |
 | Parallel Scavenge/Old | 新生代复制/老年代标记整理，多线程 | 吞吐优先 | 后台计算 |
 | CMS | 老年代标记清除，并发 | 低停顿但有碎片/并发失败 | 已废弃(JDK14 移除) |
-| G1 | 整堆分区(Region)，复制+标记整理 | 可预测停顿(-XX:MaxGCPauseMillis),JDK9 默认 | 大堆通用 |
+| G1 | 整堆分区(Region)，复制+标记整理 | 可预测停顿(-XX:MaxGCPauseMillis)，JDK9 默认 | 大堆通用 |
 | ZGC | 着色指针+读屏障，并发标记整理 | 停顿 <1ms 级，TB 级堆 | 超低延迟 |
 | Shenandoah | 转发指针，并发 | 低停顿，RedHat | 低延迟 |
 
@@ -72,7 +72,7 @@ G1 把堆划成等大 Region(Eden/Survivor/Old/Humongous)，按"回收收益/成
     <text x="598" y="94" font-size="12.5" font-weight="700" fill="var(--ink)" text-anchor="middle">Old(老年代)</text>
     <text x="598" y="116" font-size="11" fill="var(--muted)" text-anchor="middle">活过多次 GC 的对象</text>
     <text x="32" y="186" font-size="12" fill="var(--ink)">Minor GC:回收 Eden 与一个 Survivor，活下来的复制到另一个 Survivor，年龄 +1。</text>
-    <text x="32" y="212" font-size="12" fill="var(--muted)">年龄到阈值(默认 15)或 Survivor 装不下，就晋升到 Old;Old 满触发 Full GC,STW 更长。</text>
+    <text x="32" y="212" font-size="12" fill="var(--muted)">年龄到阈值(默认 15)或 Survivor 装不下，就晋升到 Old;Old 满触发 Full GC，STW 更长。</text>
     <text x="32" y="248" font-size="12" fill="var(--muted)">分代的依据是弱代假说：绝大多数对象朝生夕死，少数活得久的会一直活下去。</text>
   </svg>
   <figcaption>调优的本质是让多数对象死在 Eden，别让它们熬到老年代。</figcaption>

@@ -48,7 +48,7 @@ flowchart TD
 </project>
 ```
 
-在父目录执行 mvn install,**reactor** 收集所有模块，按依赖关系拓扑排序后依次构建，一次命令完成全部。子模块间依赖(service 依赖 dao)决定顺序，而非 modules 书写顺序。
+在父目录执行 mvn install，**reactor** 收集所有模块，按依赖关系拓扑排序后依次构建，一次命令完成全部。子模块间依赖(service 依赖 dao)决定顺序，而非 modules 书写顺序。
 
 ## 继承：parent
 
@@ -83,7 +83,7 @@ flowchart TD
 
 ## 小结
 
-- 聚合 modules + packaging=pom,reactor 拓扑序一次构建；
+- 聚合 modules + packaging=pom，reactor 拓扑序一次构建；
 - 继承 parent 复用配置，dependencyManagement 统一版本；
 - 聚合与继承可分离，实践常合一；
 - -pl/-am 构建子集及上游，-rf 恢复；

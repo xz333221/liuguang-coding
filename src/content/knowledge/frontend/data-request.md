@@ -18,7 +18,7 @@ sources:
     note: 超时触发时 reason 为 TimeoutError。
   - title: MDN · HTTP 响应状态码
     url: https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Status
-    note: 429 与 5xx 的语义, 决定哪些状态可以重试。
+    note: 429 与 5xx 的语义， 决定哪些状态可以重试。
 ---
 
 第 12 章最后一篇《渲染模式：CSR / SSR / SSG / islands》把「HTML 在哪一端生成」拆成了四种， 但四种模式都躲不开同一个问题： 数据从哪来。服务端渲染那次请求失败， 用户拿到的是 500 页面； 客户端渲染那次请求失败， 用户盯着骨架屏一直转。`fetch` 只给了一行 API, 剩下的判断全在业务侧。

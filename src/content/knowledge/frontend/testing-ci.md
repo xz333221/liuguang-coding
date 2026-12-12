@@ -12,10 +12,10 @@ terms: ['ci']
 sources:
   - title: Vitest · Coverage
     url: https://vitest.dev/guide/coverage
-    note: v8 与 istanbul 两个 provider 的差异,以及 thresholds 配置。
+    note: v8 与 istanbul 两个 provider 的差异，以及 thresholds 配置。
   - title: Playwright · Retries
     url: https://playwright.dev/docs/test-retries
-    note: 重试用例被标记为 flaky 的行为,以及为什么不建议长期依赖。
+    note: 重试用例被标记为 flaky 的行为，以及为什么不建议长期依赖。
   - title: GitHub Docs · Caching dependencies
     url: https://docs.github.com/en/actions/using-workflows/caching-dependencies-to-speed-up-workflows
     note: setup-node 的 cache 参数与缓存键的组织方式。

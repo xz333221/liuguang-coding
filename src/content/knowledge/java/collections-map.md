@@ -1,6 +1,6 @@
 ---
 title: Map:HashMap / TreeMap
-summary: 'HashMap 用哈希桶定位键，平均 O(1),JDK8 桶内链表过长转红黑树；key 须正确覆写 hashCode/equals;TreeMap 红黑树按键有序，LinkedHashMap 保持插入序。'
+summary: 'HashMap 用哈希桶定位键，平均 O(1)，JDK8 桶内链表过长转红黑树；key 须正确覆写 hashCode/equals;TreeMap 红黑树按键有序，LinkedHashMap 保持插入序。'
 category: java
 node: java-collections-map
 order: 41

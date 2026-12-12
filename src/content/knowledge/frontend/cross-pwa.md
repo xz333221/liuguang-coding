@@ -196,5 +196,5 @@ Chrome 的安装条件大致是：manifest 里 `name` 或 `short_name` 至少有
 - `event.waitUntil` 才能延长生命周期，否则异步操作会被中途终止；
 - `skipWaiting` 加 `clients.claim` 换来即时更新，代价是新旧资源混用导致白屏或 chunk 加载失败；
 - 缓存名当版本号用，`activate` 里按白名单清理旧缓存；
-- 静态资源用 cache-first,HTML 与接口用 network-first 或 stale-while-revalidate；
+- 静态资源用 cache-first，HTML 与接口用 network-first 或 stale-while-revalidate；
 - 可安装性要求 manifest 与 Service Worker 同时达标，各浏览器判定规则还不一致。

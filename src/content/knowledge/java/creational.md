@@ -117,7 +117,7 @@ public enum Clock {
 }
 ```
 
-`volatile` 那行不是装饰：`instance = new Registry()` 分三步(分配内存、初始化、赋值引用),JIT 可能重排成「先赋值引用、再初始化」，另一个线程看到非 null 就直接用了半成品对象。`volatile` 禁止这种重排。
+`volatile` 那行不是装饰：`instance = new Registry()` 分三步(分配内存、初始化、赋值引用)，JIT 可能重排成「先赋值引用、再初始化」，另一个线程看到非 null 就直接用了半成品对象。`volatile` 禁止这种重排。
 
 注意：前三种写法都能被反射(`setAccessible(true)` 调私有构造)或反序列化破坏，枚举不会。写工具库时优先枚举或静态内部类。
 

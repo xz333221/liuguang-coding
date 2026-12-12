@@ -111,7 +111,7 @@ spring:
 
 ## 服务调用：声明式 HTTP
 
-有了注册中心，调用方可以按服务名发请求。Spring Cloud LoadBalancer 负责从实例列表里挑一个(默认轮询),OpenFeign 让你把 HTTP 调用写成接口：
+有了注册中心，调用方可以按服务名发请求。Spring Cloud LoadBalancer 负责从实例列表里挑一个(默认轮询)，OpenFeign 让你把 HTTP 调用写成接口：
 
 ```java
 @FeignClient(name = "inventory-service")

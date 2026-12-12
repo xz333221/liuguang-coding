@@ -54,7 +54,7 @@ public class Student {
 }
 ```
 
-约定本身平平无奇，值钱的是**框架按约定办事**：Spring、MyBatis、Jackson 这些框架通过反射扫描 getXxx/setXxx，自动完成「数据库列 → 字段」「JSON 键 → 属性」的映射。你不用写任何映射代码，只要遵守命名规则。属性名由方法名推导：getName → name,isPassed → passed。
+约定本身平平无奇，值钱的是**框架按约定办事**：Spring、MyBatis、Jackson 这些框架通过反射扫描 getXxx/setXxx，自动完成「数据库列 → 字段」「JSON 键 → 属性」的映射。你不用写任何映射代码，只要遵守命名规则。属性名由方法名推导：getName → name，isPassed → passed。
 
 字段和 getter 类型不一致、方法名拼错，框架就认不出这个属性，而且常常不报错，只是默默丢数据。排查「字段没被注入」时，先核对命名约定。
 

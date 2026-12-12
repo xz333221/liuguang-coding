@@ -15,7 +15,7 @@ sources:
     note: auto、block、swap、fallback、optional 五个取值的加载行为。
   - title: MDN · @font-face unicode-range
     url: https://developer.mozilla.org/zh-CN/docs/Web/CSS/@font-face/unicode-range
-    note: 按字符区间切分字体文件,浏览器按需下载。
+    note: 按字符区间切分字体文件，浏览器按需下载。
   - title: MDN · SVG symbol
     url: https://developer.mozilla.org/zh-CN/docs/Web/SVG/Element/symbol
     note: 可被 use 复用的图形模板与 viewBox 定义。

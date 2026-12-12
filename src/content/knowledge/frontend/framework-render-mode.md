@@ -1,6 +1,6 @@
 ---
 title: 渲染模式：CSR / SSR / SSG / islands
-summary: '生成位置决定首屏、SEO 与服务器成本：CSR 全交给浏览器，SSR 每次请求现渲染再 hydration,SSG 构建时出静态 HTML,islands 只给交互块注水。选型看首屏要不要被搜索引擎抓到，以及多少组件真需要 JS。'
+summary: '生成位置决定首屏、SEO 与服务器成本：CSR 全交给浏览器，SSR 每次请求现渲染再 hydration，SSG 构建时出静态 HTML，islands 只给交互块注水。选型看首屏要不要被搜索引擎抓到，以及多少组件真需要 JS。'
 category: frontend
 node: frontend-framework-render-mode
 order: 73
@@ -12,10 +12,10 @@ terms: ['html', 'ssr']
 sources:
   - title: React 官方文档 · 服务端渲染
     url: https://zh-hans.react.dev/reference/react-dom/server
-    note: renderToString 与流式渲染接口,以及客户端 hydration 的配合方式。
+    note: renderToString 与流式渲染接口，以及客户端 hydration 的配合方式。
   - title: Vue 官方文档 · 服务端渲染(SSR)
     url: https://cn.vuejs.org/guide/scaling-up/ssr.html
-    note: SSR 的收益与代价,hydration 不一致的成因。
+    note: SSR 的收益与代价，hydration 不一致的成因。
   - title: Astro 文档 · 岛屿
     url: https://docs.astro.build/zh-cn/concepts/islands/
     note: islands 架构与 client:load / idle / visible / only 指令。

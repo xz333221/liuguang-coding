@@ -97,7 +97,7 @@ for (int i = 1; i < n; i *= 2)
       <line x1="392" y1="224" x2="416" y2="224" stroke="var(--wrong)" stroke-width="2" />
       <text x="426" y="228" fill="var(--ink)">O(n²) 双重循环、冒泡</text>
     </g>
-    <text x="32" y="278" font-size="12" fill="var(--muted)">n 从 10³ 涨到 10⁶,O(n²) 从 10⁶ 涨到 10¹²，差六个数量级；O(n log n) 只涨了约 6.7 倍。</text>
+    <text x="32" y="278" font-size="12" fill="var(--muted)">n 从 10³ 涨到 10⁶，O(n²) 从 10⁶ 涨到 10¹²，差六个数量级；O(n log n) 只涨了约 6.7 倍。</text>
   </svg>
   <figcaption>曲线陡不陡，决定数据量涨十倍时你是「多跑一会儿」还是「直接超时」。</figcaption>
 </figure>

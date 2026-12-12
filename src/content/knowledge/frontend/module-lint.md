@@ -15,7 +15,7 @@ sources:
     note: flat config 的数组结构、files 与 ignores 的用法。
   - title: Prettier · Integrating with Linters
     url: https://prettier.io/docs/integrating-with-linters
-    note: 用 eslint-config-prettier 关闭冲突规则,以及不推荐 eslint-plugin-prettier 的原因。
+    note: 用 eslint-config-prettier 关闭冲突规则，以及不推荐 eslint-plugin-prettier 的原因。
   - title: lint-staged · README
     url: https://github.com/lint-staged/lint-staged
     note: 只对暂存文件执行任务并自动重新加入暂存区的机制。
@@ -148,7 +148,7 @@ npx prettier --check .
 
 ## 几个常见问题
 
-- 忽略没生效： 从 .eslintrc 迁到 flat config 后继续留着 .eslintignore,dist 里的产物被当源码检查，报出大量 no-undef。忽略规则要搬进配置数组。
+- 忽略没生效： 从 .eslintrc 迁到 flat config 后继续留着 .eslintignore，dist 里的产物被当源码检查，报出大量 no-undef。忽略规则要搬进配置数组。
 - 被忽略的文件传给 ESLint: 暂存区里有被 ignores 排除的文件时，ESLint 会提示该文件被忽略，并可能以非零码退出。在 lint-staged 的命令里加 `--no-warn-ignored`，或把匹配范围收窄。
 - 钩子静默失效： 有人用 GUI 客户端提交，或习惯性加 --no-verify，钩子根本不执行。强制点只能放在 CI。
 - 规则与格式化打架： 忘了放 eslint-config-prettier，`eslint --fix` 与 `prettier --write` 来回改同一行，暂存区反复变动，提交历史里全是无意义的格式 diff。

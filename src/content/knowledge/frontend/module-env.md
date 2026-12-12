@@ -38,7 +38,7 @@ fetch(`${base}/orders`);
 
 ## 四个内置字段
 
-不配置任何 .env,import.meta.env 也有固定字段：
+不配置任何 .env，import.meta.env 也有固定字段：
 
 | 字段 | 类型 | 含义 | dev 下 | build 下 |
 | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ fetch(`${base}/orders`);
 | DEV | boolean | 是否为开发环境 | true | false |
 | PROD | boolean | 是否为生产环境 | false | true |
 
-DEV 与 PROD 永远相反，判断依据是 NODE_ENV，不是 MODE。执行 `vite build --mode staging` 时，MODE 是 staging,PROD 仍然是 true。另外还有一个 SSR 字段，表示代码是否运行在服务端。
+DEV 与 PROD 永远相反，判断依据是 NODE_ENV，不是 MODE。执行 `vite build --mode staging` 时，MODE 是 staging，PROD 仍然是 true。另外还有一个 SSR 字段，表示代码是否运行在服务端。
 
 BASE_URL 默认是 `/`。部署在子路径(例如 https://example.com/shop/)时，配置里写 `base: '/shop/'`，静态资源与路由的基路径都从这里取。
 

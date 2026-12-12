@@ -1,6 +1,6 @@
 ---
 title: IntersectionObserver、ResizeObserver 与 History
-summary: 'IntersectionObserver 用 rootMargin 与 threshold 描述「快进视野了」,ResizeObserver 在布局后给出内容盒尺寸，History 的 pushState 不触发 popstate。三者都替代了过去在 scroll、resize 事件里读布局的写法。'
+summary: 'IntersectionObserver 用 rootMargin 与 threshold 描述「快进视野了」，ResizeObserver 在布局后给出内容盒尺寸，History 的 pushState 不触发 popstate。三者都替代了过去在 scroll、resize 事件里读布局的写法。'
 category: frontend
 node: frontend-dom-observer
 order: 47

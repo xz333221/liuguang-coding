@@ -33,7 +33,7 @@ sources:
     note: 2025.3 起 IDEA 合并为统一发行版、核心功能免费的官方说明。
   - title: how2j · 命令行编译运行
     url: https://how2j.cn/k/helloworld/helloworld-commandline/168.html
-    note: 「工作中都用 IDE,仍值得花 10 分钟学命令行编译执行」的出处。
+    note: 「工作中都用 IDE，仍值得花 10 分钟学命令行编译执行」的出处。
 ---
 
 实际工作中没人天天敲 `javac`，大家都用 IDE，点一下运行按钮即可。但还是建议花十分钟，在命令行把编译和运行亲手做一遍。原因很简单：IDE 的运行按钮背后就是这两条命令，亲手跑过，以后报错你才知道是编译的问题还是运行的问题，该查哪一步。
@@ -117,7 +117,7 @@ flowchart TD
 | `java Hello.java` | 当前目录有这个源码文件就直跑 | 文件不在就当成类名，报错 |
 | `java Hello.class` | 找名为 `Hello.class` 的类 | 必然报错 |
 
-唯一的例外是上一篇的源码直跑：`java Hello.java` 要求文件真的在当前目录。这个模式 JDK 11 引入(JEP 330),JDK 22 起还支持多文件(JEP 458)，入口文件引用到的其他 `.java` 会一并编译。
+唯一的例外是上一篇的源码直跑：`java Hello.java` 要求文件真的在当前目录。这个模式 JDK 11 引入(JEP 330)，JDK 22 起还支持多文件(JEP 458)，入口文件引用到的其他 `.java` 会一并编译。
 
 直跑适合练习和写小脚本，不适合交付：每次运行都重新编译，文件多了慢；产物不落盘，没法把编译结果交给别人。所以练习用直跑，理解原理用两步，交付打包成 jar。
 
@@ -172,7 +172,7 @@ IDE 是集成开发环境(Integrated Development Environment)，把写代码、�
 
 Java 的 IDE 现在主要三个选择：
 
-- IntelliJ IDEA：2025.3 起社区版和旗舰版合并成一个发行版，Java / Kotlin 核心开发功能免费(含商用),Spring 深度支持、数据库工具等高级功能走 Ultimate 订阅。学 Java 装它就够；
+- IntelliJ IDEA：2025.3 起社区版和旗舰版合并成一个发行版，Java / Kotlin 核心开发功能免费(含商用)，Spring 深度支持、数据库工具等高级功能走 Ultimate 订阅。学 Java 装它就够；
 - VS Code + Extension Pack for Java：轻量，适合本来就用 VS Code 的人；
 - Eclipse：老牌免费，公司里存量不少。
 

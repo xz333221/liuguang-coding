@@ -140,7 +140,7 @@ Reporting-Endpoints: csp-endpoint="https://app.example.com/csp-report"
 
 ## Trusted Types
 
-CSP 管的是「从哪加载」,Trusted Types 管的是「往哪写」。它把 `innerHTML`、`eval`、`script.src` 这些 sink 变成只接受特殊类型：
+CSP 管的是「从哪加载」，Trusted Types 管的是「往哪写」。它把 `innerHTML`、`eval`、`script.src` 这些 sink 变成只接受特殊类型：
 
 ```js
 const policy = trustedTypes.createPolicy('app-policy', {

@@ -29,7 +29,7 @@ sources:
 - @ConditionalOnProperty：配置项满足才生效；
 - @ConditionalOnWebApplication:Web 环境才生效。
 
-故"引入依赖→classpath 有类→条件满足→注册默认 Bean"；用户自己定义了同类型 Bean,@ConditionalOnMissingBean 让自动配置退让。**约定默认，自定义覆盖**。
+故"引入依赖→classpath 有类→条件满足→注册默认 Bean"；用户自己定义了同类型 Bean，@ConditionalOnMissingBean 让自动配置退让。**约定默认，自定义覆盖**。
 
 ## 加载机制
 

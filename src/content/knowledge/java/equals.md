@@ -106,7 +106,7 @@ Object 的文档对 equals 定了五条规矩，覆写时必须满足：
 
 - 自反：x.equals(x) 为 true；
 - 对称：x.equals(y) 为 true 则 y.equals(x) 为 true；
-- 传递：x 等于 y,y 等于 z，则 x 等于 z；
+- 传递：x 等于 y，y 等于 z，则 x 等于 z；
 - 一致：对象状态不变，结果就不变；
 - 对 null:x.equals(null) 永远 false。
 

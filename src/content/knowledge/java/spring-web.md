@@ -116,7 +116,7 @@ class GlobalExceptionHandler {
 - @RestController 返回 JSON;@*Mapping 映射路由；
 - 参数：PathVariable/RequestParam/RequestBody/Header；
 - @Valid + Bean Validation 校验 DTO；
-- 统一 Result(code/message/data),HTTP 状态与业务 code 分工；
+- 统一 Result(code/message/data)，HTTP 状态与业务 code 分工；
 - @RestControllerAdvice 集中异常，未知错误记日志不暴露堆栈。
 
 下一篇讲配置管理与多环境：外部化配置优先级与 profile。

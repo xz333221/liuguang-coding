@@ -12,7 +12,7 @@ terms: []
 sources:
   - title: MDN · HTML 属性:tabindex
     url: https://developer.mozilla.org/zh-CN/docs/Web/HTML/Global_attributes/tabindex
-    note: 可聚焦性与 Tab 顺序的规则,包括正数 tabindex 的影响。
+    note: 可聚焦性与 Tab 顺序的规则，包括正数 tabindex 的影响。
   - title: W3C WAI · Keyboard Compatibility
     url: https://www.w3.org/WAI/perspective-videos/keyboard/
     note: 只用键盘完成操作的典型场景与要求。

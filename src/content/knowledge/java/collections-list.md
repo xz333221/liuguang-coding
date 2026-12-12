@@ -84,7 +84,7 @@ LinkedList 同时实现了 Deque，可当队列/双端队列用(第 3 篇讲)。
 | 中间 insert/remove | O(n) 搬移 | O(n) 定位 + O(1) 改指针 |
 | 内存 | 紧凑数组 | 节点 + 双引用 |
 
-绝大多数业务场景是"尾部追加 + 随机读取",ArrayList 更合适且缓存友好。LinkedList 仅在频繁头尾操作、且不需要索引访问时考虑；而那种场景往往 ArrayDeque 更优(第 3 篇)。
+绝大多数业务场景是"尾部追加 + 随机读取"，ArrayList 更合适且缓存友好。LinkedList 仅在频繁头尾操作、且不需要索引访问时考虑；而那种场景往往 ArrayDeque 更优(第 3 篇)。
 
 ## 遍历：for-each 与 Iterator
 

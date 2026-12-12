@@ -1,6 +1,6 @@
 ---
 title: 部署：静态托管、CDN 与 CI
-summary: '上线传的是 dist，不是源码。子路径部署要配 base,HTML 与带 hash 的资源要分开设缓存头，SPA 刷新 404 靠 history fallback 兜底，构建发布交给 CI，回滚靠旧产物。'
+summary: '上线传的是 dist，不是源码。子路径部署要配 base，HTML 与带 hash 的资源要分开设缓存头，SPA 刷新 404 靠 history fallback 兜底，构建发布交给 CI，回滚靠旧产物。'
 category: frontend
 node: frontend-practice-deploy
 order: 114

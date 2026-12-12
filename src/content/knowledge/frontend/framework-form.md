@@ -12,13 +12,13 @@ terms: []
 sources:
   - title: React 官方文档 · 表单
     url: https://zh-hans.react.dev/reference/react-dom/components/input
-    note: value 与 onChange 的配对要求,受控与非受控的写法。
+    note: value 与 onChange 的配对要求，受控与非受控的写法。
   - title: Vue 官方文档 · 表单输入绑定
     url: https://cn.vuejs.org/guide/essentials/forms.html
     note: v-model 在不同控件上的展开形式与修饰符。
   - title: MDN · 组合事件 compositionstart
     url: https://developer.mozilla.org/zh-CN/docs/Web/API/Element/compositionstart_event
-    note: 输入法组词阶段的 composition 事件,中文输入需要处理。
+    note: 输入法组词阶段的 composition 事件，中文输入需要处理。
 ---
 
 列表解决「怎么显示一堆数据」，表单解决「用户怎么把数据交回来」。框架在这一块的分歧最大：Vue 给你双向绑定的糖，React 坚持一个方向，由你显式接上。

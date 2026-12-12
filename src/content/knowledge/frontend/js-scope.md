@@ -1,6 +1,6 @@
 ---
 title: 变量、作用域与提升
-summary: '名字在哪些行可见由作用域决定：var 只有函数作用域，let 和 const 还有块级。声明都会提升，var 提升成 undefined,let 落在 TDZ 里，声明之前访问抛 ReferenceError。'
+summary: '名字在哪些行可见由作用域决定：var 只有函数作用域，let 和 const 还有块级。声明都会提升，var 提升成 undefined，let 落在 TDZ 里，声明之前访问抛 ReferenceError。'
 category: frontend
 node: frontend-js-scope
 order: 29
@@ -16,7 +16,7 @@ sources:
   - title: MDN · let
     url: https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/let
     note: 块级作用域、TDZ 与重复声明的限制。
-  - title: javascript.info · 变量作用域,闭包
+  - title: javascript.info · 变量作用域，闭包
     url: https://zh.javascript.info/closure
     note: 作用域链、词法环境与每次迭代新建绑定的讲解。
 ---

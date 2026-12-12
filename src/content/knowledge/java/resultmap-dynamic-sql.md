@@ -108,7 +108,7 @@ sources:
       <text x="64" y="158" fill="var(--muted)">order 1 | item 丙</text>
     </g>
     <text x="52" y="192" font-size="11" fill="var(--muted)">同一个 id 的行，由 resultMap 按 &lt;id&gt; 合并</text>
-    <text x="52" y="220" font-size="12" fill="var(--ink)">结果：1 个 Order,items 里 3 条</text>
+    <text x="52" y="220" font-size="12" fill="var(--ink)">结果：1 个 Order，items 里 3 条</text>
     <rect x="388" y="36" width="340" height="212" rx="14" fill="var(--canvas)" stroke="var(--line-strong)" />
     <text x="408" y="62" font-size="13" font-weight="700" fill="var(--ink)">嵌套查询：1 + N 条</text>
     <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">

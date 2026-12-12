@@ -173,7 +173,7 @@ int[] scores = {90, 85, 77};
 
 - 变量先定义后使用，`=` 是赋值；基本类型的赋值是复制一份值，互不影响；
 - 八种基本类型：byte / short / int / long / float / double / char / boolean；整数默认 int，小数默认 double；
-- long 字面量加 L,float 加 f;char 单引号，boolean 只有 true / false；
+- long 字面量加 L，float 加 f;char 单引号，boolean 只有 true / false；
 - 整数溢出会回绕，浮点数不精确，算钱用 BigDecimal；
 - String、数组是引用类型，变量里装的是引用，可以为 null。
 

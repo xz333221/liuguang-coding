@@ -12,7 +12,7 @@ terms: []
 sources:
   - title: Electron · Process Model
     url: https://www.electronjs.org/docs/latest/tutorial/process-model
-    note: 主进程与渲染进程的分工,以及 preload 脚本的位置。
+    note: 主进程与渲染进程的分工，以及 preload 脚本的位置。
   - title: Electron · Context Isolation
     url: https://www.electronjs.org/docs/latest/tutorial/context-isolation
     note: contextIsolation 与 contextBridge 的安全模型。
@@ -137,7 +137,7 @@ Electron 的体积是 Chromium 本身就在包里。换来的是渲染结果稳�
 
 ## Tauri 用系统 WebView
 
-Tauri 不打包浏览器，直接调系统自带的：Windows 上是 WebView2(基于 Chromium 的 Edge),macOS 上是 WKWebView(Safari 内核),Linux 上是 WebKitGTK。后端是 Rust，前端照旧写 HTML/CSS/JS。
+Tauri 不打包浏览器，直接调系统自带的：Windows 上是 WebView2(基于 Chromium 的 Edge)，macOS 上是 WKWebView(Safari 内核)，Linux 上是 WebKitGTK。后端是 Rust，前端照旧写 HTML/CSS/JS。
 
 ```rust
 // src-tauri/src/lib.rs

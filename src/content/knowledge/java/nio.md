@@ -28,7 +28,7 @@ Buffer 是一块内存加三个指针：
 - **position**：下一个读/写的位置；
 - **limit**：读/写的边界(最多到哪)。
 
-写模式：position 从 0 递增，limit = capacity。写完后调 **flip()**：limit = 当前 position,position = 0，切换为读模式。读完调 **clear()**(position=0， limit=capacity)或 **compact()**(保留未读数据)准备再写。
+写模式：position 从 0 递增，limit = capacity。写完后调 **flip()**：limit = 当前 position，position = 0，切换为读模式。读完调 **clear()**(position=0， limit=capacity)或 **compact()**(保留未读数据)准备再写。
 
 ```java
 ByteBuffer buf = ByteBuffer.allocate(1024);

@@ -12,13 +12,13 @@ terms: []
 sources:
   - title: React 官方文档 · 渲染列表
     url: https://zh-hans.react.dev/learn/rendering-lists
-    note: key 的作用,以及为什么不应该用索引作为 key。
+    note: key 的作用，以及为什么不应该用索引作为 key。
   - title: Vue 官方文档 · 列表渲染
     url: https://cn.vuejs.org/guide/essentials/list.html
-    note: v-for 与 key 的维护提示,数组变更方法的处理。
+    note: v-for 与 key 的维护提示，数组变更方法的处理。
   - title: Vue 官方文档 · 条件渲染
     url: https://cn.vuejs.org/guide/essentials/conditional.html
-    note: v-if 与 v-show 的开销差异,v-if 与 v-for 的优先级说明。
+    note: v-if 与 v-show 的开销差异，v-if 与 v-for 的优先级说明。
 ---
 
 上一节把副作用安排到了确定的时刻。日常代码里最高频的还是两件事：把数组渲染成一批元素，按条件决定某块要不要出现。这两处的问题集中在 `key`。
@@ -79,7 +79,7 @@ key 是告诉 diff 算法「前后两次渲染里，这两个节点是不是同�
 
 `rows` 已经变成 B、C，但 DOM 只做了两件事：把第一行的文本改成 B，删掉第三行。第一行那个 `<input>` 是同一个 DOM 节点，值还在，于是「先问价格」挂到了 B 头上。
 
-同样的错位在组件列表里表现为：展开状态、动画进度、内部计数器全部窜到相邻项。换成 `key={row.id}` 后，删除 A 时算法知道第一行不存在了，直接删掉它的 DOM,input 一起消失。
+同样的错位在组件列表里表现为：展开状态、动画进度、内部计数器全部窜到相邻项。换成 `key={row.id}` 后，删除 A 时算法知道第一行不存在了，直接删掉它的 DOM，input 一起消失。
 
 更隐蔽的一种是列表项自己发请求。组件实例被复用时，`onMounted` 与 `useEffect(..., [])` 都不会再跑，新数据不会拉取，界面上显示的还是上一行的内容——看起来像接口返回错了，其实是组件根本没换成新的。
 

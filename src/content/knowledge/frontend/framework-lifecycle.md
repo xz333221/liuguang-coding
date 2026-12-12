@@ -15,7 +15,7 @@ sources:
     note: 副作用的定义、依赖数组与清理函数的作用。
   - title: React 官方文档 · 你可能不需要 Effect
     url: https://zh-hans.react.dev/learn/you-might-not-need-an-effect
-    note: 哪些逻辑不该放进 Effect,以及替代写法。
+    note: 哪些逻辑不该放进 Effect，以及替代写法。
   - title: Vue 官方文档 · 生命周期钩子
     url: https://cn.vuejs.org/guide/essentials/lifecycle.html
     note: onMounted、onUpdated、onUnmounted 的执行时机。
@@ -139,7 +139,7 @@ watchEffect((onCleanup) => {
 
 React 里同样用 `AbortController`，清理函数返回 `() => ctrl.abort()`。不能 abort 的场景(比如已经发出的上报)再加一个自增序号，回来时对比序号，不是最新的一律丢弃。
 
-另一个问题是 `useEffect` 的回调不能写成 `async`：异步函数的返回值是 Promise,React 拿不到清理函数，卸载时的 abort 与退订全部失效。要写就在里面再包一层 async 函数并立即调用。
+另一个问题是 `useEffect` 的回调不能写成 `async`：异步函数的返回值是 Promise，React 拿不到清理函数，卸载时的 abort 与退订全部失效。要写就在里面再包一层 async 函数并立即调用。
 
 ## 卸载时漏清的东西
 

@@ -1,6 +1,6 @@
 ---
 title: hashCode 与 equals 的契约
-summary: 'HashMap 先用 hashCode 算出 key 的存储位置(哈希桶)，再用 equals 在同一桶内比较 key 是否相等。所以 equals 相等的两个对象，hashCode 必须相等；覆写 equals 不覆写 hashCode,Map 就存得进取不出。两个方法必须用同一组字段。'
+summary: 'HashMap 先用 hashCode 算出 key 的存储位置(哈希桶)，再用 equals 在同一桶内比较 key 是否相等。所以 equals 相等的两个对象，hashCode 必须相等；覆写 equals 不覆写 hashCode，Map 就存得进取不出。两个方法必须用同一组字段。'
 category: java
 node: java-oop-hashcode
 order: 24
@@ -104,8 +104,8 @@ Objects.hash 把各字段的哈希组合成一个 int，内部处理了 null。�
 
 字段选择的两个反例都违反契约：
 
-- equals 比 name+age,hashCode 只算 name：不相等的对象哈希大量相同，性能退化(不违反正确性，但浪费)；
-- equals 比 name+age,hashCode 算了 name+age+score:equals 相等的对象可能哈希不同，直接违反契约。
+- equals 比 name+age，hashCode 只算 name：不相等的对象哈希大量相同，性能退化(不违反正确性，但浪费)；
+- equals 比 name+age，hashCode 算了 name+age+score:equals 相等的对象可能哈希不同，直接违反契约。
 
 ## 两个延伸提醒
 
@@ -117,6 +117,6 @@ Objects.hash 把各字段的哈希组合成一个 int，内部处理了 null。�
 
 - HashMap 先 hashCode 定位桶，再 equals 桶内比较，两个方法配合工作；
 - 契约：equals 相等 → hashCode 必须相等；不等对象哈希尽量不等，冲突允许；
-- 只覆写 equals 不覆写 hashCode,Map 存得进取不出；
+- 只覆写 equals 不覆写 hashCode，Map 存得进取不出；
 - hashCode 与 equals 用同一组字段，直接用 Objects.hash 生成；
 - 预估容量减少扩容；可变对象别当 key。

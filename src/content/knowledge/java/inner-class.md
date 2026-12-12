@@ -56,7 +56,7 @@ inner.hello();   // 你好, 流光
 
 Inner 还有个特权：能访问 Outer 的 private 字段和方法。它的作用域在 Outer 内部，因此能访问 Outer 的私有成员。上面 hello 里直接读 name 也行，写 Outer.this.name 只是更明确。
 
-编译后，Outer 生成 Outer.class,Inner 生成 Outer$Inner.class——$ 符号是内部类的文件名标记，见到别当成乱码。
+编译后，Outer 生成 Outer.class，Inner 生成 Outer$Inner.class——$ 符号是内部类的文件名标记，见到别当成乱码。
 
 ## Anonymous Class：连名字都省了
 

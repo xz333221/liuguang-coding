@@ -12,7 +12,7 @@ terms: []
 sources:
   - title: MDN · prefers-reduced-motion
     url: https://developer.mozilla.org/zh-CN/docs/Web/CSS/@media/prefers-reduced-motion
-    note: reduce 与 no-preference 两个取值,以及常见的降级写法。
+    note: reduce 与 no-preference 两个取值，以及常见的降级写法。
   - title: MDN · animation
     url: https://developer.mozilla.org/zh-CN/docs/Web/CSS/animation
     note: 时长、迭代次数与事件派发的关系。

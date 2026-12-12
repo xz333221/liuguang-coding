@@ -39,7 +39,7 @@ class Student extends Person {
 }
 ```
 
-`extends Person` 一句话，Student 就拥有了 name、age 和 getName、setName，不用重写。Person 叫父类(超类、基类),Student 叫子类。
+`extends Person` 一句话，Student 就拥有了 name、age 和 getName、setName，不用重写。Person 叫父类(超类、基类)，Student 叫子类。
 
 ```java
 Student s = new Student();

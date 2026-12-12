@@ -15,7 +15,7 @@ sources:
     note: ref 与 reactive 的用法、深层响应的边界。
   - title: Vue 官方文档 · 深入响应式系统
     url: https://cn.vuejs.org/guide/extras/reactivity-in-depth.html
-    note: 依赖收集与触发更新的实现原理,文中的 Proxy 示意参照这一节。
+    note: 依赖收集与触发更新的实现原理，文中的 Proxy 示意参照这一节。
   - title: React 官方文档 · 用 State 响应输入
     url: https://zh-hans.react.dev/learn/reacting-to-input-with-state
     note: 声明式 UI、状态驱动渲染与「不要直接修改状态」的说明。

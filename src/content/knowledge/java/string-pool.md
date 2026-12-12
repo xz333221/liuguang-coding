@@ -34,7 +34,7 @@ System.out.println(s1 == s2);   // true ???
 
 ## 字符串常量池
 
-Java 把字符串字面量统一存放在一个池子里，内容相同的字面量共用同一个对象。s1 和 s2 都指向池里那同一个 "hello",== 自然是 true。这是编译器省内存的优化，不是 == 的语义变了。
+Java 把字符串字面量统一存放在一个池子里，内容相同的字面量共用同一个对象。s1 和 s2 都指向池里那同一个 "hello"，== 自然是 true。这是编译器省内存的优化，不是 == 的语义变了。
 
 换几种写法，巧合立刻消失：
 
@@ -96,7 +96,7 @@ System.out.println(s1 == s4);   // false
     <text x="568" y="250" font-size="11" fill="var(--muted)" text-anchor="middle">每次 new 都是新的一份</text>
     <line x1="140" y1="224" x2="470" y2="232" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#poolArrow)" />
     <text x="190" y="242" font-size="11" fill="var(--muted)">new String("hello")</text>
-    <text x="32" y="292" font-size="12.5" fill="var(--ink)">内容相同不等于同一个对象：s1 == s2 为 true,s1 == s3 为 false，但三者 equals 互等。</text>
+    <text x="32" y="292" font-size="12.5" fill="var(--ink)">内容相同不等于同一个对象：s1 == s2 为 true，s1 == s3 为 false，但三者 equals 互等。</text>
   </svg>
   <figcaption>字面量共用池里那一个，<code>new</code> 出来的各自一份；比内容永远用 <code>equals</code>。</figcaption>
 </figure>
@@ -143,7 +143,7 @@ System.out.println(c == d);   // false,区间外每次新建
 
 ## 结论：针对实现写代码的代价
 
-上面所有 == 为 true 的场景，都是「恰好指向了同一个对象」，是实现的优化细节，不是语言承诺。优化可能变(缓存区间可以调大)，写法可能变(字面量改成拼接),== 的结果就跟着变，而 equals 永远稳定。
+上面所有 == 为 true 的场景，都是「恰好指向了同一个对象」，是实现的优化细节，不是语言承诺。优化可能变(缓存区间可以调大)，写法可能变(字面量改成拼接)，== 的结果就跟着变，而 equals 永远稳定。
 
 所以规矩定死：
 
@@ -158,5 +158,5 @@ System.out.println(c == d);   // false,区间外每次新建
 - 字面量进常量池共用，new String 与运行期拼接不进池；编译期常量折叠后进池；
 - intern() 把运行期字符串登记进池，日常少用；
 - Integer.valueOf 缓存 -128~127，区间内 == 恰好 true，区间外 false；
-- 这些巧合是优化不是承诺：比内容一律 equals,== 只比身份或基本类型；
+- 这些巧合是优化不是承诺：比内容一律 equals，== 只比身份或基本类型；
 - 包装对象用 valueOf / 自动装箱，别 new。

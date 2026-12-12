@@ -15,10 +15,10 @@ sources:
     note: pushState、popstate 与无刷新改地址的行为说明。
   - title: MDN · 使用 Fetch
     url: https://developer.mozilla.org/zh-CN/docs/Web/API/Fetch_API/Using_Fetch
-    note: Response.ok 的含义,以及 fetch 只在网络层失败时 reject。
+    note: Response.ok 的含义，以及 fetch 只在网络层失败时 reject。
   - title: TanStack Query · Important Defaults
     url: https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults
-    note: 去重、重试、过期重取的默认值,作为手写缓存的对照。
+    note: 去重、重试、过期重取的默认值，作为手写缓存的对照。
 ---
 
 上一篇的站点内容写死在 HTML 里，改一篇笔记要重新构建。真实项目至少要有列表、详情和提交，数据在服务端，页面得跟着变。这一篇用原生 JS 加 `fetch` 把这条链路搭起来，顺便标出哪些地方手写会开始亏本。
@@ -82,7 +82,7 @@ resolve(location.pathname)
 
 ## 请求收口：单一入口
 
-`fetch` 有个反直觉的地方：404 和 500 都算「请求成功」,Promise 照样 resolve，只有断网、DNS 失败、被中止才 reject。
+`fetch` 有个反直觉的地方：404 和 500 都算「请求成功」，Promise 照样 resolve，只有断网、DNS 失败、被中止才 reject。
 
 ```js
 const BASE = '/api'

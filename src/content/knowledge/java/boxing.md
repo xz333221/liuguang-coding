@@ -92,7 +92,7 @@ for (long i = 0; i < 1_000_000; i++) {
 
 ## 易错点三：== 比出缓存巧合
 
-装箱走 valueOf,Integer 缓存 -128~127，于是：
+装箱走 valueOf，Integer 缓存 -128~127，于是：
 
 ```java
 Integer a = 127, b = 127;

@@ -1,6 +1,6 @@
 ---
 title: 配置管理与多环境
-summary: 'Spring Boot 默认加载 classpath 下的 application.properties 与 application.yml,jar 同级的 config/ 目录可覆盖包内配置；@Value 取零散单值，@ConfigurationProperties 做类型安全的分组绑定并支持校验；优先级从高到低是命令行参数、环境变量、application-{profile}.yml、application.yml，逐 key 覆盖；密码只留 ${} 占位符。'
+summary: 'Spring Boot 默认加载 classpath 下的 application.properties 与 application.yml，jar 同级的 config/ 目录可覆盖包内配置；@Value 取零散单值，@ConfigurationProperties 做类型安全的分组绑定并支持校验；优先级从高到低是命令行参数、环境变量、application-{profile}.yml、application.yml，逐 key 覆盖；密码只留 ${} 占位符。'
 category: java
 node: java-spring-config
 order: 73
@@ -38,7 +38,7 @@ flowchart TD
 
 Spring Boot 启动时自动加载 classpath 下的 `application.properties` 或 `application.yml`。两个同时存在也都生效，properties 的优先级更高。
 
-除了 classpath,jar 包同级的 `config/` 目录、jar 所在目录、当前工作目录也在搜索范围内。这条规则是给运维留的口子：构建出来的 jar 不动，旁边放一个 `config/application.yml` 就能覆盖包里的值。
+除了 classpath，jar 包同级的 `config/` 目录、jar 所在目录、当前工作目录也在搜索范围内。这条规则是给运维留的口子：构建出来的 jar 不动，旁边放一个 `config/application.yml` 就能覆盖包里的值。
 
 ```yaml
 server:

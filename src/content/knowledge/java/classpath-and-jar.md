@@ -44,7 +44,7 @@ java -cp out com.flowdash.Main
 规则逐条看：
 
 - classpath 的每一项是一个**目录**或一个 **jar 文件**；
-- 目录项要从包的根算起。类在 out/com/flowdash/Main.class,classpath 写 out，不是 out/com/flowdash；
+- 目录项要从包的根算起。类在 out/com/flowdash/Main.class，classpath 写 out，不是 out/com/flowdash；
 - 多项之间用分隔符：Windows 是 `;`，Linux 和 macOS 是 `:`；
 - 不指定 -cp 时，默认是当前目录 `.`。
 
@@ -114,7 +114,7 @@ jar --create --file app.jar --main-class com.flowdash.Main -C out .
 java -cp lib/a.jar -jar app.jar   // lib/a.jar 不生效!
 ```
 
-**用了 -jar,classpath 就只认 app.jar 自己，-cp 和 CLASSPATH 环境变量全部被忽略。** app 依赖的第三方类一个都找不到，运行就抛 ClassNotFoundException。
+**用了 -jar，classpath 就只认 app.jar 自己，-cp 和 CLASSPATH 环境变量全部被忽略。** app 依赖的第三方类一个都找不到，运行就抛 ClassNotFoundException。
 
 三种解法：
 
@@ -135,7 +135,7 @@ Class-Path 里的路径相对 jar 所在目录，空格分隔。这样 -jar 也�
 
 3. 用构建工具打「胖 jar」(fat jar)，把依赖的类全合并进一个 jar。Maven 的 shade 插件、Spring Boot 的打包干的就是这事，第 12 章讲。
 
-日常开发用 IDE 或 Maven,classpath 它们替你管；但命令行部署、排查「IDE 能跑服务器跑不了」的问题时，上面这些规则就是排查地图。
+日常开发用 IDE 或 Maven，classpath 它们替你管；但命令行部署、排查「IDE 能跑服务器跑不了」的问题时，上面这些规则就是排查地图。
 
 ## 小结
 

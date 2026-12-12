@@ -126,7 +126,7 @@ interface Person {
 
 default 方法和抽象类的具体方法有个本质区别：接口没有实例字段，default 方法里访问不了状态，只能调接口里的其他方法。需要状态支撑的公共逻辑，还是放抽象类。
 
-JDK 8 还允许接口写 static 方法(工具方法，如 Comparator.comparing),JDK 9 起允许 private 方法，供 default 方法内部调用。见到不奇怪，自己写业务接口很少用到。
+JDK 8 还允许接口写 static 方法(工具方法，如 Comparator.comparing)，JDK 9 起允许 private 方法，供 default 方法内部调用。见到不奇怪，自己写业务接口很少用到。
 
 ## 抽象类 vs 接口
 

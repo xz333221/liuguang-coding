@@ -12,13 +12,13 @@ terms: []
 sources:
   - title: MDN · JavaScript 数据类型和数据结构
     url: https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Data_structures
-    note: 七个原始类型与对象类型的定义,原始值与包装对象的区别。
+    note: 七个原始类型与对象类型的定义，原始值与包装对象的区别。
   - title: javascript.info · 数据类型
     url: https://zh.javascript.info/types
     note: typeof 的返回值与原始类型的判定方式。
   - title: MDN · 加法运算符
     url: https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Addition
-    note: '`+` 在字符串与数字之间的行为,ToPrimitive 的调用顺序。'
+    note: '`+` 在字符串与数字之间的行为，ToPrimitive 的调用顺序。'
 ---
 
 样式架构那篇收在表现层的边界上：样式决定长什么样，点击之后发生什么还没有人管。从这一章开始换成 JavaScript，先解决最底层的一件事——一个值属于哪种类型，参与运算时又会被转成什么。

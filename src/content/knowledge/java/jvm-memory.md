@@ -77,7 +77,7 @@ void m() {
 
 ## 直接内存
 
-NIO 的 DirectByteBuffer 分配**堆外直接内存**,-XX:MaxDirectMemorySize 限制，不受 -Xmx 约束但受物理内存限制；泄漏同样 OOM: Direct buffer memory。零拷贝场景用它减少堆内外复制。
+NIO 的 DirectByteBuffer 分配**堆外直接内存**，-XX:MaxDirectMemorySize 限制，不受 -Xmx 约束但受物理内存限制；泄漏同样 OOM: Direct buffer memory。零拷贝场景用它减少堆内外复制。
 
 ## 溢出对照
 

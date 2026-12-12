@@ -12,10 +12,10 @@ terms: []
 sources:
   - title: Martin Fowler · The Practical Test Pyramid
     url: https://martinfowler.com/articles/practical-test-pyramid.html
-    note: 分层比例、各层成本,以及「测行为不测实现」的出处。
+    note: 分层比例、各层成本，以及「测行为不测实现」的出处。
   - title: web.dev · Learn Testing
     url: https://web.dev/learn/testing
-    note: 前端测试类型的划分,以及自动化与手工检查的边界。
+    note: 前端测试类型的划分，以及自动化与手工检查的边界。
   - title: Vitest · Why Vitest
     url: https://vitest.dev/guide/why.html
     note: 单元测试与构建工具共用一套转换管线的理由。

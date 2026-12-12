@@ -11,13 +11,13 @@ mindmap: java-intro-how-to-read.mindmap.json
 sources:
   - title: 廖雪峰 Java 教程
     url: https://liaoxuefeng.com/books/java/index.html
-    note: 本库章节划分的主要参照,编号式目录树的风格来源。
+    note: 本库章节划分的主要参照，编号式目录树的风格来源。
   - title: dev.java · Learn
     url: https://dev.java/learn/
-    note: Oracle 官方学习路径,语言特性与类库覆盖范围的对照。
+    note: Oracle 官方学习路径，语言特性与类库覆盖范围的对照。
   - title: roadmap.sh · Java
     url: https://roadmap.sh/java
-    note: 社区维护的 Java 开发者路线图,工程化与生态部分的覆盖面参考。
+    note: 社区维护的 Java 开发者路线图，工程化与生态部分的覆盖面参考。
   - title: how2j
     url: https://how2j.cn/
     note: 难懂的课后面标「两周之后再来看」的回读建议出处。

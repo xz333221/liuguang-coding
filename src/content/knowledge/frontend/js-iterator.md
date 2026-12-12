@@ -1,6 +1,6 @@
 ---
 title: 迭代器、生成器与异步迭代
-summary: '迭代协议把逐个取值抽象成 next 返回 value 与 done,for...of 建在它上面。生成器用 yield 暂停函数，next(value) 把值送回暂停点。异步生成器配 for await...of，分页拉取就能写成线性代码。'
+summary: '迭代协议把逐个取值抽象成 next 返回 value 与 done，for...of 建在它上面。生成器用 yield 暂停函数，next(value) 把值送回暂停点。异步生成器配 for await...of，分页拉取就能写成线性代码。'
 category: frontend
 node: frontend-js-iterator
 order: 41

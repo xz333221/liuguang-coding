@@ -68,7 +68,7 @@ React 用组件树描述同一件事，把 `children` 写成嵌套的 `<Route>`�
 
 嵌套路由的实际价值是布局复用：`Layout` 里的侧边栏与头部只挂载一次，切换子路由时只有 `<router-view>` / `<Outlet>` 那部分替换。侧边栏的滚动位置、展开状态因此能保留。
 
-`props: true` 把路径参数变成组件 props,Vue 里可以省掉 `useRoute()`，组件也更容易单独测试。
+`props: true` 把路径参数变成组件 props，Vue 里可以省掉 `useRoute()`，组件也更容易单独测试。
 
 ## 懒加载怎么切包
 

@@ -94,7 +94,7 @@ flowchart TD
 - **default**：validate → compile → test → package → verify → install → deploy 等 23 阶段，构建主流程；
 - **site**：pre-site → site → post-site → site-deploy，生成项目文档站点。
 
-**阶段本身不干活**，由绑定到阶段的**插件目标(goal)**执行。如 compile 阶段绑 maven-compiler-plugin:compile,test 绑 surefire:test,package 绑 jar:jar。执行 `mvn package` 会按序执行 default 生命周期到 package 的所有阶段(含 compile、test)。
+**阶段本身不干活**，由绑定到阶段的**插件目标(goal)**执行。如 compile 阶段绑 maven-compiler-plugin:compile，test 绑 surefire:test，package 绑 jar:jar。执行 `mvn package` 会按序执行 default 生命周期到 package 的所有阶段(含 compile、test)。
 
 常用命令：mvn clean package(清理+打包)、mvn install(装到本地仓库)、mvn dependency:tree(看依赖树)、mvn -DskipTests package(跳测试)。
 

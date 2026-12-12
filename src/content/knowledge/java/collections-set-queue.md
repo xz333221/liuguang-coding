@@ -1,6 +1,6 @@
 ---
 title: Set 与 Queue / Deque
-summary: 'Set 不重复：HashSet 基于 HashMap、TreeSet 有序、LinkedHashSet 插入序；Queue/Deque 用 ArrayDeque 作栈与队列(优于 Stack),PriorityQueue 是堆；offer/poll/peek 失败返回特殊值，add/remove/element 失败抛异常。'
+summary: 'Set 不重复：HashSet 基于 HashMap、TreeSet 有序、LinkedHashSet 插入序；Queue/Deque 用 ArrayDeque 作栈与队列(优于 Stack)，PriorityQueue 是堆；offer/poll/peek 失败返回特殊值，add/remove/element 失败抛异常。'
 category: java
 node: java-collections-set-queue
 order: 42
@@ -37,7 +37,7 @@ Set 语义：元素不重复(按 equals 判定)，多数实现无序。
 
 - **HashSet**：内部就是一个 HashMap，元素作 key、一个固定 Object 作 value。add/get 复杂度与 HashMap 相同(平均 O(1))。要求元素正确覆写 hashCode/equals；
 - **LinkedHashSet**：HashSet + 双向链表，保持**插入序**；
-- **TreeSet**：红黑树，按自然顺序或 Comparator **排序**,O(log n)；元素须可比较。
+- **TreeSet**：红黑树，按自然顺序或 Comparator **排序**，O(log n)；元素须可比较。
 
 ```java
 Set<String> set = new HashSet<>();
@@ -62,7 +62,7 @@ Queue 是 FIFO(先进先出)。它提供**两套 API**，区别在失败时的�
 
 ## Deque：双端队列，兼作栈
 
-Deque 两端都可进出：offerFirst/offerLast、pollFirst/pollLast、peekFirst/peekLast。它也能当**栈**用：push(e) = offerFirst,pop() = pollFirst。
+Deque 两端都可进出：offerFirst/offerLast、pollFirst/pollLast、peekFirst/peekLast。它也能当**栈**用：push(e) = offerFirst，pop() = pollFirst。
 
 **ArrayDeque** 是 Deque 的首选实现：循环数组，头尾操作 O(1)，无容量上限(自动扩容)，比 LinkedList 更省内存、缓存更友好，也比遗留的 Stack 类更好(Stack 继承 Vector、方法带 synchronized，性能差且设计陈旧)。
 
@@ -82,7 +82,7 @@ System.out.println(queue.poll());  // 1
 
 ## PriorityQueue：堆
 
-PriorityQueue 是**优先队列**：出队顺序不按插入而按优先级(最小堆默认，队头是最小元素)。内部是二叉堆数组，offer/poll O(log n),peek O(1)。
+PriorityQueue 是**优先队列**：出队顺序不按插入而按优先级(最小堆默认，队头是最小元素)。内部是二叉堆数组，offer/poll O(log n)，peek O(1)。
 
 ```java
 Queue<Integer> pq = new PriorityQueue<>();

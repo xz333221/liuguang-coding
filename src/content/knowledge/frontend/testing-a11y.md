@@ -15,7 +15,7 @@ sources:
     note: 接入 @axe-core/playwright 扫描页面违规的写法。
   - title: Deque · axe-core rule descriptions
     url: https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md
-    note: 全部规则清单,以及每条规则检查的具体条件。
+    note: 全部规则清单，以及每条规则检查的具体条件。
   - title: Playwright · Visual comparisons
     url: https://playwright.dev/docs/test-snapshots
     note: toHaveScreenshot 的阈值参数与快照更新方式。

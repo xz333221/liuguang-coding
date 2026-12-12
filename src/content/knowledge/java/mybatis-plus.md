@@ -1,6 +1,6 @@
 ---
 title: MyBatis 与 MyBatis-Plus 的分工
-summary: 'MyBatis 是 SQL 映射框架：Mapper 接口声明方法，XML 或注解承载 SQL，框架负责参数绑定与结果映射；MyBatis-Plus 在它之上补 BaseMapper 单表 CRUD、条件构造器、分页、逻辑删除与代码生成。单表增删改查交给 Plus,join、聚合与复杂映射仍写 XML。'
+summary: 'MyBatis 是 SQL 映射框架：Mapper 接口声明方法，XML 或注解承载 SQL，框架负责参数绑定与结果映射；MyBatis-Plus 在它之上补 BaseMapper 单表 CRUD、条件构造器、分页、逻辑删除与代码生成。单表增删改查交给 Plus，join、聚合与复杂映射仍写 XML。'
 category: java
 node: java-persistence-mybatis
 order: 76

@@ -107,7 +107,7 @@ def me(user: User = Depends(get_current_user)):
 
 - `Depends` 把函数作为依赖，自动解析其参数并注入；
 - 生成器依赖的 `yield` 之后做清理，与 `contextmanager` 同构；
-- 依赖可嵌套(认证依赖数据库),FastAPI 按依赖图执行并缓存同一次请求内的结果；
+- 依赖可嵌套(认证依赖数据库)，FastAPI 按依赖图执行并缓存同一次请求内的结果；
 - 抛 `HTTPException` 直接生成对应状态码与 JSON 错误体。
 
 依赖注入是 FastAPI 最实用的设计：认证、数据库、分页、限流都能写成依赖，路由函数只关心业务。

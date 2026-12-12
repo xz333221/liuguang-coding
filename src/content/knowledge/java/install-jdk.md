@@ -18,7 +18,7 @@ sources:
     note: 逐行讲解 class 与 main、文件名必须与类名一致的写法参照。
   - title: Eclipse Adoptium · Temurin Releases
     url: https://adoptium.net/temurin/releases/
-    note: 本文推荐的免费 OpenJDK 构建下载页,含各平台安装包与压缩包。
+    note: 本文推荐的免费 OpenJDK 构建下载页，含各平台安装包与压缩包。
   - title: Oracle JDK License General FAQs
     url: https://www.oracle.com/java/technologies/javase/jdk-faqs.html
     note: NFTC 免费窗口(含商用)与「下一个 LTS 发布后一年」的规则以它为准。

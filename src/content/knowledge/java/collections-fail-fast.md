@@ -92,7 +92,7 @@ CopyOnWriteArrayList 的迭代器遍历创建时的数组快照，修改发生�
 
 ## 小结
 
-- modCount 记录结构修改；迭代器快照为 expectedModCount,next 时比对；
+- modCount 记录结构修改；迭代器快照为 expectedModCount，next 时比对；
 - 遍历中直接集合.remove 使两者不等，抛 ConcurrentModificationException；
 - fail-fast 是尽力检测，不作逻辑保证；
 - 单线程删除用 iterator.remove / removeIf；

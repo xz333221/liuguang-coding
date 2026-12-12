@@ -15,7 +15,7 @@ sources:
     note: 按上下文分类的编码规则与输出点清单。
   - title: MDN · Element.innerHTML
     url: https://developer.mozilla.org/zh-CN/docs/Web/API/Element/innerHTML
-    note: innerHTML 解析字符串为 HTML 的行为,以及脚本不执行的例外。
+    note: innerHTML 解析字符串为 HTML 的行为，以及脚本不执行的例外。
   - title: MDN · 内容安全策略(CSP)
     url: https://developer.mozilla.org/zh-CN/docs/Web/HTTP/CSP
     note: 作为纵深防御的 CSP 配置说明。
@@ -39,7 +39,7 @@ sources:
 
 反射型要受害者点一个构造好的链接，服务端把参数原样写进 HTML 才成立。它依赖服务端拼接，现代框架的自动转义基本堵住了这条路。
 
-DOM 型全程不经过服务端。payload 放在 `#` 后面，连访问日志里都没有，服务端的 WAF(Web Application Firewall,Web 应用防火墙)看不到，只能在前端解决。
+DOM 型全程不经过服务端。payload 放在 `#` 后面，连访问日志里都没有，服务端的 WAF(Web Application Firewall，Web 应用防火墙)看不到，只能在前端解决。
 
 防御动作也因此不同：前两类在输出点编码就能挡住，DOM 型必须管住 JS 里那些把字符串当 HTML 或代码处理的位置。
 

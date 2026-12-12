@@ -34,7 +34,7 @@ sources:
 
 这解释了一个常见困惑：开发者在 `div` 上监听方向键做自定义控件，自己用鼠标测没问题，读屏用户却完全按不动——浏览模式把方向键截走了。自定义组合控件要么用规范的 ARIA 角色(读屏会切到表单模式)，要么别做。
 
-测试环境按平台选：NVDA 配 Firefox 或 Chrome,VoiceOver 配 Safari。Safari 默认 Tab 只停在表单控件上，要到链接和按钮得按 Option+Tab，或者改偏好设置。这个默认值让不少人误以为链接「不可聚焦」。
+测试环境按平台选：NVDA 配 Firefox 或 Chrome，VoiceOver 配 Safari。Safari 默认 Tab 只停在表单控件上，要到链接和按钮得按 Option+Tab，或者改偏好设置。这个默认值让不少人误以为链接「不可聚焦」。
 
 ## 听一遍会暴露的问题
 

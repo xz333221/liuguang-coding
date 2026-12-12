@@ -83,7 +83,7 @@ jar --create --file hello.jar --main-class com.flowdash.sample.Main -C bin .
 java --module-path hello.jar --module hello.world
 ```
 
---module-path 列模块 jar,--module 指定跑哪个模块的主类。这个 hello.jar 既是普通 jar(java -jar 也能跑)，也是模块 jar，取决于你怎么启动它。
+--module-path 列模块 jar，--module 指定跑哪个模块的主类。这个 hello.jar 既是普通 jar(java -jar 也能跑)，也是模块 jar，取决于你怎么启动它。
 
 ## jmod 与 jlink：裁一个自己的 JRE
 
@@ -123,6 +123,6 @@ jre/bin/java --module hello.world
 
 - 模块 = 类容器 + 依赖声明，解决 jar 不管依赖的问题；Java 9 起标准库拆成几十个模块；
 - module-info.java 写 requires(依赖)与 exports(开放包);java.base 自动引入；
-- 跨模块访问必须对方 exports,public 不再全球可见；
+- 跨模块访问必须对方 exports，public 不再全球可见；
 - 运行用 --module-path + --module;.jmod 不能运行，是给 jlink 用的；
 - jlink 按需裁出精简 JRE，分发时对方不用装 JDK。

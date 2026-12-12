@@ -18,7 +18,7 @@ sources:
     note: staleTime、gcTime 与缓存生命周期的关系。
   - title: TanStack Query · Important Defaults
     url: https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults
-    note: 默认值列表, 自动化重取的三个触发点。
+    note: 默认值列表， 自动化重取的三个触发点。
 ---
 
 上一篇把单个请求收进了一个 `request` 函数， 但没解决重复： 侧边栏要用户信息、头像要用户信息、设置页也要用户信息， 三个组件各发一次， 页面打开就是三个同样的请求。缓存层要做的不是「存一份数据」这么简单， 它得回答四个问题。

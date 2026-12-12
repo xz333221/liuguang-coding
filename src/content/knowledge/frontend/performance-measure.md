@@ -12,10 +12,10 @@ terms: []
 sources:
   - title: web.dev · Lighthouse performance scoring
     url: https://web.dev/articles/performance-scoring
-    note: 分数如何由各项指标加权得出,以及指标与 lab 数据的关系。
+    note: 分数如何由各项指标加权得出，以及指标与 lab 数据的关系。
   - title: web.dev · Measuring performance in the field
     url: https://web.dev/articles/field-data
-    note: 真实用户数据与实验室数据的差异,以及采集要点。
+    note: 真实用户数据与实验室数据的差异，以及采集要点。
   - title: MDN · Performance.mark()
     url: https://developer.mozilla.org/zh-CN/docs/Web/API/Performance/mark
     note: 自定义时间戳与 measure 的用法。

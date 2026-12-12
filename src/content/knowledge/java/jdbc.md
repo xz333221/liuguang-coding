@@ -137,7 +137,7 @@ MySQL 驱动要开 `rewriteBatchedStatements=true`，否则驱动仍然一条一
 - 结果映射：每张表都要手写 `rs.getXxx("col")`，列顺序一改就错；
 - 参数绑定：`setInt(1, ...)` 的下标是手数的，插一个参数后面全要改。
 
-Spring 的 `JdbcTemplate` 消掉了前两项(回调 + 把 `SQLException` 转成 `DataAccessException`),MyBatis 连结果映射也一并做掉。所以业务代码里几乎见不到 JDBC，但「一条 SQL 从 `Connection` 到 `ResultSet` 怎么走」这件事没变，只是被包在了下面。
+Spring 的 `JdbcTemplate` 消掉了前两项(回调 + 把 `SQLException` 转成 `DataAccessException`)，MyBatis 连结果映射也一并做掉。所以业务代码里几乎见不到 JDBC，但「一条 SQL 从 `Connection` 到 `ResultSet` 怎么走」这件事没变，只是被包在了下面。
 
 ## 小结
 

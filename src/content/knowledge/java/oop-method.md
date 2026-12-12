@@ -49,7 +49,7 @@ Student s = new Student();
 s.isPassed();
 ```
 
-实例方法里用到的字段，是当前实例的字段。s1.isPassed() 用 s1 的 score,s2.isPassed() 用 s2 的 score。方法代码一份，数据各用各的。
+实例方法里用到的字段，是当前实例的字段。s1.isPassed() 用 s1 的 score，s2.isPassed() 用 s2 的 score。方法代码一份，数据各用各的。
 
 ## this：当前实例
 

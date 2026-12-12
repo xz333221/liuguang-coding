@@ -24,7 +24,7 @@ Spring 框架强大但配置繁琐。Spring Boot 在其上做"约定优于配置
 
 - **starter**：如 spring-boot-starter-web 一次引入 Spring MVC + Jackson + 内嵌 Tomcat + 校验，版本由 Boot BOM 统一；
 - **自动配置**：按 classpath 有什么类/Bean/配置，自动注册合理默认 Bean(见第 3 篇)；
-- **内嵌服务器 + 可执行 jar**：java -jar app.jar 直接运行，无需外置 Tomcat,main 方法即入口。
+- **内嵌服务器 + 可执行 jar**：java -jar app.jar 直接运行，无需外置 Tomcat，main 方法即入口。
 
 ## 启动类
 

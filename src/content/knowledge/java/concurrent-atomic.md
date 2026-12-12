@@ -59,7 +59,7 @@ n.compareAndSet(0, 1);        // 预期 0 才设 1
 
 CAS 的三个问题：
 
-- **ABA**：值 A→B→A,CAS 见仍是 A 认为没变。用 AtomicStampedReference(版本号)解决；
+- **ABA**：值 A→B→A，CAS 见仍是 A 认为没变。用 AtomicStampedReference(版本号)解决；
 - **自旋开销**：高竞争下反复失败重试浪费 CPU；
 - **单变量**：CAS 只保证一个变量，多变量需锁或 AtomicReference 封装对象。
 

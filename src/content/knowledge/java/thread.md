@@ -104,7 +104,7 @@ t.start();
 t.interrupt();   // 置标志,线程下轮检查后退出
 ```
 
-若线程正阻塞在 sleep/wait/join,interrupt 会使其抛 InterruptedException 并**清除标志**；捕获后应恢复标志(`Thread.currentThread().interrupt()`)或退出，不要吞掉。
+若线程正阻塞在 sleep/wait/join，interrupt 会使其抛 InterruptedException 并**清除标志**；捕获后应恢复标志(`Thread.currentThread().interrupt()`)或退出，不要吞掉。
 
 ## 小结
 

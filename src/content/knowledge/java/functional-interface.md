@@ -71,7 +71,7 @@ Predicate<Integer> both = positive.and(n -> n < 10);  // 与
 Predicate<Integer> either = positive.or(n -> n == 0); // 或
 ```
 
-andThen 是"我之后接你",compose 是"我之前先你"。Consumer 也有 andThen(依次消费);Function 与 Predicate 的组合最常用。
+andThen 是"我之后接你"，compose 是"我之前先你"。Consumer 也有 andThen(依次消费);Function 与 Predicate 的组合最常用。
 
 ## 基本类型特化：装箱开销
 

@@ -15,7 +15,7 @@ sources:
     note: 动作执行前的可见、稳定、可交互检查清单。
   - title: Playwright · Authentication
     url: https://playwright.dev/docs/auth
-    note: storageState 保存与复用登录态,以及 setup 项目的写法。
+    note: storageState 保存与复用登录态，以及 setup 项目的写法。
   - title: Playwright · Sharding
     url: https://playwright.dev/docs/test-sharding
     note: --shard 参数与多机并行的组织方式。
@@ -120,7 +120,7 @@ export default defineConfig({
 })
 ```
 
-`storageState` 存的是 cookie 与 localStorage,sessionStorage 不在里面。应用如果把 token 放 sessionStorage，这套复用不生效，得在 setup 项目里改成注入初始化脚本。
+`storageState` 存的是 cookie 与 localStorage，sessionStorage 不在里面。应用如果把 token 放 sessionStorage，这套复用不生效，得在 setup 项目里改成注入初始化脚本。
 
 `webServer` 让 Playwright 自己起服务，起来之后才跑用例，跑完自动关。`reuseExistingServer` 只在本地为真，复用手动起的那个进程，省去反复构建。
 

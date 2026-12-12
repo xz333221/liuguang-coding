@@ -15,7 +15,7 @@ sources:
     note: onMutate 存快照、onError 回滚、onSettled 重新校验。
   - title: 'MDN · Window: online event'
     url: https://developer.mozilla.org/zh-CN/docs/Web/API/Window/online_event
-    note: online 事件只表示网络接口恢复, 不代表服务可达。
+    note: online 事件只表示网络接口恢复， 不代表服务可达。
   - title: MDN · IndexedDB API
     url: https://developer.mozilla.org/zh-CN/docs/Web/API/IndexedDB_API
     note: 事务、对象仓库与异步 API 的形状。

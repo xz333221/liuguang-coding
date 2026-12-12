@@ -18,7 +18,7 @@ sources:
     note: 最近优先与声明优先仲裁规则。
 ---
 
-依赖不是孤立的：A 依赖 B,B 又依赖 C,Maven 自动把 C 也拉进来(传递依赖)。便利之余带来版本冲突与 scope 误用。这一篇讲 scope、传递规则与冲突仲裁。
+依赖不是孤立的：A 依赖 B，B 又依赖 C，Maven 自动把 C 也拉进来(传递依赖)。便利之余带来版本冲突与 scope 误用。这一篇讲 scope、传递规则与冲突仲裁。
 
 ## 六种 scope
 
@@ -46,7 +46,7 @@ provided 编译可见但打包不含(运行环境提供);runtime 编译不可见
 
 ## 传递依赖与调解
 
-传递依赖的 scope 会"降级":compile 依赖的 runtime 传递为 runtime,test 不传递等(见官方传递表)。
+传递依赖的 scope 会"降级":compile 依赖的 runtime 传递为 runtime，test 不传递等(见官方传递表)。
 
 **版本冲突仲裁**(dependency mediation)：
 
@@ -57,7 +57,7 @@ provided 编译可见但打包不含(运行环境提供);runtime 编译不可见
 
 ## dependencyManagement：统一版本不引入
 
-在父 pom 或 BOM 的 dependencyManagement 声明 GAV+version,**只锁版本不实际引入**；子模块 dependencies 里写 GA 不写 version 即继承锁定版本。Spring Boot 的 spring-boot-dependencies BOM 就是此机制，统一几百个依赖版本。
+在父 pom 或 BOM 的 dependencyManagement 声明 GAV+version，**只锁版本不实际引入**；子模块 dependencies 里写 GA 不写 version 即继承锁定版本。Spring Boot 的 spring-boot-dependencies BOM 就是此机制，统一几百个依赖版本。
 
 ```xml
 <dependencyManagement>

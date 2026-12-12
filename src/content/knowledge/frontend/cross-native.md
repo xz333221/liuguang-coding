@@ -165,7 +165,7 @@ flutter build web            # 默认 CanvasKit
 ## 小结
 
 - RN 把组件映射成原生控件，样式是 Flexbox 子集，默认主轴为纵向，没有单位与级联；
-- 老架构的异步桥带来序列化与排队开销，新架构用 JSI 直连 C++,Fabric 负责渲染，TurboModules 负责原生模块；
+- 老架构的异步桥带来序列化与排队开销，新架构用 JSI 直连 C++，Fabric 负责渲染，TurboModules 负责原生模块；
 - Flutter 自绘整个界面，三端像素一致，代价是无障碍、文本选择等系统能力要自己补；
 - Flutter Web 只有 CanvasKit 与 skwasm 两条路径，后者需要 COOP/COEP 响应头；
 - canvas 渲染让页面文字不可查找、不可翻译、不被爬虫索引，内容型站点不要选它；

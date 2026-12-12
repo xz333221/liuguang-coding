@@ -1,6 +1,6 @@
 ---
 title: Java 是什么：JDK / JRE / JVM 的关系
-summary: 'Java 程序先编译成字节码，再交给 JVM 执行，所以能一次编写、到处运行。JDK 包含 JRE,JRE 包含 JVM，学 Java 装 JDK 就够了。本文把这三个名字讲清楚，顺便说说版本怎么选。'
+summary: 'Java 程序先编译成字节码，再交给 JVM 执行，所以能一次编写、到处运行。JDK 包含 JRE，JRE 包含 JVM，学 Java 装 JDK 就够了。本文把这三个名字讲清楚，顺便说说版本怎么选。'
 category: java
 node: java-intro-what
 order: 1
@@ -24,7 +24,7 @@ sources:
     note: 字节码格式、类加载与指令语义的权威定义。
   - title: 'JEP 512: Compact Source Files and Instance Main Methods'
     url: https://openjdk.org/jeps/512
-    note: JDK 25 转正的紧凑源文件与实例 main,本文最后一个例子的出处。
+    note: JDK 25 转正的紧凑源文件与实例 main，本文最后一个例子的出处。
   - title: Oracle Java SE Support Roadmap
     url: https://www.oracle.com/java/technologies/java-se-support-roadmap.html
     note: 六个月一版、LTS 每两年(17 → 21 → 25 → 29)的节奏以它为准。
@@ -58,7 +58,7 @@ Hello.java  ──javac 编译──▶  Hello.class  ──java 执行──▶
 这三个名字经常一起出现，它们是一层包一层：
 
 <figure class="lg-figure">
-  <svg class="lg-diagram" viewBox="0 0 760 430" role="img" aria-label="JDK 包含 JRE,JRE 包含 JVM 的三层包含关系图">
+  <svg class="lg-diagram" viewBox="0 0 760 430" role="img" aria-label="JDK 包含 JRE，JRE 包含 JVM 的三层包含关系图">
     <rect x="6" y="6" width="748" height="418" rx="20" fill="var(--panel)" stroke="var(--line-strong)" />
     <text x="32" y="48" font-size="20" font-weight="700" fill="var(--ink)">JDK</text>
     <text x="88" y="48" font-size="13" fill="var(--muted)">JRE + 开发工具</text>
@@ -95,11 +95,11 @@ Hello.java  ──javac 编译──▶  Hello.class  ──java 执行──▶
 
 一个一个说。
 
-JVM(Java Virtual Machine,Java 虚拟机)是真正执行字节码的程序。它负责把 `.class` 文件加载进内存，检查字节码是否合法，然后一条一条执行。内存不够用了，垃圾回收器(GC)会自动把没人用的对象清掉，所以写 Java 不用像写 C 那样手动释放内存。
+JVM(Java Virtual Machine，Java 虚拟机)是真正执行字节码的程序。它负责把 `.class` 文件加载进内存，检查字节码是否合法，然后一条一条执行。内存不够用了，垃圾回收器(GC)会自动把没人用的对象清掉，所以写 Java 不用像写 C 那样手动释放内存。
 
-JRE(Java Runtime Environment,Java 运行环境)是 JVM 加上核心类库。光有虚拟机还不够，你写的程序总要用到 `String`、`ArrayList` 这些现成的类，它们在核心类库里。只运行别人编译好的 Java 程序，有 JRE 就够了。
+JRE(Java Runtime Environment，Java 运行环境)是 JVM 加上核心类库。光有虚拟机还不够，你写的程序总要用到 `String`、`ArrayList` 这些现成的类，它们在核心类库里。只运行别人编译好的 Java 程序，有 JRE 就够了。
 
-JDK(Java Development Kit,Java 开发工具包)是 JRE 再加上一套开发工具。装完 JDK，在它的 `bin` 目录下能看到这些可执行文件：
+JDK(Java Development Kit，Java 开发工具包)是 JRE 再加上一套开发工具。装完 JDK，在它的 `bin` 目录下能看到这些可执行文件：
 
 - `java`：就是 JVM 的启动入口，运行 Java 程序就是启动它；
 - `javac`：编译器，把 `.java` 源码编译成 `.class` 字节码；
@@ -122,7 +122,7 @@ java Hello         # 第二步:运行,注意参数是类名,不带 .class 后缀
 
 第一步 `javac` 做语法和类型检查，把源码翻译成字节码写进 `.class` 文件。这一步报的错叫编译错误，比如少个分号、类型对不上，此时程序还没跑。
 
-第二步 `java` 启动 JVM,JVM 找到 `Hello.class`，加载、校验，然后从 `main` 方法开始执行。这一步报的错叫运行时错误，比如除零、空指针。
+第二步 `java` 启动 JVM，JVM 找到 `Hello.class`，加载、校验，然后从 `main` 方法开始执行。这一步报的错叫运行时错误，比如除零、空指针。
 
 ```mermaid
 flowchart TD
@@ -135,7 +135,7 @@ flowchart TD
   M --> O
 ```
 
-有人说 Java 是解释执行所以慢，这个说法只对了一半。JVM 一开始确实用解释器逐条执行字节码，但某段代码执行得多了(所谓热点代码),JIT(Just-In-Time)编译器会把它编译成本地机器码缓存起来，后面直接跑机器码，速度和编译型语言差不了多少。所以 Java 是编译与解释并存的。
+有人说 Java 是解释执行所以慢，这个说法只对了一半。JVM 一开始确实用解释器逐条执行字节码，但某段代码执行得多了(所谓热点代码)，JIT(Just-In-Time)编译器会把它编译成本地机器码缓存起来，后面直接跑机器码，速度和编译型语言差不了多少。所以 Java 是编译与解释并存的。
 
 再补充一点：JVM 是一份规范，规定了字节码长什么样、指令什么含义、类怎么加载。满足规范的实现有好几个，最常见的是 HotSpot(OpenJDK 和 Oracle JDK 默认带的就是它)，此外还有 Eclipse 基金会的 OpenJ9、能提前编译成原生可执行文件的 GraalVM 等。换实现不用换字节码，你的 `.class` 照样跑。面试里问「JVM 内存结构」，问的就是规范加上 HotSpot 的具体实现。
 
@@ -190,7 +190,7 @@ void main() {
 ## 小结
 
 - Java 源码先由 `javac` 编译成字节码，再由 JVM 执行；跨平台的是字节码，JVM 每个平台各有一份；
-- JDK = JRE + 开发工具，JRE = JVM + 核心类库；学 Java 直接装 JDK,JRE 已不再单独发布；
+- JDK = JRE + 开发工具，JRE = JVM + 核心类库；学 Java 直接装 JDK，JRE 已不再单独发布；
 - Java 是编译与解释并存：解释器先跑，热点代码由 JIT 编译成机器码；
 - 版本跟 LTS 走，现在学习装 JDK 25，公司项目跟公司定的版本；
 - JDK 25 起第一个程序可以不写 class，直接 `void main()`。

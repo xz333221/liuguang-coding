@@ -15,7 +15,7 @@ sources:
     note: 文档结构、语义化元素与 `<head>` 中元信息的参考。
   - title: Vite 中文文档 · 静态资源处理
     url: https://cn.vite.dev/guide/assets.html
-    note: public 目录与 import 资源的区别,以及产物中的文件名 hash。
+    note: public 目录与 import 资源的区别，以及产物中的文件名 hash。
   - title: Vite 中文文档 · 多页面应用
     url: https://cn.vite.dev/guide/build.html#multi-page-app
     note: rollupOptions.input 配置多个 HTML 入口的写法。

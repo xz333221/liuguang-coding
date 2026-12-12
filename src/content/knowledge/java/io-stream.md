@@ -101,7 +101,7 @@ new DataInputStream(new BufferedInputStream(new FileInputStream("a.bin")));
     <rect x="96" y="166" width="576" height="34" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.55" />
     <text x="110" y="188" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="var(--ink)">FileInputStream:最内层，字节真正的来源</text>
     <text x="32" y="256" font-size="12" fill="var(--ink)">关闭只关最外层：包装流会连带关掉它包着的那一层。</text>
-    <text x="32" y="280" font-size="12" fill="var(--muted)">写入方向同理：先 Buffered 再 Data,flush 时数据才真正落到文件。</text>
+    <text x="32" y="280" font-size="12" fill="var(--muted)">写入方向同理：先 Buffered 再 Data，flush 时数据才真正落到文件。</text>
   </svg>
   <figcaption>装饰器模式：每层只加一种能力，自由组合，顺序换一种就是一个新组合。</figcaption>
 </figure>

@@ -84,13 +84,13 @@ fr 表示剩余空间的一份。分配时先扣除固定轨道与 gap，剩下�
 
 容器宽 800px、gap 为 0 时，侧栏固定 200px，主内容得到 600px。把列改成 1fr 2fr，主内容得到剩余空间的 2/3。
 
-fr 与百分比的区别在于：百分比按容器总宽计算，容易与 gap 相加超过 100%;fr 只分配剩余空间，不会溢出。内容很长时弹性轨道也可能被撑破，此时用 minmax(0， 1fr) 作为轨道尺寸，允许轨道收缩到内容宽度以下。
+fr 与百分比的区别在于：百分比按容器总宽计算，容易与 gap 相加超过 100%;fr 只分配剩余空间，不会溢出。内容很长时弹性轨道也可能被撑破，此时用 minmax(0, 1fr) 作为轨道尺寸，允许轨道收缩到内容宽度以下。
 
 ## repeat、minmax 与 auto-fit
 
-重复的轨道用 repeat() 简化，例如 grid-template-columns: repeat(3， 1fr) 声明三个等宽列。
+重复的轨道用 repeat() 简化，例如 grid-template-columns: repeat(3, 1fr) 声明三个等宽列。
 
-minmax(最小值， 最大值) 定义轨道的伸缩范围。它与 auto-fit 组合可以做卡片自适应：
+minmax(最小值, 最大值) 定义轨道的伸缩范围。它与 auto-fit 组合可以做卡片自适应：
 
 ```css
 .cards {
@@ -199,12 +199,12 @@ dense 会改变阅读顺序与键盘焦点顺序，正文内容不建议使用�
 - 只需要一行或一列内的顺序、对齐与伸缩，用 Flex；
 - 页面级骨架通常用 Grid，组件内部的一行按钮或标签用 Flex。
 
-两者可以嵌套。Grid 项目的 min-width 默认同样是 auto，长文本溢出时记得给轨道用 minmax(0， 1fr) 或给项目加 min-width: 0。
+两者可以嵌套。Grid 项目的 min-width 默认同样是 auto，长文本溢出时记得给轨道用 minmax(0, 1fr) 或给项目加 min-width: 0。
 
 ## 小结
 
 - Grid 是二维布局，grid-template-columns 与 grid-template-rows 定义显式轨道；
-- fr 分配扣除固定轨道与 gap 后的剩余空间，minmax(0， 1fr) 防止内容撑破；
+- fr 分配扣除固定轨道与 gap 后的剩余空间，minmax(0, 1fr) 防止内容撑破；
 - repeat、minmax 与 auto-fit 组合可实现无需媒体查询的卡片自适应；
 - grid-template-areas 用字符串描述版面，区域必须是矩形；
 - 自动放置按 grid-auto-flow 填充，隐式轨道由 grid-auto-rows 控制；
