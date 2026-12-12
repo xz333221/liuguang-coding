@@ -679,22 +679,6 @@
     color: var(--muted);
   }
 
-  .lg-mermaid-expand {
-    position: absolute;
-    top: 0.6rem;
-    right: 0.7rem;
-    padding: 0.22rem 0.6rem;
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
-    color: var(--muted);
-    font-size: 0.72rem;
-    transition: color 0.18s;
-    cursor: pointer;
-  }
-
-  .lg-mermaid-expand:hover {
-    color: var(--ink);
-  }
-
   .lg-mermaid-overlay {
     position: fixed;
     inset: 0;

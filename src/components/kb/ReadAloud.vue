@@ -342,7 +342,7 @@ function follow(index: number) {
 }
 
 // ---------- 朗读跟随时的流程图自动放大 ----------
-// 只跟踪朗读自己打开的层:用户手动点「放大」的层 ReadAloud 不持有句柄,不会被误关
+// 只跟踪朗读自己打开的层:用户手动点图打开的层 ReadAloud 不持有句柄,不会被误关
 let mermaidOverlay: MermaidOverlayHandle | null = null
 let mermaidOverlayChunk = -1
 let mermaidOverlayShownAt = 0

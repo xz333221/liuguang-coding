@@ -1,7 +1,8 @@
 // 正文里的 mermaid 流程图:构建期保留为代码块(无 JS 也能读源码),
 // 页面加载后按需引入 mermaid 渲染成 SVG,主题跟着 html[data-theme] 走。
 // 渲染失败时退回代码块,不让一张图毁掉整篇正文。
-// 点图或右上角「放大」进全屏层,SVG 按可用空间尽量放大,Esc / 点空白关闭。
+// 点图进全屏层,SVG 按可用空间尽量放大,Esc / 点空白关闭。
+// 不显示「放大」按钮:容器有 cursor: zoom-in,鼠标移上去已能看出可点。
 
 const SELECTOR = 'pre[data-language="mermaid"]'
 
@@ -166,7 +167,7 @@ function buildOverlay(svg: SVGSVGElement): MermaidOverlayHandle {
 
 /**
  * 打开某张流程图的全屏放大层,返回句柄供调用方主动关闭(朗读跟随用)。
- * 手动点「放大」和朗读自动放大走同一个入口,视觉与关闭方式完全一致;
+ * 手动点图和朗读自动放大走同一个入口,视觉与关闭方式完全一致;
  * mermaid 还是异步渲染中时短暂等待 SVG,最多 2 秒,渲染失败返回 null。
  */
 export function openMermaidOverlay(host: HTMLElement): Promise<MermaidOverlayHandle | null> {
@@ -209,15 +210,18 @@ export function setupMermaidBlocks() {
         if (!host) {
           const created = document.createElement('div')
           created.className = 'lg-mermaid'
+          created.tabIndex = 0
+          created.setAttribute('role', 'button')
+          created.setAttribute('aria-label', '全屏查看流程图')
           const canvas = document.createElement('div')
           canvas.className = 'lg-mermaid-canvas'
-          const expand = document.createElement('button')
-          expand.type = 'button'
-          expand.className = 'lg-mermaid-expand'
-          expand.textContent = '放大'
-          expand.setAttribute('aria-label', '全屏查看流程图')
-          created.append(canvas, expand)
+          created.append(canvas)
           created.addEventListener('click', () => void openMermaidOverlay(created))
+          created.addEventListener('keydown', (event) => {
+            if (event.key !== 'Enter' && event.key !== ' ') return
+            event.preventDefault()
+            void openMermaidOverlay(created)
+          })
           pre.after(created)
           host = created
         }
