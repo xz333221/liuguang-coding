@@ -26,8 +26,9 @@ const outline: OutlineNode[] = [
   {
     id: 'ops-linux',
     name: 'Linux 基础',
-    intro: '登录服务器后最常用的操作:查看文件、进程与系统资源。',
+    intro: '先把环境装起来，再看登录服务器后最常用的操作:查看文件、进程与系统资源。',
     children: [
+      { id: 'ops-linux-install', name: '在 Windows 上安装 Ubuntu（WSL 2）' },
       { id: 'ops-linux-files', name: '文件、权限与目录结构' },
       { id: 'ops-linux-process', name: '进程、端口与系统资源' },
       { id: 'ops-linux-log', name: '日志与常见报错定位' },
