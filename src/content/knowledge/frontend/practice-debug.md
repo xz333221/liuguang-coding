@@ -143,7 +143,7 @@ Application 面板左边是按存储类型分的树：
 - Cache Storage:Service Worker 缓存了哪些请求，一条条列出来，可以单独删；
 - Service Workers：状态、更新按钮、`Update on reload`、`Bypass for network`。这三个开关决定了你看到的是新代码还是旧缓存。
 
-右上角 `Clear site data` 一次清掉当前来源的全部存储，排查「清缓存就好了」类问题最快。但它清不掉 CDN 和浏览器 HTTP 缓存，那部分要在 Network 里勾 `Disable cache`。
+右上角 `Clear site data` 一次清掉当前来源的全部存储，排查「清缓存后恢复」类问题最快。但它清不掉 CDN 和浏览器 HTTP 缓存，那部分要在 Network 里勾 `Disable cache`。
 
 ## 照着做却查错方向
 

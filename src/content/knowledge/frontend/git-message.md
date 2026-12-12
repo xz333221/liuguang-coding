@@ -68,7 +68,7 @@ Closes #421
     <text x="68" y="262" font-size="10" fill="var(--muted)">破坏性变更必须单独标注，发布时据此升级主版本号。</text>
     <text x="32" y="290" font-size="10.5" fill="var(--muted)">type 决定 Change log 分组：feat 进「新功能」，fix 进「修复」，docs/chore 通常不展示。</text>
   </svg>
-  <figcaption>摘要负责让人一眼看懂，正文负责解释动机，页脚负责关联 issue 与破坏性变更。</figcaption>
+  <figcaption>摘要负责让人快速理解，正文负责解释动机，页脚负责关联 issue 与破坏性变更。</figcaption>
 </figure>
 
 ## 常用 type

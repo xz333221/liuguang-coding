@@ -134,7 +134,7 @@ function reactive(obj) {
 
 ## React 走的是另一条路
 
-React 不追踪任何东西。`useState` 返回的 set 函数只做一件事：把新值排进队列，让这个组件重新执行。
+React 不追踪任何状态。`useState` 返回的 set 函数只做一件事：把新值排进队列，让这个组件重新执行。
 
 在组件函数里写一句 `console.log('render')`，每点一次按钮就打印一次，这就是「重跑」的直接证据。
 

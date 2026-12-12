@@ -52,7 +52,7 @@ function size(v: string | string[] | null) {
 | `typeof v === 'string'` | 原始类型判别 | `null` 走 `=== null`，不是 `typeof` |
 | `v instanceof Date` | 原型链 | 跨 iframe 时构造函数不同，会失效 |
 | `'a' in v` | 属性是否存在 | 只判断存在，不判断值的类型 |
-| `if (v)` | 真值判断 | 会顺手排除 `0`、`''`、`false` |
+| `if (v)` | 真值判断 | 会同时排除 `0`、`''`、`false` |
 | `v === null` / `v == null` | 直接比较 | `== null` 同时排除 `null` 与 `undefined` |
 | `v.kind === 'circle'` | 字面量字段 | 判别联合的标准写法 |
 
