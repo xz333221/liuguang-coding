@@ -9,11 +9,11 @@ import { nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vu
  * 只读展示(flow-mindmap 的预览模式):保留展开/折叠与视图缩放,去掉编辑入口。
  * 导图数据放在 public/mindmaps/ 下按需 fetch,不进 JS 包;主题跟着 html[data-theme] 走。
  *
- * 带代码节点的导图在 460px 的嵌入区域内只能看个轮廓,所以右上角留了「全屏查看」:
+ * 带代码节点的导图在 360px 的嵌入区域内只能看个轮廓,所以右上角留了「全屏」:
  * 全屏里画布够大,节点里的代码才读得清。
  */
 const props = withDefaults(defineProps<{ src: string; height?: number }>(), {
-  height: 460,
+  height: 360,
 })
 
 interface MapHandle {
@@ -173,7 +173,7 @@ onBeforeUnmount(() => {
         </svg>
       </button>
       <button type="button" class="lg-mindmap-expand" data-mindmap-expand @click="fullscreen = true">
-        全屏查看
+        全屏
       </button>
 
       <!-- 全屏:节点里带代码的导图在小框里看不清,这里给足画布 -->
