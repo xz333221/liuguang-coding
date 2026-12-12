@@ -75,7 +75,7 @@ URL 解析 → DNS 查询 → TCP 握手 / TLS 握手 → 发送 HTTP 请求 →
 
 不必等环境配好，先写一个 HTML 文件，确认浏览器能显示它：
 
-```html
+```html run
 <!doctype html>
 <html lang="zh-CN">
 <head>

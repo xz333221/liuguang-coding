@@ -27,7 +27,7 @@ sources:
 
 方向的源头是 `dir` 属性，标在 `html` 上：
 
-```html
+```html run
 <html lang="ar" dir="rtl">
   <body>
     <nav>...</nav>

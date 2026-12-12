@@ -37,7 +37,7 @@ sources:
 
 新建 `index.html`，写入下面的内容，用上一篇的本地服务器打开：
 
-```html
+```html run
 <!doctype html>
 <html lang="zh-CN">
 <head>

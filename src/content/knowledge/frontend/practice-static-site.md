@@ -52,7 +52,7 @@ my-site/
 
 ## 首页与共享导航
 
-```html
+```html run
 <!doctype html>
 <html lang="zh-CN">
 <head>

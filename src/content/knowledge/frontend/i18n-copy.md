@@ -151,7 +151,7 @@ new Intl.RelativeTimeFormat('zh-CN', { numeric: 'auto' }).format(-1, 'day')  // 
 
 `<html lang="zh-CN">` 告诉浏览器和读屏页面用什么语言，影响断词、拼写检查、朗读发音，也影响 `:lang()` 选择器。页面里混入其他语言时，局部再标一次：
 
-```html
+```html run
 <html lang="zh-CN">
   <body>
     <p>这个 API 的名字是 <span lang="en">Application Programming Interface</span>。</p>

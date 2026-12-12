@@ -253,10 +253,23 @@ function buildDocument(sources: Record<string, string>): string {
   ].join('')
 
   const userScript = sources.js ? `<script>${sources.js}</script>` : ''
+  const html = sources.html ?? ''
+
+  // 整篇文档(带 doctype 或 html 标签)不能再塞进壳的 body,直接当 srcdoc 用,
+  // 只往 head 里补主题样式与 console 桥,并把被拆到 CSS / JS 页签的内容接回去。
+  if (/^\s*(<!doctype|<html[\s>])/i.test(html)) {
+    const head = `<style>${base}</style>${sources.css ? `<style>${sources.css}</style>` : ''}${bridgeScript()}`
+    const withHead = /<head[^>]*>/i.test(html)
+      ? html.replace(/<head[^>]*>/i, (open) => open + head)
+      : html.replace(/<html[^>]*>/i, (open) => `${open}<head>${head}</head>`)
+    return /<\/body>/i.test(withHead)
+      ? withHead.replace(/<\/body>/i, `${userScript}</body>`)
+      : withHead + userScript
+  }
 
   // 桥放进 head:HTML 页签里内联的 <script> 在解析 body 时就跑,晚一步挂 console
   // 钩子就抓不到它的输出;放 head 也不会插进 body,免得打乱用户 CSS 的 :first-child。
-  return `<!doctype html><html lang="zh-CN" data-theme="${vars.theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${base}</style><style>${sources.css ?? ''}</style>${bridgeScript()}</head><body>${sources.html ?? ''}${userScript}</body></html>`
+  return `<!doctype html><html lang="zh-CN" data-theme="${vars.theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${base}</style><style>${sources.css ?? ''}</style>${bridgeScript()}</head><body>${html}${userScript}</body></html>`
 }
 
 function bind(root: HTMLElement) {

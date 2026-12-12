@@ -34,7 +34,7 @@ sources:
 
 省略 doctype，或者写成旧式的长串声明，浏览器可能进入怪异模式，页面宽度和盒模型的计算随之改变。`<!doctype html>` 是 HTML5 规定的写法，大小写不敏感，`<!DOCTYPE html>` 等价。
 
-```html
+```html run
 <!doctype html>
 <html lang="zh-CN">
   <head>
@@ -55,7 +55,7 @@ sources:
 - `head`：元信息容器，内容不在页面中显示。标题、编码、视口、样式表和脚本的引用都放在这里；
 - `body`：可见内容，页面上看到的文字、图片、按钮都在其中。
 
-```html
+```html run
 <!doctype html>
 <html lang="zh-CN">
   <head>
@@ -137,7 +137,7 @@ img  br  hr  input  meta  link  source  track  wbr
 
 把上面的部分组合起来，得到一个可以直接使用的起点：
 
-```html
+```html run
 <!doctype html>
 <html lang="zh-CN">
   <head>
