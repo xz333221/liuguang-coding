@@ -26,10 +26,12 @@ const outline: OutlineNode[] = [
   {
     id: 'ops-linux',
     name: 'Linux 基础',
-    intro: '先把环境装起来，再看登录服务器后最常用的操作:查看文件、进程与系统资源。',
+    intro: '先把环境装起来，再看登录服务器后最常用的操作:文件与权限、账号与登录、磁盘与挂载、进程与系统资源。',
     children: [
       { id: 'ops-linux-install', name: '在 Windows 上安装 Ubuntu（WSL 2）' },
       { id: 'ops-linux-files', name: '文件、权限与目录结构' },
+      { id: 'ops-linux-account', name: '账号、登录与 sudo' },
+      { id: 'ops-linux-storage', name: '磁盘、文件系统与挂载' },
       { id: 'ops-linux-process', name: '进程、端口与系统资源' },
       { id: 'ops-linux-log', name: '日志与常见报错定位' },
     ],
@@ -40,6 +42,7 @@ const outline: OutlineNode[] = [
     intro: '将重复操作脚本化，并通过 cron 或 systemd timer 调度。',
     children: [
       { id: 'ops-shell-basics', name: '管道、重定向与常用命令' },
+      { id: 'ops-shell-text', name: '文本处理:grep、sed 与 awk' },
       { id: 'ops-shell-script', name: '编写可维护的运维脚本' },
       { id: 'ops-shell-cron', name: '定时任务:cron 与 systemd timer' },
     ],
