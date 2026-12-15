@@ -7,7 +7,7 @@ order: 2
 level: 深入
 tags: [MySQL, 行锁, 间隙锁, 死锁, next-key lock]
 updated: 2026-11-24
-terms: []
+terms: ['isolation-level']
 sources:
   - title: MySQL 8.4 Reference Manual · InnoDB Locking
     url: https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html

@@ -8,7 +8,7 @@ level: 入门
 tags: [学习路线, 阅读方法, 练习]
 updated: 2026-11-23
 mindmap: python-intro-how-to-read.mindmap.json
-terms: []
+terms: ['repl']
 sources:
   - title: Python 官方教程
     url: https://docs.python.org/zh-cn/3/tutorial/index.html

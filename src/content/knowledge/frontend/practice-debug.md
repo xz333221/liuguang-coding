@@ -8,7 +8,7 @@ level: 入门
 tags: [DevTools, 调试, Network, Performance, Console]
 updated: 2026-11-19
 mindmap: practice-debug.mindmap.json
-terms: []
+terms: ['ttfb', 'csp']
 sources:
   - title: Chrome DevTools · Overview
     url: https://developer.chrome.com/docs/devtools/overview

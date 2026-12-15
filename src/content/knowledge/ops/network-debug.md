@@ -7,7 +7,7 @@ order: 3
 level: 进阶
 tags: [tcpdump, curl, TLS, 连通性, 排障]
 updated: 2026-11-26
-terms: ['tls']
+terms: ['tls', 'sni']
 sources:
   - title: tcpdump Manual
     url: https://www.tcpdump.org/manpages/tcpdump.1.html

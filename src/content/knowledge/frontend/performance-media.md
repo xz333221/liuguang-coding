@@ -8,7 +8,7 @@ level: 进阶
 tags: [性能, 图片, 字体, AVIF, 懒加载]
 updated: 2026-11-19
 mindmap: performance-media.mindmap.json
-terms: []
+terms: ['cls']
 sources:
   - title: web.dev · Serve responsive images
     url: https://web.dev/articles/serve-responsive-images

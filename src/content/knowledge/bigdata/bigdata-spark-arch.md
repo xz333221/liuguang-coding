@@ -7,7 +7,7 @@ order: 2
 level: 进阶
 tags: [Spark, Driver, Executor, DAG, Stage]
 updated: 2026-11-26
-terms: []
+terms: ['dag']
 sources:
   - title: Spark Cluster Mode Overview
     url: https://spark.apache.org/docs/latest/cluster-overview.html

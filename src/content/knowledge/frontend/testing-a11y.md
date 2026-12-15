@@ -8,7 +8,7 @@ level: 进阶
 tags: [可访问性, axe-core, 视觉回归, Playwright, 截图]
 updated: 2026-11-19
 mindmap: testing-a11y.mindmap.json
-terms: []
+terms: ['wcag']
 sources:
   - title: Playwright · Accessibility testing
     url: https://playwright.dev/docs/accessibility-testing

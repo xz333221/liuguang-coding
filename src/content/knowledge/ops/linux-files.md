@@ -7,7 +7,7 @@ order: 6
 level: 入门
 tags: [Linux, 文件系统, 权限, chmod, FHS]
 updated: 2026-12-13
-terms: []
+terms: ['inode']
 sources:
   - title: Linux man-pages · hier(7)
     url: https://man7.org/linux/man-pages/man7/hier.7.html

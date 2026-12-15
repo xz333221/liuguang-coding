@@ -7,7 +7,7 @@ order: 1
 level: 进阶
 tags: [CDC, binlog, Flink CDC, 数据同步, 幂等]
 updated: 2026-11-26
-terms: []
+terms: ['ddl', 'cdc', 'exactly-once']
 sources:
   - title: Flink CDC Documentation
     url: https://nightlies.apache.org/flink/flink-cdc-docs-stable/

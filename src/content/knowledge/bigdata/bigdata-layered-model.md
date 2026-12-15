@@ -7,7 +7,7 @@ order: 1
 level: 进阶
 tags: [数据仓库, 分层, ODS, DWD, DWS, ADS]
 updated: 2026-11-26
-terms: []
+terms: ['olap', 'dwd', 'dws']
 sources:
   - title: Apache Hive Documentation
     url: https://hive.apache.org/

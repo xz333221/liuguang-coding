@@ -7,7 +7,7 @@ order: 1
 level: 进阶
 tags: [Flink, JobManager, TaskManager, 并行度, 背压]
 updated: 2026-11-26
-terms: []
+terms: ['backpressure', 'yarn', 'data-skew']
 sources:
   - title: Apache Flink Architecture
     url: https://flink.apache.org/what-is-flink/flink-architecture/

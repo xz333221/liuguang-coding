@@ -8,7 +8,7 @@ level: 进阶
 tags: [流式输出, SSE, 中断, AbortController, 增量渲染]
 updated: 2026-12-08
 mindmap: streaming.mindmap.json
-terms: [sse, event-source]
+terms: ['ttft']
 sources:
   - title: MDN · Server-sent events
     url: https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events

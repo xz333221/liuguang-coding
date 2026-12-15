@@ -7,7 +7,7 @@ order: 3
 level: 深入
 tags: [MySQL, 索引设计, 最左前缀, 索引失效, 冗余索引]
 updated: 2026-11-24
-terms: []
+terms: ['back-to-table', 'covering-index']
 sources:
   - title: MySQL 8.4 Reference Manual · Optimization and Indexes
     url: https://dev.mysql.com/doc/refman/8.4/en/optimization-indexes.html

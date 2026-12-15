@@ -7,7 +7,7 @@ order: 1
 level: 深入
 tags: [MySQL, 高可用, Group Replication, InnoDB Cluster, Router]
 updated: 2026-11-24
-terms: []
+terms: ['rto', 'rpo']
 sources:
   - title: MySQL 8.4 Reference Manual · Group Replication
     url: https://dev.mysql.com/doc/refman/8.4/en/group-replication.html

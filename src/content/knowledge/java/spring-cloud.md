@@ -8,7 +8,7 @@ level: 深入
 tags: [Spring Cloud, 微服务, 网关, Nacos]
 updated: 2026-11-20
 mindmap: spring-cloud.mindmap.json
-terms: ["spring-boot", "dependency-management", "ioc"]
+terms: ['spring-boot', 'dependency-management', 'ioc', 'rate-limiting']
 sources:
   - title: Spring Cloud 项目主页
     url: https://spring.io/projects/spring-cloud

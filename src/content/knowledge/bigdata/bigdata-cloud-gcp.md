@@ -7,7 +7,7 @@ order: 3
 level: 进阶
 tags: [GCP, GCS, Dataproc, BigQuery, Dataflow]
 updated: 2026-11-27
-terms: []
+terms: ['watermark', 'data-lake']
 sources:
   - title: Google Cloud Storage Documentation
     url: https://cloud.google.com/storage/docs

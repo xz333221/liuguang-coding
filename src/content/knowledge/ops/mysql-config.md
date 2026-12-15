@@ -7,7 +7,7 @@ order: 1
 level: 深入
 tags: [MySQL, innodb_buffer_pool_size, redo, 容量规划, 监控]
 updated: 2026-11-24
-terms: []
+terms: ['inode']
 sources:
   - title: MySQL 8.4 Reference Manual · InnoDB Parameters
     url: https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html

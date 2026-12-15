@@ -8,7 +8,7 @@ level: 进阶
 tags: [Vitest, 单元测试, vi.mock, jsdom]
 updated: 2026-11-19
 mindmap: testing-unit.mindmap.json
-terms: []
+terms: ['esm']
 sources:
   - title: Vitest · Getting Started
     url: https://vitest.dev/guide/

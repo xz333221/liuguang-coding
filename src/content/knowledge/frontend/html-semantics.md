@@ -8,7 +8,7 @@ level: 入门
 tags: [HTML, 语义化, landmark, alt, 可访问性]
 updated: 2026-11-19
 mindmap: html-semantics.mindmap.json
-terms: []
+terms: ['aria']
 sources:
   - title: MDN · HTML 元素参考
     url: https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element

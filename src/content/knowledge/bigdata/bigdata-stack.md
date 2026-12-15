@@ -7,7 +7,7 @@ order: 1
 level: 入门
 tags: [大数据, 技术栈, Hadoop, Spark, Flink]
 updated: 2026-11-26
-terms: []
+terms: ['olap']
 sources:
   - title: Apache Hadoop Documentation
     url: https://hadoop.apache.org/docs/current/

@@ -7,7 +7,7 @@ order: 1
 level: 进阶
 tags: [MySQL, 事务, ACID, 隔离级别, MVCC]
 updated: 2026-11-24
-terms: []
+terms: ['isolation-level']
 sources:
   - title: MySQL 8.4 Reference Manual · InnoDB Transaction Model
     url: https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-model.html

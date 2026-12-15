@@ -7,7 +7,7 @@ order: 1
 level: 进阶
 tags: [集群规划, YARN, Kubernetes, 存算配比, 多租户]
 updated: 2026-11-26
-terms: []
+terms: ['yarn']
 sources:
   - title: Hadoop YARN Capacity Scheduler
     url: https://hadoop.apache.org/docs/current/hadoop-yarn/hadoop-yarn-site/CapacityScheduler.html

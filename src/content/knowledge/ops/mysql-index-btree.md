@@ -7,7 +7,7 @@ order: 1
 level: 进阶
 tags: [MySQL, InnoDB, B+ 树, 聚簇索引, 覆盖索引]
 updated: 2026-11-24
-terms: []
+terms: ['back-to-table', 'covering-index']
 sources:
   - title: MySQL 8.4 Reference Manual · InnoDB Indexes
     url: https://dev.mysql.com/doc/refman/8.4/en/innodb-indexes.html

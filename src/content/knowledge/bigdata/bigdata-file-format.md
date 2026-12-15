@@ -7,7 +7,7 @@ order: 3
 level: 进阶
 tags: [Parquet, ORC, Avro, 压缩, 列式存储]
 updated: 2026-11-26
-terms: []
+terms: ['orc', 'predicate-pushdown']
 sources:
   - title: Apache Parquet Documentation
     url: https://parquet.apache.org/docs/

@@ -8,7 +8,7 @@ level: 进阶
 tags: [可访问性, ARIA, 可访问名称, aria-live]
 updated: 2026-11-19
 mindmap: a11y-aria.mindmap.json
-terms: []
+terms: ['aria']
 sources:
   - title: W3C WAI-ARIA · 使用惯例
     url: https://www.w3.org/WAI/ARIA/apg/

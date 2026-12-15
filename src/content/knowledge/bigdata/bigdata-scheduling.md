@@ -7,7 +7,7 @@ order: 1
 level: 进阶
 tags: [调度, Airflow, DolphinScheduler, DAG, 补数]
 updated: 2026-11-26
-terms: []
+terms: ['rate-limiting', 'dag']
 sources:
   - title: Apache Airflow Documentation
     url: https://airflow.apache.org/docs/

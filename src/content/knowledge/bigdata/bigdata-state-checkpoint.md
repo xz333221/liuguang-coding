@@ -7,7 +7,7 @@ order: 3
 level: 深入
 tags: [Flink, 状态, Checkpoint, Exactly-once, RocksDB]
 updated: 2026-11-26
-terms: []
+terms: ['backpressure', 'exactly-once']
 sources:
   - title: Flink Documentation · Stateful Stream Processing
     url: https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/

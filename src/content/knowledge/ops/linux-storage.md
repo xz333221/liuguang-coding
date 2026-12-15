@@ -7,7 +7,7 @@ order: 10
 level: 入门
 tags: [Linux, 磁盘, 文件系统, 挂载, LVM, swap]
 updated: 2026-12-13
-terms: []
+terms: ['inode']
 sources:
   - title: Linux man-pages · mount(8)
     url: https://man7.org/linux/man-pages/man8/mount.8.html

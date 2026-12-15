@@ -7,7 +7,7 @@ order: 1
 level: 进阶
 tags: [MySQL, 备份, mysqldump, XtraBackup, binlog]
 updated: 2026-11-24
-terms: []
+terms: ['ddl', 'rpo']
 sources:
   - title: MySQL 8.4 Reference Manual · Backup and Recovery
     url: https://dev.mysql.com/doc/refman/8.4/en/backup-and-recovery.html

@@ -8,7 +8,7 @@ level: 深入
 tags: [性能, 长任务, 虚拟列表, INP, 渲染]
 updated: 2026-11-19
 mindmap: performance-runtime.mindmap.json
-terms: []
+terms: ['inp']
 sources:
   - title: web.dev · Optimize long tasks
     url: https://web.dev/articles/optimize-long-tasks

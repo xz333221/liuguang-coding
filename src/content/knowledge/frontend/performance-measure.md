@@ -8,7 +8,7 @@ level: 进阶
 tags: [性能, Lighthouse, RUM, Performance 面板, 监控]
 updated: 2026-11-19
 mindmap: performance-measure.mindmap.json
-terms: []
+terms: ['lcp', 'cls', 'inp', 'rum']
 sources:
   - title: web.dev · Lighthouse performance scoring
     url: https://web.dev/articles/performance-scoring

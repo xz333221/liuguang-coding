@@ -7,7 +7,7 @@ order: 2
 level: 进阶
 tags: [回滚, 灰度, 特性开关, 部署]
 updated: 2026-11-26
-terms: []
+terms: ['rto']
 sources:
   - title: Kubernetes Documentation · Rolling Back a Deployment
     url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment

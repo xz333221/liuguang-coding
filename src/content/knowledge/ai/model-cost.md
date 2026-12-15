@@ -8,7 +8,7 @@ level: 进阶
 tags: [成本, 缓存, 限流, 路由, 降级]
 updated: 2026-12-08
 mindmap: model-cost.mindmap.json
-terms: []
+terms: ['rate-limiting']
 sources:
   - title: OpenAI · Prompt caching
     url: https://platform.openai.com/docs/guides/prompt-caching

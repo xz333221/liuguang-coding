@@ -7,7 +7,7 @@ order: 2
 level: 深入
 tags: [MySQL, 恢复, binlog, 时间点恢复, 误删]
 updated: 2026-11-24
-terms: []
+terms: ['gtid', 'rto']
 sources:
   - title: MySQL 8.4 Reference Manual · Point-in-Time Recovery
     url: https://dev.mysql.com/doc/refman/8.4/en/point-in-time-recovery.html

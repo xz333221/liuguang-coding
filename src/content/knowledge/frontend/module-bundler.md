@@ -8,7 +8,7 @@ level: 进阶
 tags: [Vite, Rollup, esbuild, 构建]
 updated: 2026-11-19
 mindmap: module-bundler.mindmap.json
-terms: []
+terms: ['esm']
 sources:
   - title: Vite 中文文档 · 依赖预构建
     url: https://cn.vite.dev/guide/dep-pre-bundling

@@ -8,7 +8,7 @@ level: 深入
 tags: [推理服务, vLLM, KV Cache, 连续批处理, 量化]
 updated: 2026-12-08
 mindmap: inference.mindmap.json
-terms: []
+terms: ['ttft']
 sources:
   - title: vLLM · Docs
     url: https://docs.vllm.ai/

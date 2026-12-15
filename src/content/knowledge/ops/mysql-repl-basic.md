@@ -7,7 +7,7 @@ order: 1
 level: 进阶
 tags: [MySQL, 主从复制, binlog, GTID, 读写分离]
 updated: 2026-11-24
-terms: []
+terms: ['gtid', 'rpo']
 sources:
   - title: MySQL 8.4 Reference Manual · Replication
     url: https://dev.mysql.com/doc/refman/8.4/en/replication.html

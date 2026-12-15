@@ -8,7 +8,7 @@ level: 进阶
 tags: [自动配置, Conditional, starter, BOM, 条件装配]
 updated: 2026-11-18
 mindmap: java-spring-autoconfig.mindmap.json
-terms: ["auto-configuration", "starter", "bean", "spring-boot"]
+terms: ['auto-configuration', 'starter', 'bean', 'spring-boot', 'jpa']
 sources:
   - title: Spring Boot Reference · Auto-configuration
     url: https://docs.spring.io/spring-boot/reference/features/developing-auto-configuration.html

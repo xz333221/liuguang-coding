@@ -7,7 +7,7 @@ order: 3
 level: 进阶
 tags: [Kafka, 消费组, offset, 重平衡, 消费延迟]
 updated: 2026-11-26
-terms: []
+terms: ['consumer-group']
 sources:
   - title: Kafka Documentation · Consumer Configurations
     url: https://kafka.apache.org/documentation/#consumerconfigs

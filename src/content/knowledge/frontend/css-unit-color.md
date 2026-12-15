@@ -8,7 +8,7 @@ level: 入门
 tags: [CSS, 长度单位, 颜色, rem, oklch]
 updated: 2026-11-19
 mindmap: css-unit-color.mindmap.json
-terms: []
+terms: ['wcag']
 sources:
   - title: MDN · CSS 值与单位
     url: https://developer.mozilla.org/zh-CN/docs/Web/CSS/CSS_values_and_units

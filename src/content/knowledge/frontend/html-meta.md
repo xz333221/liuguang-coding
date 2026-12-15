@@ -8,7 +8,7 @@ level: 入门
 tags: [HTML, meta, viewport, 资源加载, defer]
 updated: 2026-11-19
 mindmap: html-meta.mindmap.json
-terms: []
+terms: ['cssom']
 sources:
   - title: MDN · HTML 元素参考
     url: https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element

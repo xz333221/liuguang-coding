@@ -8,7 +8,7 @@ level: 进阶
 tags: [性能, 关键渲染路径, preload, preconnect, fetchpriority]
 updated: 2026-11-19
 mindmap: performance-loading.mindmap.json
-terms: []
+terms: ['lcp']
 sources:
   - title: web.dev · Critical rendering path
     url: https://web.dev/articles/critical-rendering-path

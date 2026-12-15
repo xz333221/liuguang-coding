@@ -7,7 +7,7 @@ order: 2
 level: 深入
 tags: [MySQL, 慢查询, SQL 调优, 深分页, 在线 DDL]
 updated: 2026-11-24
-terms: []
+terms: ['ddl', 'slow-query']
 sources:
   - title: MySQL 8.4 Reference Manual · Optimization
     url: https://dev.mysql.com/doc/refman/8.4/en/optimization.html

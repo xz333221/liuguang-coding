@@ -8,7 +8,7 @@ level: 深入
 tags: [JVM, 堆, 栈, 方法区, 元空间, OOM]
 updated: 2026-11-18
 mindmap: java-jvm-memory.mindmap.json
-terms: ['stack-and-heap', 'reference-type', 'garbage-collection', 'oom']
+terms: ['stack-and-heap', 'reference-type', 'garbage-collection', 'oom', 'nio']
 sources:
   - title: JVM 规范 · 2.5 Run-Time Data Areas
     url: https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5

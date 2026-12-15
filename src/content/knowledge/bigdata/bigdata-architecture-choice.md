@@ -7,7 +7,7 @@ order: 3
 level: 进阶
 tags: [数据仓库, 数据湖, 湖仓, OLAP, 选型]
 updated: 2026-11-26
-terms: []
+terms: ['olap', 'data-lake']
 sources:
   - title: Apache Iceberg Introduction
     url: https://iceberg.apache.org/docs/latest/

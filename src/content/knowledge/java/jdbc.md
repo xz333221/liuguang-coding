@@ -8,7 +8,7 @@ level: 进阶
 tags: [JDBC, PreparedStatement, ResultSet, 驱动, 批量]
 updated: 2026-11-20
 mindmap: jdbc.mindmap.json
-terms: ['protocol', 'runtime', 'maven', 'jdbc']
+terms: ['protocol', 'runtime', 'maven', 'jdbc', 'jpa']
 sources:
   - title: Oracle Java 教程 · JDBC Basics
     url: https://docs.oracle.com/javase/tutorial/jdbc/basics/

@@ -698,4 +698,18 @@ export const pythonTerms: Term[] = [
       url: 'https://pandas.pydata.org/docs/user_guide/10min.html',
     },
   },
+  {
+    id: 'repl',
+    term: 'REPL',
+    en: 'Read-Eval-Print Loop',
+    aliases: ['交互式解释器'],
+    group: 'python',
+    plain: '打开就能一行一行敲代码、立刻看到结果的交互环境，Python 自带的交互解释器就是。',
+    formal: '读取-求值-打印循环：交互式解释器的执行模型，读取一个表达式、求值、打印结果，再等待下一行输入。',
+    related: ['interpreter'],
+    source: {
+      title: 'Python 官方文档 · 交互式解释器',
+      url: 'https://docs.python.org/zh-cn/3/tutorial/interpreter.html',
+    },
+  },
 ]

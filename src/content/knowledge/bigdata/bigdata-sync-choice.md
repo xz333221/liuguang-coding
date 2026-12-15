@@ -7,7 +7,7 @@ order: 2
 level: 进阶
 tags: [数据同步, 批同步, 实时同步, 对账, DataX]
 updated: 2026-11-26
-terms: []
+terms: ['cdc']
 sources:
   - title: DataX Documentation
     url: https://github.com/alibaba/DataX

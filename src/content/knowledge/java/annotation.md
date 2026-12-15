@@ -8,7 +8,7 @@ level: 深入
 tags: [注解, 元注解, Retention, 反射读取]
 updated: 2026-11-18
 mindmap: java-reflection-annotation.mindmap.json
-terms: ["runtime", "compile-time", "bytecode"]
+terms: ['runtime', 'compile-time', 'bytecode', 'nio']
 sources:
   - title: Oracle Java 教程 · Annotations
     url: https://docs.oracle.com/javase/tutorial/java/annotations/

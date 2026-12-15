@@ -813,4 +813,14 @@ export const aiTerms: Term[] = [
       '通过日志、指标与追踪理解系统内部状态的能力。推理服务的关键指标包括首 token 延迟、吐字速率、P99 延迟、错误率与资源利用率。',
     related: ['kubernetes'],
   },
+  {
+    id: 'ttft',
+    term: 'TTFT',
+    en: 'Time to First Token',
+    aliases: ['首 token 延迟'],
+    group: 'ai',
+    plain: '用户发出请求后，模型吐出第一个 token 要等多久。它决定了「感觉快不快」。',
+    formal: '首 token 延迟：从请求发出到收到第一个生成 token 的时间，包含排队、prefill 与首步解码，是流式体验的关键指标。',
+    related: ['kv-cache', 'token'],
+  },
 ]

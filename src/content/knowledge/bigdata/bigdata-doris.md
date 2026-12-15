@@ -7,7 +7,7 @@ order: 2
 level: 深入
 tags: [Doris, StarRocks, MPP, 数据模型, 物化视图]
 updated: 2026-11-26
-terms: []
+terms: ['data-skew']
 sources:
   - title: Apache Doris Documentation
     url: https://doris.apache.org/docs/

@@ -7,7 +7,7 @@ order: 2
 level: 入门
 tags: [Redis, 数据结构, zset, Stream, 内存淘汰]
 updated: 2026-11-21
-terms: []
+terms: ['consumer-group']
 sources:
   - title: Redis docs · Data types
     url: https://redis.io/docs/latest/develop/data-types/

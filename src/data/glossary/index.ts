@@ -17,7 +17,7 @@ export const groups: TermGroupMeta[] = [
   {
     id: 'common',
     name: '通用',
-    intro: '不管写哪种语言都会碰到的底层概念:对象、名字、引用、协议。',
+    intro: '跨语言、跨方向的通用概念:对象、引用、协议，以及 Web、数据库与数据工程里的高频名词。',
   },
   {
     id: 'python',

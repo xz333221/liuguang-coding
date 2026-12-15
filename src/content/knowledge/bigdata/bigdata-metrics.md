@@ -7,7 +7,7 @@ order: 3
 level: 进阶
 tags: [指标, 口径, 原子指标, 派生指标, 对账]
 updated: 2026-11-26
-terms: []
+terms: ['dwd', 'dws']
 sources:
   - title: dbt Documentation · Metrics
     url: https://docs.getdbt.com/docs/build/metrics-overview

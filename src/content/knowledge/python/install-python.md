@@ -8,7 +8,7 @@ level: 入门
 tags: [安装, PATH, pip, 第一个程序]
 updated: 2026-11-23
 mindmap: python-intro-install.mindmap.json
-terms: ["runtime"]
+terms: ['runtime', 'repl']
 sources:
   - title: Python 官方下载页
     url: https://www.python.org/downloads/

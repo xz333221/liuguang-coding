@@ -7,7 +7,7 @@ order: 2
 level: 深入
 tags: [MySQL, 复制延迟, 并行复制, 复制中断, 数据校验]
 updated: 2026-11-24
-terms: []
+terms: ['gtid']
 sources:
   - title: MySQL 8.4 Reference Manual · Replication Delay
     url: https://dev.mysql.com/doc/refman/8.4/en/replication-delayed.html

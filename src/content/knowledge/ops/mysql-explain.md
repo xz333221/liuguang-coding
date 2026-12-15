@@ -7,7 +7,7 @@ order: 2
 level: 进阶
 tags: [MySQL, EXPLAIN, 慢查询, 索引下推, filesort]
 updated: 2026-11-24
-terms: []
+terms: ['back-to-table', 'covering-index', 'slow-query']
 sources:
   - title: MySQL 8.4 Reference Manual · Using EXPLAIN
     url: https://dev.mysql.com/doc/refman/8.4/en/using-explain.html

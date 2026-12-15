@@ -8,7 +8,7 @@ level: 深入
 tags: [asyncio, gather, TaskGroup, 超时, 取消, 背压]
 updated: 2026-11-23
 mindmap: python-concurrency-asyncio-practice.mindmap.json
-terms: ["event-loop", "coroutine", "exception", "thread"]
+terms: ['event-loop', 'coroutine', 'exception', 'thread', 'backpressure']
 sources:
   - title: Python 官方文档 · 任务组与 gather
     url: https://docs.python.org/zh-cn/3/library/asyncio-task.html#task-groups

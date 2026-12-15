@@ -7,7 +7,7 @@ order: 3
 level: 进阶
 tags: [Nginx, '502', '504', '499', upstream]
 updated: 2026-11-26
-terms: []
+terms: ['slow-query']
 sources:
   - title: Nginx Documentation · ngx_http_upstream_module
     url: https://nginx.org/en/docs/http/ngx_http_upstream_module.html

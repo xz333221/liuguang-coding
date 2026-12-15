@@ -8,7 +8,7 @@ level: 入门
 tags: [HTTP, 状态码, 请求方法, 报文, 幂等]
 updated: 2026-12-08
 mindmap: http-basics.mindmap.json
-terms: []
+terms: ['sni']
 sources:
   - title: MDN · HTTP
     url: https://developer.mozilla.org/zh-CN/docs/Web/HTTP

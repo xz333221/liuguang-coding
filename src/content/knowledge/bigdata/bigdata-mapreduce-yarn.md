@@ -7,7 +7,7 @@ order: 1
 level: 入门
 tags: [MapReduce, YARN, shuffle, 资源调度]
 updated: 2026-11-26
-terms: []
+terms: ['sharding', 'yarn', 'dag', 'data-skew']
 sources:
   - title: Hadoop MapReduce Tutorial
     url: https://hadoop.apache.org/docs/current/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html

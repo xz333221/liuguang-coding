@@ -7,7 +7,7 @@ order: 4
 level: 深入
 tags: [Flink SQL, 实时数仓, 维表, 双流 Join, CDC]
 updated: 2026-11-26
-terms: []
+terms: ['dwd', 'dws', 'watermark']
 sources:
   - title: Flink Documentation · SQL
     url: https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/table/sql/overview/

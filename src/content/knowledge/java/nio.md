@@ -8,7 +8,7 @@ level: 深入
 tags: [NIO, Buffer, Channel, Selector, 非阻塞]
 updated: 2026-11-18
 mindmap: java-io-nio.mindmap.json
-terms: ["runtime", "reference-type"]
+terms: ['runtime', 'reference-type', 'nio']
 sources:
   - title: java.nio 包 javadoc
     url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/package-summary.html

@@ -7,7 +7,7 @@ order: 3
 level: 进阶
 tags: [Spark SQL, DataFrame, Catalyst, Join, 谓词下推]
 updated: 2026-11-26
-terms: []
+terms: ['orc', 'predicate-pushdown']
 sources:
   - title: Spark SQL, DataFrames and Datasets Guide
     url: https://spark.apache.org/docs/latest/sql-programming-guide.html

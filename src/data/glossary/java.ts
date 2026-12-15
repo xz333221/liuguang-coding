@@ -699,4 +699,32 @@ export const javaTerms: Term[] = [
       url: 'https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/OutOfMemoryError.html',
     },
   },
+  {
+    id: 'nio',
+    term: 'NIO',
+    en: 'New Input/Output',
+    aliases: ['New IO'],
+    group: 'java',
+    plain: 'Java 新一点的 IO 方式：面向缓冲区和通道，支持非阻塞，一个线程能盯很多连接。',
+    formal: 'Java NIO：以 Buffer、Channel、Selector 为核心的 IO API，支持非阻塞与多路复用，是 Netty 等网络框架的基础。',
+    related: ['jvm'],
+    source: {
+      title: 'Java SE 21 API · java.nio',
+      url: 'https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/package-summary.html',
+    },
+  },
+  {
+    id: 'jpa',
+    term: 'JPA',
+    en: 'Jakarta Persistence API',
+    aliases: ['Java Persistence API', 'Jakarta Persistence'],
+    group: 'java',
+    plain: 'Java 里操作数据库的一套标准接口，写实体类和注解，具体由 Hibernate 这类实现去执行。',
+    formal: 'Jakarta Persistence：Java 持久化规范，定义实体映射、EntityManager、JPQL 与事务集成；Hibernate 是常见实现。',
+    related: ['orm', 'jdbc'],
+    source: {
+      title: 'Jakarta EE · Persistence',
+      url: 'https://jakarta.ee/specifications/persistence/',
+    },
+  },
 ]

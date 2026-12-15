@@ -7,7 +7,7 @@ order: 4
 level: 深入
 tags: [Kafka, ISR, 监控, 故障, 磁盘]
 updated: 2026-11-26
-terms: []
+terms: ['leader-election']
 sources:
   - title: Kafka Documentation · Operations
     url: https://kafka.apache.org/documentation/#operations

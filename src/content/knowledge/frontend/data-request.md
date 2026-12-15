@@ -8,7 +8,7 @@ level: 进阶
 tags: [数据请求, fetch, 错误处理, 重试]
 updated: 2026-11-19
 mindmap: data-request.mindmap.json
-terms: []
+terms: ['ssg']
 sources:
   - title: MDN · Fetch API
     url: https://developer.mozilla.org/zh-CN/docs/Web/API/Fetch_API

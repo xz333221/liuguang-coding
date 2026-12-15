@@ -7,7 +7,7 @@ order: 3
 level: 深入
 tags: [MongoDB, 副本集, 分片, oplog, 运维]
 updated: 2026-11-27
-terms: []
+terms: ['sharding', 'leader-election']
 sources:
   - title: MongoDB Manual · Replication
     url: https://www.mongodb.com/docs/manual/replication/

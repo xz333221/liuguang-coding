@@ -8,7 +8,7 @@ level: 进阶
 tags: [可访问性, 屏幕阅读器, 对比度, 动效偏好, WCAG]
 updated: 2026-11-19
 mindmap: a11y-screen-reader.mindmap.json
-terms: []
+terms: ['aria', 'wcag']
 sources:
   - title: W3C WAI · 对比度最低要求
     url: https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html

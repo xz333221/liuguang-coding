@@ -7,7 +7,7 @@ order: 1
 level: 进阶
 tags: [AWS, S3, EMR, Glue, Athena]
 updated: 2026-11-27
-terms: []
+terms: ['cdc', 'data-lake']
 sources:
   - title: Amazon S3 User Guide
     url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html

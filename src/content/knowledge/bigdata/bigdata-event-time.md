@@ -7,7 +7,7 @@ order: 2
 level: 进阶
 tags: [Flink, 事件时间, 水位线, 窗口, 迟到数据]
 updated: 2026-11-26
-terms: []
+terms: ['watermark']
 sources:
   - title: Flink Documentation · Timely Stream Processing
     url: https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/

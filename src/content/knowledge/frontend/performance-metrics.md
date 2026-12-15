@@ -8,7 +8,7 @@ level: 入门
 tags: [性能, Core Web Vitals, LCP, INP, CLS]
 updated: 2026-11-19
 mindmap: performance-metrics.mindmap.json
-terms: []
+terms: ['lcp', 'cls', 'inp', 'ttfb', 'rum']
 sources:
   - title: web.dev · Core Web Vitals
     url: https://web.dev/articles/vitals

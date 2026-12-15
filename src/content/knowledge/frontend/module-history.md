@@ -8,7 +8,7 @@ level: 进阶
 tags: [模块化, CommonJS, ESM, IIFE]
 updated: 2026-11-19
 mindmap: module-history.mindmap.json
-terms: [namespace, binding]
+terms: ['esm']
 sources:
   - title: MDN · JavaScript 模块
     url: https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules

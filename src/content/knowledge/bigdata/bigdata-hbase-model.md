@@ -7,7 +7,7 @@ order: 4
 level: 进阶
 tags: [HBase, RowKey, Region, 列族, 预分区]
 updated: 2026-11-27
-terms: []
+terms: ['leader-election']
 sources:
   - title: Apache HBase Reference Guide
     url: https://hbase.apache.org/book.html

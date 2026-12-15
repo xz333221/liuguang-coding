@@ -7,7 +7,7 @@ order: 2
 level: 入门
 tags: [批处理, 流处理, Lambda, Kappa, 实时]
 updated: 2026-11-26
-terms: []
+terms: ['exactly-once']
 sources:
   - title: Apache Flink Architecture
     url: https://flink.apache.org/what-is-flink/flink-architecture/

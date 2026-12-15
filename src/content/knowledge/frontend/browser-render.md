@@ -8,7 +8,7 @@ level: 深入
 tags: [浏览器, 渲染, 布局, 合成]
 updated: 2026-11-19
 mindmap: browser-render.mindmap.json
-terms: []
+terms: ['cssom']
 sources:
   - title: MDN · Web Performance
     url: https://developer.mozilla.org/zh-CN/docs/Web/Performance

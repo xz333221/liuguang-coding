@@ -8,7 +8,7 @@ level: 进阶
 tags: [安全, CSP, Trusted Types, 响应头]
 updated: 2026-11-19
 mindmap: security-csp.mindmap.json
-terms: []
+terms: ['csp']
 sources:
   - title: MDN · 内容安全策略(CSP)
     url: https://developer.mozilla.org/zh-CN/docs/Web/HTTP/CSP
