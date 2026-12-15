@@ -31,6 +31,14 @@
 
     <p class="lg-search-meta" data-search-meta>输入关键词,↑↓ 选择,回车打开</p>
 
+    <div class="lg-search-history" data-search-history hidden>
+      <div class="lg-search-history-head">
+        <span>最近搜索</span>
+        <button type="button" class="lg-search-history-clear" data-search-history-clear>清空</button>
+      </div>
+      <div class="lg-search-history-items" data-search-history-items></div>
+    </div>
+
     <ul class="lg-search-list" data-search-list role="listbox" aria-label="搜索结果"></ul>
   </div>
 </div>
@@ -43,8 +51,11 @@
   const input = root?.querySelector<HTMLInputElement>('[data-search-input]')
   const list = root?.querySelector<HTMLUListElement>('[data-search-list]')
   const meta = root?.querySelector<HTMLElement>('[data-search-meta]')
+  const historyBox = root?.querySelector<HTMLElement>('[data-search-history]')
+  const historyItems = root?.querySelector<HTMLElement>('[data-search-history-items]')
+  const historyClear = root?.querySelector<HTMLButtonElement>('[data-search-history-clear]')
 
-  if (root && input && list && meta) {
+  if (root && input && list && meta && historyBox && historyItems && historyClear) {
     // 面板必须挂在 body 下:页头有 backdrop-filter,会变成 position:fixed 的包含块,
     // 留在 header 里 inset:0 就相对 header 定位,面板会被拉宽、跑出屏幕。
     if (root.parentElement !== document.body) document.body.append(root)
@@ -54,6 +65,65 @@
     let hits: ReturnType<typeof searchIndex> = []
     let active = 0
     let lastQuery = ''
+
+    const HISTORY_KEY = 'lg-search-history'
+    const HISTORY_MAX = 8
+
+    const readHistory = (): string[] => {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY)
+        if (!raw) return []
+        const parsed: unknown = JSON.parse(raw)
+        if (!Array.isArray(parsed)) return []
+        return parsed
+          .filter((item): item is string => typeof item === 'string' && item.trim().length > 0)
+          .slice(0, HISTORY_MAX)
+      } catch {
+        return []
+      }
+    }
+
+    let history = readHistory()
+
+    const writeHistory = () => {
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(history))
+      } catch {
+        // 隐私模式下写不了 localStorage，忽略即可
+      }
+    }
+
+    const syncHistory = () => {
+      historyBox.hidden = input.value.trim().length > 0 || history.length === 0
+    }
+
+    const renderHistory = () => {
+      historyItems.innerHTML = ''
+      for (const query of history) {
+        const chip = document.createElement('button')
+        chip.type = 'button'
+        chip.className = 'lg-search-history-chip'
+        chip.textContent = query
+        chip.addEventListener('click', () => {
+          input.value = query
+          lastQuery = query
+          input.focus()
+          render(query)
+        })
+        historyItems.append(chip)
+      }
+      syncHistory()
+    }
+
+    const remember = (value: string) => {
+      const query = value.trim()
+      if (!query) return
+      history = [query, ...history.filter((item) => item.toLowerCase() !== query.toLowerCase())].slice(0, HISTORY_MAX)
+      writeHistory()
+      renderHistory()
+    }
+
+    renderHistory()
 
     const indexUrl = new URL(`${import.meta.env.BASE_URL}search-index.json`, window.location.origin).href
 
@@ -96,11 +166,15 @@
 
       if (trimmed.length === 0) {
         hits = []
-        meta.textContent = '输入关键词,↑↓ 选择,回车打开'
+        input.removeAttribute('aria-activedescendant')
+        renderHistory()
+        meta.textContent = history.length > 0 ? '输入关键词搜索,或点下面的最近搜索' : '输入关键词,↑↓ 选择,回车打开'
         return
       }
 
+      historyBox.hidden = true
       hits = searchIndex(docs, trimmed, 24)
+      if (hits.length === 0) input.removeAttribute('aria-activedescendant')
       meta.textContent = hits.length === 0 ? `没有匹配「${trimmed}」的条目` : `找到 ${hits.length} 条 · ↑↓ 选择,回车打开`
 
       for (const [i, hit] of hits.entries()) {
@@ -136,13 +210,13 @@
       input.value = ''
       lastQuery = ''
       list.innerHTML = ''
-      meta.textContent = docs ? '输入关键词,↑↓ 选择,回车打开' : '正在载入索引…'
+      renderHistory()
+      meta.textContent = history.length > 0
+        ? '输入关键词搜索,或点下面的最近搜索'
+        : docs ? '输入关键词,↑↓ 选择,回车打开' : '正在载入索引…'
       input.focus()
       await loadIndex()
-      if (isOpen()) {
-        meta.textContent = '输入关键词,↑↓ 选择,回车打开'
-        if (input.value.trim()) render(input.value)
-      }
+      if (isOpen()) render(input.value)
     }
 
     const close = () => {
@@ -154,12 +228,21 @@
 
     const openActive = () => {
       const current = list.querySelector<HTMLElement>('.lg-search-hit.is-active a')
-      if (current instanceof HTMLAnchorElement) window.location.href = current.href
+      if (current instanceof HTMLAnchorElement) {
+        remember(input.value)
+        window.location.href = current.href
+      }
     }
+
+    list.addEventListener('click', (event) => {
+      const target = event.target
+      if (target instanceof Element && target.closest('a')) remember(input.value)
+    })
 
     let timer: number | undefined
     input.addEventListener('input', () => {
       lastQuery = input.value
+      syncHistory()
       window.clearTimeout(timer)
       timer = window.setTimeout(() => render(lastQuery), 90)
     })
@@ -179,6 +262,14 @@
 
     trigger?.addEventListener('click', () => void open())
     root.querySelector('[data-search-close]')?.addEventListener('click', close)
+
+    historyClear.addEventListener('click', () => {
+      history = []
+      writeHistory()
+      renderHistory()
+      meta.textContent = docs ? '输入关键词,↑↓ 选择,回车打开' : '正在载入索引…'
+      input.focus()
+    })
 
     document.addEventListener('keydown', (event) => {
       const commandK = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k'
