@@ -1278,4 +1278,17 @@ export const commonTerms: Term[] = [
     plain: '一组消费者共同消费一个主题，每条消息只交给组里一个成员，用来分摊压力。',
     formal: 'Kafka 的消费组织单位:同一 group 内的消费者分摊分区，组内每个分区同一时刻只由一个消费者处理，位点按组提交。',
   },
+  {
+    id: 'ssh',
+    term: 'SSH',
+    en: 'Secure Shell',
+    group: 'common',
+    plain: '一条加密的远程通道：登录服务器、传文件、做端口转发都走它，别人抓包看不到内容。',
+    formal: 'Secure Shell：应用层协议，默认 TCP 22，提供加密的远程登录、命令执行、文件传输与端口转发；由传输层、用户认证与连接协议组成。',
+    related: ['tls', 'tcp'],
+    source: {
+      title: 'RFC 4253 · The Secure Shell (SSH) Transport Layer Protocol',
+      url: 'https://www.rfc-editor.org/rfc/rfc4253',
+    },
+  },
 ]

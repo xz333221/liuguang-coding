@@ -55,6 +55,7 @@ const outline: OutlineNode[] = [
       { id: 'ops-network-dns', name: 'DNS 与域名解析' },
       { id: 'ops-network-tcp', name: 'TCP、端口与连接状态' },
       { id: 'ops-network-debug', name: '抓包与连通性排查' },
+      { id: 'ops-ssh', name: 'SSH：登录、密钥与端口转发' },
       { id: 'ops-http-basics', name: 'HTTP 协议：请求、响应与状态码' },
       { id: 'ops-https-tls', name: 'HTTPS 与 TLS：握手、证书与加密' },
       { id: 'ops-http2-http3', name: 'HTTP/2 与 HTTP/3：多路复用与 QUIC' },

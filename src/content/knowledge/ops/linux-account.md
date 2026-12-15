@@ -7,7 +7,7 @@ order: 9
 level: 入门
 tags: [Linux, 账号, sudo, SSH, 权限]
 updated: 2026-12-13
-terms: []
+terms: ['ssh']
 sources:
   - title: Linux man-pages · passwd(5)
     url: https://man7.org/linux/man-pages/man5/passwd.5.html
@@ -166,6 +166,8 @@ systemctl reload sshd         # 重载配置, 不断开已有连接
 ```
 
 Ubuntu 22.04 之后 `/etc/ssh/sshd_config` 顶部有 `Include /etc/ssh/sshd_config.d/*.conf`，这个目录里单独放的小配置（drop-in）会覆盖主文件里的同名项。改了没生效时，先看这个目录。
+
+SSH 的协议流程、客户端配置与端口转发，见同章的《SSH：登录、密钥与端口转发》。
 
 ## 常见问题
 
