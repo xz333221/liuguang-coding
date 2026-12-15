@@ -69,7 +69,7 @@ lsof -i :8787                     # 指定端口的占用进程
 
 连接状态中需要区分两类：
 
-- `TIME_WAIT`：本端主动关闭后的正常状态，持续约 2 倍 MSL。数量很大时通常是短连接过多，可考虑连接复用。
+- `TIME_WAIT`：本端主动关闭后的正常状态，持续约 2 倍 MSL（报文在网络中的最长存活时间）。数量很大时通常是短连接过多，可考虑连接复用。
 - `CLOSE_WAIT`：对端已关闭，本端尚未关闭。长期堆积说明应用没有正确关闭套接字，属于代码或连接池配置问题。
 
 ## 系统资源
@@ -89,17 +89,17 @@ uptime
 free -h
 ```
 
-重点关注 `available` 而非 `free`。`buff/cache` 可被回收，`free` 很小并不代表内存不足；`available` 才是新进程可用的估计值。当 `available` 接近 0 且开始使用 swap，系统会出现明显抖动。
+重点关注 `available` 而非 `free`。`buff/cache` 可被回收，`free` 很小并不代表内存不足；`available` 才是新进程可用的估计值。当 `available` 接近 0 且开始使用 swap（磁盘上的交换空间），系统会出现明显抖动。
 
 ### 磁盘与 inode
+
+inode 是文件系统给每个文件建的属性记录，每个文件至少占一个。`No space left on device` 不一定由磁盘容量引起，也可能是 inode 耗尽（大量小文件），所以容量和 inode 要分别检查。
 
 ```bash
 df -h
 df -i
 du -sh /var/* | sort -h
 ```
-
-`No space left on device` 不一定由磁盘容量引起，也可能是 inode 耗尽（大量小文件）。两者需要分别检查。
 
 ### IO
 
@@ -116,7 +116,7 @@ pidstat -d 1 5
 
 ## OOM
 
-内存耗尽时，内核的 OOM Killer 会选择进程终止。排查依据：
+OOM（Out of Memory，内存耗尽）时，内核的 OOM Killer 会挑一个进程终止，把内存腾出来。排查依据：
 
 ```bash
 dmesg -T | grep -i "out of memory"
@@ -150,7 +150,7 @@ CPU 占用高时，可以先定位线程，再映射到代码：
 top -H -p <PID>
 ```
 
-得到线程 ID 后，Java 等运行时可通过线程转储定位到具体栈帧。
+得到线程 ID 后，Java 等运行时可以打印线程转储（所有线程当前的调用栈），定位到具体代码。
 
 ## 要点
 

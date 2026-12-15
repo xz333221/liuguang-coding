@@ -141,7 +141,7 @@ ssh-copy-id app@host                    # 把公钥追加到目标机的 ~/.ssh/
 cat ~/.ssh/id_ed25519.pub | ssh app@host 'mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys'
 ```
 
-权限不对，sshd 会直接拒绝使用密钥，这是"配了密钥还是让我输密码"最常见的原因：
+权限不对，sshd（SSH 服务端进程）会直接拒绝使用密钥，这是"配了密钥还是让我输密码"最常见的原因：
 
 | 路径 | 要求 |
 | --- | --- |
@@ -165,7 +165,7 @@ sshd -t                       # 语法校验, 无输出即通过
 systemctl reload sshd         # 重载配置, 不断开已有连接
 ```
 
-Ubuntu 22.04 之后 `/etc/ssh/sshd_config` 顶部有 `Include /etc/ssh/sshd_config.d/*.conf`，drop-in 里的同名项会覆盖主文件里的值。改了没生效时，先看这个目录。
+Ubuntu 22.04 之后 `/etc/ssh/sshd_config` 顶部有 `Include /etc/ssh/sshd_config.d/*.conf`，这个目录里单独放的小配置（drop-in）会覆盖主文件里的同名项。改了没生效时，先看这个目录。
 
 ## 常见问题
 

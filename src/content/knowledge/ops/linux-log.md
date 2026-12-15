@@ -43,7 +43,7 @@ graph TD
 
 ## journald
 
-使用 systemd 的发行版默认由 journald 收集。常用查询：
+大多数发行版用 systemd（启动与服务管理程序）管理服务，这些发行版默认由 journald 收集日志。常用查询：
 
 ```bash
 journalctl -u nginx --since "2026-11-22 09:00" --no-pager
@@ -59,7 +59,7 @@ journald 的日志默认持久化位置为 `/var/log/journal`；若目录不存�
 
 ## rsyslog 与文本日志
 
-rsyslog 按 `facility.severity` 规则分流日志。常见 facility 包括 `auth`、`cron`、`daemon`、`kern`、`local0` 至 `local7`；severity 从 `debug` 到 `emerg` 逐级升高。
+rsyslog 按 `facility.severity` 规则分流日志：facility 是日志来源类别，severity 是严重级别。常见 facility 包括 `auth`、`cron`、`daemon`、`kern`、`local0` 至 `local7`；severity 从 `debug` 到 `emerg` 逐级升高。
 
 ```conf
 # /etc/rsyslog.conf
@@ -127,7 +127,7 @@ awk '{print $1}' access.log | sort | uniq -c | sort -nr | head   # 按来源统�
 | --- | --- | --- |
 | `Permission denied` | 用户、权限位、路径 `x`、ACL、SELinux | 确认进程运行用户与目标文件权限 |
 | `No space left on device` | 磁盘容量或 inode 耗尽 | `df -h`、`df -i`、`du -sh` |
-| `Too many open files` | 文件句柄达到 `ulimit -n` | `ulimit -n`、`lsof -p <PID>` |
+| `Too many open files` | 文件句柄达到 `ulimit -n`（当前会话允许打开的文件数上限） | `ulimit -n`、`lsof -p <PID>` |
 | `Connection refused` | 端口未监听或被拒绝 | `ss -lntp`、防火墙规则 |
 | `Connection timed out` | 网络不可达、安全组、上游无响应 | `ping`、`traceroute`、`curl -v` |
 | `502 Bad Gateway` | 上游服务不可用或连接被重置 | 上游进程、端口、健康检查 |
@@ -156,7 +156,7 @@ flowchart TD
 
 - **级别明确**：`error` 记录需要人工介入的问题，`warn` 记录可恢复的异常，`info` 记录关键流程；
 - **结构化**：使用 JSON 或固定字段，至少包含时间、级别、服务名、请求 ID；
-- **可关联**：入口生成 trace ID，并在下游调用中透传；
+- **可关联**：入口生成 trace ID（一次请求的全局编号），并在下游调用中透传；
 - **脱敏**：不记录密码、token、身份证号与完整银行卡号；
 - **轮转与保留**：明确保留周期与磁盘上限，避免日志成为故障源。
 

@@ -33,7 +33,7 @@ sources:
 | 完整虚拟机 | 独立硬件抽象，有快照 | 分钟级 | 需要完整桌面、内核模块实验、多节点组网 |
 | 双系统 | 物理隔离 | 需重启切换 | 性能敏感场景，不作为学习首选 |
 
-WSL 2 与 WSL 1 的差别在于内核：WSL 1 是系统调用翻译层，WSL 2 是真正的 Linux 内核跑在 Hyper-V 虚拟化之上。凡是依赖内核行为的操作（`iptables`、`strace`、容器、`systemd`），只有在 WSL 2 下才成立。
+WSL 2 与 WSL 1 的差别在于内核：WSL 1 是系统调用翻译层，WSL 2 是真正的 Linux 内核跑在 Hyper-V（Windows 自带的虚拟机监控程序）之上。凡是依赖内核行为的操作（`iptables`、`strace`、容器、`systemd`），只有在 WSL 2 下才成立。
 
 ## 前提条件
 
@@ -136,7 +136,7 @@ wsl --set-version Ubuntu-24.04 2
 
 ## systemd
 
-新版 `wsl --install` 安装的 Ubuntu 已默认以 systemd 作为 PID 1。用 `systemctl status` 验证，能正常输出即无需配置。
+新版 `wsl --install` 安装的 Ubuntu 已默认以 systemd（Linux 的启动与服务管理程序）作为 PID 1（内核启动的第一个用户态进程）。用 `systemctl status` 验证，能正常输出即无需配置。
 
 若返回 `System has not been booted with systemd as init system (PID 1). Can't operate`，说明仍在用 WSL 自带的 init。处理方式要求 WSL 版本不低于 0.67.6（`wsl --version` 可查），然后在发行版内编辑 `/etc/wsl.conf`：
 
