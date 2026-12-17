@@ -238,6 +238,9 @@ export function ChatPanel({ article }: { article: ArticleContext | null }) {
         aria-expanded={open}
         aria-controls="lg-chat-dock"
       >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+          <path d="M10 3q1.5 8.5 10 10-8.5 1.5-10 10Q8.5 14.5 0 13 8.5 11.5 10 3ZM19 0q.7 4.3 5 5-4.3.7-5 5-.7-4.3-5-5 4.3-.7 5-5Z" />
+        </svg>
         {open ? '收起问答' : '问一问'}
       </button>
 

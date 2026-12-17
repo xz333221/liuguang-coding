@@ -8,8 +8,8 @@
     <circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.6"></circle>
     <path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
   </svg>
-  <span>搜索</span>
-  <kbd>⌘K</kbd>
+  <span>搜索知识点、面试题…</span>
+  <kbd>Ctrl K</kbd>
 </button>
 
 <div class="lg-search" data-search hidden>
@@ -47,6 +47,8 @@
   import { type SearchDoc, highlight, searchIndex } from '../../lib/search'
 
   const trigger = document.querySelector<HTMLButtonElement>('[data-search-open]')
+  const shortcut = trigger?.querySelector('kbd')
+  if (shortcut && /Mac|iPhone|iPad/.test(navigator.platform)) shortcut.textContent = '⌘ K'
   const root = document.querySelector<HTMLElement>('[data-search]')
   const input = root?.querySelector<HTMLInputElement>('[data-search-input]')
   const list = root?.querySelector<HTMLUListElement>('[data-search-list]')

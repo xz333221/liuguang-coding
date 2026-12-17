@@ -2,7 +2,7 @@
 import { AuthButton } from '../components/AuthButton'
 import { ChatPanel } from '../components/chat/ChatPanel.tsx'
 import ModelConfigDialog from '../components/chat/ModelConfigDialog.vue'
-import { Mark } from '../components/ui/Mark'
+import Icon from '../components/kb/Icon.astro'
 import Sidebar from '../components/kb/Sidebar.astro'
 import SearchPalette from '../components/kb/SearchPalette.astro'
 import SuggestionFab from '../components/kb/SuggestionFab.vue'
@@ -33,24 +33,32 @@ const year = new Date().getFullYear()
 ---
 
 <Base title={title} description={description} ogType={ogType} jsonLd={jsonLd}>
-  <header class="lg-header">
+  <header class="lg-header" data-home={page === 'home'}>
     <div class="lg-header-inner">
-      <a href={withBase()} class="lg-brand">
-        <Mark className="h-7 w-7" />
-        <span>流光 coding</span>
-        <span class="lg-brand-tag">知识库</span>
-      </a>
-
-      <div class="ml-auto flex items-center gap-4">
-        <SearchPalette />
-        <a href={withBase('glossary/')} class="lg-header-link hidden sm:inline">术语</a>
-        <button type="button" class="lg-header-link" data-chat-open>问答</button>
-        <a href={withBase('about/')} class="lg-header-link hidden sm:inline">关于</a>
+      <div class="kb-identity">
+        <button type="button" class="kb-menu" data-pane-toggle="left" aria-controls="kb-side-left" aria-label="切换分类导航">
+          <Icon name="menu" />
+        </button>
+        <a href={withBase()} class="lg-brand">
+          <img src={withBase('favicon.svg')} width="34" height="34" alt="" />
+          <span>流光 <b>coding</b></span>
+        </a>
+        <button type="button" class="kb-collapse" data-pane-toggle="left" aria-controls="kb-side-left" aria-label="切换分类导航" title="切换分类导航">
+          <Icon name="sidebar" />
+        </button>
+      </div>
+      <SearchPalette />
+      <div class="kb-actions">
+        <button type="button" class="lg-header-link kb-ask" data-chat-open aria-label="AI 问答" title="AI 问答">
+          <Icon name="sparkle" /><span>AI 问答</span>
+        </button>
+        {page === 'home' && <SuggestionFab client:only="vue" inline />}
+        <a href={withBase('about/')} class="lg-header-link">关于</a>
         <a
           href="https://blog.flowdash.cn/"
           target="_blank"
           rel="noreferrer noopener"
-          class="lg-header-link lg-header-ext hidden sm:inline-flex"
+          class="lg-header-link lg-header-ext"
         >
           博客
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -63,42 +71,19 @@ const year = new Date().getFullYear()
     </div>
   </header>
 
-  <div class="kb-shell mx-auto flex max-w-[1240px] gap-10 px-5 md:px-8">
-    <aside id="kb-side-left" class="hidden md:block">
-      <div class="sticky top-16 flex max-h-[calc(100dvh-4rem)] flex-col py-8">
-        <div class="kb-side-head">
-          <p class="text-[0.72rem] tracking-[0.08em] text-muted">知识分类</p>
-          <button
-            type="button"
-            class="kb-pane-btn"
-            data-pane-toggle="left"
-            aria-controls="kb-side-left"
-            aria-expanded="true"
-            aria-label="收起知识分类"
-            title="收起知识分类"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6" /></svg>
-          </button>
-        </div>
-        <div class="lg-scroll-slim min-h-0 flex-1 overflow-x-hidden overflow-y-auto" data-kb-nav-scroll>
-          <Sidebar current={category} currentTopic={topic} page={page} scope="d" />
-        </div>
+  <div class="kb-shell">
+    <aside id="kb-side-left" aria-label="知识库导航">
+      <div class="lg-scroll-slim" data-kb-nav-scroll>
+        <Sidebar current={category} currentTopic={topic} page={page} />
       </div>
     </aside>
 
-    <main id="main" class="min-w-0 flex-1 py-8 lg:py-10">
-      <details class="mb-8 rounded-[18px] border border-line bg-surface lg:hidden">
-        <summary class="cursor-pointer px-4 py-3 text-sm text-muted">分类导航</summary>
-        <div class="overflow-x-hidden border-t border-line px-2 py-2">
-          <Sidebar current={category} currentTopic={topic} page={page} scope="m" />
-        </div>
-      </details>
-
+    <main id="main" class="min-w-0 flex-1">
       <slot />
     </main>
   </div>
 
-  <footer class="mt-16 border-t border-line">
+  <footer class="border-t border-line bg-surface">
     <div
       class="mx-auto flex max-w-[1240px] flex-col gap-2 px-5 py-6 text-xs text-muted md:flex-row md:items-center md:gap-6 md:px-8"
     >
@@ -118,20 +103,8 @@ const year = new Date().getFullYear()
 
   <div class="kb-pane-mask" data-pane-mask hidden></div>
 
-  <button
-    type="button"
-    class="kb-pane-rail kb-pane-rail--left"
-    data-pane-toggle="left"
-    aria-controls="kb-side-left"
-    aria-expanded="false"
-    aria-label="展开知识分类"
-    title="展开知识分类"
-  >
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6" /></svg>
-  </button>
-
   <ChatPanel client:only="react" article={article} />
-  <SuggestionFab client:only="vue" article-title={article?.title ?? ''} />
+  {page !== 'home' && <SuggestionFab client:only="vue" article-title={article?.title ?? ''} />}
   <ModelConfigDialog client:only="vue" />
 
   <script>
@@ -152,7 +125,7 @@ const year = new Date().getFullYear()
   </script>
 
   <script>
-    // 左右两栏的展开/收起：桌面折叠改宽度，窄屏右侧变成抽屉
+    // 窄屏两侧导航共用遮罩，同一时间只开一个抽屉。
     const PANE_KEY = 'flowlight-kb-panes-v1'
     const PANE_DEFAULTS = {
       mobile: { left: 'closed', right: 'closed' },
@@ -181,11 +154,22 @@ const year = new Date().getFullYear()
         btn.classList.toggle('is-pane-on', open)
       }
       const mask = document.querySelector<HTMLElement>('[data-pane-mask]')
-      if (mask) mask.hidden = !(innerWidth < 1024 && paneIsOpen('right'))
+      const left = paneIsOpen('left')
+      document.getElementById('kb-side-left')?.toggleAttribute('inert', !left)
+      const drawerOpen = (innerWidth < 1024 && paneIsOpen('right') && !!document.getElementById('kb-side-right')) ||
+        (innerWidth < 768 && left)
+      if (mask) mask.hidden = !drawerOpen
     }
 
     function setPane(pane: string, open: boolean) {
       const bucket = paneBucket()
+      if (bucket === 'mobile') {
+        const data = document.documentElement.dataset
+        data[paneAttr(pane)] = open ? 'open' : 'closed'
+        if (open) data[pane === 'left' ? 'kbRight' : 'kbLeft'] = 'closed'
+        syncPanes()
+        return
+      }
       const all = readPanes()
       all[bucket] = { ...(all[bucket] || PANE_DEFAULTS[bucket]), [pane]: open ? 'open' : 'closed' }
       try {
@@ -203,14 +187,23 @@ const year = new Date().getFullYear()
         setPane(pane, !paneIsOpen(pane))
       })
     }
-    document.querySelector('[data-pane-mask]')?.addEventListener('click', () => setPane('right', false))
+    function closeDrawer() {
+      if (innerWidth < 768 && paneIsOpen('left')) {
+        setPane('left', false)
+        document.querySelector<HTMLButtonElement>('.kb-menu')?.focus()
+      } else if (innerWidth < 1024 && paneIsOpen('right')) setPane('right', false)
+    }
+    document.querySelector('[data-pane-mask]')?.addEventListener('click', closeDrawer)
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !document.documentElement.classList.contains('lg-search-open')) closeDrawer()
+    })
 
     let lastPaneBucket = paneBucket()
     addEventListener('resize', () => {
       const bucket = paneBucket()
       if (bucket === lastPaneBucket) return
       lastPaneBucket = bucket
-      const state = readPanes()[bucket] || PANE_DEFAULTS[bucket]
+      const state = bucket === 'mobile' ? PANE_DEFAULTS.mobile : readPanes()[bucket] || PANE_DEFAULTS[bucket]
       document.documentElement.dataset.kbLeft = state.left
       document.documentElement.dataset.kbRight = state.right
       syncPanes()

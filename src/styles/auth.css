@@ -1,6 +1,4 @@
-/* 登录 / 注册弹窗。
-   刻意避开"圆角卡片 + 单 border"的样子:直角,双线框(一道实线 + 一圈错位描边),
-   配上等宽字体的标题栏,整体往终端窗口的气质上靠。控件仍按全站规则用胶囊。 */
+/* 登录 / 注册弹窗 */
 
 .lg-auth-modal {
   position: fixed;
@@ -15,12 +13,10 @@
 .lg-auth-card {
   width: min(25rem, 100%);
   background: var(--surface);
-  /* 双线框:外圈错开 4px 的第二道线,直角 */
-  border: 1px solid var(--line-strong);
-  box-shadow:
-    0 0 0 4px var(--canvas),
-    0 0 0 5px var(--line),
-    0 24px 60px -24px rgb(0 0 0 / 0.6);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgb(21 23 54 / 0.22);
 }
 
 .lg-auth-head {
@@ -162,21 +158,21 @@
   text-underline-offset: 2px;
 }
 
-/* 页头上的登录入口:和术语那些链接一个气质,只是它要点出弹窗 */
 .lg-auth-entry {
-  padding: 0.3rem 0.85rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  color: var(--ink);
-  font-size: 0.82rem;
-  max-width: 9rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  padding: 0.47rem 1.12rem;
+  border-radius: 9px;
+  color: var(--on-accent);
+  background: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 550;
   white-space: nowrap;
-  transition: border-color 0.18s, color 0.18s;
+  transition: filter 0.18s;
+}
+
+@media (max-width: 767px) {
+  .lg-auth-entry { padding-inline: 0.75rem; }
 }
 
 .lg-auth-entry:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  filter: brightness(1.1);
 }

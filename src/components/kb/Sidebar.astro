@@ -5,10 +5,12 @@ import { countQuestions, interviewCategories, totalInterviewQuestions } from '..
 import {
   countByCategory,
   getTopics,
+  withBase,
   glossaryPath,
   interviewCategoryPath,
   interviewPath,
 } from '../../lib/content'
+import Icon from './Icon.astro'
 import SidebarNode from './SidebarNode.astro'
 
 interface Props {
@@ -18,11 +20,9 @@ interface Props {
   currentTopic?: string
   /** 不在分类树里的独立页面(glossary / interview 及其分类页) */
   page?: string
-  /** 桌面 aside 与移动 details 各渲染一份,DOM id 用它区分 */
-  scope: string
 }
 
-const { current, currentTopic, page, scope } = Astro.props
+const { current, currentTopic, page } = Astro.props
 const topics = await getTopics()
 const counts = countByCategory(topics)
 const roots = catalog.filter((item) => item.status !== 'hidden')
@@ -30,10 +30,14 @@ const roots = catalog.filter((item) => item.status !== 'hidden')
 const openPath = new Set(current ? [...pathOf(current).map((item) => item.id), current] : [])
 // 面试题不在 catalog 里,自己算开合:正在看面试题时展开
 const interviewOpen = page?.startsWith('interview') ?? false
-const interviewPanelId = `lg-nav-${scope}-interview`
+const interviewPanelId = 'lg-nav-interview'
 ---
 
-<nav aria-label="分类导航" class="flex flex-col gap-0.5">
+<nav aria-label="分类导航" class="kb-nav">
+  <a class="lg-nav-item kb-home" href={withBase()} data-active={page === 'home'}>
+    <Icon name="home" /> 知识库首页
+  </a>
+  <p class="kb-nav-label">知识分类</p>
   {
     roots.map((root) => (
       <SidebarNode
@@ -43,24 +47,24 @@ const interviewPanelId = `lg-nav-${scope}-interview`
         current={current}
         currentTopic={currentTopic}
         openPath={openPath}
-        scope={scope}
       />
     ))
   }
 
-  <!-- 术语表不属于任何分类,单独挂在导航末尾 -->
+  <p class="kb-nav-label">学习工具</p>
   <a
     href={glossaryPath()}
-    class="lg-nav-item mt-3 border-t border-line pt-3"
+    class="lg-nav-item kb-tool"
     data-active={page === 'glossary'}
   >
+    <Icon name="glossary" />
     <span class="min-w-0 flex-1 truncate">术语表</span>
     <span class="lg-nav-count">{terms.length}</span>
   </a>
 
   <!-- 面试题按方向分组,复用章节树那套折叠结构与记忆 -->
   <div
-    class="lg-nav-branch mt-1"
+    class="lg-nav-branch"
     data-nav-node="interview"
     data-nav-path={interviewOpen}
     data-open={interviewOpen}
@@ -94,6 +98,7 @@ const interviewPanelId = `lg-nav-${scope}-interview`
         data-active={page === 'interview'}
         title="面试题"
       >
+        <Icon name="interview" />
         <span class="min-w-0 flex-1 truncate">面试题</span>
         <span class="lg-nav-count">{totalInterviewQuestions()}</span>
       </a>
@@ -165,10 +170,7 @@ const interviewPanelId = `lg-nav-${scope}-interview`
     if (!branch || !id) return
 
     const open = branch.dataset.open !== 'true'
-    // 同一页有两份侧栏,同一个节点要一起开合
-    for (const other of branches) {
-      if (other.dataset.navNode === id) setOpen(other, open)
-    }
+    setOpen(branch, open)
     stored[id] = open
     try {
       localStorage.setItem(KEY, JSON.stringify(stored))
@@ -181,20 +183,14 @@ const interviewPanelId = `lg-nav-${scope}-interview`
   // 在下面很远,只能自己往回翻。加载后把当前高亮那一行摆到侧栏上部
   // 三分之一处:位置固定,前后翻文章时目录不会忽上忽下。
   function revealActive() {
-    // 同一页有两份侧栏,各自定位;同一个节点既是章节又是文章时会有两条
-    // 高亮行,取最靠后的那条 = 最深的那个,也就是正在读的文章
-    const targets = new Map<HTMLElement, HTMLElement>()
-    for (const item of document.querySelectorAll<HTMLElement>('.lg-nav-item[data-active="true"]')) {
-      const box = item.closest<HTMLElement>('[data-kb-nav-scroll]')
-      if (box) targets.set(box, item)
-    }
-    for (const [box, item] of targets) {
-      // 侧栏收起时宽高为 0,这时滚了也白滚,等展开后再补一次
-      if (!box.clientWidth || !box.clientHeight) continue
-      const top = item.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop
-      const slack = Math.max(0, (box.clientHeight - item.offsetHeight) * 0.34)
-      box.scrollTop = Math.max(0, top - slack)
-    }
+    const box = document.querySelector<HTMLElement>('[data-kb-nav-scroll]')
+    if (!box?.clientWidth || !box.clientHeight) return
+    const active = box.querySelectorAll<HTMLElement>('.lg-nav-item[data-active="true"]')
+    const item = active[active.length - 1]
+    if (!item) return
+    const top = item.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop
+    const slack = Math.max(0, (box.clientHeight - item.offsetHeight) * 0.34)
+    box.scrollTop = Math.max(0, top - slack)
   }
 
   revealActive()

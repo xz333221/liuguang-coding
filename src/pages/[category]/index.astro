@@ -3,7 +3,7 @@ import Breadcrumbs from '../../components/kb/Breadcrumbs.astro'
 import CategoryCard from '../../components/kb/CategoryCard.astro'
 import ResourceList from '../../components/kb/ResourceList.astro'
 import TopicRow from '../../components/kb/TopicRow.astro'
-import { findCategory, outlineNumber, pathOf, visibleCategories } from '../../data/catalog'
+import { directionSummaries, findCategory, outlineNumber, pathOf, visibleCategories } from '../../data/catalog'
 import { resourcesOf } from '../../data/resources'
 import {
   categoryPath,
@@ -15,6 +15,7 @@ import {
   getTopics,
   topicPath,
   topicsUnder,
+  withBase,
 } from '../../lib/content'
 import DocsLayout from '../../layouts/DocsLayout.astro'
 
@@ -66,16 +67,19 @@ const description = meta.intro ?? `${meta.name} —— 流光 coding 知识库`
 >
   <Breadcrumbs categoryId={meta.id} categoryName={meta.name} />
 
-  <h1 class="text-[1.75rem] leading-[1.3] font-medium tracking-tight md:text-[2rem]">
+  <h1 class="flex items-center gap-3 text-[1.75rem] leading-[1.3] tracking-tight md:text-[2rem]">
+    {directionSummaries[meta.id] && (
+      <img src={withBase(`directions/${meta.id}.png`)} width="48" height="48" alt="" style="image-rendering: pixelated" />
+    )}
     {outlineNumber(meta.id) ? `${outlineNumber(meta.id)} ${meta.name}` : meta.name}
   </h1>
-  {meta.intro ? <p class="mt-4 max-w-[34em] text-[0.95rem] leading-relaxed text-muted">{meta.intro}</p> : null}
+  {meta.intro ? <p class="mt-4 max-w-[48em] text-[0.95rem] leading-loose text-muted">{meta.intro}</p> : null}
   {meta.status === 'soon' || count === 0 ? <span class="lg-badge mt-4 inline-block">筹备中</span> : null}
 
   {
     children.length > 0 ? (
       <section class="mt-10">
-        <h2 class="text-sm text-muted">{childHeading}</h2>
+        <h2 class="text-sm text-muted">{childHeading} <span class="ml-2 text-sm font-normal text-muted">共 {count} 个知识点</span></h2>
         <div class="mt-4 grid gap-4 sm:grid-cols-2">
           {children.map((child) => (
             <CategoryCard

@@ -127,6 +127,16 @@ export const catalog: Category[] = [
   },
 ]
 
+// 首页卡片摘要，与 public/directions 下的同名像素图标配套。
+export const directionSummaries: Record<string, string> = {
+  frontend: 'HTML、CSS、JavaScript 与框架',
+  collab: 'Git 版本控制、分支与团队协作',
+  backend: 'Python、Java 与服务端开发',
+  ops: 'Linux、网络、容器与自动化部署',
+  bigdata: '数据仓库、批处理与实时计算',
+  ai: '大模型、提示词与 AI 应用开发',
+}
+
 /** 扁平化后的分类(不含 hidden),父在前、子紧跟其后 */
 // catalog 是常量,而构建期它会被调用上万次(每篇文章排序的比较里都要查分类)。
 // 扁平结果与 id 索引都只算一次;传了子树(如 subtreeIds)才现算。

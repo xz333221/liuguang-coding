@@ -30,24 +30,16 @@ const fullscreen = ref(false)
 const interactive = ref(false)
 
 function applyTheme() {
-  const light = document.documentElement.dataset.theme === 'light'
-  theme.value = light
-    ? {
-        bgColor: '#f6f4f1',
-        rootBg: '#e9a23b',
-        rootText: '#1a1408',
-        branchBg: '#f1eee9',
-        branchText: '#1a1815',
-        lineColor: '#cfc8bf',
-      }
-    : {
-        bgColor: '#0b0a09',
-        rootBg: '#e9a23b',
-        rootText: '#1a1408',
-        branchBg: '#1c1917',
-        branchText: '#f5f2ee',
-        lineColor: '#3b352e',
-      }
+  const styles = getComputedStyle(document.documentElement)
+  const color = (token: string) => styles.getPropertyValue(token).trim()
+  theme.value = {
+    bgColor: color('--surface'),
+    rootBg: color('--accent'),
+    rootText: color('--on-accent'),
+    branchBg: color('--panel'),
+    branchText: color('--ink'),
+    lineColor: color('--line-strong'),
+  }
 }
 
 /** 把整张图缩放进可视区。库不会在数据就绪后自动做这件事,大图会被裁掉。 */

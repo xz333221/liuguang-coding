@@ -1,0 +1,33 @@
+---
+import home from '@phosphor-icons/core/assets/regular/house.svg?raw'
+import frontend from '@phosphor-icons/core/assets/regular/browser.svg?raw'
+import backend from '@phosphor-icons/core/assets/regular/hard-drives.svg?raw'
+import collab from '@phosphor-icons/core/assets/regular/git-branch.svg?raw'
+import ops from '@phosphor-icons/core/assets/regular/terminal-window.svg?raw'
+import bigdata from '@phosphor-icons/core/assets/regular/database.svg?raw'
+import ai from '@phosphor-icons/core/assets/regular/robot.svg?raw'
+import glossary from '@phosphor-icons/core/assets/regular/book-open.svg?raw'
+import interview from '@phosphor-icons/core/assets/regular/exam.svg?raw'
+import sparkle from '@phosphor-icons/core/assets/regular/sparkle.svg?raw'
+import sidebar from '@phosphor-icons/core/assets/regular/sidebar-simple.svg?raw'
+import menu from '@phosphor-icons/core/assets/regular/list.svg?raw'
+import grid from '@phosphor-icons/core/assets/regular/squares-four.svg?raw'
+import rows from '@phosphor-icons/core/assets/regular/rows.svg?raw'
+import arrow from '@phosphor-icons/core/assets/regular/arrow-right.svg?raw'
+import play from '@phosphor-icons/core/assets/regular/play-circle.svg?raw'
+import tree from '@phosphor-icons/core/assets/regular/tree-structure.svg?raw'
+import replay from '@phosphor-icons/core/assets/regular/arrow-clockwise.svg?raw'
+import sliders from '@phosphor-icons/core/assets/regular/sliders-horizontal.svg?raw'
+import file from '@phosphor-icons/core/assets/regular/file-text.svg?raw'
+import clock from '@phosphor-icons/core/assets/regular/clock-counter-clockwise.svg?raw'
+import books from '@phosphor-icons/core/assets/regular/books.svg?raw'
+
+interface Props {
+  name: string
+}
+const icons: Record<string, string> = {
+  home, frontend, backend, collab, ops, bigdata, ai, glossary, interview, sparkle, sidebar,
+  menu, grid, rows, arrow, play, tree, replay, sliders, file, clock, books,
+}
+---
+<span class="kb-icon" aria-hidden="true" set:html={icons[Astro.props.name] ?? books} />

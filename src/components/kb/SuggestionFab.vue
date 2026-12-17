@@ -10,7 +10,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
  * 问答面板展开时会整体左移(见 kb.css 的 .lg-chat-fab[data-open='true']),
  * 所以这里不写死坐标,用 MutationObserver 盯着它的位置动态校准。
  */
-const props = defineProps<{ articleTitle?: string }>()
+const props = defineProps<{ articleTitle?: string; inline?: boolean }>()
 
 type Phase = 'idle' | 'submitting' | 'success' | 'error'
 type Kind = 'content-fix' | 'suggest' | 'other'
@@ -147,13 +147,14 @@ async function submit() {
 
 let observer: MutationObserver | undefined
 onMounted(() => {
+  document.addEventListener('keydown', onKeydown)
+  if (props.inline) return
   // .lg-chat-fab 是 React 岛(client:only),挂载时序不保证在它之前/之后:
   // 盯住整棵 DOM 的增删和 data-open 变化,出现、移动、开合都跟着校准。
   observer = new MutationObserver(queuePosition)
   observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-open'] })
   window.addEventListener('resize', queuePosition)
   queuePosition()
-  document.addEventListener('keydown', onKeydown)
 })
 onBeforeUnmount(() => {
   observer?.disconnect()
@@ -167,12 +168,17 @@ onBeforeUnmount(() => {
   <button
     ref="fabEl"
     type="button"
-    class="lg-suggest-fab"
+    :class="inline ? 'lg-header-link kb-feedback' : 'lg-suggest-fab'"
+    aria-label="提建议"
+    title="提建议"
     aria-haspopup="dialog"
     :aria-expanded="open"
     @click="toggle"
   >
-    提建议
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 18H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-9l-6 4zM7 9h10M7 13h6" />
+    </svg>
+    <span>提建议</span>
   </button>
 
   <div v-if="open" class="lg-suggest-panel" role="dialog" aria-label="提建议">

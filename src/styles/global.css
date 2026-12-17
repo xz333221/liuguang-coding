@@ -7,13 +7,7 @@
 /*
   流光 coding · 设计令牌
   ---------------------------------------------------------------
-  审美方向:dark tech / 终端微光。单一强调色 = 琥珀色(品牌里的"光"),
-  中性色统一偏暖,不混冷暖两套灰。深浅两套主题共用同一批语义变量,
-  组件里只写 bg-canvas / text-ink / border-line 这类语义类名,不写死颜色。
-
-  圆角规则(全站统一,不要临场发挥):
-    交互控件(按钮 / 输入框 / 开关) = 胶囊 full
-    容器(卡片 / 图片 / 面板)      = 18px
+  浅色和深色共用语义变量，交互状态使用紫色。
 */
 @theme inline {
   --color-canvas: var(--canvas);
@@ -38,17 +32,17 @@
 :root,
 [data-theme='dark'] {
   color-scheme: dark;
-  --canvas: #0b0a09;
-  --surface: #141210;
-  --panel: #1c1917;
-  --line: #2a2622;
-  --line-strong: #3b352e;
-  --ink: #f5f2ee;
-  --muted: #a9a29a;
-  --accent: #e9a23b;
-  --on-accent: #1a1408;
-  --highlight: #f2b75e;
-  --accent-soft: rgb(233 162 59 / 0.12);
+  --canvas: #12131d;
+  --surface: #1b1d2b;
+  --panel: #25283b;
+  --line: #303347;
+  --line-strong: #484d68;
+  --ink: #f1f2ff;
+  --muted: #a8adc5;
+  --accent: #ad9bff;
+  --on-accent: #171231;
+  --highlight: #c2b5ff;
+  --accent-soft: rgb(155 134 255 / 0.16);
   /* 图解里「错误 / 警告」用的一次性颜色,和强调色分开,免得对错看着一样重 */
   --wrong: #d9684d;
   --scrim: rgb(11 10 9 / 0.72);
@@ -67,17 +61,17 @@
 
 [data-theme='light'] {
   color-scheme: light;
-  --canvas: #f6f4f1;
-  --surface: #fbfaf8;
-  --panel: #f1eee9;
-  --line: #e2ddd6;
-  --line-strong: #cfc8bf;
-  --ink: #1a1815;
-  --muted: #6b645c;
-  --accent: #e9a23b;
-  --on-accent: #1a1408;
-  --highlight: #8a5510;
-  --accent-soft: rgb(233 162 59 / 0.16);
+  --canvas: #f7f8fc;
+  --surface: #ffffff;
+  --panel: #f0f2fa;
+  --line: #e5e7f0;
+  --line-strong: #cbd0e0;
+  --ink: #202439;
+  --muted: #656d84;
+  --accent: #694ced;
+  --on-accent: #ffffff;
+  --highlight: #5c40d9;
+  --accent-soft: #eeebff;
   --wrong: #b8412c;
   --scrim: rgb(26 24 21 / 0.55);
   /* 编辑器 token 色:对齐 Shiki 的 github-light-default */
@@ -103,7 +97,7 @@
     background-color: var(--canvas);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-synthesis-weight: none;
+    font-synthesis-weight: auto;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -117,6 +111,8 @@
     background-color: var(--accent);
     color: var(--on-accent);
   }
+
+  button:enabled { cursor: pointer; }
 
   :where(a, button, input, textarea, [tabindex]):focus-visible {
     outline: 2px solid var(--accent);
@@ -210,11 +206,6 @@
   background-size: 14px 14px;
 }
 
-/* 全屏颗粒:固定在顶层、不接收指针事件,不放在滚动容器里 */
-.lg-grain {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.55'/></svg>");
-  opacity: 0.035;
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {
