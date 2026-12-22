@@ -125,9 +125,9 @@ function editorHtml(mode: PlaygroundMode, sources: Sources): string {
  */
 function outHtml(mode: PlaygroundMode): string {
   if (mode === 'html') {
-    return `<div class="lg-pg-out" data-pg-out><div class="lg-pg-out-bar"><span>预览</span><button type="button" class="lg-pg-out-run" data-pg-run>运行</button></div><div class="lg-pg-frame" data-pg-frame></div><div class="lg-pg-log" data-pg-log aria-live="polite" hidden></div></div>`
+    return `<div class="lg-pg-out lg-pg-out--browser" data-pg-out><div class="lg-pg-out-bar"><span class="lg-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lg-pg-browser-address"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>预览 · 实时更新</span></span><button type="button" class="lg-pg-out-run" data-pg-run><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>运行</button></div><div class="lg-pg-frame" data-pg-frame></div><div class="lg-pg-log" data-pg-log aria-live="polite" hidden></div></div>`
   }
-  return `<div class="lg-pg-out" data-pg-out hidden><div class="lg-pg-out-bar"><span>输出</span><button type="button" class="lg-pg-clear" data-pg-clear>清空</button></div><div class="lg-pg-frame" data-pg-frame hidden></div><div class="lg-pg-log" data-pg-log aria-live="polite"></div></div>`
+  return `<div class="lg-pg-out lg-pg-out--console" data-pg-out hidden><div class="lg-pg-out-bar"><span class="lg-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lg-pg-out-title">Console</span><span class="lg-pg-gap"></span><button type="button" class="lg-pg-clear" data-pg-clear>清空</button></div><div class="lg-pg-frame" data-pg-frame hidden></div><div class="lg-pg-log" data-pg-log aria-live="polite"></div></div>`
 }
 
 /** html 的预览已经跟随编辑实时更新,顶部只留「重置 / 编辑」,不再放第二个「运行」 */

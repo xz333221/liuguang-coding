@@ -38,7 +38,15 @@ function bind(root: HTMLElement) {
     const line = document.createElement('div')
     line.className = 'lg-terminal-line'
     line.dataset.kind = kind
-    line.textContent = text
+    if (kind === 'cmd') {
+      // 把 $ 提示符单独包一层,和示例会话的着色保持一致
+      const ps = document.createElement('span')
+      ps.className = 'lg-terminal-ps'
+      ps.textContent = '$'
+      line.append(ps, ` ${text.replace(/^\$\s+/, '')}`)
+    } else {
+      line.textContent = text
+    }
     logBox.appendChild(line)
   }
 

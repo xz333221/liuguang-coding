@@ -57,6 +57,20 @@
   --code-property: #79c0ff;
   --code-tag: #7ee787;
   --code-attr: #79c0ff;
+
+  /* 模拟终端 / 控制台窗口:刻意不跟随浅色主题,dark terminal 才是它们的常态 */
+  --win-bg: #0c0e15;
+  --win-chrome: #151823;
+  --win-chrome-hi: #1c2030;
+  --win-foot: #10131c;
+  --win-line: #262b3b;
+  --win-ink: #e9ecf6;
+  --win-muted: #8d95ab;
+  --win-dim: #727a90;
+  --win-green: #7ee787;
+  --win-amber: #f0b86e;
+  --win-red: #ff7b72;
+  --win-purple: #c2b5ff;
 }
 
 [data-theme='light'] {

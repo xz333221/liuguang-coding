@@ -81,7 +81,7 @@ export function terminalHtml(options: TerminalOptions): string {
         .split('\n')
         .map((line) =>
           line.startsWith('$ ')
-            ? `<span class="lg-terminal-seed-cmd">${escapeText(line)}</span>`
+            ? `<span class="lg-terminal-seed-cmd"><span class="lg-terminal-ps">$</span> ${escapeText(line.slice(2))}</span>`
             : escapeText(line),
         )
         .join('\n')}</div>`
@@ -95,7 +95,7 @@ export function terminalHtml(options: TerminalOptions): string {
     .join('')
 
   return `<div class="lg-terminal" data-term>
-<div class="lg-terminal-bar"><span class="lg-terminal-tag">Terminal</span><span class="lg-terminal-warn">模拟终端 · 输出为示例，真实环境以你自己的为准</span><button type="button" class="lg-terminal-clear" data-term-clear>清屏</button></div>
+<div class="lg-terminal-bar"><span class="lg-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lg-terminal-tag">Terminal</span><span class="lg-terminal-warn" title="模拟终端 · 输出为示例，真实环境以你自己的为准">模拟终端 · 输出为示例，真实环境以你自己的为准</span><button type="button" class="lg-terminal-clear" data-term-clear>清屏</button></div>
 <div class="lg-terminal-screen" data-term-screen>
 ${seedHtml}<div class="lg-terminal-log" data-term-log aria-live="polite"></div>
 <div class="lg-terminal-prompt" data-term-prompt><span class="lg-terminal-ps" aria-hidden="true">$</span><input class="lg-terminal-input" data-term-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="输入命令" placeholder="输入下方列出的命令，回车回放"></div>

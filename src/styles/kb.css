@@ -2740,20 +2740,120 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
   display: none;
 }
 
+/* 窗口左上角的红黄绿圆点:终端与浏览器窗口共用 */
+.lg-window-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  flex: none;
+}
+
+.lg-window-dots i {
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.16);
+}
+
+.lg-window-dots i:nth-child(2) {
+  background: #febc2e;
+}
+
+.lg-window-dots i:nth-child(3) {
+  background: #28c840;
+}
+
+/* 输出区做成独立窗口:html 是浏览器窗口,js / python 是深色控制台窗口 */
 .lg-pg-out {
-  border-top: 1px solid var(--line);
+  margin-top: 0.9rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
   background: var(--surface);
+  box-shadow: 0 20px 45px -32px rgb(0 0 0 / 0.6);
+}
+
+[data-theme='light'] .lg-pg-out {
+  box-shadow: 0 20px 42px -30px rgb(32 36 57 / 0.32);
 }
 
 .lg-pg-out-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0.4rem 0.9rem;
+  gap: 0.55rem;
+  padding: 0.5rem 0.75rem;
   color: var(--muted);
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+/* 浏览器窗口的顶栏:圆点 + 地址条 + 右侧「运行」 */
+.lg-pg-out--browser .lg-pg-out-bar {
+  background: linear-gradient(180deg, var(--panel), color-mix(in srgb, var(--panel) 80%, var(--canvas)));
+  border-bottom: 1px solid var(--line);
+}
+
+.lg-pg-browser-address {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 1;
+  min-width: 0;
+  height: 1.65rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--canvas);
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.lg-pg-browser-address svg {
+  flex: none;
+  width: 0.78rem;
+  height: 0.78rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+
+.lg-pg-browser-address span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* html 预览工具条里的「运行」:用当前代码重跑一次 */
+.lg-pg-out-run {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: none;
+  height: 1.65rem;
+  padding: 0 0.72rem 0 0.58rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.2s;
+}
+
+.lg-pg-out-run svg {
+  width: 0.72rem;
+  height: 0.72rem;
+  fill: currentColor;
+}
+
+.lg-pg-out-run:hover {
+  filter: brightness(1.06);
+}
+
+.lg-pg-out-run:active {
+  transform: scale(0.97);
 }
 
 /* html 的顶部工具条没有说明文案,留一个弹性空位把操作推到右边 */
@@ -2761,41 +2861,12 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
   flex: 1;
 }
 
-/* html 预览工具条:左边「预览」,右边「运行」(用当前代码重跑一次) */
-.lg-pg-out-run {
-  padding: 0.12rem 0.62rem;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 0.68rem;
-  letter-spacing: 0;
-  text-transform: none;
-  cursor: pointer;
-  transition: filter 0.2s;
-}
-
-.lg-pg-out-run:hover {
-  filter: brightness(1.06);
-}
-
-.lg-pg-clear {
-  color: var(--muted);
-  font-size: 0.7rem;
-  cursor: pointer;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.lg-pg-clear:hover {
-  color: var(--ink);
-}
-
 .lg-pg-frame[hidden] {
   display: none;
 }
 
 .lg-pg-frame {
-  border-bottom: 1px solid var(--line);
+  background: var(--canvas);
 }
 
 .lg-pg-iframe {
@@ -2805,13 +2876,73 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
   background: var(--canvas);
 }
 
+/* 控制台窗口:和模拟终端同一套深色语言,输出不再是一块浅色附件 */
+.lg-pg-out--console {
+  border-color: var(--win-line);
+  background: var(--win-bg);
+  color-scheme: dark;
+  box-shadow:
+    0 24px 60px -38px rgb(0 0 0 / 0.9),
+    0 8px 22px -18px rgb(0 0 0 / 0.65);
+}
+
+[data-theme='light'] .lg-pg-out--console {
+  box-shadow:
+    0 26px 55px -32px rgb(29 32 54 / 0.42),
+    0 6px 16px -12px rgb(29 32 54 / 0.22);
+}
+
+.lg-pg-out--console .lg-pg-out-bar {
+  padding: 0.55rem 0.85rem;
+  background: linear-gradient(180deg, var(--win-chrome-hi), var(--win-chrome));
+  border-bottom: 1px solid var(--win-line);
+  color: var(--win-muted);
+}
+
+.lg-pg-out-title {
+  color: var(--win-ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.lg-pg-clear {
+  padding: 0.12rem 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--win-muted);
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.lg-pg-clear:hover {
+  color: var(--win-ink);
+  background: rgb(255 255 255 / 0.07);
+}
+
 .lg-pg-log {
   max-height: 15rem;
   overflow: auto;
-  padding: 0.15rem 0.95rem 0.8rem;
+  padding: 0.6rem 0.95rem 0.75rem;
+  color: #cdd4e4;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   line-height: 1.65;
+  scrollbar-width: thin;
+  scrollbar-color: var(--win-line) transparent;
+}
+
+.lg-pg-out--console .lg-pg-log {
+  min-height: 2.4rem;
+}
+
+.lg-pg-out--browser .lg-pg-log {
+  border-top: 1px solid var(--win-line);
+  background: var(--win-bg);
 }
 
 .lg-pg-line {
@@ -2821,15 +2952,15 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
 }
 
 .lg-pg-line[data-kind='warn'] {
-  color: var(--highlight);
+  color: var(--win-amber);
 }
 
 .lg-pg-line[data-kind='error'] {
-  color: var(--wrong);
+  color: var(--win-red);
 }
 
 .lg-pg-line[data-kind='muted'] {
-  color: var(--muted);
+  color: var(--win-dim);
 }
 
 /* ---------- 运行结果 + 逐步推演 ----------
@@ -3019,54 +3150,102 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
 }
 
 /* ---------- 模拟终端 ----------
-   同样用工具条 + 背景分区;顶部那行说明是固定的,避免读者把它当真终端。 */
+   用 CSS 画成桌面终端窗口:标题栏 + 红黄绿圆点 + 常驻深色屏幕 + 底部命令条。
+   顶部那行说明是固定的,避免读者把它当真终端。 */
 .lg-terminal {
   margin: 1.5rem 0;
-  background: var(--canvas);
+  overflow: hidden;
+  border: 1px solid var(--win-line);
+  border-radius: 18px;
+  background: var(--win-bg);
+  color: var(--win-ink);
+  color-scheme: dark;
+  box-shadow:
+    0 24px 60px -38px rgb(0 0 0 / 0.9),
+    0 8px 22px -18px rgb(0 0 0 / 0.65);
+}
+
+[data-theme='light'] .lg-terminal {
+  box-shadow:
+    0 26px 55px -32px rgb(29 32 54 / 0.42),
+    0 6px 16px -12px rgb(29 32 54 / 0.22);
 }
 
 .lg-terminal-bar {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.45rem 0.85rem 0.45rem 0.95rem;
-  background: var(--panel);
-  box-shadow: inset 3px 0 0 var(--accent);
-  font-size: 0.74rem;
+  gap: 0.6rem;
+  padding: 0.55rem 0.85rem;
+  background: linear-gradient(180deg, var(--win-chrome-hi), var(--win-chrome));
+  border-bottom: 1px solid var(--win-line);
+  font-size: 0.72rem;
+  color: var(--win-muted);
 }
 
 .lg-terminal-tag {
-  color: var(--ink);
+  flex: none;
+  color: var(--win-ink);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  opacity: 0.82;
 }
 
 .lg-terminal-warn {
   flex: 1;
   min-width: 0;
-  color: var(--highlight);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--win-muted);
+  font-size: 0.68rem;
 }
 
 .lg-terminal-clear {
   flex-shrink: 0;
-  color: var(--muted);
-  font-size: 0.7rem;
+  padding: 0.12rem 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--win-muted);
+  font-size: 0.68rem;
   cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
 }
 
 .lg-terminal-clear:hover {
-  color: var(--ink);
+  color: var(--win-ink);
+  background: rgb(255 255 255 / 0.07);
 }
 
 .lg-terminal-screen {
   max-height: 22rem;
   overflow: auto;
-  padding: 0.95rem 1.05rem 0.85rem;
+  padding: 1rem 1.15rem 0.9rem;
+  background:
+    radial-gradient(110% 130% at 100% 0%, rgb(173 155 255 / 0.08), transparent 44%),
+    var(--win-bg);
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   line-height: 1.75;
+  scrollbar-width: thin;
+  scrollbar-color: var(--win-line) transparent;
+}
+
+.lg-terminal-screen::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.lg-terminal-screen::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--win-line);
+}
+
+.lg-terminal-screen ::selection {
+  background: rgb(173 155 255 / 0.32);
+  color: #fff;
 }
 
 .lg-terminal-seed,
@@ -3076,27 +3255,39 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
 }
 
 .lg-terminal-seed {
-  color: var(--muted);
+  color: var(--win-muted);
 }
 
 .lg-terminal-seed-cmd {
-  color: var(--ink);
+  color: var(--win-ink);
+}
+
+.lg-terminal-log:not(:empty) {
+  margin-top: 0.4rem;
+}
+
+.lg-terminal-line {
+  padding: 1px 0;
 }
 
 .lg-terminal-line[data-kind='cmd'] {
-  color: var(--ink);
+  color: var(--win-ink);
+}
+
+.lg-terminal-line[data-kind='out'] {
+  color: #cdd4e4;
 }
 
 .lg-terminal-line[data-kind='note'] {
-  color: var(--highlight);
+  color: var(--win-muted);
 }
 
 .lg-terminal-line[data-kind='muted'] {
-  color: var(--muted);
+  color: var(--win-dim);
 }
 
 .lg-terminal-line[data-kind='err'] {
-  color: var(--wrong);
+  color: var(--win-red);
 }
 
 .lg-terminal-prompt {
@@ -3108,7 +3299,9 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
 }
 
 .lg-terminal-ps {
-  color: var(--accent);
+  color: var(--win-green);
+  font-weight: 600;
+  user-select: none;
 }
 
 .lg-terminal-input {
@@ -3118,50 +3311,97 @@ html[data-kb-right='closed'] .kb-pane-rail--right {
   border: 0;
   outline: none;
   background: transparent;
-  color: var(--ink);
+  color: var(--win-ink);
   font-family: inherit;
   font-size: inherit;
   line-height: inherit;
-  caret-color: var(--accent);
+  caret-color: var(--win-purple);
 }
 
 .lg-terminal-input::placeholder {
-  color: var(--muted);
-  opacity: 0.55;
+  color: var(--win-dim);
+  opacity: 0.8;
 }
 
 .lg-terminal-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  padding: 0.55rem 0.85rem 0.7rem;
-  border-top: 1px solid var(--line);
-  background: var(--panel);
+  padding: 0.6rem 0.85rem 0.75rem;
+  border-top: 1px solid var(--win-line);
+  background: var(--win-foot);
 }
 
 .lg-terminal-chip-label {
   width: 100%;
-  color: var(--muted);
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  margin-bottom: 0.05rem;
+  color: var(--win-dim);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
 }
 
 .lg-terminal-chip {
-  padding: 0.2rem 0.6rem;
-  border: 0;
-  border-radius: 999px;
-  background: var(--canvas);
-  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.24rem 0.62rem;
+  border: 1px solid var(--win-line);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.035);
+  color: var(--win-muted);
   font-family: var(--font-mono);
   font-size: 0.72rem;
+  line-height: 1.5;
   cursor: pointer;
-  transition: color 0.2s, background-color 0.2s;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.lg-terminal-chip::before {
+  content: '$';
+  color: var(--win-green);
+  opacity: 0.65;
 }
 
 .lg-terminal-chip:hover {
-  background: var(--accent-soft);
-  color: var(--ink);
+  border-color: color-mix(in srgb, var(--win-purple) 50%, var(--win-line));
+  background: rgb(173 155 255 / 0.12);
+  color: var(--win-ink);
+}
+
+@media (max-width: 640px) {
+  .lg-terminal-bar {
+    flex-wrap: wrap;
+    row-gap: 0.18rem;
+    padding: 0.5rem 0.7rem;
+  }
+
+  .lg-terminal-clear {
+    margin-left: auto;
+  }
+
+  .lg-terminal-warn {
+    order: 5;
+    flex-basis: 100%;
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
+    font-size: 0.65rem;
+    line-height: 1.45;
+  }
+
+  .lg-terminal-screen {
+    max-height: 20rem;
+    padding: 0.85rem 0.85rem 0.75rem;
+    font-size: 0.76rem;
+  }
+
+  .lg-terminal-chips {
+    padding: 0.5rem 0.7rem 0.6rem;
+  }
+
+  .lg-terminal-chip {
+    font-size: 0.68rem;
+  }
 }
 
 /* ---------- 静态代码块的复制按钮 ---------- */
