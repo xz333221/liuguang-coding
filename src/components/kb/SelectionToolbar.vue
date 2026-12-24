@@ -9,16 +9,30 @@ const PROSE_SELECTOR = '#read .lg-prose'
 const BLOCK_SELECTOR = 'p, h2, h3, h4, li, blockquote, dt, dd, pre, table'
 const GAP = 8
 const EDGE = 8
+// 触屏上点操作条时系统会先收起选区，这段时间内别隐藏，等点击落地
+const TOUCH_GUARD_MS = 900
 
 const visible = ref(false)
 const copied = ref(false)
 const barRef = ref<HTMLElement | null>(null)
 const pos = ref({ left: 0, top: 0 })
+// 触屏（手机 / 平板）：系统自带的选中菜单会压在选区上方，操作条改为贴底停靠，避开它
+const docked = ref(false)
+const dockBottom = ref(EDGE + 4)
 
 let anchorEl: Element | null = null
 let selectedText = ''
+let touchGuardAt = 0
 let copyTimer: number | undefined
 let updateTimer: number | undefined
+
+function isTouchDevice(): boolean {
+  try {
+    return window.matchMedia('(pointer: coarse)').matches
+  } catch {
+    return false
+  }
+}
 
 function hide() {
   visible.value = false
@@ -46,6 +60,17 @@ function readSelection(): { el: Element; text: string; rect: DOMRect } | null {
 }
 
 function place(rect: DOMRect) {
+  if (docked.value) {
+    // 贴底停靠：底部居中，避开系统选中菜单；朗读条在时让到它上面
+    let bottom = EDGE + 4
+    const dock = document.querySelector('.read-dock')
+    const dockRect = dock?.getBoundingClientRect()
+    if (dockRect && dockRect.height > 0 && dockRect.top < window.innerHeight) {
+      bottom = Math.max(bottom, Math.round(window.innerHeight - dockRect.top + GAP))
+    }
+    dockBottom.value = bottom
+    return
+  }
   const bar = barRef.value
   const width = bar?.offsetWidth ?? 148
   const height = bar?.offsetHeight ?? 36
@@ -62,6 +87,8 @@ function place(rect: DOMRect) {
 async function update() {
   const found = readSelection()
   if (!found) {
+    // 触屏上点操作条时系统会先把选区收起，这时别急着隐藏，等点击落地
+    if (docked.value && visible.value && Date.now() - touchGuardAt < TOUCH_GUARD_MS) return
     hide()
     return
   }
@@ -102,6 +129,8 @@ async function copy() {
   copyTimer = window.setTimeout(() => {
     copied.value = false
     copyTimer = undefined
+    // 触屏贴底停靠时，复制完就收起，别一直挡在底部
+    if (docked.value) hide()
   }, 1200)
 }
 
@@ -139,6 +168,8 @@ function onSelectionChange() {
   // 位置更新交给 mouseup / keyup / touchend
   const found = readSelection()
   if (!found) {
+    // 触屏上点操作条时系统会先把选区收起，这时别急着隐藏，等点击落地
+    if (docked.value && visible.value && Date.now() - touchGuardAt < TOUCH_GUARD_MS) return
     hide()
     return
   }
@@ -159,7 +190,12 @@ function onKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape') hide()
 }
 
+function onBarTouchStart() {
+  touchGuardAt = Date.now()
+}
+
 onMounted(() => {
+  docked.value = isTouchDevice()
   document.addEventListener('selectionchange', onSelectionChange)
   document.addEventListener('mouseup', scheduleUpdate)
   document.addEventListener('keyup', scheduleUpdate)
@@ -192,10 +228,14 @@ onBeforeUnmount(() => {
         v-if="visible"
         ref="barRef"
         class="sel-bar"
-        :style="{ left: `${pos.left}px`, top: `${pos.top}px` }"
+        :class="{ 'is-docked': docked }"
+        :style="docked
+          ? { bottom: `calc(${dockBottom}px + env(safe-area-inset-bottom, 0px))` }
+          : { left: `${pos.left}px`, top: `${pos.top}px` }"
         role="toolbar"
         aria-label="选中文字操作"
         @mousedown.prevent
+        @touchstart="onBarTouchStart"
       >
         <button type="button" class="sel-bar__btn" :class="{ 'is-done': copied }" @click="copy">
           <svg class="sel-bar__icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -268,6 +308,14 @@ onBeforeUnmount(() => {
   background: #26221e;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
   color: #f5f2ee;
+}
+
+/* 触屏(手机/平板)：系统选中菜单会盖住选区上方的浮条，改成贴底居中停靠 */
+.sel-bar.is-docked {
+  top: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 95;
 }
 
 .sel-bar__btn {
