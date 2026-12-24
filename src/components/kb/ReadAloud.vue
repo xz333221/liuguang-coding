@@ -86,6 +86,10 @@ let audio: HTMLAudioElement | null = null
 let runId = 0
 const fallback = ref(false)
 const urls = new Map<number, string>()
+// 预取窗口:当前段开始播之后,提前把后面几段也合成好,段与段之间就几乎没有等待
+const PREFETCH_AHEAD = 2
+// 正在请求中的块:播放与预取共用同一个请求,避免同一段重复合成
+const inflight = new Map<number, Promise<string>>()
 
 function splitLong(text: string): string[] {
   const out: string[] = []
@@ -224,6 +228,7 @@ function collect() {
 function releaseUrls() {
   for (const url of urls.values()) URL.revokeObjectURL(url)
   urls.clear()
+  inflight.clear()
 }
 
 function resetAudio() {
@@ -403,33 +408,51 @@ function finish(completed = false) {
   }
 }
 
-async function fetchUrl(index: number, id: number): Promise<string> {
+function fetchUrl(index: number, id: number): Promise<string> {
   const cached = urls.get(index)
-  if (cached) return cached
-  const post = () =>
-    fetch(TTS_API, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: chunks[index], voice: voice.value }),
-    })
-  let res = await post()
-  // 上游偶发空音频时服务端返回 5xx(它自己已经重试过几轮)。这里再补一次:
-  // 音色突然换成系统音比多等一秒更明显。
-  if (res.status >= 500) {
-    await new Promise((resolve) => setTimeout(resolve, 800))
+  if (cached) return Promise.resolve(cached)
+  const running = inflight.get(index)
+  if (running) return running
+  const task = (async () => {
+    const post = () =>
+      fetch(TTS_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: chunks[index], voice: voice.value }),
+      })
+    let res = await post()
+    // 上游偶发空音频时服务端返回 5xx(它自己已经重试过几轮)。这里再补一次:
+    // 音色突然换成系统音比多等一秒更明显。
+    if (res.status >= 500) {
+      await new Promise((resolve) => setTimeout(resolve, 800))
+      if (id !== runId) throw new Error('aborted')
+      res = await post()
+    }
+    if (!res.ok) {
+      const reason = new Error('tts ' + res.status) as Error & { status?: number }
+      reason.status = res.status
+      throw reason
+    }
+    const blob = await res.blob()
     if (id !== runId) throw new Error('aborted')
-    res = await post()
+    const url = URL.createObjectURL(blob)
+    urls.set(index, url)
+    return url
+  })()
+  inflight.set(index, task)
+  const clear = () => {
+    if (inflight.get(index) === task) inflight.delete(index)
   }
-  if (!res.ok) {
-    const reason = new Error('tts ' + res.status) as Error & { status?: number }
-    reason.status = res.status
-    throw reason
+  task.then(clear, clear)
+  return task
+}
+
+/** 当前段开始播之后,把后面几段提前合成好(预取失败不报错,真轮到时再请求) */
+function prefetchAhead(index: number, id: number) {
+  const last = Math.min(index + PREFETCH_AHEAD, chunks.length - 1)
+  for (let i = index + 1; i <= last; i += 1) {
+    fetchUrl(i, id).catch(() => {})
   }
-  const blob = await res.blob()
-  if (id !== runId) throw new Error('aborted')
-  const url = URL.createObjectURL(blob)
-  urls.set(index, url)
-  return url
 }
 
 function pickSystemVoice(): SpeechSynthesisVoice | null {
@@ -494,8 +517,8 @@ async function playAt(index: number, id: number) {
     await audio.play()
     if (id !== runId) return
     state.value = 'playing'
-    // 预取下一块,减少每段之间的停顿
-    fetchUrl(index + 1, id).catch(() => {})
+    // 预取后面几块,减少每段之间的停顿
+    prefetchAhead(index, id)
   } catch (e) {
     if (id !== runId) return
     if (e instanceof Error && e.message === 'aborted') return
