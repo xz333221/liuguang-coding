@@ -1,12 +1,12 @@
 ---
 title: 抓包与连通性排查
-summary: '连通性问题按 DNS → 路由 → 端口 → TLS → HTTP 逐层验证，抓包用于确认“包到底有没有到”。本文给出 nc、curl、openssl 与 tcpdump 的组合排查方法。'
+summary: '连通性问题按 DNS → 路由 → 端口 → TLS → HTTP 逐层验证，抓包用于确认“包到底有没有到”。本文给出 ip、ss、nmcli、nc、curl、openssl 与 tcpdump 的组合排查方法。'
 category: ops
 node: ops-network-debug
 order: 3
 level: 进阶
 tags: [tcpdump, curl, TLS, 连通性, 排障]
-updated: 2026-11-26
+updated: 2026-12-30
 terms: ['tls', 'sni']
 sources:
   - title: tcpdump Manual
@@ -30,6 +30,23 @@ flowchart TD
   D --> E["HTTP 响应"]
   E --> F["应用日志"]
 ```
+
+## 先看本机：地址、路由与监听
+
+排查的第一步不是抓包，而是弄清这台机器自己是什么状态：有没有 IP、网关通不通、服务有没有真的监听。
+
+```bash
+ip -br addr          # 一块网卡一行：名字、状态、地址
+ip route             # 路由表与默认网关
+ss -lntp             # 本机在听哪些端口、哪个进程在听
+nmcli device status  # NetworkManager 托管的网卡状态（RHEL / CentOS / Fedora 系）
+nmcli connection show
+```
+
+- `ip -br addr` / `ip route`：确认地址与默认网关，没有 `default` 路由就走不出本网段；
+- `ss -lntp`：看服务有没有监听、听在 `0.0.0.0` 还是 `127.0.0.1`（只听回环时外部必然连不上）；
+- `nmcli device status` / `nmcli connection show`：看 NetworkManager 的网卡与连接配置；
+- `nmcli` 是 NetworkManager 的命令行工具，**Debian / Ubuntu 默认用 netplan / systemd-networkd，没装 NetworkManager，也就没有 nmcli**——这是正常的，用 `ip` 与 `systemctl status networking` 即可。
 
 ## 逐层验证
 
@@ -55,6 +72,29 @@ Connection to 203.0.113.10 443 port [tcp/https] succeeded!
 ```
 
 ```commands
+$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+eth0             UP             10.0.0.12/24 fe80::5054:ff:fe12:3456/64
+# note: -br 简写输出，一块网卡一行：接口名、状态、地址。
+$ ip route
+default via 10.0.0.1 dev eth0 proto static metric 100
+10.0.0.0/24 dev eth0 proto kernel scope link src 10.0.0.12
+# note: 第一行 default 是默认网关；没有它，公网地址一个都出不去。
+$ ss -lntp
+State  Recv-Q Send-Q Local Address:Port  Peer Address:Port  Process
+LISTEN 0      511          0.0.0.0:80         0.0.0.0:*      users:(("nginx",pid=1234,fd=6))
+LISTEN 0      511          0.0.0.0:443        0.0.0.0:*      users:(("nginx",pid=1234,fd=7))
+LISTEN 0      128        127.0.0.1:3306       0.0.0.0:*      users:(("mysqld",pid=1834,fd=21))
+# note: 0.0.0.0 对外监听；127.0.0.1 只有本机能连，外部连不上先看这里。
+$ nmcli device status
+DEVICE  TYPE      STATE                   CONNECTION
+eth0    ethernet  connected               eth0
+lo      loopback  connected (externally)  lo
+# note: nmcli 是 NetworkManager 的客户端（RHEL / CentOS / Fedora 系常见）；Debian / Ubuntu 默认没有它，属正常。
+$ nmcli connection show
+NAME  UUID                                  TYPE      DEVICE
+eth0  2f1c5a40-9b7e-4b1a-9d1e-1c2b3a4d5e6f  ethernet  eth0
+# note: 改地址用 nmcli connection modify ...，改完 nmcli connection up eth0 生效。
 $ dig api.example.com +short
 203.0.113.10
 # note: +short 只留解析结果，先确认域名指向对不对。
